@@ -5058,7 +5058,7 @@ def leg_cycle_lanes(S, ser_dates, end):
     names = {"zero": T("零利率", "Zero rates"), "hike": T("加息", "Hiking"), "cut": T("降息", "Cutting"), "hold": T("暂停", "On hold")}
     ev_c = [{"d": e["d"], "bp": e["bp"], "to": e["to"]} for e in ev if e["d"] >= start]
     lanes = [
-        {"t": "fed", "h": 28, "hm": 24, "label": T("美联储", "Fed"), "init": init, "names": names,
+        {"t": "fed", "h": 28, "hm": 24, "label": T("美联储利率", "Fed rate"), "init": init, "names": names,
          "segs": [x for x in segs if x["b"] > start]},
         {"t": "line", "h": 70, "hm": 52, "k": "rr", "chg": "rr13", "min": 0.40, "label": T("实际利率", "Real yield"), "unit": "%", "last": True,
          "n": T("10 年实际利率 DFII10", "10y real yield (DFII10)")},
@@ -5107,17 +5107,17 @@ def leg_cycle_chart():
     cfg = {"v2": True, "src": G["LEGCHART"], "fmt": "price", "log": True, "ranges": ["1Y", "3Y", "CYC", "ALL"], "range": "1Y", "cyc": G.get("CYC"),
            "stk": "st", "states": states, "markers": mk, "gaps": True, "last": False, "novals": True, "h": 360,
            "zoom": True, "stateLabels": True, "segLabels": True, **leg_cycle_lanes(G.get("S") or {}, [], G["LEGPX_END"])[1],
-           "note": T("可以放大缩小：用图上方的 ＋ / － / ← / → 按钮，电脑上也可以直接在图上拖选一段放大，双击复位。对数坐标。线的颜色 = 当时在涨腿还是跌腿（收盘从高 / 低点反向走出 10% 换腿，按币安收盘价切）；背景色 = 当天的 L2 周期状态。价格线画的是 Coin Metrics 收盘价（和 L2 图同源），与币安收盘每天相差零点几个百分点。",
-                     "Zoom with the + / − / ← / → buttons above the chart; on desktop you can also drag across the chart to zoom in, double-click to reset. Log scale. Line colour = up-leg or down-leg at the time (a 10% reversal off a high/low switches legs, cut on Binance closes); background = the L2 cycle state of the day. The line is the Coin Metrics close (same as the L2 chart), within a few tenths of a percent of Binance."),
+           "note": T("滚轮缩放（以鼠标位置为中心）、按住拖动平移、手机双指捏合，双击或点「复位」回到默认范围；上方 1Y / 3Y / 本轮 / 全部是快捷范围。对数坐标。线的颜色 = 当时在涨腿还是跌腿（收盘从高 / 低点反向走出 10% 换腿，按币安收盘价切）；背景色 = 当天的 L2 周期状态。价格线画的是 Coin Metrics 收盘价（和 L2 图同源），与币安收盘每天相差零点几个百分点。",
+                     "Scroll to zoom (centred on the cursor), drag to pan, pinch on phones; double-click or press Reset to go back; 1Y / 3Y / cycle / all are shortcuts. Log scale. Line colour = up-leg or down-leg at the time (a 10% reversal off a high/low switches legs, cut on Binance closes); background = the L2 cycle state of the day. The line is the Coin Metrics close (same as the L2 chart), within a few tenths of a percent of Binance."),
            "series": [{"k": "up", "n": T("涨腿", "Up-leg"), "lab": T("涨腿", "Up"), "up": True, "c": "up", "w": 1.8,
                        "lastPct": lastpct if bl.get("direction") == "up" else None, "segPct": segpct["up"]},
                       {"k": "dn", "n": T("跌腿", "Down-leg"), "lab": T("跌腿", "Down"), "c": "dn", "w": 1.8,
                        "lastPct": lastpct if bl.get("direction") == "down" else None, "segPct": segpct["down"]}]}
     lane_note = ""
     if cfg.get("lanes"):
-        zh = ("背景色 = L2 周期状态，线色 = 涨腿 / 跌腿；下方灰色泳道 = 宏观（美联储政策阶段、10 年实际利率、纳指）。"
+        zh = ("背景色 = L2 周期状态，线色 = 涨腿 / 跌腿；下方灰色泳道 = 宏观（美联储利率阶段、10 年实际利率、纳指）。"
               "加息 / 降息的方向本身不决定 BTC 方向（2015 年以来 5 个周期中 2 个方向相反），起作用的是实际利率的变化速度，并主要通过纳指传导到 BTC。"
-              "泳道图例：美联储 实心 = 加息、斜线 = 降息、点 = 零利率、淡灰 = 暂停；实际利率灰底 = 13 周急升（升幅 ≥ 0.40 个百分点）；纳指虚线 = 200 日均线、灰底 = 跌破该均线。")
+              "泳道图例：美联储利率 实心 = 加息、斜线 = 降息、点 = 零利率、淡灰 = 暂停；实际利率灰底 = 13 周急升（升幅 ≥ 0.40 个百分点）；纳指虚线 = 200 日均线、灰底 = 跌破该均线。")
         en = ("Background = L2 cycle state, line colour = up-leg / down-leg; the grey lanes below are macro (Fed policy phase, 10y real yield, Nasdaq). "
               "The direction of Fed hikes / cuts does not by itself decide the direction of BTC (2 of the 5 cycles since 2015 went the other way); what matters is how fast real yields move, and it works mainly through the Nasdaq into BTC. "
               "Lanes: Fed solid = hiking, hatched = cutting, dotted = zero rates, pale = on hold; real-yield grey shading = a sharp 13-week rise (≥ +0.40pp); Nasdaq dashed line = 200-day average, grey = below it.")

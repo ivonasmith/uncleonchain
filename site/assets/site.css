@@ -692,7 +692,7 @@ svg.spk{display:block;width:92px;height:26px;margin-left:auto}
 .uc-chart{position:relative}
 .uc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 8px}
 .uc-bar .fg{gap:4px}
-.uc-plot{position:relative;width:100%;touch-action:pan-y}
+.uc-plot{position:relative;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .uc-plot svg{display:block;width:100%;overflow:visible}
 .uc-plot .gl{stroke:var(--grid);stroke-width:1}
 .uc-plot .ax{fill:var(--muted);font-size:10.5px;font-family:var(--mono)}

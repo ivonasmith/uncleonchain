@@ -48,6 +48,24 @@ Chart.prototype.init=function(){
  el.appendChild(bar);
  this.plot=document.createElement('div');this.plot.className='uc-plot';this.plot.style.minHeight=this.H()+'px';el.appendChild(this.plot);
  this.tip=document.createElement('div');this.tip.className='uc-tip';this.plot.appendChild(this.tip);
+ if(c.zoom){const pl=this.plot,P=new Map();let g=null,pin=null;pl.style.cursor='grab';
+  const gx=e=>{const r=pl.getBoundingClientRect();return (e.clientX-r.left)*self._geo.W/r.width};
+  pl.addEventListener('pointerdown',e=>{const gg=self._geo;if(!gg||e.button>0)return;P.set(e.pointerId,e);
+   if(P.size===2){const [a,b]=[...P.values()];pin={d:Math.abs(a.clientX-b.clientX)||1,w:self._pend||[gg.t0,gg.t1]};g=null}
+   else if(P.size===1)g={x:gx(e),w:self._pend||[gg.t0,gg.t1],moved:false}});
+  pl.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,e);const gg=self._geo;
+   if(pin&&P.size===2){const [a,b]=[...P.values()],d=Math.abs(a.clientX-b.clientX)||1,r=pl.getBoundingClientRect(),mid=((a.clientX+b.clientX)/2-r.left)*gg.W/r.width,fr=Math.min(1,Math.max(0,(mid-gg.L)/gg.pw)),w=pin.w[1]-pin.w[0],nw=w*pin.d/d,c0=pin.w[0]+fr*w;
+    self.setWin(c0-fr*nw,c0+(1-fr)*nw);return}
+   if(!g)return;const dx=gx(e)-g.x;if(!g.moved&&Math.abs(dx)<6)return;
+   if(!g.moved){g.moved=true;try{pl.setPointerCapture(e.pointerId)}catch(_){}pl.style.cursor='grabbing'}
+   const dt=-dx/gg.pw*(g.w[1]-g.w[0]);self.setWin(g.w[0]+dt,g.w[1]+dt)});
+  const up=e=>{P.delete(e.pointerId);if(P.size<2)pin=null;if(!P.size){g=null;pl.style.cursor='grab'}};
+  pl.addEventListener('pointerup',up);pl.addEventListener('pointercancel',up);
+  pl.addEventListener('wheel',e=>{const gg=self._geo;if(!gg)return;e.preventDefault();const r=pl.getBoundingClientRect(),fr=Math.min(1,Math.max(0,((e.clientX-r.left)*gg.W/r.width-gg.L)/gg.pw));
+   if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){const w=self._pend||[gg.t0,gg.t1],d=e.deltaX/gg.pw*(w[1]-w[0]);self.setWin(w[0]+d,w[1]+d);return}
+   self.zoomAt(fr,Math.exp(e.deltaY*.0015))},{passive:false});
+  pl.addEventListener('dblclick',()=>{self.win=null;self._pend=null;self.draw()})}
+
  this.leg=document.createElement('div');this.leg.className='legend';if(c.v2)el.appendChild(this.leg);else bar.appendChild(this.leg);
  if(c.note){const n=document.createElement('button');n.type='button';n.className='info uc-info';n.textContent='i';n.setAttribute('aria-label',ZH?'图表说明':'Chart notes');n.dataset.tip=c.note;bar.appendChild(n)}
  if(c.group){(groups[c.group]=groups[c.group]||[]).push(this)}
@@ -59,6 +77,9 @@ Chart.prototype.H=function(){const w=this.plot?this.plot.clientWidth:this.el.cli
 Chart.prototype.zoomBy=function(f){const sp=this._span;if(!sp)return;const [d0,d1,a,b]=sp,m=(a+b)/2;let h=Math.max(7*864e5,(b-a)/2*f);
  let na=m-h,nb=m+h;if(na<d0){nb+=d0-na;na=d0}if(nb>d1){na-=nb-d1;nb=d1}na=Math.max(d0,na);this.win=(na<=d0&&nb>=d1)?null:[na,nb];this.draw()};
 Chart.prototype.panBy=function(f){const sp=this._span;if(!sp)return;const [d0,d1,a,b]=sp,w=b-a;let na=a+w*f,nb=b+w*f;if(na<d0){na=d0;nb=d0+w}if(nb>d1){nb=d1;na=d1-w}this.win=[na,nb];this.draw()};
+Chart.prototype.setWin=function(a,b){const sp=this._span;if(!sp)return;const d0=sp[0],d1=sp[1],w=Math.min(d1-d0,Math.max(7*864e5,b-a));a=Math.max(d0,Math.min(a,d1-w));this._pend=[a,a+w];
+ if(this._raf)return;const s=this;this._raf=requestAnimationFrame(()=>{s._raf=0;const p=s._pend;s._pend=null;if(p){s.win=p;s.draw()}})};
+Chart.prototype.zoomAt=function(fr,f){const g=this._geo;if(!g)return;const w0=this._pend||[g.t0,g.t1],w=w0[1]-w0[0],nw=w*f,c0=w0[0]+fr*w;this.setWin(c0-fr*nw,c0+(1-fr)*nw)};
 Chart.prototype.msg=function(text,retry){this.plot.querySelectorAll('svg,.uc-empty').forEach(x=>x.remove());const d=document.createElement('div');
  d.className='uc-empty';d.style.minHeight=this.H()+'px';d.textContent=text;if(retry){d.style.cursor='pointer';d.onclick=()=>this.fetch()}this.plot.insertBefore(d,this.tip)};
 Chart.prototype.fetch=function(){const self=this,c=this.cfg;this.msg(ZH?'加载中…':'Loading…');
@@ -70,10 +91,8 @@ Chart.prototype.buttons=function(){const c=this.cfg,self=this,j=this.data;if(!c.
   b.onclick=()=>{(c.group?groups[c.group]:[self]).forEach(x=>{if(x.data&&(r==='ALL'||x.bar.querySelector('[data-r="'+r+'"]'))){x.range=r;x.win=null;x.draw()}})};g.appendChild(b)});
  if(!g.querySelector('[data-r="'+this.range+'"]'))this.range='ALL';
  this.bar.insertBefore(g,this.bar.firstChild);
- if(c.zoom){const z=document.createElement('div');z.className='fg uc-zoom';
-  [['+',ZH?'放大':'Zoom in',()=>self.zoomBy(.5)],['−',ZH?'缩小':'Zoom out',()=>self.zoomBy(2)],['←',ZH?'往前':'Earlier',()=>self.panBy(-.4)],['→',ZH?'往后':'Later',()=>self.panBy(.4)],[ZH?'复位':'Reset',ZH?'复位':'Reset',()=>{self.win=null;self.draw()}]]
-   .forEach(([t,l,f])=>{const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=t;b.title=l;b.setAttribute('aria-label',l);b.onclick=f;z.appendChild(b)});
-  g.after(z)}
+ if(c.zoom){const z=document.createElement('div');z.className='fg uc-zoom';const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=ZH?'复位':'Reset';b.onclick=()=>{self.win=null;self._pend=null;self.draw()};z.appendChild(b);g.after(z);
+  const h=document.createElement('span');h.className='uc-hint';h.textContent=ZH?'滚轮缩放 · 拖动平移 · 双指捏合 · 双击复位':'Scroll to zoom · drag to pan · pinch · double-click to reset';this.bar.appendChild(h)}
  if(c.hint){const h=document.createElement('span');h.className='uc-hint';h.textContent=c.hint;this.bar.appendChild(h)}};
 Chart.prototype.draw=function(){
  const c=this.cfg,j=this.data,self=this;
@@ -117,6 +136,7 @@ Chart.prototype.draw=function(){
   yt=nice(a,b,W<560?4:5);a=Math.min(a,yt[0]);b=Math.max(b,yt[yt.length-1]);ylo=a;yhi=b;Y=v=>TP+ph*(1-(v-a)/(b-a))}
  const YC=v=>Math.max(TP,Math.min(TP+ph,Y(v)));
  const t0=T0(D[idx[0]]),t1=T0(D[idx[idx.length-1]])||t0+1,X=t=>L+pw*((t-t0)/((t1-t0)||1));
+ this._geo={W:W,L:L,pw:pw,t0:t0,t1:t1};
  const svg=mk('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':c.title||''});
  // 区间背景带（颜色只按 bias）
  if(c.zone&&!c.stack&&!c.log){let prev=-Infinity;c.zone.forEach(z=>{const ub=z.ub==null?Infinity:z.ub,a=Math.max(prev,ylo),b=Math.min(ub,yhi);
@@ -204,7 +224,7 @@ Chart.prototype.draw=function(){
      svg.appendChild(mk('rect',{x:xa,y:y0,width:Math.max(0,xb-xa),height:hh,style:st+';stroke:var(--card);stroke-width:1'}));
      if(sg.k==='cut')svg.appendChild(mk('rect',{x:xa,y:y0,width:Math.max(0,xb-xa),height:hh,style:'fill:none;stroke:var(--ink2);stroke-width:.8;opacity:.45'}));
      const nm=(l.names||{})[sg.k]||'';if(nm&&xb-xa>=tw2(nm)){const tx=mk('text',{x:(xa+xb)/2,y:y0+hh/2+3.8,'text-anchor':'middle',class:'lnf'});tx.textContent=nm;svg.appendChild(tx)}});
-    const lb=mk('text',{x:L-8,y:y0+hh/2+3.5,'text-anchor':'end',class:'ax'});lb.textContent=l.label;svg.appendChild(lb);return}
+    const lb=mk('text',{x:L-8,y:y0+hh/2+3.5,'text-anchor':'end',class:'ax'});if(ZH&&l.label.length>3){lb.setAttribute('y',y0+hh/2-2);[l.label.slice(0,3),l.label.slice(3)].forEach((t,k)=>{const ts=mk('tspan',{x:L-8,dy:k?12:0});ts.textContent=t;lb.appendChild(ts)})}else lb.textContent=l.label;svg.appendChild(lb);return}
    const arr=j.s[l.k],ma=l.ma?j.s[l.ma]:null;if(!arr)return;
    let a=Infinity,b=-Infinity;idx.forEach(i=>{[arr[i],ma?ma[i]:null].forEach(v=>{if(v!=null&&isFinite(v)&&(!l.log||v>0)){const w=l.log?Math.log10(v):v;a=Math.min(a,w);b=Math.max(b,w)}})});
    if(!isFinite(a))return;const pd=(b-a)*.08||.1;a-=pd;b+=pd;
@@ -259,7 +279,7 @@ Chart.prototype.draw=function(){
 
   if(c.lanes&&c.lanes.length){const day=D[i],tt=tsv[n],fl=c.lanes.find(q=>q.t==='fed'),row=(a,b)=>{const r=document.createElement('div');r.className='tr';const sp=document.createElement('span');sp.textContent=a;const bb=document.createElement('b');bb.textContent=b;r.append(document.createElement('i'),sp,bb);self.tip.appendChild(r)};
    if(fl){const sf=(fl.segs||[]).find(q=>day>=q.a&&day<q.b)||(fl.segs||[]).filter(q=>day>=q.a).pop();
-    if(sf)row(ZH?'美联储':'Fed',((fl.names||{})[sf.k]||'')+(ZH?' · 第 '+(Math.round((tt-T0(sf.a0))/864e5)+1)+' 天':' · day '+(Math.round((tt-T0(sf.a0))/864e5)+1)));
+    if(sf)row(ZH?'美联储利率':'Fed rate',((fl.names||{})[sf.k]||'')+(ZH?' · 第 '+(Math.round((tt-T0(sf.a0))/864e5)+1)+' 天':' · day '+(Math.round((tt-T0(sf.a0))/864e5)+1)));
     let rg=fl.init||'';(c.events||[]).forEach(e=>{if(e.d<=day)rg=e.to});row(ZH?'联邦基金区间':'Fed funds range',rg)}
    c.lanes.forEach(l=>{if(l.t!=='line')return;const v=j.s[l.k]&&j.s[l.k][i];
     if(l.chg){const g=j.s[l.chg][i];row(ZH?'10 年实际利率':'10y real yield',v==null?'—':M(v.toFixed(2))+'%'+(g==null?'':(ZH?'（13 周 ':' (13w ')+sg(g)+M(g.toFixed(2))+'pp）'))}
@@ -276,13 +296,7 @@ Chart.prototype.draw=function(){
  if((c.events||[]).length){const gy=TP+ph-3;(c.events||[]).forEach(e=>{const t=T0(e.d);if(t<t0||t>t1)return;const x=X(t),big=Math.abs(e.bp)>=50,sz=big?6.5:4,up=e.bp>0;
    const tri=mk('path',{d:up?`M${x-sz},${gy}L${x+sz},${gy}L${x},${gy-sz*1.5}Z`:`M${x-sz},${gy-sz*1.5}L${x+sz},${gy-sz*1.5}L${x},${gy}Z`,style:'fill:var(--ink2);opacity:.9;cursor:default'});
    const tt=mk('title',{});tt.textContent=evTxt(e);tri.appendChild(tt);tri.addEventListener('pointermove',e2=>{if(e2.pointerType!=='touch')move(e2)});tri.addEventListener('pointerdown',move);tri.addEventListener('pointerleave',leave);svg.appendChild(tri)})}
- if(c.zoom){const sel=mk('rect',{y:TP,height:BOT-TP,class:'zsel',visibility:'hidden'});svg.insertBefore(sel,hit);let x0=null;
-  const pxOf=e=>{const r=svg.getBoundingClientRect();return Math.min(L+pw,Math.max(L,(e.clientX-r.left)*W/r.width))};
-  hit.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;x0=pxOf(e);hit.setPointerCapture(e.pointerId)});
-  hit.addEventListener('pointermove',e=>{if(x0==null)return;const x=pxOf(e);sel.setAttribute('x',Math.min(x0,x));sel.setAttribute('width',Math.abs(x-x0));sel.setAttribute('visibility','visible')});
-  hit.addEventListener('pointerup',e=>{if(x0==null)return;const x=pxOf(e),a=Math.min(x0,x),b=Math.max(x0,x);x0=null;sel.setAttribute('visibility','hidden');
-   if(b-a>10){const ta=t0+(a-L)/pw*(t1-t0),tb=t0+(b-L)/pw*(t1-t0);if(tb-ta>=10*864e5){self.win=[ta,tb];self.draw()}}});
-  hit.addEventListener('dblclick',()=>{self.win=null;self.draw()})}
+
  this.showDate=day=>{if(!self.show)return;const tt=T0(day);let best=-1,bd=Infinity;for(let n=0;n<tsv.length;n++){const d=Math.abs(tsv[n]-tt);if(d<bd){bd=d;best=n}}
   self.show(bd<=8*864e5?best:null)};
 };
