@@ -733,6 +733,8 @@ padding:8px 10px;font-size:12px;min-width:150px;box-shadow:0 6px 24px rgba(0,0,0
 .uc-plot .sgl .sgp{font-family:var(--mono);font-size:10px;font-weight:500}
 .uc-plot .zsel{fill:var(--lime);opacity:.12}
 .uc-zoom .pill{min-width:30px}
+.uc-plot .lnf{fill:var(--ink);font-size:11px;font-family:var(--sans);font-weight:600}
+.uc-plot .lnl{fill:var(--muted);font-size:10px;font-family:var(--sans);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
 .uc-plot .lastv{font-size:10.5px;font-family:var(--mono);font-weight:600}
 .uc-plot .clipm{fill:var(--warn);opacity:.8}
 .uc-hint{font-size:11px;color:var(--muted);margin-left:auto}
@@ -1046,6 +1048,7 @@ function get(u){if(!cache[u])cache[u]=fetch(u).then(r=>{if(!r.ok)throw new Error
 function load(src){const us=Array.isArray(src)?src:[src];return Promise.all(us.map(u=>get(u).then(norm).catch(e=>{if(us.length>1&&u!==us[0])return {d:[],s:{}};throw e}))).then(merge)}
 function mk(tag,attrs){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e}
 function q(sorted,p){if(!sorted.length)return null;const k=(sorted.length-1)*p,lo=Math.floor(k),hi=Math.ceil(k);return sorted[lo]+(sorted[hi]-sorted[lo])*(k-lo)}
+function evTxt(e){const a=Math.abs(e.bp);return ZH?e.d+' '+(e.bp>0?'加息':'降息')+a+'bp → '+e.to:e.d+' '+(e.bp>0?'hike':'cut')+' '+a+'bp → '+e.to}
 const TONE={up:'up',dn:'dn',warn:'warn',neutral:'ink2',cool:'ink2'};
 
 function Chart(el,cfg){if(!cfg.v2&&cfg.last===undefined)cfg.last=false;this.el=el;this.cfg=cfg;this.range=cfg.range||'ALL';this.mode=cfg.mode||'abs';this.off={};
@@ -1120,9 +1123,9 @@ Chart.prototype.draw=function(){
  (c.lines||[]).forEach(l=>{if(l.v>=lo-(hi-lo)*.25&&l.v<=hi+(hi-lo)*.25){lo=Math.min(lo,l.v);hi=Math.max(hi,l.v)}});
  if(c.band&&c.bandOn!==false){lo=Math.min(lo,c.band.p10);hi=Math.max(hi,c.band.p90)}
  if(c.zero&&!c.log){lo=Math.min(lo,0);hi=Math.max(hi,0)}
- const W=Math.max(300,this.plot.clientWidth),H=this.H(),L=W<560?44:58,R=(c.lines&&c.lines.length)?(W<560?8:96):(c.last!==false?(W<560?8:70):12),TP=12,B=26;
+ const W=Math.max(300,this.plot.clientWidth),LG=10,LN=c.lanes||[],lh=l=>W<560?(l.hm||l.h):l.h,LAN=LN.reduce((a,l)=>a+lh(l)+LG,0),H=this.H()+LAN,L=W<560?44:58,R=LN.length?(W<560?34:46):(c.lines&&c.lines.length)?(W<560?8:96):(c.last!==false?(W<560?8:70):12),TP=12,B=26;
  this.plot.style.minHeight=H+'px';
- const pw=W-L-R,ph=H-TP-B;
+ const pw=W-L-R,ph=H-LAN-TP-B,BOT=TP+ph+(LAN?LAN-LG:0);
  let yt,Y,ylo,yhi;
  if(c.log){const a=Math.log10(lo),b=Math.log10(hi);const pad=(b-a)*.05||.1;const A=a-pad,Bv=b+pad;ylo=Math.pow(10,A);yhi=Math.pow(10,Bv);
   Y=v=>TP+ph*(1-(Math.log10(v)-A)/(Bv-A));yt=[];for(let e=Math.floor(A);e<=Math.ceil(Bv);e++)[1,2,5].forEach(m=>{const v=m*Math.pow(10,e);if(Math.log10(v)>=A&&Math.log10(v)<=Bv)yt.push(v)});
@@ -1154,7 +1157,7 @@ Chart.prototype.draw=function(){
   if(stepM){m=Math.ceil(m/stepM)*stepM;while(true){const t=Date.UTC(y+Math.floor(m/12),m%12,1);if(t>t1)break;if(t>=t0)xt.push(t);m+=stepM}}
   else{for(let t=t0;t<=t1;t+=864e5*Math.max(1,Math.round(spanD/6)))xt.push(t)}}
  let lastX=-99;xt.forEach(t=>{const x=X(t);if(x-lastX<54)return;lastX=x;const d=new Date(t);
-  const tx=mk('text',{x:x,y:TP+ph+18,'text-anchor':'middle',class:'ax'});
+  const tx=mk('text',{x:x,y:TP+ph+LAN+18,'text-anchor':'middle',class:'ax'});
   tx.textContent=spanD>1096?d.getUTCFullYear()+'':spanD>366?d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0'):(d.getUTCMonth()+1)+'-'+String(d.getUTCDate()).padStart(2,'0');svg.appendChild(tx)});
  if(c.band&&!c.stack){const bd=c.band;
   svg.appendChild(mk('rect',{x:L,width:pw,y:YC(bd.p90),height:Math.max(0,YC(bd.p10)-YC(bd.p90)),style:'fill:var(--cool);opacity:.07'}));
@@ -1205,9 +1208,44 @@ Chart.prototype.draw=function(){
  if(!c.stack&&c.last!==false&&vis.length){const s=vis[0],arr=j.s[s.k];let li=idx.length-1;while(li>=0&&(arr[idx[li]]==null))li--;
   if(li>=0){const v=arr[idx[li]],x=X(T0(D[idx[li]])),y=YC(v);svg.appendChild(mk('circle',{cx:x,cy:y,r:3.5,style:`fill:${col(s)};stroke:var(--card);stroke-width:1.5`}));
    if(R>40&&!(c.lines&&c.lines.length)){const tx=mk('text',{x:x+7,y:y+3.5,class:'lastv',style:`fill:${col(s)}`});tx.textContent=F[c.fmt](v);svg.appendChild(tx)}}}
- const xh=mk('line',{y1:TP,y2:TP+ph,class:'xh',visibility:'hidden'});svg.appendChild(xh);
+
+ // 宏观泳道（美联储 / 实际利率 / 纳指）：画进同一个 SVG，横轴和主图一致；只用灰度
+ const laneY=[];{let y=TP+ph+LG;LN.forEach(l=>{laneY.push(y);y+=lh(l)+LG})}
+ if(LN.length){const uid='u'+Math.random().toString(36).slice(2,7),df=mk('defs',{});
+  const ph1=mk('pattern',{id:uid+'h',width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});ph1.appendChild(mk('line',{x1:0,y1:0,x2:0,y2:6,style:'stroke:var(--ink2);stroke-width:1.3;opacity:.55'}));df.appendChild(ph1);
+  const ph2=mk('pattern',{id:uid+'d',width:5,height:5,patternUnits:'userSpaceOnUse'});ph2.appendChild(mk('circle',{cx:2.5,cy:2.5,r:.9,style:'fill:var(--ink2);opacity:.5'}));df.appendChild(ph2);svg.appendChild(df);
+  const tw2=s=>[...s].reduce((a,ch)=>a+(ch.charCodeAt(0)>255?11:6.2),0)+10;
+  LN.forEach((l,li)=>{const y0=laneY[li],hh=lh(l);
+   if(l.t==='fed'){(l.segs||[]).forEach(sg=>{const a=Math.max(t0,T0(sg.a)),b=Math.min(t1,T0(sg.b));if(b<=a)return;const xa=X(a),xb=X(b);
+     const st={hike:'fill:var(--ink2);fill-opacity:.45',cut:`fill:url(#${uid}h)`,zero:`fill:url(#${uid}d)`,hold:'fill:var(--ink2);fill-opacity:.07'}[sg.k]||'fill:none';
+     svg.appendChild(mk('rect',{x:xa,y:y0,width:Math.max(0,xb-xa),height:hh,style:st+';stroke:var(--card);stroke-width:1'}));
+     if(sg.k==='cut')svg.appendChild(mk('rect',{x:xa,y:y0,width:Math.max(0,xb-xa),height:hh,style:'fill:none;stroke:var(--ink2);stroke-width:.8;opacity:.45'}));
+     const nm=(l.names||{})[sg.k]||'';if(nm&&xb-xa>=tw2(nm)){const tx=mk('text',{x:(xa+xb)/2,y:y0+hh/2+3.8,'text-anchor':'middle',class:'lnf'});tx.textContent=nm;svg.appendChild(tx)}});
+    const lb=mk('text',{x:L-8,y:y0+hh/2+3.5,'text-anchor':'end',class:'ax'});lb.textContent=l.label;svg.appendChild(lb);return}
+   const arr=j.s[l.k],ma=l.ma?j.s[l.ma]:null;if(!arr)return;
+   let a=Infinity,b=-Infinity;idx.forEach(i=>{[arr[i],ma?ma[i]:null].forEach(v=>{if(v!=null&&isFinite(v)&&(!l.log||v>0)){const w=l.log?Math.log10(v):v;a=Math.min(a,w);b=Math.max(b,w)}})});
+   if(!isFinite(a))return;const pd=(b-a)*.08||.1;a-=pd;b+=pd;
+   const LY=v=>y0+hh*(1-((l.log?Math.log10(v):v)-a)/(b-a));
+   let tk=[];if(l.log){for(let e=Math.floor(a);e<=Math.ceil(b);e++)[1,2,5].forEach(m=>{const v=m*Math.pow(10,e);if(Math.log10(v)>=a&&Math.log10(v)<=b)tk.push(v)});if(tk.length>3)tk=tk.filter(v=>String(v).startsWith('1')||String(v).startsWith('2')).slice(0,4);if(tk.length>3)tk=tk.filter(v=>String(v).startsWith('1'))}
+   else tk=nice(a,b,hh>60?3:2).filter(v=>v>=a&&v<=b);
+   svg.appendChild(mk('rect',{x:L,y:y0,width:pw,height:hh,style:'fill:none;stroke:var(--grid);stroke-width:1'}));
+   tk.forEach(v=>{svg.appendChild(mk('line',{x1:L,x2:L+pw,y1:LY(v),y2:LY(v),class:l.k==='rr'&&v===0?'zero':'gl'}));
+    const tx=mk('text',{x:L-8,y:LY(v)+3.5,'text-anchor':'end',class:'ax'});tx.textContent=l.log?(v>=1000?(v/1000)+'k':v+''):M(Math.abs(v)<10?(+v.toFixed(1))+'':Math.round(v)+'');svg.appendChild(tx)});
+   if(l.chg&&j.s[l.chg]){const cg=j.s[l.chg];let s0=-1;const fl=(k0,k1)=>{const xa=X(T0(D[idx[k0]])),xb=X(T0(D[idx[k1]]))+(pw/Math.max(1,idx.length-1));
+      svg.appendChild(mk('rect',{x:xa,y:y0,width:Math.max(1,Math.min(L+pw,xb)-xa),height:hh,style:'fill:var(--ink2);opacity:.10'}))};
+    for(let k=0;k<idx.length;k++){const on=cg[idx[k]]!=null&&cg[idx[k]]>=l.min;if(on&&s0<0)s0=k;if((!on||k===idx.length-1)&&s0>=0){fl(s0,on?k:k-1);s0=-1}}}
+   const ln=(av,sty)=>{const st=idx.length>pw*1.5?Math.ceil(idx.length/(pw*1.5)):1;let p='',pen=false;for(let k=0;k<idx.length;k+=st){const kk=Math.min(idx.length-1,k+(st>1?st-1:0)),v=av[idx[kk]];
+     if(v==null||!isFinite(v)||(l.log&&v<=0)){pen=false;continue}p+=(pen?'L':'M')+X(T0(D[idx[kk]])).toFixed(1)+','+LY(v).toFixed(1);pen=true}
+     if(p)svg.appendChild(mk('path',{d:p,style:'fill:none;stroke-linejoin:round;'+sty}))};
+   if(ma)ln(ma,'stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3');
+   ln(arr,'stroke:var(--ink2);stroke-width:1.3');
+   if(l.last){let k=idx.length-1;while(k>=0&&arr[idx[k]]==null)k--;if(k>=0){const v=arr[idx[k]],x=X(T0(D[idx[k]])),y=LY(v);svg.appendChild(mk('circle',{cx:x,cy:y,r:2.6,style:'fill:var(--ink2);stroke:var(--card);stroke-width:1.2'}));
+     const tx=mk('text',{x:x+6,y:y+3.5,class:'lastv',style:'fill:var(--ink)'});tx.textContent=M(v.toFixed(2))+(l.unit||'');svg.appendChild(tx)}}
+   const nt=mk('text',{x:L+5,y:y0+11,class:'lnl'});nt.textContent=l.n+(l.chg?(ZH?' · 灰底 = 13 周急升':' · grey = sharp 13-wk rise'):'')+(ma?(ZH?' · 虚线 = '+l.man:' · dashed = '+l.man):'');svg.appendChild(nt)});
+ }
+ const xh=mk('line',{y1:TP,y2:BOT,class:'xh',visibility:'hidden'});svg.appendChild(xh);
  const dots=vis.map(s=>{const d=mk('circle',{r:4,style:`fill:${col(s)};stroke:var(--card);stroke-width:2`,visibility:'hidden'});svg.appendChild(d);return d});
- const hit=mk('rect',{x:L,y:TP,width:pw,height:ph,fill:'transparent'});svg.appendChild(hit);
+ const hit=mk('rect',{x:L,y:TP,width:pw,height:BOT-TP,fill:'transparent'});svg.appendChild(hit);
  this.plot.querySelectorAll('svg').forEach(x=>x.remove());this.plot.insertBefore(svg,this.tip);
  // 图例（在图下方）：值跟最新一天；可开关的线点一下切换
  this.leg.innerHTML='';const li=idx[idx.length-1];
@@ -1232,6 +1270,15 @@ Chart.prototype.draw=function(){
    const sp=document.createElement('span');sp.textContent=(ZH?'区间：':'Zone: ')+z.n;sp.style.color=`var(--${TONE[z.t]||'ink2'})`;r.append(sp);self.tip.appendChild(r)}}}
   if(c.states&&c.stk&&j.s[c.stk]){const st=c.states[j.s[c.stk][i]];if(st){const r=document.createElement('div');r.className='tr';
    const sp=document.createElement('span');sp.textContent=st.n;sp.style.color=`var(--${st.c})`;r.append(sp);self.tip.appendChild(r)}}
+
+  if(c.lanes&&c.lanes.length){const day=D[i],tt=tsv[n],fl=c.lanes.find(q=>q.t==='fed'),row=(a,b)=>{const r=document.createElement('div');r.className='tr';const sp=document.createElement('span');sp.textContent=a;const bb=document.createElement('b');bb.textContent=b;r.append(document.createElement('i'),sp,bb);self.tip.appendChild(r)};
+   if(fl){const sf=(fl.segs||[]).find(q=>day>=q.a&&day<q.b)||(fl.segs||[]).filter(q=>day>=q.a).pop();
+    if(sf)row(ZH?'美联储':'Fed',((fl.names||{})[sf.k]||'')+(ZH?' · 第 '+(Math.round((tt-T0(sf.a0))/864e5)+1)+' 天':' · day '+(Math.round((tt-T0(sf.a0))/864e5)+1)));
+    let rg=fl.init||'';(c.events||[]).forEach(e=>{if(e.d<=day)rg=e.to});row(ZH?'联邦基金区间':'Fed funds range',rg)}
+   c.lanes.forEach(l=>{if(l.t!=='line')return;const v=j.s[l.k]&&j.s[l.k][i];
+    if(l.chg){const g=j.s[l.chg][i];row(ZH?'10 年实际利率':'10y real yield',v==null?'—':M(v.toFixed(2))+'%'+(g==null?'':(ZH?'（13 周 ':' (13w ')+sg(g)+M(g.toFixed(2))+'pp）'))}
+    else if(l.ma){const m=j.s[l.ma][i];row(ZH?'纳指 vs 200 日均线':'Nasdaq vs 200-day avg',(v==null||m==null)?'—':sg(v/m-1)+M(((v/m-1)*100).toFixed(1))+'%')}});
+   (c.events||[]).forEach(e=>{if(Math.abs(X(T0(e.d))-x)<=4)row(ZH?'议息':'FOMC',evTxt(e))})}
   if(bts){const bv=btcAt(tsv[n]);if(bv!=null){const r=document.createElement('div');r.className='tr';const sp=document.createElement('span');sp.textContent=ZH?'当天 BTC':'BTC that day';
    const b=document.createElement('b');b.textContent=F.price(bv);r.append(document.createElement('i'),sp,b);self.tip.appendChild(r)}}
   self.tip.style.display='block';const tw=self.tip.offsetWidth;let lx=x+14;if(lx+tw>W)lx=x-tw-14;self.tip.style.left=Math.max(0,lx)+'px';self.tip.style.top=(TP+4)+'px'};
@@ -1239,7 +1286,11 @@ Chart.prototype.draw=function(){
   (c.group?groups[c.group]:[self]).forEach(g=>g.showDate?g.showDate(day):0)};
  const leave=e=>{if(e.pointerType==='touch')return;(c.group?groups[c.group]:[self]).forEach(g=>g.show&&g.show(null))};
  hit.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')move(e)});hit.addEventListener('pointerdown',move);hit.addEventListener('pointerleave',leave);
- if(c.zoom){const sel=mk('rect',{y:TP,height:ph,class:'zsel',visibility:'hidden'});svg.insertBefore(sel,hit);let x0=null;
+
+ if((c.events||[]).length){const gy=TP+ph-3;(c.events||[]).forEach(e=>{const t=T0(e.d);if(t<t0||t>t1)return;const x=X(t),big=Math.abs(e.bp)>=50,sz=big?6.5:4,up=e.bp>0;
+   const tri=mk('path',{d:up?`M${x-sz},${gy}L${x+sz},${gy}L${x},${gy-sz*1.5}Z`:`M${x-sz},${gy-sz*1.5}L${x+sz},${gy-sz*1.5}L${x},${gy}Z`,style:'fill:var(--ink2);opacity:.9;cursor:default'});
+   const tt=mk('title',{});tt.textContent=evTxt(e);tri.appendChild(tt);tri.addEventListener('pointermove',e2=>{if(e2.pointerType!=='touch')move(e2)});tri.addEventListener('pointerdown',move);tri.addEventListener('pointerleave',leave);svg.appendChild(tri)})}
+ if(c.zoom){const sel=mk('rect',{y:TP,height:BOT-TP,class:'zsel',visibility:'hidden'});svg.insertBefore(sel,hit);let x0=null;
   const pxOf=e=>{const r=svg.getBoundingClientRect();return Math.min(L+pw,Math.max(L,(e.clientX-r.left)*W/r.width))};
   hit.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;x0=pxOf(e);hit.setPointerCapture(e.pointerId)});
   hit.addEventListener('pointermove',e=>{if(x0==null)return;const x=pxOf(e);sel.setAttribute('x',Math.min(x0,x));sel.setAttribute('width',Math.abs(x-x0));sel.setAttribute('visibility','visible')});

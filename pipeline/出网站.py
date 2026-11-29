@@ -920,7 +920,7 @@ def put_multi(name, start_ser, freq="d", revisions=None):
     os.makedirs(base, exist_ok=True)
     pa, pr = os.path.join(base, f"{name}.json"), os.path.join(base, f"{name}.recent.json")
     old_a = load(pa)
-    if not old_a or old_a.get("archive_end") != cut:
+    if not old_a or old_a.get("archive_end") != cut or set(old_a.get("extra") or {}) != set(keys):    # 加了新序列也要重写归档
         a = {"id": name, "freq": "D", "archive_end": cut, "start": arch[0] if arch else None,
              "extra": {k: [r6(start_ser[k].get(d)) for d in arch] for k in keys}}
         with open(pa, "w", encoding="utf-8") as fh:
@@ -4981,6 +4981,93 @@ def leg_home_card():
             f'{leg_static()}</div></div>')
 
 
+def fomc_load():
+    """美联储议息表 data/macro/fomc_decisions.json：区间由初始区间起逐次累加，和手填的对不上就打 ⚠️（以推算为准）。
+    返回 (事件列表 [{d, bp, to}], 初始区间, 零利率起点)；没有文件返回 None。"""
+    j = load(os.path.join(DATA, "macro", "fomc_decisions.json"))
+    if not j or not j.get("决议"):
+        return None
+    lo, hi, ev = 0.0, 0.25, []
+    for d, bp, rng in sorted(j["决议"]):
+        lo, hi = round(lo + bp / 100, 4), round(hi + bp / 100, 4)
+        calc = "0–0.25%" if (lo == 0 and hi == 0.25) else f"{lo:.2f}–{hi:.2f}%"
+        if calc != rng:
+            print(f"⚠️ fomc_decisions {d}：手填区间 {rng} 与推算 {calc} 不一致，用推算值")
+        ev.append({"d": d, "bp": bp, "to": calc, "hi": hi})
+    return ev, j.get("初始区间") or "0–0.25%", j.get("零利率起点") or "2008-12-16"
+
+
+def fomc_phases(ev, zero_since, end):
+    """政策阶段：零利率 / 加息 / 降息 / 暂停。
+    连续同向的议息算一段（加息段中间的间隔并入加息；降息段中间隔 > 180 天算暂停）；段与段之间：区间上限 ≤ 0.25% = 零利率，否则暂停。
+    最后一段延续到最新日期。段 = [a, b)，a0 = 该阶段真实起点（算「第 N 天」用）。"""
+    runs = []
+    for e in ev:
+        sg = 1 if e["bp"] > 0 else -1
+        if runs and runs[-1]["sg"] == sg and not (sg < 0 and (dt.date.fromisoformat(e["d"]) - dt.date.fromisoformat(runs[-1]["b"])).days > 180):
+            runs[-1]["b"] = e["d"]
+        else:
+            runs.append({"sg": sg, "a": e["d"], "b": e["d"]})
+    segs, cur, cur_a0, hi = [], None, zero_since, 0.25
+    cursor = "2000-01-01"
+    for n, r in enumerate(runs):
+        if r["a"] > cursor:
+            segs.append({"a": cursor, "b": r["a"], "a0": cur_a0, "k": "zero" if hi <= 0.25 else "hold"})
+        last = n == len(runs) - 1
+        segs.append({"a": r["a"], "b": end if last else r["b"], "a0": r["a"], "k": "hike" if r["sg"] > 0 else "cut"})
+        cursor, cur_a0 = r["b"], r["b"]
+        hi = [e["hi"] for e in ev if e["d"] == r["b"]][0]
+    if not runs:
+        segs.append({"a": cursor, "b": end, "a0": zero_since, "k": "zero"})
+    return segs
+
+
+def lane_series(S, dates):
+    """宏观泳道的日度序列（FRED，管线里 L1 已有）：10 年实际利率 DFII10 + 13 周变化；纳指（NASDAQ100）+ 200 日均线（按交易日算）。
+    周末 / 假日沿用上一个读数，最后一个读数之后留空。"""
+    def ffill(raw):
+        ds = sorted(d for d, v in (raw or {}).items() if v is not None)
+        out, j, v = {}, 0, None
+        for d in dates:
+            while j < len(ds) and ds[j] <= d:
+                v, j = raw[ds[j]], j + 1
+            out[d] = v if (ds and d <= ds[-1]) else None
+        return out
+    rr_raw, nd_raw = S.get("fred_dfii10") or {}, S.get("fred_ndx") or {}
+    rr = ffill(rr_raw)
+    rr13 = {}
+    for d in dates:
+        p = (dt.date.fromisoformat(d) - dt.timedelta(days=91)).isoformat()
+        rr13[d] = round(rr[d] - rr[p], 4) if rr.get(d) is not None and rr.get(p) is not None else None
+    ds = sorted(nd_raw)
+    ma = {d: sum(nd_raw[x] for x in ds[i - 199:i + 1]) / 200 for i, d in enumerate(ds) if i >= 199}
+    return {"rr": rr, "rr13": rr13, "ndx": ffill(nd_raw), "ndx200": ffill(ma)}
+
+
+def leg_cycle_lanes(S, ser_dates, end):
+    """leg_cycle_chart 的美联储 + 宏观泳道配置（chart.js 的 events / lanes）。返回 (cols 追加, cfg 追加)；缺数据返回 ({}, {})。"""
+    fo = fomc_load()
+    if not fo:
+        return {}, {}
+    ev, init, zero_since = fo
+    start = "2012-01-01"
+    if "LANESER" not in G:      # 序列只算一次（两种语言共用）；文案每次按当前语言生成
+        G["LANESER"] = lane_series(S, ser_dates)
+    cols = G["LANESER"]
+    segs = fomc_phases(ev, zero_since, end)
+    names = {"zero": T("零利率", "Zero rates"), "hike": T("加息", "Hiking"), "cut": T("降息", "Cutting"), "hold": T("暂停", "On hold")}
+    ev_c = [{"d": e["d"], "bp": e["bp"], "to": e["to"]} for e in ev if e["d"] >= start]
+    lanes = [
+        {"t": "fed", "h": 28, "hm": 24, "label": T("美联储", "Fed"), "init": init, "names": names,
+         "segs": [x for x in segs if x["b"] > start]},
+        {"t": "line", "h": 70, "hm": 52, "k": "rr", "chg": "rr13", "min": 0.40, "label": T("实际利率", "Real yield"), "unit": "%", "last": True,
+         "n": T("10 年实际利率 DFII10", "10y real yield (DFII10)")},
+        {"t": "line", "h": 70, "hm": 52, "k": "ndx", "ma": "ndx200", "log": True, "label": T("纳指", "Nasdaq"),
+         "n": T("纳指 100（对数）", "Nasdaq-100 (log)"), "man": T("200 日均线", "200-day avg")},
+    ]
+    return cols, {"events": ev_c, "lanes": lanes}
+
+
 def leg_cycle_chart():
     """宏观页顶部「周期里的涨跌腿」（大叔 11-10 定）：BTC 价格按涨腿 / 跌腿分色，背景 = L2 周期状态。涨跌腿读 data/leg/leg_history.json，价格与状态读 l2_series（Coin Metrics 收盘）。"""
     ser, hist = G.get("L2S"), load(os.path.join(DATA, "leg", "leg_history.json"))
@@ -5002,6 +5089,9 @@ def leg_cycle_chart():
         start = "2012-01-01"
         cols = {"up": {d: v for d, v in up.items() if d >= start}, "dn": {d: v for d, v in dn.items() if d >= start},
                 "st": {d: v for d, v in st.items() if d >= start}}
+        G["LEGPX_END"] = max(px)
+        for k, v in leg_cycle_lanes(G.get("S") or {}, sorted(px), max(px))[0].items():
+            cols[k] = {d: x for d, x in v.items() if d >= start}
         G["LEGCHART"] = put_multi("leg_chart", cols)
     codes = ser.get("state_codes") or R.L2_ORDER
     short = {"BULL": ("牛市", "Bull"), "BULL_RISK": ("顶部风险", "Top risk"), "BULL_PULLBACK": ("牛市回撤", "Pullback"), "BEAR": ("熊市", "Bear"),
@@ -5016,15 +5106,24 @@ def leg_cycle_chart():
     mk = [{"date": cur["start_date"], "label": T("这一腿起点", "current leg start")}] if cur.get("start_date") else []
     cfg = {"v2": True, "src": G["LEGCHART"], "fmt": "price", "log": True, "ranges": ["1Y", "3Y", "CYC", "ALL"], "range": "1Y", "cyc": G.get("CYC"),
            "stk": "st", "states": states, "markers": mk, "gaps": True, "last": False, "novals": True, "h": 360,
-           "zoom": True, "stateLabels": True, "segLabels": True,
+           "zoom": True, "stateLabels": True, "segLabels": True, **leg_cycle_lanes(G.get("S") or {}, [], G["LEGPX_END"])[1],
            "note": T("可以放大缩小：用图上方的 ＋ / － / ← / → 按钮，电脑上也可以直接在图上拖选一段放大，双击复位。对数坐标。线的颜色 = 当时在涨腿还是跌腿（收盘从高 / 低点反向走出 10% 换腿，按币安收盘价切）；背景色 = 当天的 L2 周期状态。价格线画的是 Coin Metrics 收盘价（和 L2 图同源），与币安收盘每天相差零点几个百分点。",
                      "Zoom with the + / − / ← / → buttons above the chart; on desktop you can also drag across the chart to zoom in, double-click to reset. Log scale. Line colour = up-leg or down-leg at the time (a 10% reversal off a high/low switches legs, cut on Binance closes); background = the L2 cycle state of the day. The line is the Coin Metrics close (same as the L2 chart), within a few tenths of a percent of Binance."),
            "series": [{"k": "up", "n": T("涨腿", "Up-leg"), "lab": T("涨腿", "Up"), "up": True, "c": "up", "w": 1.8,
                        "lastPct": lastpct if bl.get("direction") == "up" else None, "segPct": segpct["up"]},
                       {"k": "dn", "n": T("跌腿", "Down-leg"), "lab": T("跌腿", "Down"), "c": "dn", "w": 1.8,
                        "lastPct": lastpct if bl.get("direction") == "down" else None, "segPct": segpct["down"]}]}
+    lane_note = ""
+    if cfg.get("lanes"):
+        zh = ("背景色 = L2 周期状态，线色 = 涨腿 / 跌腿；下方灰色泳道 = 宏观（美联储政策阶段、10 年实际利率、纳指）。"
+              "加息 / 降息的方向本身不决定 BTC 方向（2015 年以来 5 个周期中 2 个方向相反），起作用的是实际利率的变化速度，并主要通过纳指传导到 BTC。"
+              "泳道图例：美联储 实心 = 加息、斜线 = 降息、点 = 零利率、淡灰 = 暂停；实际利率灰底 = 13 周急升（升幅 ≥ 0.40 个百分点）；纳指虚线 = 200 日均线。")
+        en = ("Background = L2 cycle state, line colour = up-leg / down-leg; the grey lanes below are macro (Fed policy phase, 10y real yield, Nasdaq). "
+              "The direction of Fed hikes / cuts does not by itself decide the direction of BTC (2 of the 5 cycles since 2015 went the other way); what matters is how fast real yields move, and it works mainly through the Nasdaq into BTC. "
+              "Lanes: Fed solid = hiking, hatched = cutting, dotted = zero rates, pale = on hold; real-yield grey shading = a sharp 13-week rise (≥ +0.40pp); Nasdaq dashed line = 200-day average.")
+        lane_note = (f'<p class="tnote">{T(zh, en)}</p><p class="tnote">{T("数据：美联储议息 = data/macro/fomc_decisions.json（FOMC 声明）；实际利率 DFII10、纳指 100（NASDAQ100）= FRED，最新读数滞后 1～2 个交易日。", "Data: Fed decisions = data/macro/fomc_decisions.json (FOMC statements); real yield DFII10 and Nasdaq-100 (NASDAQ100) = FRED, latest reading lags 1–2 trading days.")}</p>')
     return (f'<div class="card chartcard legcyc"><div class="l2leg">{T("背景色 = 周期状态（L2）：", "Background = cycle state (L2): ")}{leg}</div>' + chart_div(cfg)
-            + l2_lag_note() + '</div>')
+            + lane_note + l2_lag_note() + '</div>')
 
 
 def l2_lag_note():
