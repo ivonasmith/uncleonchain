@@ -7,7 +7,7 @@
   "title_en": "Cycle chart gets Fed and macro lanes",
   "items": [
    {
-    "type": "feature",
+    "type": "new",
     "zh": "宏观页顶部「周期里的涨跌腿」图下方加三条灰度泳道：美联储政策阶段（零利率 / 加息 / 降息 / 暂停）、10 年实际利率（13 周升幅 ≥ 0.40 个百分点的日子铺灰底）、纳指（对数，含 200 日均线）；主图底边标每次议息（▲加息 ▼降息，≥50bp 用大号）。泳道和主图同一条横轴，缩放、1Y / 3Y / 本轮 / 全部切换自动对齐；悬停十字线贯穿全部，提示里有政策阶段第 N 天、联邦基金区间、实际利率及 13 周变化、纳指相对 200 日均线的偏离。原有 L2 背景色、涨跌腿线色、判定逻辑都没动。议息表在 data/macro/fomc_decisions.json，每次议息后手动追加一行。",
     "en": "Three greyscale lanes now sit under the \"legs in the cycle\" chart on the Macro page: Fed policy phase (zero rates / hiking / cutting / on hold), 10y real yield (grey shading where the 13-week rise is ≥ 0.40pp) and the Nasdaq (log, with its 200-day average); each FOMC move is marked on the main chart's bottom edge (▲ hike, ▼ cut, larger for ≥ 50bp). Lanes share the main chart's x-axis, so zoom and the 1Y / 3Y / cycle / all ranges stay aligned; the crosshair runs through all of them and the tooltip shows policy phase day N, Fed funds range, real yield with its 13-week change and the Nasdaq's gap to its 200-day average. L2 shading, leg colours and the state logic are unchanged. Fed decisions live in data/macro/fomc_decisions.json, appended by hand after each meeting."
    }
