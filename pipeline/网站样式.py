@@ -199,7 +199,7 @@ border:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
 @media(max-width:760px){.dc-g{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-h{flex-direction:column}}
 .chip.carry{margin-left:6px;font-size:10.5px;padding:1px 7px;cursor:help}.carrynote{color:var(--warn);font-size:12px}.chip.t-cool{border-color:var(--cool-bd);background:var(--cool-bg)}
 .grade{font-family:var(--mono);font-size:9.5px;border-radius:4px;padding:0 5px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap;font-weight:400}
-.grade.g-v{color:var(--up);border-color:var(--up-bd)}.grade.g-d{color:var(--cool);border-color:var(--cool-bd)}.grade.g-o{color:var(--warn);border-color:var(--warn-bd)}
+.grade.g-v{color:var(--up);border-color:var(--up-bd)}.grade.g-d{color:var(--cool);border-color:var(--cool-bd)}.g-o,.grade.g-o{color:var(--warn);border-color:var(--warn-bd)}
 
 .hero{padding:16px 18px 12px;position:relative;overflow:hidden;text-decoration:none;display:block}
 .hero .k{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
@@ -835,6 +835,51 @@ background-image:radial-gradient(700px 400px at 0% 0%,rgba(18,229,184,.10),trans
 .sc .chip{font-size:17px;padding:6px 14px}
 .sc-ft{display:flex;gap:24px;align-items:center;margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-family:var(--mono);font-size:15px;color:#6b7488}
 .sc-ft b{color:#a3e635;font-size:18px}
+
+/* ==== UI 规范 v2.1 · 公共组件层（docs/UI规范.md §5；11-29） ==== */
+.snav .nsubs{display:flex;flex-direction:column;gap:1px;margin:2px 0 6px 21px;padding-left:10px;border-left:1px solid var(--border-default)}
+.snav .nsubl{font-family:var(--mono);font-size:9.5px;letter-spacing:1.2px;color:var(--text-muted);padding:4px 8px 2px;text-transform:uppercase}
+.snav a.nsub{padding:5px 8px;font-size:12.5px;color:var(--text-muted);border-radius:6px}
+.snav a.nsub:hover{color:var(--text-primary);background:var(--bg-surface-hover)}
+.snav a.nsub.on{background:var(--brand-bg);color:var(--brand-text);font-weight:600}
+.snav a.nsub.on:before{display:none}
+.snav a.pon{color:var(--text-primary)}
+.snav a.pon svg.ic{color:var(--brand-text)}
+.snav a.on{background:var(--brand-bg);color:var(--brand-text);font-weight:600}
+.card{border-radius:8px;border-color:var(--border-subtle);box-shadow:var(--shadow-inset-top)}
+a.card{transition:background .12s,border-color .12s,box-shadow .12s}
+a.card:hover{border-color:var(--border-default);background:var(--bg-surface-hover);box-shadow:var(--shadow-inset-top),var(--shadow-sm)}
+.stats,.kpis{border-radius:8px}
+.empty{border-radius:8px}
+.tabs{border-radius:10px;border-color:var(--border-subtle);background:var(--bg-surface-sunken)}
+.tab{border-radius:8px}
+.tab.on{background:var(--bg-surface);border-color:var(--border-default);box-shadow:inset 0 -2px 0 var(--brand-accent),var(--shadow-xs)}
+.pill{border-radius:6px;transition:background .12s,color .12s,border-color .12s}
+.pill:hover{background:var(--bg-surface-hover)}
+.pill.on:hover{background:var(--brand-hover);border-color:var(--brand-hover);color:var(--brand-on-accent)}
+.btn,.btn-dl{border-radius:6px;transition:background .12s,border-color .12s,filter .12s}
+.btn:active,.btn-dl:active,.pill:active{transform:translateY(1px)}
+table thead th{background:var(--bg-surface-elevated);color:var(--text-secondary);border-bottom:1px solid var(--border-default)}
+table tbody tr{transition:background .12s}
+table tbody tr:hover{background:var(--bg-surface-hover)}
+details.fold{border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-surface)}
+details.fold[open]{border-color:var(--border-default)}
+details.fold>summary{min-height:40px;display:flex;align-items:center;gap:8px;list-style:none;border-radius:8px;transition:background .12s}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:before{content:"▸";color:var(--text-muted);font-size:11px;transition:transform .18s}
+details.fold[open]>summary:before{transform:rotate(90deg);color:var(--text-primary)}
+details.fold>summary:hover{background:var(--bg-surface-hover);color:var(--text-primary)}
+.term{text-decoration-color:var(--text-muted)}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:6px}
+.grid>*{min-width:0}
+.tw{border-radius:8px;border-color:var(--border-subtle)}
+.grade.g-d,.grade.g-v{color:var(--text-primary);border:1px solid var(--border-strong);background:var(--bg-surface-elevated)}
+.grade.g-o{color:var(--text-secondary);border:1px dashed var(--border-strong);background:transparent}
+.grade.g-x{color:var(--text-muted);border:1px dotted var(--border-default);text-decoration:line-through}
+.chip.t-alert{color:var(--status-alert);border-color:var(--status-alert-border);background:var(--status-alert-bg)}
+@media(max-width:767px){.btn,.btn-dl,.pill,.tab,details.fold>summary,details.raw>summary,.crumbs a,.lang a,.thm{min-height:40px}
+.thm{min-width:40px}.snav a.nsub{min-height:40px;display:flex;align-items:center}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 """
 
 # 不再加载 Google Fonts：国内经常连不上，<head> 里的字体样式表会卡住整页渲染好几秒。全部用系统字体（字体栈在 SITE_CSS 的 --sans / --mono）。

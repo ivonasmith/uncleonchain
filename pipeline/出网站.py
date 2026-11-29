@@ -191,10 +191,12 @@ ICON = {
     "corrections": '<path d="M2.5 8.5l3.5 3.5 7.5-8"/>',
     "about": '<circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/>',
 }
-NAV_MAIN = [("home", "/", "终端总览", "Overview"), ("calendar", "/calendar/", "事件日历", "Calendar"), ("smart", "/smart-money/", "聪明钱", "Smart Money"),
-            ("macro", "/macro/", "宏观仪表盘", "Macro"), ("launchpad", "/launchpad/", "发射台矩阵", "Launchpads"), ("aiagent", "/ai-agent/", "AI Agent", "AI Agent"),
-            ("rwa", "/rwa/", "RWA", "RWA"), ("core", "/core/", "龙头选币", "Leader Picks"), ("alpha", "/alpha/", "Alpha 雷达", "Alpha Radar"),
-            ("reports", "/reports/", "Web3研报", "Web3 Research"), ("journal", "/journal/", "解读日志", "Journal")]   # 顺序大叔 11-15 定
+NAV_MAIN = [("home", "/", "终端总览", "Overview"), ("macro", "/macro/", "宏观仪表盘", "Macro"), ("launchpad", "/launchpad/", "发射台矩阵", "Launchpads"),
+            ("core", "/core/", "龙头选币", "Leader Picks"), ("alpha", "/alpha/", "Alpha 雷达", "Alpha Radar"),
+            ("reports", "/reports/", "Web3研报", "Web3 Research"), ("journal", "/journal/", "解读日志", "Journal")]   # 11-29 大叔定：核心板块一级
+NAV_SUB = {"alpha": [("smart", "/smart-money/", "聪明钱", "Smart Money"), ("aiagent", "/ai-agent/", "AI Agent", "AI Agent"),
+                     ("rwa", "/rwa/", "RWA", "RWA")]}   # 11-29 大叔定：Alpha 雷达的选币来源，不占一级；事件日历并进终端总览（首页卡片点进）
+NAV_PARENT = {"calendar": "home", "smart": "alpha", "aiagent": "alpha", "rwa": "alpha"}
 NAV_MORE = [("methodology", "/methodology/", "口径与规则", "Methodology"),
             ("corrections", "/corrections/", "更正记录", "Corrections"), ("about", "/about/", "关于", "About")]
 
@@ -407,10 +409,21 @@ CL_TYPE = {"new": ("新功能", "New"), "improve": ("改进", "Improved"), "fix"
 
 
 def nav_html(active):
+    parent = NAV_PARENT.get(active)
+    subs = {y[0] for v in NAV_SUB.values() for y in v}
+
     def link(k, href, zh, en):
-        tag = ""
-        return f'<a href="{U(href)}" class="{"on" if k == active else ""}">{icon(k)}{esc(T(zh, en))}{tag}</a>'
-    main = "".join(link(*x) for x in NAV_MAIN)
+        cls = "on" if (k == active or (k == parent and active not in subs)) else ("pon" if k == parent else "")
+        return f'<a href="{U(href)}" class="{cls}">{icon(k)}{esc(T(zh, en))}</a>'
+
+    def sub(k, href, zh, en):
+        return f'<a href="{U(href)}" class="nsub{" on" if k == active else ""}">{esc(T(zh, en))}</a>'
+    main = ""
+    for x in NAV_MAIN:
+        main += link(*x)
+        if x[0] in NAV_SUB:
+            main += (f'<div class="nsubs"><span class="nsubl">{T("选币来源", "Sources")}</span>'
+                     + "".join(sub(*y) for y in NAV_SUB[x[0]]) + "</div>")
     more = "".join(link(*x) for x in NAV_MORE)
     ver = CHANGELOG[0]["version"] if CHANGELOG else ""
     more += (f'<button type="button" class="navbtn" data-guide>{icon("about")}{T("新手说明", "Guide")}</button>'
@@ -3880,7 +3893,7 @@ def build_rotation(rot):
                  + (" · 疑似成分调整、未进排行：" + "、".join(f"{c['名称']} {c['24h']:+.0f}%" for c in odd[:6]) if odd else ""),
                  f'Snapshot {dates[-1]} · {len(last)} categories (cap ≥ $50M); showing {len(big)} with cap ≥ $300M · {len(dates)} days of history'
                  + (" · likely constituent changes excluded: " + ", ".join(f"{c['名称']} {c['24h']:+.0f}%" for c in odd[:6]) if odd else ""))
-    body = f"""<div class="ph"><div><div class="eyebrow">Smart Money</div><h1>{T("聪明钱", "Smart Money")}</h1>
+    body = crumbs([(T("Alpha 雷达", "Alpha Radar"), "/alpha/"), (T("聪明钱", "Smart Money"), None)]) + f"""<div class="ph"><div><div class="eyebrow">Smart Money</div><h1>{T("聪明钱", "Smart Money")}</h1>
 <p class="lede">{esc(T(PILLARS[1]["desc"], PILLARS[1]["descEN"]))} {T("类目口径来自 CoinGecko，一个币可以同时属于多个类目，看相对强弱，不要把类目市值加总。", "Categories overlap (a coin can be in several), so compare relative strength; don't sum category caps.")}</p></div></div>
 <h2>{T("板块轮动", "Sector rotation")}</h2>
 {f'<p class="tnote">{esc(meta)}</p>' if meta else ''}
@@ -3942,7 +3955,7 @@ def cal_home_card(cal):
             when = esc((x.get("date") or "")[5:])
         rows += (f'<li><a href="{U("/calendar/")}#{"btc" if btc else "web3"}"><span class="d">{when}</span>'
                  f'<b>{esc(T(x.get("title_zh") or x.get("title") or "", x.get("title_en") or x.get("title") or ""))}</b>{badge}</a></li>')
-    return (f'<h2>{T("未来 7 天", "Next 7 days")} <a class="sub" href="{U("/calendar/")}">{T("事件日历 →", "Calendar →")}</a></h2>'
+    return (f'<h2>{T("未来 7 天", "Next 7 days")} <a class="sub" href="{U("/calendar/")}">{T("查看全部事件 →", "All events →")}</a></h2>'
             f'<div class="card calhome"><ul>{rows}</ul></div>')
 
 
@@ -4607,7 +4620,7 @@ def rwa_head(cur):
     tabs = "".join(f'<a role="tab" href="{U("/rwa/" + p)}" class="tab{" on" if p == cur else ""}"><span class="tn">{T(zh, en)}</span><span class="ts">{T(dz, de)}</span></a>'
                    for p, zh, en, dz, de in RWA_TABS)
     name = next(T(zh, en) for p, zh, en, _, _ in RWA_TABS if p == cur)
-    cr = crumbs([("RWA", "/rwa/" if cur else None)] + ([(name, None)] if cur else []))
+    cr = crumbs([(T("Alpha 雷达", "Alpha Radar"), "/alpha/"), ("RWA", "/rwa/" if cur else None)] + ([(name, None)] if cur else []))
     return (f'{cr}<div class="ph"><div><div class="eyebrow">Real-World Assets</div><h1>{T("RWA 现实资产", "RWA · real-world assets")}</h1>'
             f'<p class="lede">{T("把基金、国债、黄金、股票、信贷搬上链的整条产业链：规模在哪、谁付费谁收钱、哪些有平台币、研究标的的判断和待核问题。资产币、平台币、传统机构产品分开记；只摆读数、证据和未知项，不是买卖建议。", "The whole chain that brings funds, treasuries, gold, stocks and credit onchain: where the size is, who pays and who earns, which have platform tokens, and research judgments with open questions. Asset tokens, platform tokens and TradFi products are kept apart; readings, evidence and unknowns only — not trade advice.")}</p></div></div>'
             f'<div class="tabwrap"><nav class="tabs" role="tablist">{tabs}</nav></div>')
@@ -5550,7 +5563,7 @@ def aia_head(cur):
     tabs = "".join(f'<a role="tab" href="{U("/ai-agent/" + p)}" class="tab{" on" if p == cur else ""}"><span class="tn">{T(zh, en)}</span><span class="ts">{T(dz, de)}</span></a>'
                    for p, zh, en, dz, de in AIA_TABS)
     name = next(T(zh, en) for p, zh, en, _, _ in AIA_TABS if p == cur)
-    cr = crumbs([("AI Agent", "/ai-agent/" if cur else None)] + ([(name, None)] if cur else []))
+    cr = crumbs([(T("Alpha 雷达", "Alpha Radar"), "/alpha/"), ("AI Agent", "/ai-agent/" if cur else None)] + ([(name, None)] if cur else []))
     return (f'{cr}<div class="ph"><div><div class="eyebrow">AI Agent</div><h1>{T("AI Agent 赛道监控", "AI Agent sector monitor")}</h1>'
             f'<p class="lede">{T("Web3 × AI Agent 的发展和机会：赛道在变热还是变冷、钱是投机还是真在买 Agent 的服务、哪里冒出了新机制。分四层看（发行 / 服务 / 资管 / 框架），加链上身份和代币市场。只摆读数、证据和未知项，不打分排名，不是买卖建议。", "Development and opportunities in Web3 × AI agents: is the sector heating or cooling, is money speculating or actually buying agent services, where are new mechanisms appearing. Four layers (launch / commerce / DeFAI / infra) plus on-chain identity and the token market. Readings, evidence and unknowns only — no scores, no rankings, not trade advice.")}</p></div></div>'
             f'<div class="tabwrap"><nav class="tabs" role="tablist">{tabs}</nav></div>')
@@ -5833,7 +5846,7 @@ def aia_home_card():
 
 def build_calendar():
     cal = G.get("CAL")
-    cr = crumbs([(T("事件日历", "Event calendar"), None)])
+    cr = crumbs([(T("终端总览", "Overview"), "/"), (T("事件日历", "Event calendar"), None)])
     if not cal:
         body = cr + empty_state("pending", T("事件日历 · 等待首次运行", "Event calendar · awaiting first run"), T("cal/cal_daily.py 每天运行后显示。", "Shown after cal/cal_daily.py runs."), "")
         emit("calendar/index.html", T(f"事件日历 · {BRAND}", f"Event calendar · {BRAND_EN}"), body, active="calendar")

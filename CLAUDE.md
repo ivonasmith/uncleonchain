@@ -144,7 +144,8 @@ Claude 是这个产品的操盘手：自己判断、自己做完、自己提交�
   **Bitget 暂不收事件**：公告接口每页最多 10 条（`limit` > 10 返回 400），只有 `cursor=<上一页最后一个 annId>` 能翻页（`pageNo`、`beforeId` 无效），10 条只覆盖约 12 小时，近期全是跟单和 TradFi 永续，没有现货上币；日更一两次会漏掉大部分。要接得换思路（比如每天比对 `/api/v2/spot/public/symbols` 发现新交易对，那样没有计划开盘时间，只有首次发现时间）。Bitget 现货 K 线用 `/api/v2/spot/market/history-candles`（startTime / endTime，升序，`/candles` 取不到旧数据）。
   **Kraken 只有公告层**：博客「X is available for trading!」是上线后发的，没有计划开盘时间，公开 OHLC 只给最近 720 根，窗口算不了；RSS 偶尔 403（Cloudflare），失败沿用上次并标 stale。
   云端环境 uncleonchain 11-14 已放行 ethresear.ch、hub.snapshot.org、www.binance.com、api.bybit.com、api-manager.upbit.com；Bybit（CloudFront 按国家拦）、Upbit（Cloudflare 人机验证）实测不通，没接。Binance pageSize 超过 20 会 400。
-- 左侧菜单（大叔 11-15 定，`出网站.NAV_MAIN`）：终端总览 / 事件日历 / 聪明钱 / 宏观仪表盘 / 发射台矩阵 / AI Agent / RWA / 龙头选币 / Alpha 雷达 / Web3研报 / 解读日志。（11-29 原「分析报告」改名，链接 /reports/ 不变）
+- 左侧菜单（大叔 11-29 定，`出网站.NAV_MAIN` / `NAV_SUB` / `NAV_PARENT`）：终端总览 / 宏观仪表盘 / 发射台矩阵 / 龙头选币 / Alpha 雷达（下挂「选币来源」：聪明钱 / AI Agent / RWA）/ Web3研报（原「分析报告」，/reports/ 不变）/ 解读日志。
+  聪明钱、AI Agent、RWA 是 Alpha 雷达的选币来源，不占一级，面包屑挂在 Alpha 雷达下；事件日历并进终端总览（首页「未来 7 天」卡片点进 /calendar/，在页时高亮终端总览）。URL 都不变。
   聪明钱 /smart-money/ 先放原板块轮动（`build_rotation` 输出到这里，/rotation/ 留 meta refresh 跳转页，轮动文章面包屑指向聪明钱）；聪明钱自己的数据源上线后加在同一页。
 - `smartmoney/`：聪明钱板块（2026-11-15 立项，**大叔定先立项做框架、暂不开发网站**）。立项书 `smartmoney/research/立项书.md`（S0 待大叔确认）：定位 = 可核验地址组的链上行为追踪，不是钱包榜；
   不叫任何地址「聪明」（H1 样本外检验通过前不出「信号」、不排序），个人钱包只收本人公开认领的，第三方标签只作线索（E3 只进候选）。S0 定稿前不写采集代码、不出本板块页面（/smart-money/ 目前放原板块轮动，见上条），`alpha/sources.json` 的 `site_smartmoney` 保持 planned。
