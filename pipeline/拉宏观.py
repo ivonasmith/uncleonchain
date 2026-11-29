@@ -146,7 +146,8 @@ _MIRROR_CACHE = {}
 
 
 def fred_csv(sid, mult):
-    raw = text(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={FRED_START}", timeout=60)
+    # 2026-11-28 FRED 读超时，9 个序列 × 4 次 × 60 秒拖了 53 分钟、把日更 80 分钟限时吃光 → 单次 25 秒、最多 2 次
+    raw = text(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={FRED_START}", timeout=25, tries=2)
     s = {}
     for row in list(csv.reader(io.StringIO(raw)))[1:]:        # 表头 observation_date / DATE 都跳过
         if len(row) < 2 or not re.match(r"^\d{4}-\d{2}-\d{2}$", row[0]) or row[1] in ("", "."):
@@ -187,11 +188,17 @@ def yahoo_daily(sym, rng="max"):
 
 def fetch_fred():
     out, used, failed = {}, {}, []
+    fred_down = 0                                   # 连续超时 2 次就不再试 FRED，剩下的直接走镜像
     for key, (sid, mult, mf, mn) in FRED.items():
         try:
+            if fred_down >= 2:
+                raise TimeoutError("FRED 连续超时，本轮跳过")
             out[key] = fred_csv(sid, mult)
             used[key] = "FRED"
+            fred_down = 0
         except Exception as e:  # noqa
+            if "timed out" in str(e) or isinstance(e, TimeoutError):
+                fred_down += 1
             err = f"{type(e).__name__}: {str(e)[:60]}"
             try:
                 if mf:

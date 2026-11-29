@@ -5301,8 +5301,9 @@ def _legtr_now(N, alt):
     tbl = (f'<div class="tw"><table><thead><tr><th class="l">{T("分组", "Group")}</th><th>{T("样本", "Cases")}</th><th>{T("最终确认", "Confirmed")}</th>'
            f'<th>{T("确认的再等（中位 / P75 / P90 / 最长，天）", "Further wait if confirmed (median / P75 / P90 / max, days)")}</th>'
            f'<th>{T(f"先创{ev}的再走（中位 / P90 / 最多）", f"Further move after a {ev} (median / P90 / max)")}</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    asof_ = N['asof']
     return (f'<p class="st"><b>{esc(s1)}</b></p><div class="live">{esc(s2)}</div>' + (f'<p>{esc(s3)}</p>' if s3 else "") + tbl
-            + f'<p class="tnote">{T(f"样本 = 历史上每一天：同方向、当前极值已过 {k} 天、还没反向确认 {thr}%；分组按样本所在那天，牛熊按价格周期事后划分。数据截至 {N['asof']}（UTC 收盘）。", f"A case = any past day in the same direction whose extreme was {k} days old without a {thr}% reversal; groups by that day; bull/bear phases are drawn after the fact from the price cycle. Data as of {N['asof']} (UTC close).")}</p>')
+            + f'<p class="tnote">{T(f"样本 = 历史上每一天：同方向、当前极值已过 {k} 天、还没反向确认 {thr}%；分组按样本所在那天，牛熊按价格周期事后划分。数据截至 {asof_}（UTC 收盘）。", f"A case = any past day in the same direction whose extreme was {k} days old without a {thr}% reversal; groups by that day; bull/bear phases are drawn after the fact from the price cycle. Data as of {asof_} (UTC close).")}</p>')
 
 
 def _legtr_chart(rows, metric, eras):
