@@ -5062,7 +5062,7 @@ def leg_cycle_lanes(S, ser_dates, end):
          "segs": [x for x in segs if x["b"] > start]},
         {"t": "line", "h": 70, "hm": 52, "k": "rr", "chg": "rr13", "min": 0.40, "label": T("实际利率", "Real yield"), "unit": "%", "last": True,
          "n": T("10 年实际利率 DFII10", "10y real yield (DFII10)")},
-        {"t": "line", "h": 70, "hm": 52, "k": "ndx", "ma": "ndx200", "log": True, "label": T("纳指", "Nasdaq"),
+        {"t": "line", "h": 70, "hm": 52, "k": "ndx", "ma": "ndx200", "below": True, "log": True, "label": T("纳指", "Nasdaq"),
          "n": T("纳指 100（对数）", "Nasdaq-100 (log)"), "man": T("200 日均线", "200-day avg")},
     ]
     return cols, {"events": ev_c, "lanes": lanes}
@@ -5117,10 +5117,10 @@ def leg_cycle_chart():
     if cfg.get("lanes"):
         zh = ("背景色 = L2 周期状态，线色 = 涨腿 / 跌腿；下方灰色泳道 = 宏观（美联储政策阶段、10 年实际利率、纳指）。"
               "加息 / 降息的方向本身不决定 BTC 方向（2015 年以来 5 个周期中 2 个方向相反），起作用的是实际利率的变化速度，并主要通过纳指传导到 BTC。"
-              "泳道图例：美联储 实心 = 加息、斜线 = 降息、点 = 零利率、淡灰 = 暂停；实际利率灰底 = 13 周急升（升幅 ≥ 0.40 个百分点）；纳指虚线 = 200 日均线。")
+              "泳道图例：美联储 实心 = 加息、斜线 = 降息、点 = 零利率、淡灰 = 暂停；实际利率灰底 = 13 周急升（升幅 ≥ 0.40 个百分点）；纳指虚线 = 200 日均线、灰底 = 跌破该均线。")
         en = ("Background = L2 cycle state, line colour = up-leg / down-leg; the grey lanes below are macro (Fed policy phase, 10y real yield, Nasdaq). "
               "The direction of Fed hikes / cuts does not by itself decide the direction of BTC (2 of the 5 cycles since 2015 went the other way); what matters is how fast real yields move, and it works mainly through the Nasdaq into BTC. "
-              "Lanes: Fed solid = hiking, hatched = cutting, dotted = zero rates, pale = on hold; real-yield grey shading = a sharp 13-week rise (≥ +0.40pp); Nasdaq dashed line = 200-day average.")
+              "Lanes: Fed solid = hiking, hatched = cutting, dotted = zero rates, pale = on hold; real-yield grey shading = a sharp 13-week rise (≥ +0.40pp); Nasdaq dashed line = 200-day average, grey = below it.")
         lane_note = (f'<p class="tnote">{T(zh, en)}</p><p class="tnote">{T("数据：美联储议息 = data/macro/fomc_decisions.json（FOMC 声明）；实际利率 DFII10、纳指 100（NASDAQ100）= FRED，最新读数滞后 1～2 个交易日。", "Data: Fed decisions = data/macro/fomc_decisions.json (FOMC statements); real yield DFII10 and Nasdaq-100 (NASDAQ100) = FRED, latest reading lags 1–2 trading days.")}</p>')
     return (f'<div class="card chartcard legcyc"><div class="l2leg">{T("背景色 = 周期状态（L2）：", "Background = cycle state (L2): ")}{leg}</div>' + chart_div(cfg)
             + lane_note + l2_lag_note() + '</div>')

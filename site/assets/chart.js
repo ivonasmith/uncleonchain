@@ -217,6 +217,9 @@ Chart.prototype.draw=function(){
    if(l.chg&&j.s[l.chg]){const cg=j.s[l.chg];let s0=-1;const fl=(k0,k1)=>{const xa=X(T0(D[idx[k0]])),xb=X(T0(D[idx[k1]]))+(pw/Math.max(1,idx.length-1));
       svg.appendChild(mk('rect',{x:xa,y:y0,width:Math.max(1,Math.min(L+pw,xb)-xa),height:hh,style:'fill:var(--ink2);opacity:.10'}))};
     for(let k=0;k<idx.length;k++){const on=cg[idx[k]]!=null&&cg[idx[k]]>=l.min;if(on&&s0<0)s0=k;if((!on||k===idx.length-1)&&s0>=0){fl(s0,on?k:k-1);s0=-1}}}
+   if(l.below&&ma){let s0=-1;const on=k=>{const v=arr[idx[k]],m=ma[idx[k]];return v!=null&&m!=null&&v<m},w=pw/Math.max(1,idx.length-1);
+    for(let k=0;k<idx.length;k++){const o=on(k);if(o&&s0<0)s0=k;if((!o||k===idx.length-1)&&s0>=0){const e=o?k:k-1,xa=X(T0(D[idx[s0]])),xb=Math.min(L+pw,X(T0(D[idx[e]]))+w);
+      svg.appendChild(mk('rect',{x:xa,y:y0,width:Math.max(1,xb-xa),height:hh,style:'fill:var(--ink2);opacity:.10'}));s0=-1}}}
    const ln=(av,sty)=>{const st=idx.length>pw*1.5?Math.ceil(idx.length/(pw*1.5)):1;let p='',pen=false;for(let k=0;k<idx.length;k+=st){const kk=Math.min(idx.length-1,k+(st>1?st-1:0)),v=av[idx[kk]];
      if(v==null||!isFinite(v)||(l.log&&v<=0)){pen=false;continue}p+=(pen?'L':'M')+X(T0(D[idx[kk]])).toFixed(1)+','+LY(v).toFixed(1);pen=true}
      if(p)svg.appendChild(mk('path',{d:p,style:'fill:none;stroke-linejoin:round;'+sty}))};
@@ -224,7 +227,7 @@ Chart.prototype.draw=function(){
    ln(arr,'stroke:var(--ink2);stroke-width:1.3');
    if(l.last){let k=idx.length-1;while(k>=0&&arr[idx[k]]==null)k--;if(k>=0){const v=arr[idx[k]],x=X(T0(D[idx[k]])),y=LY(v);svg.appendChild(mk('circle',{cx:x,cy:y,r:2.6,style:'fill:var(--ink2);stroke:var(--card);stroke-width:1.2'}));
      const tx=mk('text',{x:x+6,y:y+3.5,class:'lastv',style:'fill:var(--ink)'});tx.textContent=M(v.toFixed(2))+(l.unit||'');svg.appendChild(tx)}}
-   const nt=mk('text',{x:L+5,y:y0+11,class:'lnl'});nt.textContent=l.n+(l.chg?(ZH?' · 灰底 = 13 周急升':' · grey = sharp 13-wk rise'):'')+(ma?(ZH?' · 虚线 = '+l.man:' · dashed = '+l.man):'');svg.appendChild(nt)});
+   const nt=mk('text',{x:L+5,y:y0+11,class:'lnl'});nt.textContent=l.n+(l.chg?(ZH?' · 灰底 = 13 周急升':' · grey = sharp 13-wk rise'):'')+(ma?(ZH?' · 虚线 = '+l.man+(l.below?' · 灰底 = 跌破均线':''):' · dashed = '+l.man+(l.below?' · grey = below it':'')):'');svg.appendChild(nt)});
  }
  const xh=mk('line',{y1:TP,y2:BOT,class:'xh',visibility:'hidden'});svg.appendChild(xh);
  const dots=vis.map(s=>{const d=mk('circle',{r:4,style:`fill:${col(s)};stroke:var(--card);stroke-width:2`,visibility:'hidden'});svg.appendChild(d);return d});
