@@ -194,7 +194,7 @@ ICON = {
 NAV_MAIN = [("home", "/", "终端总览", "Overview"), ("calendar", "/calendar/", "事件日历", "Calendar"), ("smart", "/smart-money/", "聪明钱", "Smart Money"),
             ("macro", "/macro/", "宏观仪表盘", "Macro"), ("launchpad", "/launchpad/", "发射台矩阵", "Launchpads"), ("aiagent", "/ai-agent/", "AI Agent", "AI Agent"),
             ("rwa", "/rwa/", "RWA", "RWA"), ("core", "/core/", "龙头选币", "Leader Picks"), ("alpha", "/alpha/", "Alpha 雷达", "Alpha Radar"),
-            ("reports", "/reports/", "分析报告", "Reports"), ("journal", "/journal/", "解读日志", "Journal")]   # 顺序大叔 11-15 定
+            ("reports", "/reports/", "Web3研报", "Web3 Research"), ("journal", "/journal/", "解读日志", "Journal")]   # 顺序大叔 11-15 定
 NAV_MORE = [("methodology", "/methodology/", "口径与规则", "Methodology"),
             ("corrections", "/corrections/", "更正记录", "Corrections"), ("about", "/about/", "关于", "About")]
 
@@ -1206,7 +1206,7 @@ def build_home(sd, S, logs, weeks, months, rot, matrix):
                  "file": f"uncleonchain-terminal-{as_of}.png"}
     reports_block = ""
     if rp:
-        reports_block = (f'<h2>{T("分析报告", "Research reports")} <a class="sub" href="{U("/reports/")}">{T("全部报告 →", "All reports →")}</a></h2>'
+        reports_block = (f'<h2>{T("Web3研报", "Web3 Research")} <a class="sub" href="{U("/reports/")}">{T("全部报告 →", "All reports →")}</a></h2>'
                          f'<div class="grid g3">{rp}</div>')
     body = f"""<div class="ph"><div><div class="eyebrow">Terminal Overview</div><h1>{T("终端总览", "Terminal overview")}</h1>
 </div>
@@ -6026,7 +6026,7 @@ def build_reports():
     zh_only = [r for r in ALL_REPORTS if not r.get("en_src") and r["kind"] != "md"]
     en_note = ('<div class="note">Reports marked 中文 are available in Chinese only for now.</div>' if LANG["v"] == "en" and zh_only else "")
     empty = '<div class="empty">' + T("第一篇报告整理好就发在这里。", "The first report will appear here.") + '</div>'
-    body = f"""<div class="ph"><div><div class="eyebrow">Research Reports</div><h1>{T("分析报告", "Research reports")}</h1>
+    body = f"""<div class="ph"><div><div class="eyebrow">Research Reports</div><h1>{T("Web3研报", "Web3 Research")}</h1>
 <p class="lede">{esc(how)}</p></div></div>
 {en_note}
 <div class="fbar" id="rcats" role="group" aria-label="{T("按分类筛选", "Filter by category")}">{pills}</div>
@@ -6034,7 +6034,7 @@ def build_reports():
 <div class="empty" id="rempty" style="display:none">{T("这个分类还没有报告，写好就发在这里。", "No reports in this category yet.")}</div>"""
     emit("reports/index.html", T(f"分析报告 · {BRAND}", f"Research reports · {BRAND_EN}"), body, active="reports", desc=how, scripts=REPORT_FILTER_JS)
     for r in ALL_REPORTS:
-        cr = crumbs([(T("分析报告", "Reports"), "/reports/"), (LF(r, "标题"), None)])
+        cr = crumbs([(T("Web3研报", "Web3 Research"), "/reports/"), (LF(r, "标题"), None)])
         note = ZH_ONLY if LANG["v"] == "en" and not r.get("en_src") else ""
         if r["kind"] == "md":
             content = f'<div class="rbody"><div class="article">{r["html"]}</div></div>'
@@ -6048,7 +6048,7 @@ def build_reports():
                        f'<iframe id="rf" data-light="raw.html" data-dark="raw-dark.html" title="{esc(LF(r, "标题"))}" '
                        f'style="width:100%;border:1px solid var(--line);border-radius:14px;min-height:80vh;display:block;background:var(--card)"></iframe>')
             scripts = REPORT_JS
-        emit(f'reports/{r["slug"]}/index.html', f'{LF(r, "标题")} · {T("分析报告", "Reports")} · {T(BRAND, BRAND_EN)}', cr + note + content,
+        emit(f'reports/{r["slug"]}/index.html', f'{LF(r, "标题")} · {T("Web3研报", "Web3 Research")} · {T(BRAND, BRAND_EN)}', cr + note + content,
              active="reports", desc=LF(r, "摘要"), scripts=scripts)
 
 

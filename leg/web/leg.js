@@ -336,7 +336,7 @@ function liveHTML(d){
 }
 
 function meterHTML(v){
-  var segs=[[0,10,'var(--line2)'],[10,STATS.dd.p25,'color-mix(in srgb,var(--cool) 22%,transparent)'],[STATS.dd.p25,STATS.dd.p50,'color-mix(in srgb,var(--cool) 40%,transparent)'],[STATS.dd.p50,STATS.dd.p75,'color-mix(in srgb,var(--cool) 60%,transparent)'],[STATS.dd.p75,STATS.dd.p90,'color-mix(in srgb,var(--cool) 82%,transparent)'],[STATS.dd.p90,40,'color-mix(in srgb,var(--dn) 60%,transparent)']];
+  var segs=[[0,10,'var(--line2)'],[10,STATS.dd.p25,'color-mix(in srgb,var(--cool) 22%,transparent)'],[STATS.dd.p25,STATS.dd.p50,'color-mix(in srgb,var(--cool) 40%,transparent)'],[STATS.dd.p50,STATS.dd.p75,'color-mix(in srgb,var(--cool) 60%,transparent)'],[STATS.dd.p75,STATS.dd.p90,'color-mix(in srgb,var(--cool) 82%,transparent)'],[STATS.dd.p90,40,'color-mix(in srgb,var(--status-alert) 70%,transparent)']];
   var h='<div class="meter">';
   segs.forEach(function(s,i){h+='<div class="z" style="left:'+ddPos(s[0])+'%;width:'+(ddPos(s[1])-ddPos(s[0]))+'%;background:'+s[2]+';'+(i===0?'border-radius:7px 0 0 7px;':'')+(i===segs.length-1?'border-radius:0 7px 7px 0;':'')+'"></div>';});
   [[10,'10','up'],[STATS.dd.p25,String(STATS.dd.p25),'dn'],[STATS.dd.p50,String(STATS.dd.p50),'up'],[STATS.dd.p75,String(STATS.dd.p75),'dn'],[STATS.dd.p90,f1(STATS.dd.p90),'up']].forEach(function(k){
@@ -499,10 +499,10 @@ function st(k){var v=ST[lang][k];if(typeof v==='function'){return v.apply(null,[
 T.zh.lead=ST.zh.lead; T.en.lead=ST.en.lead;   // 山寨轮动窗口整节撤掉（11-14），页首导语去掉那一问
 function okScale(S,d){return !!(S&&S.phase&&S.l2&&S[d]&&S[d].pct&&S[d].days);}
 function okAlt(S,d){return !!(S&&S.phase&&S.l2&&S.alt&&S.alt[d]&&S.alt[d].pct);}
-function pctMeterHTML(v,Q,dir){   // 配色照原来的回撤刻度条：灰（不到一腿）→ 冷色渐深 → 超过 P90（跌腿红、涨腿琥珀）
+function pctMeterHTML(v,Q,dir){   // 配色照原来的回撤刻度条：灰（不到一腿）→ 冷色渐深 → 超过 P90 用越界色 --status-alert
   var mx=Math.max(dir==='down'?40:100,Math.ceil(Q.p90*1.25/10)*10,Math.ceil(v*1.08/10)*10);
   function P(x){return clamp(x/mx*100,0,100);}
-  var top=dir==='down'?'color-mix(in srgb,var(--dn) 60%,transparent)':'color-mix(in srgb,var(--warn) 60%,transparent)';
+  var top='color-mix(in srgb,var(--status-alert) 70%,transparent)';   // 超九成 = 越界（UI 规范 v2.1，不再用跌红 / 琥珀）
   var segs=[[0,Math.min(10,Q.p25),'var(--line2)'],[Math.min(10,Q.p25),Q.p25,'color-mix(in srgb,var(--cool) 22%,transparent)'],[Q.p25,Q.p50,'color-mix(in srgb,var(--cool) 40%,transparent)'],
             [Q.p50,Q.p75,'color-mix(in srgb,var(--cool) 60%,transparent)'],[Q.p75,Q.p90,'color-mix(in srgb,var(--cool) 82%,transparent)'],[Q.p90,mx,top]];
   var h='<div class="meter">';

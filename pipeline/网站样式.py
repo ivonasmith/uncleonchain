@@ -8,37 +8,48 @@
               堆叠面积（金额 / 份额切换）、对数坐标。数据从 /data/... 的 JSON 读。
   SHARE_JS    一键生成分享长图（html2canvas，长图固定深色水印版）。
 
-视觉：深色底 #05070c · 卡片 #0b0e17 · 1px rgba(255,255,255,.06) 细线 · 涨 #00ffcc · 跌 #ff3366；
-      浅色底 #f5f7fa · 卡片 #fff · 涨 #059669 · 跌 #e11d48。品牌青柠只用在导航和按钮上，不用在数字上。
+视觉：变量定稿见 docs/UI规范.md（tokens v2.1）：深色底 #05070c · 卡片 #0b0e17 · 涨 #12e5b8 · 跌 #ff456e · 越界 #cf6bff；
+      浅色底 #f5f7fa · 卡片 #fff · 涨 #007864 · 跌 #c2183f · 越界 #a21caf。品牌青柠只用在导航和按钮上，不用在数字上。
       多序列图用经过色盲校验的 8 色分类色板（固定顺序，颜色跟着实体走，不跟排名走），第 9 个起并入「其他」。
 """
 
 SITE_CSS = r"""
-:root,:root[data-theme="dark"]{--bg:#05070c;--card:#0b0e17;--card2:#10141f;--line:rgba(255,255,255,.06);--line2:rgba(255,255,255,.11);
---ink:#e8ecf3;--ink2:#a7afc0;--muted:#7f889c;--up:#00ffcc;--dn:#ff3366;--warn:#ffb020;--cool:#5b8cff;--lime:#a3e635;--lime-ink:#a3e635;
---on-lime:#05070c;--up-bg:rgba(0,255,204,.08);--dn-bg:rgba(255,51,102,.09);--warn-bg:rgba(255,176,32,.09);--cool-bg:rgba(91,140,255,.10);
---up-bd:rgba(0,255,204,.35);--dn-bd:rgba(255,51,102,.4);--warn-bd:rgba(255,176,32,.4);--cool-bd:rgba(91,140,255,.45);
---lime-bg:rgba(163,230,53,.07);--lime-bd:rgba(163,230,53,.45);--hover:rgba(255,255,255,.035);--wash:rgba(255,255,255,.015);
---glass1:rgba(255,255,255,.035);--glass2:rgba(255,255,255,.01);--side:rgba(7,9,15,.92);--topbar:rgba(5,7,12,.9);--thead:#0d111b;
---glow1:rgba(0,255,204,.07);--glow2:rgba(163,230,53,.05);--scrim:rgba(0,0,0,.55);--toast:#11161f;--grid:rgba(255,255,255,.06);
---s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#008300;--s7:#9085e9;--s8:#e66767;--s9:#5b6274;
---cyc-t1:#6b9fdc;--cyc-t2:#5bb8c9;--cyc-t3:#c9b458;--cyc-t4:#e78b64;--cyc-t5:#df666f;--cyc-winter:#6b9fdc;--cyc-spring:#4bbca7;--cyc-summer:#f4b44f;--cyc-autumn:#e78b64;--cyc-steady:#8b94a5;--cyc-drift-dn:#b9876b;--cyc-drift-up:#7fae8f;
---l2-bull:#22c55e;--l2-risk:#f97316;--l2-pb:#fdba74;--l2-bear:#ef4444;--l2-zone:#a855f7;--l2-rec:#3b82f6;
---c-solana:#c084fc;--c-robinhood:#4ade80;--c-bsc:#fbbf24;--c-base:#60a5fa;--c-arc:#22d3ee;--c-monad:#a78bfa;--c-ethereum:#94a3b8;--c-other:#4b5364;
+/* tokens v2.1（docs/UI规范.md）：新语义变量 + 旧名别名；新代码只用新名 */
+:root,:root[data-theme="dark"]{--bg-canvas:#05070c;--bg-surface:#0b0e17;--bg-surface-elevated:#111624;--bg-surface-hover:#161c2e;--bg-surface-sunken:#070a10;
+--border-subtle:rgba(255,255,255,.06);--border-default:rgba(255,255,255,.11);--border-strong:rgba(255,255,255,.22);
+--text-primary:#edf1f7;--text-secondary:#a6b0c3;--text-muted:#848fa6;--text-inverse:#05070c;
+--brand-accent:#a3e635;--brand-hover:#bef264;--brand-text:#a3e635;--brand-on-accent:#05070c;--brand-bg:rgba(163,230,53,.12);--brand-border:rgba(163,230,53,.32);--brand-focus:#a3e635;
+--signal-up:#12e5b8;--signal-up-bg:rgba(18,229,184,.12);--signal-up-border:rgba(18,229,184,.30);--signal-down:#ff456e;--signal-down-bg:rgba(255,69,110,.13);--signal-down-border:rgba(255,69,110,.32);
+--status-warn:#f5a623;--status-warn-bg:rgba(245,166,35,.13);--status-warn-border:rgba(245,166,35,.32);--status-alert:#cf6bff;--status-alert-bg:rgba(207,107,255,.14);--status-alert-border:rgba(207,107,255,.38);
+--status-info:#5c9cff;--status-info-bg:rgba(92,156,255,.13);--status-info-border:rgba(92,156,255,.32);--status-neutral:#94a3b8;--status-neutral-bg:rgba(148,163,184,.12);--status-neutral-border:rgba(148,163,184,.26);
+--temp-1:#5282ff;--temp-2:#66c2ff;--temp-3:#9aa6ba;--temp-4:#f0b443;--temp-5:#ff7a33;
+--chart-1:#5c93ff;--chart-2:#f274b8;--chart-3:#a78bfa;--chart-4:#f9844a;--chart-5:#e07be0;--chart-6:#94a3b8;--chart-grid:rgba(255,255,255,.06);--chart-axis:rgba(255,255,255,.16);
+--shadow-xs:0 1px 2px rgba(0,0,0,.40);--shadow-sm:0 4px 12px rgba(0,0,0,.48);--shadow-md:0 10px 28px rgba(0,0,0,.60);--shadow-lg:0 20px 48px rgba(0,0,0,.72);--shadow-inset-top:inset 0 1px 0 rgba(255,255,255,.04);
+--focus-ring:0 0 0 2px var(--bg-canvas),0 0 0 4px var(--brand-focus);
+--glow1:rgba(18,229,184,.07);--glow2:rgba(163,230,53,.05);
+--wash:rgba(255,255,255,.015);--glass1:rgba(255,255,255,.035);--glass2:rgba(255,255,255,.01);--side:rgba(7,9,15,.92);--topbar:rgba(5,7,12,.9);--scrim:rgba(0,0,0,.55);--toast:#11161f;--s7:#9085e9;--s8:#e66767;--s9:#5b6274;--cyc-winter:#6b9fdc;--cyc-spring:#4bbca7;--cyc-summer:#f4b44f;--cyc-autumn:#e78b64;--cyc-steady:#8b94a5;--cyc-drift-dn:#b9876b;--cyc-drift-up:#7fae8f;--l2-bull:#22c55e;--l2-risk:#f97316;--l2-pb:#fdba74;--l2-bear:#ef4444;--l2-zone:#a855f7;--l2-rec:#3b82f6;--c-solana:#c084fc;--c-robinhood:#4ade80;--c-bsc:#fbbf24;--c-base:#60a5fa;--c-arc:#22d3ee;--c-monad:#a78bfa;--c-ethereum:#94a3b8;--c-other:#4b5364;
+--bg:var(--bg-canvas);--card:var(--bg-surface);--card2:var(--bg-surface-elevated);--thead:var(--bg-surface-elevated);--hover:var(--bg-surface-hover);--line:var(--border-subtle);--line2:var(--border-default);--grid:var(--chart-grid);--ink:var(--text-primary);--ink2:var(--text-secondary);--muted:var(--text-muted);
+--up:var(--signal-up);--up-bg:var(--signal-up-bg);--up-bd:var(--signal-up-border);--dn:var(--signal-down);--dn-bg:var(--signal-down-bg);--dn-bd:var(--signal-down-border);--warn:var(--status-warn);--warn-bg:var(--status-warn-bg);--warn-bd:var(--status-warn-border);--cool:var(--status-info);--cool-bg:var(--status-info-bg);--cool-bd:var(--status-info-border);
+--lime:var(--brand-accent);--lime-ink:var(--brand-text);--on-lime:var(--brand-on-accent);--lime-bg:var(--brand-bg);--lime-bd:var(--brand-border);--s1:var(--chart-1);--s2:var(--chart-2);--s3:var(--chart-3);--s4:var(--chart-4);--s5:var(--chart-5);--s6:var(--chart-6);--cyc-t1:var(--temp-1);--cyc-t2:var(--temp-2);--cyc-t3:var(--temp-3);--cyc-t4:var(--temp-4);--cyc-t5:var(--temp-5);
 --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
 --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
 color-scheme:dark}
-:root[data-theme="light"]{--bg:#f5f7fa;--card:#ffffff;--card2:#f0f3f7;--line:rgba(15,23,42,.08);--line2:rgba(15,23,42,.15);
---ink:#0f172a;--ink2:#475569;--muted:#64748b;--up:#059669;--dn:#e11d48;--warn:#b45309;--cool:#2563eb;--lime:#a3e635;--lime-ink:#4d7c0f;
---on-lime:#14210a;--up-bg:rgba(5,150,105,.08);--dn-bg:rgba(225,29,72,.07);--warn-bg:rgba(180,83,9,.08);--cool-bg:rgba(37,99,235,.08);
---up-bd:rgba(5,150,105,.35);--dn-bd:rgba(225,29,72,.35);--warn-bd:rgba(180,83,9,.35);--cool-bd:rgba(37,99,235,.35);
---lime-bg:rgba(132,204,22,.12);--lime-bd:rgba(77,124,15,.45);--hover:rgba(15,23,42,.04);--wash:rgba(15,23,42,.02);
---glass1:rgba(255,255,255,.92);--glass2:rgba(255,255,255,.80);--side:rgba(255,255,255,.94);--topbar:rgba(255,255,255,.92);--thead:#f3f5f8;
---glow1:rgba(5,150,105,.06);--glow2:rgba(132,204,22,.07);--scrim:rgba(15,23,42,.35);--toast:#ffffff;--grid:rgba(15,23,42,.07);
---s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--s7:#4a3aa7;--s8:#e34948;--s9:#94a3b8;
---cyc-t1:#2f6fbf;--cyc-t2:#1f8a9a;--cyc-t3:#9a7b12;--cyc-t4:#c2552a;--cyc-t5:#b8323f;--cyc-winter:#2f6fbf;--cyc-spring:#16806d;--cyc-summer:#a86b00;--cyc-autumn:#c2552a;--cyc-steady:#5f6b7d;--cyc-drift-dn:#8e5a3c;--cyc-drift-up:#3d7a52;
---l2-bull:#16a34a;--l2-risk:#ea580c;--l2-pb:#f59e0b;--l2-bear:#dc2626;--l2-zone:#9333ea;--l2-rec:#2563eb;
---c-solana:#9333ea;--c-robinhood:#16a34a;--c-bsc:#b45309;--c-base:#2563eb;--c-arc:#0891b2;--c-monad:#7c3aed;--c-ethereum:#64748b;--c-other:#94a3b8;
+:root[data-theme="light"]{--bg-canvas:#f5f7fa;--bg-surface:#ffffff;--bg-surface-elevated:#eef2f6;--bg-surface-hover:#e6ecf2;--bg-surface-sunken:#e9eef4;
+--border-subtle:rgba(15,23,42,.08);--border-default:rgba(15,23,42,.15);--border-strong:rgba(15,23,42,.28);
+--text-primary:#0f172a;--text-secondary:#334155;--text-muted:#556378;--text-inverse:#ffffff;
+--brand-accent:#a3e635;--brand-hover:#84cc16;--brand-text:#3f6212;--brand-on-accent:#0f172a;--brand-bg:rgba(132,204,22,.16);--brand-border:rgba(63,98,18,.34);--brand-focus:#3f6212;
+--signal-up:#007864;--signal-up-bg:rgba(0,120,100,.10);--signal-up-border:rgba(0,120,100,.28);--signal-down:#c2183f;--signal-down-bg:rgba(194,24,63,.09);--signal-down-border:rgba(194,24,63,.26);
+--status-warn:#9a4d00;--status-warn-bg:rgba(217,119,6,.12);--status-warn-border:rgba(154,77,0,.28);--status-alert:#a21caf;--status-alert-bg:rgba(162,28,175,.10);--status-alert-border:rgba(162,28,175,.30);
+--status-info:#1d4ed8;--status-info-bg:rgba(29,78,216,.09);--status-info-border:rgba(29,78,216,.26);--status-neutral:#475569;--status-neutral-bg:rgba(71,85,105,.10);--status-neutral-border:rgba(71,85,105,.24);
+--temp-1:#244ed8;--temp-2:#0369a1;--temp-3:#525f73;--temp-4:#965700;--temp-5:#b53f00;
+--chart-1:#2454d6;--chart-2:#ad1a6d;--chart-3:#6d28d9;--chart-4:#b5450b;--chart-5:#9b239b;--chart-6:#4c5b73;--chart-grid:rgba(15,23,42,.07);--chart-axis:rgba(15,23,42,.22);
+--shadow-xs:0 1px 2px rgba(15,23,42,.05);--shadow-sm:0 3px 10px rgba(15,23,42,.07);--shadow-md:0 8px 24px rgba(15,23,42,.10);--shadow-lg:0 18px 42px rgba(15,23,42,.14);--shadow-inset-top:none;
+--focus-ring:0 0 0 2px var(--brand-accent),0 0 0 4px var(--brand-focus);
+--glow1:rgba(0,120,100,.06);--glow2:rgba(132,204,22,.07);
+--wash:rgba(15,23,42,.02);--glass1:rgba(255,255,255,.92);--glass2:rgba(255,255,255,.80);--side:rgba(255,255,255,.94);--topbar:rgba(255,255,255,.92);--scrim:rgba(15,23,42,.35);--toast:#ffffff;--s7:#4a3aa7;--s8:#e34948;--s9:#94a3b8;--cyc-winter:#2f6fbf;--cyc-spring:#16806d;--cyc-summer:#a86b00;--cyc-autumn:#c2552a;--cyc-steady:#5f6b7d;--cyc-drift-dn:#8e5a3c;--cyc-drift-up:#3d7a52;--l2-bull:#16a34a;--l2-risk:#ea580c;--l2-pb:#f59e0b;--l2-bear:#dc2626;--l2-zone:#9333ea;--l2-rec:#2563eb;--c-solana:#9333ea;--c-robinhood:#16a34a;--c-bsc:#b45309;--c-base:#2563eb;--c-arc:#0891b2;--c-monad:#7c3aed;--c-ethereum:#64748b;--c-other:#94a3b8;
+--bg:var(--bg-canvas);--card:var(--bg-surface);--card2:var(--bg-surface-elevated);--thead:var(--bg-surface-elevated);--hover:var(--bg-surface-hover);--line:var(--border-subtle);--line2:var(--border-default);--grid:var(--chart-grid);--ink:var(--text-primary);--ink2:var(--text-secondary);--muted:var(--text-muted);
+--up:var(--signal-up);--up-bg:var(--signal-up-bg);--up-bd:var(--signal-up-border);--dn:var(--signal-down);--dn-bg:var(--signal-down-bg);--dn-bd:var(--signal-down-border);--warn:var(--status-warn);--warn-bg:var(--status-warn-bg);--warn-bd:var(--status-warn-border);--cool:var(--status-info);--cool-bg:var(--status-info-bg);--cool-bd:var(--status-info-border);
+--lime:var(--brand-accent);--lime-ink:var(--brand-text);--on-lime:var(--brand-on-accent);--lime-bg:var(--brand-bg);--lime-bd:var(--brand-border);--s1:var(--chart-1);--s2:var(--chart-2);--s3:var(--chart-3);--s4:var(--chart-4);--s5:var(--chart-5);--s6:var(--chart-6);--cyc-t1:var(--temp-1);--cyc-t2:var(--temp-2);--cyc-t3:var(--temp-3);--cyc-t4:var(--temp-4);--cyc-t5:var(--temp-5);
 color-scheme:light}
 *{box-sizing:border-box}
 html,body{background:var(--bg);margin:0}
@@ -805,9 +816,9 @@ a.rcard:hover{border-color:var(--lime-bd);color:inherit}
 
 /* ---- 分享长图舞台（屏幕外渲染，html2canvas 截图；长图固定深色） ---- */
 .sc{position:fixed;left:-12000px;top:0;width:1080px;padding:54px 56px 40px;background:#05070c;color:#e8ecf3;font-family:var(--sans);
---ink:#e8ecf3;--ink2:#a7afc0;--muted:#6b7488;--up:#00ffcc;--dn:#ff3366;--warn:#ffb020;--cool:#5b8cff;--line:rgba(255,255,255,.06);--line2:rgba(255,255,255,.11);
---up-bg:rgba(0,255,204,.08);--dn-bg:rgba(255,51,102,.09);--warn-bg:rgba(255,176,32,.09);--cool-bg:rgba(91,140,255,.10);--card:#0b0e17;--wash:rgba(255,255,255,.015);
-background-image:radial-gradient(700px 400px at 0% 0%,rgba(0,255,204,.10),transparent 70%),radial-gradient(600px 400px at 100% 100%,rgba(163,230,53,.08),transparent 70%)}
+--ink:#e8ecf3;--ink2:#a7afc0;--muted:#6b7488;--up:#12e5b8;--dn:#ff456e;--warn:#ffb020;--cool:#5b8cff;--line:rgba(255,255,255,.06);--line2:rgba(255,255,255,.11);
+--up-bg:rgba(18,229,184,.08);--dn-bg:rgba(255,69,110,.09);--warn-bg:rgba(255,176,32,.09);--cool-bg:rgba(91,140,255,.10);--card:#0b0e17;--wash:rgba(255,255,255,.015);
+background-image:radial-gradient(700px 400px at 0% 0%,rgba(18,229,184,.10),transparent 70%),radial-gradient(600px 400px at 100% 100%,rgba(163,230,53,.08),transparent 70%)}
 .sc-hd{display:flex;align-items:center;gap:16px}
 .sc-hd img{width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 3px #a3e635}
 .sc-hd b{display:block;font-size:26px}.sc-hd i{display:block;font-style:normal;font-family:var(--mono);font-size:16px;color:#8c94a6;margin-top:2px}
@@ -1358,11 +1369,11 @@ window.ucToast=toast;
 # 出看板.py 的叙事报告嵌入：它自带一套 CSS 变量，这里在同一选择器上按主题覆盖
 REPORT_OVERRIDE = r"""
 :root,:root[data-theme="dark"]{--bg:#05070c;--panel:#0b0e17;--ink:#e8ecf3;--ink2:#a7afc0;--muted:#6b7488;--rule:rgba(255,255,255,.07);
---rule2:rgba(255,255,255,.12);--grid:rgba(255,255,255,.06);--accent:#a3e635;--accent-soft:rgba(163,230,53,.07);--up:#00ffcc;--dn:#ff3366;
---s1:#00ffcc;--s2:#ff7a45;--s3:#5b8cff;--s4:#ffb020;--s7:#c084fc;--sk:#6b7488;--good:#00ffcc;--warn:#ffb020;color-scheme:dark}
+--rule2:rgba(255,255,255,.12);--grid:rgba(255,255,255,.06);--accent:#a3e635;--accent-soft:rgba(163,230,53,.07);--up:#12e5b8;--dn:#ff456e;
+--s1:#12e5b8;--s2:#ff7a45;--s3:#5b8cff;--s4:#ffb020;--s7:#c084fc;--sk:#6b7488;--good:#12e5b8;--warn:#ffb020;color-scheme:dark}
 :root[data-theme="light"]{--bg:#f5f7fa;--panel:#ffffff;--ink:#0f172a;--ink2:#475569;--muted:#64748b;--rule:rgba(15,23,42,.08);
---rule2:rgba(15,23,42,.15);--grid:rgba(15,23,42,.07);--accent:#4d7c0f;--accent-soft:rgba(132,204,22,.12);--up:#059669;--dn:#e11d48;
---s1:#0d9488;--s2:#ea580c;--s3:#2563eb;--s4:#b45309;--s7:#9333ea;--sk:#94a3b8;--good:#059669;--warn:#b45309;color-scheme:light}
+--rule2:rgba(15,23,42,.15);--grid:rgba(15,23,42,.07);--accent:#4d7c0f;--accent-soft:rgba(132,204,22,.12);--up:#007864;--dn:#c2183f;
+--s1:#0d9488;--s2:#ea580c;--s3:#2563eb;--s4:#b45309;--s7:#9333ea;--sk:#94a3b8;--good:#007864;--warn:#b45309;color-scheme:light}
 .rpt body,.rpt{font-family:Inter,"Noto Sans SC",-apple-system,"PingFang SC",sans-serif}
 .rpt h1{font:700 26px/1.25 Inter,"Noto Sans SC",sans-serif}.rpt h2{font:600 18px/1.35 Inter,"Noto Sans SC",sans-serif}
 figure.chart{margin:0;min-width:0}.rpt .plot{position:relative;overflow-x:auto}.rpt .plot svg{display:block;width:100%;min-width:520px;height:auto}

@@ -65,7 +65,7 @@ Claude 是这个产品的操盘手：自己判断、自己做完、自己提交�
   宏观页周期图下的「美联储与宏观泳道」（11-29）：`出网站.leg_cycle_lanes`（`fomc_load` / `fomc_phases` / `lane_series`）→ `chart.js` 的 `events` / `lanes`（和主图同一个 SVG、同一条横轴，只用灰度）；议息表 `data/macro/fomc_decisions.json`，每次议息后手动追加一行 [日期, bp, 区间]，区间自动推算核对；实际利率 = FRED DFII10，纳指 = 管线里的 NASDAQ100（不是 NASDAQCOM）。
   读数卡放宏观页最上面、四层综合研判之上（`leg_macro_card`，大叔 11-08 定：这是用户最直观的结论）+ 首页卡片（`leg_home_card`）；详情页 /leg-tracker/（`出网站.build_leg_tracker`，挂在宏观下，不单独占导航），都由 `leg/web/leg.js` 取数渲染（样式 `leg/web/leg.css`，全收在 `.lg` 下，变量 `--g-*`）。
   **数据字段、文案（T.zh / T.en）、STATS / ALT 统计数字、状态规则照设计稿，不许改**；统计只在研究文档升版时改并同步 `STATS_ASOF` + 更新日志。停更 = asof 比今天早 3 天以上（浏览器里判断）。
-  卡片刻度（大叔 11-14 定）：`出网站.leg_scale` 按 L2 当前状态（L2_BULLISH 偏多 → 牛市阶段，否则熊市阶段，和「结合短期」同口径）取同阶段已走完的腿——BTC 2017-08 起、山寨整体指数 2018-08 起——写进站点版 `site/data/leg_latest.json` 的 `site_scale`（分位 + 全部天数 / 幅度，原始 data/leg 不动），`leg.js` 的 `dnScaleHTML` / `upScaleHTML` / `altScaleHTML` 画：幅度 = 四条分位线（只标「一半」「九成」，英文 Half / 9 in 10，不写 P90 这类行话）+ 一句「比 N 条里的 M 条走得久 / 跌得深」；天数 = 提示线（BTC 涨腿 89 天照设计稿；BTC 跌腿 45 天 `DN45`，假设级，证据是 2017 起 9 条，作废条件在详情页 #d45；山寨不画线）。配色照原回撤条（冷色渐深，超 P90 跌腿红 / 涨腿琥珀）。45 天线不进交易计划，要进先让 project 写进《操作规格》。
+  卡片刻度（大叔 11-14 定）：`出网站.leg_scale` 按 L2 当前状态（L2_BULLISH 偏多 → 牛市阶段，否则熊市阶段，和「结合短期」同口径）取同阶段已走完的腿——BTC 2017-08 起、山寨整体指数 2018-08 起——写进站点版 `site/data/leg_latest.json` 的 `site_scale`（分位 + 全部天数 / 幅度，原始 data/leg 不动），`leg.js` 的 `dnScaleHTML` / `upScaleHTML` / `altScaleHTML` 画：幅度 = 四条分位线（只标「一半」「九成」，英文 Half / 9 in 10，不写 P90 这类行话）+ 一句「比 N 条里的 M 条走得久 / 跌得深」；天数 = 提示线（BTC 涨腿 89 天照设计稿；BTC 跌腿 45 天 `DN45`，假设级，证据是 2017 起 9 条，作废条件在详情页 #d45；山寨不画线）。配色照原回撤条（冷色渐深，超 P90 = 越界色 `--status-alert`，11-29 起不再用跌红 / 琥珀）。45 天线不进交易计划，要进先让 project 写进《操作规格》。
   换腿过渡期（11-28 大叔需求）：`leg_data.transition_outputs` → leg_history.json `transition`（每条腿 lag_days / band_days / revisit + dir×regime×era 统计表，剔除 2010-08-01 前 3 条伪腿，BTC 303 条）
   + leg_latest.json `transition_now`（当前极值已过 k 天的历史条件样本：确认比例 / 再等天数 / 再创新极值幅度，五组；当前腿同阶段排名）。只加字段、schema 不动；逐日状态 `daily_state` = scan_legs 逐步版（selftest 核对）。
   **页面 11-28 已下线**（大叔：信息没重点，要做成像涨跌腿卡那样放在卡片旁辅助判断，讨论定方案、大叔看过预览截图再上）；`leg_transition_html` / `leg_transition_method` 代码保留但不调用，json 字段照常生成。验收基准（11-27 收盘）已全部对上。
@@ -144,7 +144,7 @@ Claude 是这个产品的操盘手：自己判断、自己做完、自己提交�
   **Bitget 暂不收事件**：公告接口每页最多 10 条（`limit` > 10 返回 400），只有 `cursor=<上一页最后一个 annId>` 能翻页（`pageNo`、`beforeId` 无效），10 条只覆盖约 12 小时，近期全是跟单和 TradFi 永续，没有现货上币；日更一两次会漏掉大部分。要接得换思路（比如每天比对 `/api/v2/spot/public/symbols` 发现新交易对，那样没有计划开盘时间，只有首次发现时间）。Bitget 现货 K 线用 `/api/v2/spot/market/history-candles`（startTime / endTime，升序，`/candles` 取不到旧数据）。
   **Kraken 只有公告层**：博客「X is available for trading!」是上线后发的，没有计划开盘时间，公开 OHLC 只给最近 720 根，窗口算不了；RSS 偶尔 403（Cloudflare），失败沿用上次并标 stale。
   云端环境 uncleonchain 11-14 已放行 ethresear.ch、hub.snapshot.org、www.binance.com、api.bybit.com、api-manager.upbit.com；Bybit（CloudFront 按国家拦）、Upbit（Cloudflare 人机验证）实测不通，没接。Binance pageSize 超过 20 会 400。
-- 左侧菜单（大叔 11-15 定，`出网站.NAV_MAIN`）：终端总览 / 事件日历 / 聪明钱 / 宏观仪表盘 / 发射台矩阵 / AI Agent / RWA / 龙头选币 / Alpha 雷达 / 分析报告 / 解读日志。
+- 左侧菜单（大叔 11-15 定，`出网站.NAV_MAIN`）：终端总览 / 事件日历 / 聪明钱 / 宏观仪表盘 / 发射台矩阵 / AI Agent / RWA / 龙头选币 / Alpha 雷达 / Web3研报 / 解读日志。（11-29 原「分析报告」改名，链接 /reports/ 不变）
   聪明钱 /smart-money/ 先放原板块轮动（`build_rotation` 输出到这里，/rotation/ 留 meta refresh 跳转页，轮动文章面包屑指向聪明钱）；聪明钱自己的数据源上线后加在同一页。
 - `smartmoney/`：聪明钱板块（2026-11-15 立项，**大叔定先立项做框架、暂不开发网站**）。立项书 `smartmoney/research/立项书.md`（S0 待大叔确认）：定位 = 可核验地址组的链上行为追踪，不是钱包榜；
   不叫任何地址「聪明」（H1 样本外检验通过前不出「信号」、不排序），个人钱包只收本人公开认领的，第三方标签只作线索（E3 只进候选）。S0 定稿前不写采集代码、不出本板块页面（/smart-money/ 目前放原板块轮动，见上条），`alpha/sources.json` 的 `site_smartmoney` 保持 planned。
@@ -207,7 +207,8 @@ Claude 是这个产品的操盘手：自己判断、自己做完、自己提交�
 - `assets/`：头像、favicon、og 卡（`pipeline/做图标.py` 生成），`assets/vendor/html2canvas.min.js` 由 Actions 自托管。
 - 呈现原则（2026-10-22 减法）：方法论放使用指南或 ⓘ 悬浮说明（页头 `p.lede` 自动变 ⓘ，要平铺的写 `lede keep`；图表 `note` 也变 ⓘ）。
   各层卡片按注册表 level 分层：核心 = 大卡 + 青柠左边线；辅助 = 虚线小卡无走势；没有核心的组折进「辅助与观察（不进本层判定）」。
-- 视觉：底 #05070c、卡片 #0b0e17、1px rgba(255,255,255,.06) 细线、涨 #00ffcc、跌 #ff3366、品牌青柠 #a3e635（只用于导航和按钮）。
+- **视觉 = `docs/UI规范.md`（UI 规范 v2.1，2026-11-29 定稿，改样式前先读）**：变量唯一来源 `网站样式.py` 顶部 tokens 块，新代码只用新名（`--bg-surface` `--text-primary` `--signal-up` `--status-alert` …），旧名只是别名。
+  底 #05070c、卡片 #0b0e17、涨 #12e5b8、跌 #ff456e、越界 #cf6bff（刻度超九成专用，不用跌红）、品牌青柠 #a3e635（只用于导航当前项、主按钮、焦点环、页签选中）。
   浅色主题（太阳 / 月亮按钮切换）的配色在 `网站样式.py`。左侧常驻导航，每个板块独立 URL（方便推特直链）；子页面顶部有面包屑。
 
 ## 待办（按优先级）
