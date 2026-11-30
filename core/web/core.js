@@ -44,7 +44,7 @@ const MOD_WHY={
  S:L('未来 30 天解锁占流通量：（原型阈值，已停用：< 0.5% 3，< 2% 2，< 5% 1，更多 0。）只有人工登记过解锁的币有读数。','30-day unlock as % of float: <0.5% → 3, <2% → 2, <5% → 1, else 0. Only where unlocks are logged.')
 };
 const BT_LAB={'已验证·方向':L('回测：方向有效','Backtest: works (direction)'),'已证伪':L('回测：已证伪','Backtest: falsified'),'未通过':L('回测：未通过','Backtest: not significant'),'样本不足':L('回测：样本不足','Backtest: too few samples')};
-const btTag=k=>{const b=BT&&BT.modules&&BT.modules[k];if(!b)return `<span class="tg">${L('未检验','untested')}</span>`;const v=b.verdict;return `<span class="tg ${v==='已验证·方向'?'pool':''}" style="${v==='已证伪'?'border-color:var(--dn-bd);color:var(--dn)':''}">${BT_LAB[v]||esc(v)}</span>`};
+const btTag=k=>{const b=BT&&BT.modules&&BT.modules[k];if(!b)return `<span class="tg">${L('未检验','untested')}</span>`;const v=b.verdict;return `<span class="tg ${v==='已验证·方向'?'pool':''}" style="${v==='已证伪'?'border-style:dotted;color:var(--text-muted);text-decoration:line-through':''}">${BT_LAB[v]||esc(v)}</span>`};
 let BT=null, ROT=null, UNIV=null, MECH=null, BB=null;
 /* 每条规则的证据等级（11-14 大叔：没验证的不能拿来判定）。HARD = 进判定；其余只作提示。 */
 const GRADE={g1:['已验证',L('L2 状态机历史回放：熊末→牛初之后一年中位 +152%、92% 为正；熊底区 +68%、91% 为正（《BTC周期层L2研究》§7）','L2 replay: late bear → early bull led to +152% median 1y, 92% positive')],
@@ -56,7 +56,7 @@ const GRADE={g1:['已验证',L('L2 状态机历史回放：熊末→牛初之后
  R4:['已验证',L('17 个 BTC 急拉窗口、56 个币：点火前相对 BTC 最强的那批之后没有跑赢篮子','17 rallies, 56 coins: strongest vs BTC before ignition did not beat the basket')],
  R6:['假设',L('“平台收入 7 日均高于 30 日均”没有检验过','Never tested')]};
 const HARD=new Set(['g1','g2','g3','R1','R4']);
-const gradeTag=w=>{const g=GRADE[w];if(!g)return '';const ok=HARD.has(w);return `<span class="tg ${ok?'pool':''}" title="${esc(g[1])}" style="${g[0]==='回测未通过'?'border-color:var(--dn-bd);color:var(--dn)':''}">${esc(EN?({'已验证':'verified','已验证·方向':'verified · direction','流程':'process','假设':'hypothesis','回测未通过':'failed backtest'}[g[0]]):g[0])}${ok?'':L(' · 仅提示',' · info only')}</span>`};
+const gradeTag=w=>{const g=GRADE[w];if(!g)return '';const ok=HARD.has(w);return `<span class="tg ${ok?'pool':''}" title="${esc(g[1])}" style="${g[0]==='回测未通过'?'border-style:dotted;color:var(--text-muted);text-decoration:line-through':''}">${esc(EN?({'已验证':'verified','已验证·方向':'verified · direction','流程':'process','假设':'hypothesis','回测未通过':'failed backtest'}[g[0]]):g[0])}${ok?'':L(' · 仅提示',' · info only')}</span>`};
 
 /* ---------- 规则判定（原型同一套，闸门 1 / 3 改读本站 L2 与 L1 数据） ---------- */
 function gates(){
@@ -409,7 +409,7 @@ function volume(){
   `<p>A coin’s volume = the sum of <b>all its Binance markets</b> for the UTC day, in USD: spot across every quote (${(cov.quotes||[]).join(', ')}), converted at that day’s close; USDⓈ-M futures (USDT and USDC margined, perpetual + delivery) and COIN-M (base volume × close); 1000PEPE-style contracts merged back. Unlike the Binance app ranking (per trading pair, rolling 24h), this is per coin and per UTC day so 90 days can be compared. Stablecoins, fiat, gold, wrapped tokens and tokenized stocks/ETFs are removed; only coins with a Binance spot market are ranked. Rank reflects liquidity and attention, not a buy signal.</p>`)}</details></div>`;
 }
 let rF='all',rSort='r30',rDir=-1;
-const RCLS={lead:[L('龙头','Leader'),'var(--up)'],fade:[L('先行后掉队','Early, faded'),'var(--warn)'],follow:[L('后发跟涨','Late follower'),'var(--cool)'],lag:[L('落后','Laggard'),'var(--muted)']};
+const RCLS={lead:[L('龙头','Leader'),'var(--chart-1)'],fade:[L('先行后掉队','Early, faded'),'var(--warn)'],follow:[L('后发跟涨','Late follower'),'var(--cool)'],lag:[L('落后','Laggard'),'var(--muted)']};
 function rotation(){
   if(!ROT){fetch(root.dataset.rot+'?v='+VER).then(r=>r.json()).then(x=>{ROT=x;if(location.hash.startsWith('#rotation'))render()}).catch(()=>{});return `<div class="ccard empty">${L('加载中…','Loading…')}</div>`}
   const M=ROT.meta,R=ROT.coins.filter(x=>x.sym!=='BTC');

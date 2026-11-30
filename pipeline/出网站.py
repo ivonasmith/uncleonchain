@@ -2059,7 +2059,7 @@ def basis_chips(i, lay, l2):
         return ""
     sg = l4.get("signal") or {}
     v = sg.get("value_pct")
-    out = f'<a class="chip t-{"up" if sg.get("on") else "neutral"}" href="#layer-4"><i></i>{T("资金费率 30 日均", "Funding 30d avg")} {"—" if v is None else f"{v:+.2f}%".replace("-", chr(0x2212))}</a>'
+    out = f'<a class="chip t-{"warn" if sg.get("on") else "neutral"}" href="#layer-4"><i></i>{T("资金费率 30 日均", "Funding 30d avg")} {"—" if v is None else f"{v:+.2f}%".replace("-", chr(0x2212))}</a>'
     c = l4["conclusion"]
     return out + f'<span class="chip"><i></i>{T("杠杆", "Leverage")} {esc(T(c.get("leverage_band_zh") or "—", R.BAND_EN.get(c.get("leverage_band_zh"), "—")))} · {T("情绪", "sentiment")} {esc(T(c.get("sentiment_band_zh") or "—", R.BAND_EN.get(c.get("sentiment_band_zh"), "—")))}</span>'
 
@@ -2144,13 +2144,13 @@ SRC_EN = {"DefiLlama 稳定币": "DefiLlama stablecoins", "CoinMetrics 周期": 
 def src_summary(st):
     ok = sum(1 for v in st.values() if v.get("ok"))
     bad = [k for k, v in st.items() if not v.get("ok")]
-    tone = "up" if not bad else "warn"
+    tone = "cool" if not bad else "warn"
     head = T(f"数据源 {ok}/{len(st)} 正常", f"Data sources {ok}/{len(st)} OK") + (T("：" + "、".join(bad) + " 延迟", ": " + ", ".join(SRC_EN.get(k, k) for k in bad) + " delayed") if bad else "")
     return f'<details class="srcd"><summary>{tone_chip(head, tone)}</summary><div class="src">{src_chips(st)}</div></details>'
 
 
 def src_chips(st):
-    return "".join(tone_chip(f'{T(k, SRC_EN.get(k, k))} {"✓" if v.get("ok") else "✗"} {(v.get("最新日期") or "")[5:]}', "up" if v.get("ok") else "dn")
+    return "".join(tone_chip(f'{T(k, SRC_EN.get(k, k))} {"✓" if v.get("ok") else "✗"} {(v.get("最新日期") or "")[5:]}', "cool" if v.get("ok") else "warn")
                    for k, v in st.items())
 
 
@@ -2233,6 +2233,7 @@ def build_macro(L, S, logs):
 <p class="lede">{T("综合研判把四层合成一句话：周期定方向，宏观管节奏，筹码和情绪用来确认和提醒。下面按层切换，每张指标卡都能点开看全部历史、区间规则和「正常波动范围」。拿不到真实数据的标「待接入」，不拿近似值冒充。",
                    "The overall read rolls four layers into one line: the cycle sets direction, macro sets pace, flows and sentiment confirm and caution. Switch layers below; every card opens its full history, zone rules and normal range. Anything without real data is marked pending.")}</p></div></div>
 {leg_macro_card()}
+{coil_card()}
 <div class="hzrow"><span class="hz">{T("长期 · 周期", "Long term · cycle")}</span>{T("按月看：处在四年周期的哪一段、宏观在推还是在拖", "In months: where we are in the four-year cycle, and whether macro is pushing or dragging")}</div>
 {comp_block(comp, prev_comp, tlog, full=True)}
 {leg_short_context()}
@@ -2243,7 +2244,7 @@ def build_macro(L, S, logs):
 {panels}
 {deep}"""
     emit("macro/index.html", T(f"宏观四层仪表盘 · {BRAND}", f"Macro dashboard · {BRAND_EN}"), body, active="macro", chart=True,
-         extra_head=leg_assets()[0], scripts=leg_assets()[1],
+         extra_head=leg_assets()[0] + COIL_CSS, scripts=leg_assets()[1],
          desc=T(PILLARS[0]["desc"], PILLARS[0]["descEN"]))
 
 
@@ -2713,7 +2714,7 @@ def new_listings_html(matrix):
         d7, p7 = p.get("7日") or 0, p.get("上7日") or 0
         ramp = d7 >= 1000 and (p7 == 0 or d7 >= 2 * p7)
         g = (f"{(d7 / p7 - 1) * 100:+.0f}%" if p7 >= 100 else ("—" if not d7 else T("新起", "new")))   # 前 7 日 < $100 时百分比没意义
-        rchip = f'<span class="chip t-up carry">{T("起量", "ramping")}</span>' if ramp else ""
+        rchip = f'<span class="chip t-cool carry">{T("起量", "ramping")}</span>' if ramp else ""
         trs += (f'<tr><td class="l"><span class="pname"><a href="https://defillama.com/protocol/{esc(p["slug"])}" target="_blank" rel="noopener">{esc(p["名称"])}</a>'
                 f'{rchip}</span></td>'
                 f'<td class="l">{"".join(chain_badge(c) for c in (p.get("链") or [])[:3])}</td><td>{esc(p["首次出现"])}</td>'
@@ -2794,7 +2795,7 @@ def _oc_chips(r):
     if r["new"]:
         out += f'<span class="chip t-cool carry">{T("新", "new")} {esc(r["first"][5:])}</span>'
     if r["ramp"]:
-        out += f'<span class="chip t-up carry">{T("起量", "ramping")}</span>'
+        out += f'<span class="chip t-cool carry">{T("起量", "ramping")}</span>'
     return out
 
 
@@ -3002,7 +3003,7 @@ def discovery_card():
         strong, f30 = ai
         top3 = "、".join(r["名称"] for r in sorted(strong, key=lambda r: -(r.get("30日") or 0))[:3]) if LANG["v"] == "zh" else \
             ", ".join(r["名称"] for r in sorted(strong, key=lambda r: -(r.get("30日") or 0))[:3])
-        ai_line = (f'<div class="dc-ai"><span class="chip t-up">AI Agent</span> '
+        ai_line = (f'<div class="dc-ai"><span class="chip t-cool">AI Agent</span> '
                    + T(f"AI Agent 叙事发射台 <b>{len(strong)}</b> 个，近 30 天手续费 <b>{f_usd(f30)}</b>（{esc(top3)}…）",
                        f"<b>{len(strong)}</b> AI-agent launchpads, 30-day fees <b>{f_usd(f30)}</b> ({esc(top3)}…)") + '</div>')
     return (f'<a class="card dcard" href="{U("/launchpad/discovery/")}"><div class="dc-h"><div><div class="eyebrow">{T("新发射台监控 · 链上自动发现", "New launchpad monitor · on-chain discovery")}</div>'
@@ -3036,7 +3037,7 @@ def ai_agent_html(compact=False):
         nm = esc(r["名称"] or r["slug"])
         if r.get("官网"):
             nm = f'<a href="{esc(r["官网"])}" target="_blank" rel="noopener">{nm}</a>'
-        tier = f'<span class="chip {"t-up" if r["档"] == "强相关" else "t-neutral"} carry">{T(r["档"], "strong" if r["档"] == "强相关" else "to confirm")}</span>'
+        tier = f'<span class="chip {"t-cool" if r["档"] == "强相关" else "t-neutral"} carry">{T(r["档"], "strong" if r["档"] == "强相关" else "to confirm")}</span>'
         new = (f'<span class="chip t-cool carry">{T("新", "new")} {esc(r["首次出现"][5:])}</span>'
                if r.get("首次出现") not in (None, "基线") and r["首次出现"] >= cut else "")
         chains = "".join(chain_badge(c) for c in (r.get("链") or [])[:3])
@@ -3085,7 +3086,7 @@ def coverage_html():
         elif k == "hyperliquid" and sk in scanned:
             stt, cls = T("部分 · 只扫 HyperEVM（HyperCore 上的发射台不在内）", "partial · HyperEVM only (HyperCore launchpads not covered)"), "t-cool"
         elif sk in scanned:
-            stt, cls = T("已扫描", "scanned"), "t-up"
+            stt, cls = T("已扫描", "scanned"), "t-cool"
         elif sh >= COVER_MIN:
             if k in NON_EVM:
                 stt, cls = T("达门槛 · 非 EVM，需单独开发", "above bar · non-EVM, needs its own build"), "t-warn"
@@ -3148,7 +3149,7 @@ def directory_html():
         if e["首次出现"] != "基线" and e["首次出现"] >= cut:
             chips += f'<span class="chip t-cool carry">{T("新", "new")} {esc(e["首次出现"][5:])}</span>'
         if e["近7日新币"] >= 50 and e["近7日新币"] >= 2 * max(e["前7日新币"], 1) and e["前7日新币"] > 0:
-            chips += f'<span class="chip t-up carry">{T("起量", "ramping")}</span>'
+            chips += f'<span class="chip t-cool carry">{T("起量", "ramping")}</span>'
         tg = "".join(f'<span class="lpc-tag{" ai" if t == "AI Agent" else ""}">{esc(t)}</span>' for t in tags)
         if txt:
             body = f'<p class="lpc-n">{esc(txt)}</p><p class="lpc-src">{T("出处：", "Source: ")}{esc(src)}</p>'
@@ -3359,7 +3360,7 @@ window.shareMatrix=function(){
  const cn=st.chain==='all'?lab.chain.all:(st.chain==='other'?lab.chain.other:(document.querySelector('.pill[data-v="'+st.chain+'"]').childNodes[0].textContent));
  let t='<div class="sc-box"><table><thead><tr><th class="l">#</th><th class="l">%PROTO%</th><th class="l">%CHAIN%</th><th>'+lab.p[st.p]+'</th><th>%SHARE%</th><th>%DOD%</th></tr></thead><tbody>';
  top.forEach((r,i)=>{const c=r.dataset.chg===''?null:+r.dataset.chg;
-  t+='<tr><td class="rk">'+(i+1)+'</td><td class="l"><b>'+r.dataset.name+'</b></td><td class="l" style="color:#8c94a6">'+r.dataset.chainnames+'</td><td>'+((st.chain!=='all'&&st.p==='d7'&&r.dataset.chains.includes(','))?'≈':'')+fmt(r._v)+'</td><td>'+(r._v/window._sum*100).toFixed(1)+'%</td><td class="d '+(c>0?'up':c<0?'dn':'')+'">'+(c==null?'—':(c>0?'▲ ':'▼ ')+Math.abs(c).toFixed(1)+'%')+'</td></tr>'});
+  t+='<tr><td class="rk">'+(i+1)+'</td><td class="l"><b>'+r.dataset.name+'</b></td><td class="l" style="color:var(--text-muted)">'+r.dataset.chainnames+'</td><td>'+((st.chain!=='all'&&st.p==='d7'&&r.dataset.chains.includes(','))?'≈':'')+fmt(r._v)+'</td><td>'+(r._v/window._sum*100).toFixed(1)+'%</td><td class="d '+(c>0?'up':c<0?'dn':'')+'">'+(c==null?'—':(c>0?'▲ ':'▼ ')+Math.abs(c).toFixed(1)+'%')+'</td></tr>'});
  t+='</tbody></table></div>';
  const k=[...document.querySelectorAll('#lpk .hero')].slice(0,4).map(e=>'<div class="sc-kpi"><div class="k">'+e.querySelector('.k').textContent+'</div><div class="v">'+e.querySelector('.v').textContent+'</div></div>').join('');
  ucShare({title:'%TITLE% · '+lab.p[st.p]+' Top10',date:'%DATE%',sub:cn+' · '+lab.tier[st.tier]+' · DefiLlama Launchpad · fees',
@@ -4130,7 +4131,7 @@ def write_alpha_data():
             json.dump({"d": [a for a, _ in v["fees30"]], "s": {"f": [b for _, b in v["fees30"]]}}, open(os.path.join(out, "case", f"{cid}_fees.json"), "w"), separators=(",", ":"))
 
 
-ALPHA_ST = {"研究观察": ("t-up", "Watching"), "待核验": ("t-warn", "To verify"), "优先研究": ("t-up", "Priority"), "拒绝": ("t-dn", "Rejected")}
+ALPHA_ST = {"研究观察": ("t-cool", "Watching"), "待核验": ("t-warn", "To verify"), "优先研究": ("t-cool", "Priority"), "拒绝": ("t-neutral", "Rejected")}   # 状态不用涨跌色（UI 规范 §1）
 
 
 def alpha_checks():
@@ -4198,7 +4199,7 @@ def alpha_sources_html():
         except Exception:
             return ""
     TY = {"site": T("本站板块", "Site board"), "manual": T("手动", "Manual"), "people": T("关键人", "Key people"), "data": T("数据兜底", "Data backstop"), "feed": T("事件流", "Feed")}
-    ST = {"on": (T("在用", "on"), "up"), "planned": (T("待接入", "planned"), "neutral"), "building": (T("在建", "building"), "warn"), "paused": (T("已降级", "paused"), "dn")}
+    ST = {"on": (T("在用", "on"), "cool"), "planned": (T("待接入", "planned"), "neutral"), "building": (T("在建", "building"), "warn"), "paused": (T("已降级", "paused"), "neutral")}
     rows = ""
     for x in J.get("sources", []):
         st, n = x["stats"], x["stats"]["cards"]
@@ -4570,7 +4571,7 @@ RWA_TABS = [("", "看板", "Board", "规模 · 谁在收钱 · 平台币", "Size
             ("method/", "方法框架", "Framework", "身份 · 口径 · 证据", "Identity · metrics · evidence"),
             ("progress/", "研究进度", "Progress", "阶段 · 审查 · 外部任务", "Stages · review · tasks")]
 RWA_STATE = {"pending_recheck": ("待重核", "Pending re-check", "warn"), "watch": ("观察", "Watch", "cool"),
-             "waiting_evidence": ("等待证据", "Waiting for evidence", "cool"), "conditions_met": ("条件齐备", "Conditions met", "up"),
+             "waiting_evidence": ("等待证据", "Waiting for evidence", "cool"), "conditions_met": ("条件齐备", "Conditions met", "cool"),
              "invalidated": ("已失效", "Invalidated", "dn"), "historical": ("历史", "Historical", "")}
 RWA_PT = {"issued": ("已发平台币", "Platform token issued"), "declared_none": ("明确声明不发", "Declared no token"),
           "unverified": ("平台币未确认", "Platform token unverified"), "tradfi": ("传统机构产品", "TradFi product"), "n/a": ("不适用", "N/A")}
@@ -4583,7 +4584,7 @@ RWA_CSS = """<style>
 .rwafun .tr i{display:block;height:100%;background:var(--cool)}.rwafun .v{flex:0 0 74px;text-align:right;font-family:var(--mono)}
 .rwabars{display:flex;flex-direction:column;gap:2px}.rwabar{display:grid;grid-template-columns:minmax(150px,220px) 1fr 92px;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line)}
 .rwabar .nm{font-size:13.5px}.rwabar .nm small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.5}
-.rwabar .tr{height:12px;background:var(--wash);border-radius:6px;overflow:hidden}.rwabar .tr i{display:block;height:100%;background:var(--up);opacity:.75}
+.rwabar .tr{height:12px;background:var(--wash);border-radius:6px;overflow:hidden}.rwabar .tr i{display:block;height:100%;background:var(--chart-1);opacity:.85}
 .rwabar .tr i.w{background:var(--warn)}.rwabar .v{text-align:right;font-family:var(--mono);font-size:13px}.rwabar .v small{display:block;font-size:11px}
 .rwacards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rwacard{padding:14px 16px}.rwacard h3{margin:0 0 6px;font-size:15px}
 .rwacard .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.rwacard dl{display:grid;grid-template-columns:86px 1fr;gap:4px 10px;margin:8px 0;font-size:12.5px}
@@ -5424,6 +5425,339 @@ def leg_transition_method():
             + f'</ol><p class="tnote"><a href="{U("/leg-tracker/#trans")}">{T("看当前读数 →", "Current readings →")}</a></p></div>')
 
 
+# ---- 变盘预警 Volatility Coil（2026-11-30，PRD v1 + 回测 coil/research/回测报告.md）：宏观页单卡 + /macro/breakout-watch/
+# 读 data/coil/coil_latest.json（coil/coil_daily.py）。回测结论：压缩程度没有预测力（首次进入 ≥75 后 30 天出现 ≥15% 单边 56%，普通日子 60%），
+# 所以只作描述（描述读数），档位名不用「变盘在即 / 一触即发」这类预测词。全部读数出网站时写进 HTML，JS 只管图表十字线和手机展开列。
+COIL_TIER = [("常规波动", "Normal range", "neutral"), ("波动收窄", "Narrowing", "info"), ("压缩明显", "Compressed", "warn"), ("压缩超九成", "Beyond 9 in 10", "alert")]
+COIL_LAMP = {"on": ("已亮灯", "Lit"), "near": ("接近亮灯", "Near"), "off": ("未亮灯", "Off"), None: ("—", "—")}
+COIL_CSS = """<style>
+.coil{position:relative;background:var(--bg-surface);border:1px solid var(--border-default);border-radius:8px;padding:14px;box-shadow:var(--shadow-inset-top)}
+.coil.rail-warn{box-shadow:inset 3px 0 0 var(--status-warn),var(--shadow-inset-top)}.coil.rail-alert{box-shadow:inset 3px 0 0 var(--status-alert),var(--shadow-inset-top)}
+.co-row{margin-top:12px}@media (min-width:900px){.co-row{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;padding:0 14px}}
+.co-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.co-t{margin:0;font:650 15px/1.4 var(--sans);display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}.co-t em{font-style:normal;font-weight:400;font-size:12px;color:var(--text-muted)}
+.co-t .info{margin-left:0}
+.co-sub{margin:2px 0 0;font-size:12.5px;color:var(--text-secondary)}
+.co-pill{flex:none;font-size:12px;line-height:1;padding:6px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+.co-pill.neutral{color:var(--status-neutral);background:var(--status-neutral-bg);border-color:var(--status-neutral-border)}
+.co-pill.info{color:var(--status-info);background:var(--status-info-bg);border-color:var(--status-info-border)}
+.co-pill.warn{color:var(--status-warn);background:var(--status-warn-bg);border-color:var(--status-warn-border)}
+.co-pill.alert{color:var(--status-alert);background:var(--status-alert-bg);border-color:var(--status-alert-border)}
+.co-hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:12px 0 10px}.co-hero b{font-size:22px;font-weight:700}
+.co-hero b.neutral{color:var(--text-primary)}.co-hero b.info{color:var(--status-info)}.co-hero b.warn{color:var(--status-warn)}.co-hero b.alert{color:var(--status-alert)}
+.co-hero span{font-size:14px;color:var(--text-secondary)}
+.co-track{position:relative;height:10px;border-radius:5px;display:flex;overflow:visible;margin:18px 0 0}
+.co-track i{display:block;height:100%}.co-track i:first-child{border-radius:5px 0 0 5px}.co-track i:last-of-type{border-radius:0 5px 5px 0}
+.co-track .s0{background:var(--status-neutral);opacity:.45}.co-track .s1{background:var(--status-info);opacity:.7}.co-track .s2{background:var(--status-warn);opacity:.8}
+.co-track .s3{background:repeating-linear-gradient(45deg,var(--status-alert) 0 5px,rgba(255,255,255,.55) 5px 7px)}
+.co-track .tk{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--text-muted)}
+.co-track .dot{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--bg-surface);border:3px solid var(--text-primary);box-shadow:var(--shadow-xs)}
+.co-tl{position:relative;height:18px;font-size:11.5px;color:var(--text-muted)}.co-tl span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}.co-tl span.al{color:var(--status-alert)}
+.co-take{margin:10px 0 12px;font-size:13.5px;line-height:1.65;color:var(--text-primary)}
+.co-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media (max-width:480px){.co-grid{grid-template-columns:1fr}}
+.co-box{background:var(--bg-surface-sunken);border:1px solid var(--border-subtle);border-radius:8px;padding:10px 12px;min-width:0}
+.co-box .k{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-secondary)}
+.co-box .k .info{margin-left:6px}
+.co-box .v{font-size:15px;font-weight:650;margin-top:4px}.co-box .v small{font-weight:400;font-size:12px;color:var(--text-secondary);margin-left:6px}
+.co-box .s{font-size:11.5px;color:var(--text-muted);margin-top:2px}
+.co-lamp-on{color:var(--status-warn)}.co-lamp-near{color:var(--status-info)}
+.co-ft{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border-subtle);font-size:12px;color:var(--text-muted)}
+.co-ft a{color:var(--brand-text);text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+.co-ft a:hover{text-decoration:underline}
+@media (max-width:767px){.co-t .info,.co-box .info{width:40px;height:40px;margin:-11px -11px -11px 0;border-color:transparent;background:radial-gradient(circle,transparent 8px,transparent 9px);position:relative}
+.co-t .info::before,.co-box .info::before{content:"";position:absolute;width:18px;height:18px;border-radius:50%;border:1px solid var(--border-default);left:10px;top:10px}}
+/* 详情页 */
+.cow .card{margin-bottom:14px;padding:14px 16px}.cow h2.ct{margin:0;font-size:15px}.cow .csub{margin:2px 0 0;font-size:12.5px;color:var(--text-muted)}
+.cow .chd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.cow .rd{font-size:12.5px;color:var(--text-secondary);min-height:20px;text-align:right}
+.cow .lgd{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary);margin:8px 0 4px}
+.cow .lgd i{display:inline-block;width:16px;height:0;border-top:2px solid var(--chart-1);vertical-align:middle;margin-right:6px}.cow .lgd i.d{border-top:1.5px dashed var(--status-alert)}
+.cow svg.cch{width:100%;height:auto;display:block;touch-action:pan-y}
+.cow svg .g{stroke:var(--chart-grid)}.cow svg .ax{fill:var(--text-muted);font-size:11px;font-family:var(--mono)}
+.cow svg .ln{fill:none;stroke:var(--chart-1);stroke-width:2}.cow svg .p90{stroke:var(--status-alert);stroke-dasharray:5 4}
+@media (max-width:767px){.cow svg .ax{font-size:24px}.cow svg .ax.od{display:none}.cow svg .ln{stroke-width:3}}
+.cow svg .xh{stroke:var(--text-muted);stroke-width:1}.cow svg .xd{fill:var(--chart-1);stroke:var(--bg-surface);stroke-width:2}
+.cow .fac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}@media (max-width:767px){.cow .fac{grid-template-columns:1fr}}
+.cow .fac>div{background:var(--bg-surface-sunken);border:1px solid var(--border-subtle);border-radius:8px;padding:10px 12px}
+.cow .fac .k{font-size:12px;color:var(--text-secondary)}.cow .fac .v{font-size:15px;font-weight:650;margin-top:3px}.cow .fac .s{font-size:11.5px;color:var(--text-muted)}
+.cow .iso{border:1px dashed var(--border-strong);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text-secondary);margin:10px 0}
+.cow .l4v{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}.cow .l4v b{font-size:24px}
+.cow .up{color:var(--signal-up)}.cow .dn{color:var(--signal-down)}
+.cow .mx{display:none;margin-top:8px}@media (max-width:767px){.cow .mx{display:block}.cow table.ce:not(.all) .sec{display:none}}
+.cow .mx button{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--border-default);background:var(--bg-surface-elevated);color:var(--text-primary);font:inherit;cursor:pointer}
+.cow details{border:1px solid var(--border-subtle);border-radius:8px;margin:8px 0;background:var(--bg-surface-sunken)}
+.cow details>summary{min-height:40px;display:flex;align-items:center;padding:8px 12px;cursor:pointer;font-weight:600;font-size:13.5px}
+.cow details>div{padding:0 12px 12px;font-size:13px;line-height:1.75;color:var(--text-secondary)}
+.cow details table{font-size:12.5px}
+.cow .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+</style>"""
+
+
+def coil_data():
+    return G.get("COIL") or {}
+
+
+def _coil_tier(t):
+    return COIL_TIER[t] if t is not None and 0 <= t < 4 else ("—", "—", "neutral")
+
+
+def coil_pill(c):
+    t = (c.get("score") or {}).get("tier")
+    zh, en, cls = _coil_tier(t)
+    tail = T(" · 方向不定", " · direction unknown") if t is not None and t >= 2 else ""
+    return f'<span class="co-pill {cls}">{esc(T(zh, en))}{tail}</span>'
+
+
+def coil_leg_bg():
+    """卡片底栏：当前涨跌腿背景（同涨跌腿卡：天数和同阶段历史腿的九成比）。"""
+    lg = (G.get("LEG") or {}).get("btc_leg") or {}
+    L = lg.get("leg") or {}
+    if not L.get("day"):
+        return ""
+    dn = lg.get("direction") == "down"
+    sc = leg_scale() or {}
+    p90 = ((sc.get("down" if dn else "up") or {}).get("days") or {}).get("p90")
+    over = p90 is not None and L["day"] > p90
+    s = T(f"背景：{'跌' if dn else '涨'}腿第 {L['day']} 天", f"Backdrop: day {L['day']} of a{' down' if dn else 'n up'}-leg")
+    return s + (T("（已超九成）", " (past 9 in 10)") if over else "")
+
+
+def coil_take(c):
+    sc, bx = c.get("score") or {}, c.get("box") or {}
+    t, d, a, conc = sc.get("tier"), bx.get("days"), bx.get("amp"), (c.get("l3") or {}).get("conc")
+    if t is None:
+        return T("集中度数据缺失，今天不出读数。", "Concentration data missing; no reading today.")
+    head = [T(f"压缩程度还不到历史一半的日子：横盘 {d} 天、现价 ±5% 筹码 {conc}%，都在常态里。", f"Compression is below half of all past days: {d} days sideways, {conc}% of supply within ±5% of price — both ordinary."),
+            T(f"压缩程度过了一半：横盘 {d} 天、振幅 {a}%，波动在收窄。", f"Compression is past the halfway mark: {d} days sideways in a {a}% range; volatility is narrowing."),
+            T(f"压缩程度比四分之三的日子都高：横盘 {d} 天、振幅只有 {a}%。", f"More compressed than three in four past days: {d} days sideways in just a {a}% range."),
+            T(f"压缩超过历史九成的日子：横盘 {d} 天、振幅只有 {a}%。", f"More compressed than 9 in 10 past days: {d} days sideways in just a {a}% range.")][t]
+    return head + T("压缩本身不说明马上变盘，也不说明方向。", " Compression alone says neither when a break comes nor which way.")
+
+
+def _pct(x):
+    return "—" if x is None else f"{x * 100:.0f}%"
+
+
+def coil_tip_main(c):
+    st = c.get("stats") or {}
+    sc = c.get("score") or {}
+    t75, t90 = st.get("t75") or {}, st.get("t90") or {}
+    b = st.get("base_hit15")
+    if not t75:
+        return T("回测统计未生成。", "Backtest stats not generated.")
+    return T(f"今天在历史里排第 {sc.get('pct', 0):.0f} 分位（{(st.get('sample_from') or '')[:7]} 起每一天，只和当天以前比）。\n"
+             f"怎么算：横盘天数分位 × 0.5 + 现价 ±5% 筹码集中度分位 × 0.5，再看合成值的历史分位。\n"
+             f"历史对账（首次进入、冷却 30 天）：进入「压缩明显」{t75['n_done']} 次，之后 30 天出现 ≥15% 单边 {t75['h30']} 次（{_pct(t75['h30'] / t75['n_done'])}）；"
+             f"进入「超九成」{t90['n_done']} 次，{t90['h30']} 次（{_pct(t90['h30'] / t90['n_done'])}）；普通日子 {_pct(b)}。"
+             f"收涨 : 收跌 = {t75['up']} : {t75['dn']}。压缩本身没有预测力，只作描述。\n检验等级：描述读数。不构成投资建议。",
+             f"Today ranks at the {sc.get('pct', 0):.0f}th percentile (every day since {(st.get('sample_from') or '')[:7]}, compared only with earlier days).\n"
+             f"How: sideways-days percentile × 0.5 + ±5% supply-concentration percentile × 0.5, then the historical percentile of that blend.\n"
+             f"Track record (first entry, 30-day cool-off): entered 'Compressed' {t75['n_done']} times, a one-way move of 15%+ within 30 days followed {t75['h30']} times ({_pct(t75['h30'] / t75['n_done'])}); "
+             f"entered 'Beyond 9 in 10' {t90['n_done']} times, {t90['h30']} ({_pct(t90['h30'] / t90['n_done'])}); ordinary days {_pct(b)}. "
+             f"Closed up : down = {t75['up']} : {t75['dn']}. Compression has no predictive power on its own; descriptive only.\nEvidence grade: descriptive. Not investment advice.")
+
+
+def coil_tip_box(c):
+    bx, st = c.get("box") or {}, c.get("stats") or {}
+    f1 = st.get("f1") or {}
+    return T(f"横盘 = 截至今天，最长连续多少天收盘的最高、最低相差不超过 10%（不看涨跌腿，单独算箱体）。区间首日算第 0 天。\n"
+             f"2010 年以来 {bx.get('n_peaks')} 段横盘（≥ 7 天）里，现在比其中 {bx.get('longer')} 段磨得久。\n"
+             f"单看横盘天数没有预测力：天数排进历史九成的日子，之后 30 天波幅是同年代普通日子的 {f1.get('rel90', 0):.2f} 倍。描述读数。",
+             f"Sideways = the longest run of consecutive daily closes, up to today, whose high and low stay within 10% (independent of legs). The first day of the box is day 0.\n"
+             f"Of {bx.get('n_peaks')} sideways stretches (7+ days) since 2010, the current one has lasted longer than {bx.get('longer')}.\n"
+             f"Sideways days alone do not predict: on days in the top 10%, the next 30-day range was {f1.get('rel90', 0):.2f}× an ordinary day of the same era. Descriptive.")
+
+
+def coil_tip_l3(c):
+    lm = (c.get("stats") or {}).get("lamp") or {}
+    p = c.get("params") or {}
+    return T(f"L3 大波动预警（已验证·方向）：30 天年化波动 < {p.get('vol_th', 40):.0f}% 且现价 ±5% 筹码集中度 ≥ {p.get('conc_th', 12):.0f}% 时亮灯。\n"
+             f"亮灯的日子（2014 年起 {lm.get('days', '—')} 天）之后 30 天单边波幅中位 {_pct(lm.get('med30'))}，是同年代普通日子的 {lm.get('rel', 0):.2f} 倍。只说幅度，不说方向。\n"
+             f"接近亮灯 = 一条已满足、另一条差一点（波动 < {p.get('near_vol', 45):.0f}% 或筹码 ≥ {p.get('near_conc', 10):.0f}%）。",
+             f"L3 large-move warning (verified · direction): lit when 30-day annualised volatility < {p.get('vol_th', 40):.0f}% and supply within ±5% of price ≥ {p.get('conc_th', 12):.0f}%.\n"
+             f"On lit days ({lm.get('days', '—')} since 2014) the next 30-day one-way range had a median of {_pct(lm.get('med30'))}, {lm.get('rel', 0):.2f}× an ordinary day of the same era. Magnitude only, not direction.\n"
+             f"Near = one condition met and the other close (volatility < {p.get('near_vol', 45):.0f}% or concentration ≥ {p.get('near_conc', 10):.0f}%).")
+
+
+def _info(tip, label):
+    return f'<button type="button" class="info" data-tip="{esc(tip)}" aria-label="{esc(label)}">i</button>'
+
+
+def coil_scale(pct):
+    p = max(0.0, min(100.0, pct or 0))
+    return (f'<div class="co-track" role="img" aria-label="{esc(T(f"压缩程度刻度：第 {p:.0f} 分位", f"Compression scale: {p:.0f}th percentile"))}">'
+            '<i class="s0" style="width:50%"></i><i class="s1" style="width:25%"></i><i class="s2" style="width:15%"></i><i class="s3" style="width:10%"></i>'
+            f'<span class="tk" style="left:50%"></span><span class="tk" style="left:90%"></span><span class="dot" style="left:{p:.1f}%"></span></div>'
+            f'<div class="co-tl"><span style="left:50%">{T("一半", "Half")}</span><span class="al" style="left:90%">{T("九成", "9 in 10")}</span></div>')
+
+
+def coil_card():
+    """宏观页单卡（放在涨跌腿卡下面，和左边 BTC 涨跌腿模块同宽）。"""
+    c = coil_data()
+    if not c.get("score"):
+        return ""
+    sc, bx, l3 = c["score"], c.get("box") or {}, c.get("l3") or {}
+    t = sc.get("tier")
+    zh, en, cls = _coil_tier(t)
+    rail = " rail-warn" if t == 2 else " rail-alert" if t == 3 else ""
+    lz, le = COIL_LAMP.get(l3.get("lamp"), COIL_LAMP[None])
+    return (f'<div class="co-row"><section class="coil{rail}" id="coil" aria-labelledby="coil-t">'
+            f'<div class="co-hd"><div><h3 class="co-t" id="coil-t">{T("变盘预警", "Volatility Coil")}<em>{T("Volatility Coil", "range compression")}</em>{_info(coil_tip_main(c), T("口径与历史对账", "Method and track record"))}</h3>'
+            f'<p class="co-sub">{T("横盘时间 × 筹码集中度 · 只看压缩程度，不预测方向", "Sideways time × supply concentration · compression only, no direction")}</p></div>{coil_pill(c)}</div>'
+            f'<div class="co-hero"><b class="{cls}">{esc(T(zh, en))}</b><span class="num">{T(f"横盘第 {bx.get("days")} 天 · 振幅 {bx.get("amp")}%", f"Day {bx.get("days")} sideways · range {bx.get("amp")}%")}</span></div>'
+            f'{coil_scale(sc.get("pct"))}<p class="co-take">{esc(coil_take(c))}</p>'
+            f'<div class="co-grid"><div class="co-box"><div class="k"><span>{T("横盘震荡区间", "Sideways range")}</span>{_info(coil_tip_box(c), T("横盘口径", "Sideways definition"))}</div>'
+            f'<div class="v num">{T(f"第 {bx.get("days")} 天 · 振幅 {bx.get("amp")}%", f"Day {bx.get("days")} · {bx.get("amp")}%")}</div>'
+            f'<div class="s num">{T("区间", "Range")} {bx.get("lo", 0):,.0f} – {bx.get("hi", 0):,.0f}</div></div>'
+            f'<div class="co-box"><div class="k"><span>{T("L3 大波动预警", "L3 large-move warning")}</span>{_info(coil_tip_l3(c), T("L3 预警口径", "L3 warning definition"))}</div>'
+            f'<div class="v"><span class="co-lamp-{esc(l3.get("lamp") or "off")}">{esc(T(lz, le))}</span><small class="num">{T("波动", "vol")} {l3.get("vol30", "—")}% · {T("筹码", "conc.")} {l3.get("conc", "—")}%</small></div>'
+            f'<div class="s">{T("亮灯线：30 天波动 <40% 且 筹码 ≥12%", "Lit when 30d vol <40% and conc. ≥12%")}</div></div></div>'
+            f'<div class="co-ft"><span class="num">{esc(coil_leg_bg())} · {TDAY(c.get("asof"))}</span>'
+            f'<a href="{U("/macro/breakout-watch/")}">{T("查看规则、L4 方向参考与历史记录 →", "Rules, L4 direction reference and history →")}</a></div></section></div>')
+
+
+def coil_chart(c):
+    """近 90 天压缩程度：Y 轴在右，只留水平网格和九成虚线；桌面悬停十字线、手机点按读数停在标题旁。"""
+    s = [x for x in (c.get("series") or [])[-90:] if x.get("p") is not None]
+    if len(s) < 5:
+        return f'<p class="csub">{T("数据不足。", "Not enough data.")}</p>'
+    W, H, l, r, tp, b = 760, 230, 8, 56, 14, 34
+    X = lambda k: l + (W - l - r) * k / (len(s) - 1)
+    Y = lambda v: tp + (H - tp - b) * (1 - v / 100)
+    grid = "".join(f'<line class="g" x1="{l}" x2="{W - r}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/><text class="ax" x="{W - r + 6}" y="{Y(v) + 4:.1f}">{v}</text>' for v in (0, 25, 50, 75, 100))
+    p90 = f'<line class="p90" x1="{l}" x2="{W - r}" y1="{Y(90):.1f}" y2="{Y(90):.1f}"/>'
+    path = "M" + " L".join(f"{X(k):.1f},{Y(x['p']):.1f}" for k, x in enumerate(s))
+    xt = "".join(f'<text class="ax{" od" if j % 2 else ""}" x="{X(k):.1f}" y="{H - 6}" text-anchor="{"start" if k == 0 else "middle"}">{s[k]["d"][5:]}</text>' for j, k in enumerate(range(0, len(s) - 5, max(1, len(s) // 6))))
+    pts = json.dumps([[x["d"][5:], x["p"], x.get("box"), x.get("conc")] for x in s])
+    lab = json.dumps([T("压缩程度", "Compression"), T("横盘", "sideways"), T("天", "d"), T("筹码", "conc.")], ensure_ascii=False)
+    return (f'<svg class="cch" id="coil-ch" viewBox="0 0 {W} {H}" role="img" aria-label="{esc(T("近 90 天压缩程度走势", "Compression over the last 90 days"))}">{grid}{p90}<path class="ln" d="{path}"/>{xt}'
+            f'<line class="xh" id="coil-xh" y1="{tp}" y2="{H - b}" style="display:none"/><circle class="xd" id="coil-xd" r="4" style="display:none"/></svg>'
+            f"""<script>(function(){{const P={pts},L={lab},sv=document.getElementById('coil-ch'),xh=document.getElementById('coil-xh'),xd=document.getElementById('coil-xd'),rd=document.getElementById('coil-rd');
+const W={W},l={l},r={r},tp={tp},b={b},H={H},n=P.length;const X=k=>l+(W-l-r)*k/(n-1),Y=v=>tp+(H-tp-b)*(1-v/100);
+function at(ev){{const bb=sv.getBoundingClientRect(),x=(ev.clientX-bb.left)/bb.width*W;return Math.max(0,Math.min(n-1,Math.round((x-l)/(W-l-r)*(n-1))))}}
+function show(k){{const p=P[k];xh.setAttribute('x1',X(k));xh.setAttribute('x2',X(k));xh.style.display='';xd.setAttribute('cx',X(k));xd.setAttribute('cy',Y(p[1]));xd.style.display='';
+rd.textContent=p[0]+' · '+L[0]+' '+Math.round(p[1])+' · '+L[1]+' '+p[2]+L[2]+(p[3]!=null?' · '+L[3]+' '+p[3]+'%':'')}}
+const fine=matchMedia('(hover:hover)').matches;
+if(fine){{sv.addEventListener('mousemove',e=>show(at(e)));sv.addEventListener('mouseleave',()=>{{xh.style.display='none';xd.style.display='none';show(n-1);xh.style.display='none';xd.style.display='none'}})}}
+else sv.addEventListener('click',e=>show(at(e)));}})();</script>""")
+
+
+def coil_l4_block():
+    l4 = G.get("L4") or {}
+    sg = l4.get("signal") or {}
+    if not sg:
+        return f'<p class="csub">{T("L4 数据未接入。", "L4 data not available.")}</p>'
+    st = sg.get("stat_zh") or ""
+    m1 = re.search(r"(\d+) 次独立事件，之后 30 天上涨 (\d+)%", st)
+    m2 = re.search(r"熊市时效果弱（(\d+) 次 (\d+)%）", st)
+    v = sg.get("value_pct")
+    on = bool(sg.get("on"))
+    stat = ""
+    if m1:
+        stat = T(f"过去 {m1[1]} 次 30 日均费率转负，之后 30 天上涨 {m1[2]}%", f"In the past {m1[1]} times the 30-day average funding turned negative, BTC was higher 30 days later {m1[2]}% of the time")
+        if m2:
+            stat += T(f"；L2 处在熊市时只有 {m2[1]} 次，上涨一半（{m2[2]}%）", f"; with L2 in a bear market only {m2[1]} cases, half up ({m2[2]}%)")
+        stat += T("。", ".")
+    now = (T(f"现在已转负（连续 {sg.get('days_on', 0)} 天）：空头拥挤。", f"Now negative ({sg.get('days_on', 0)} days): crowded shorts.") if on
+           else T(f"现在没有转负（{esc(sg.get('use_zh') or '')}）。", "Not negative now."))
+    return (f'<div class="iso">{T("上方压缩程度只描述波动在不在收窄，不预测方向；下面是全站唯一通过历史检验的短期方向偏向读数，单独参考，两者不合成。", "The compression read above only describes whether volatility is narrowing and predicts no direction. Below is the site’s only historically tested short-term direction reading, shown separately; the two are not combined.")}</div>'
+            f'<div class="l4v"><b class="num">{"—" if v is None else f"{v:+.1f}%"}</b><span class="co-pill {"warn" if on else "neutral"}">{T("空头拥挤", "Crowded shorts") if on else T("未触发", "Not triggered")}</span>{grade_chip("已验证·方向")}</div>'
+            f'<p class="csub">{T("BTC 永续资金费率 30 日均值（年化）", "BTC perpetual funding, 30-day average (annualised)")} · {esc(sg.get("funding_source") or "")} · {T("数据日", "data date")} {esc(sg.get("data_date") or "—")}</p>'
+            f'<p style="margin:8px 0 0;font-size:13.5px">{now}{stat}</p>'
+            f'<p class="csub" style="margin-top:6px"><a href="{U("/macro/")}#layer-4">{T("看 L4 情绪层 →", "L4 sentiment layer →")}</a></p>')
+
+
+def coil_events(c):
+    rows = ""
+    for e in c.get("events") or []:
+        zh, en, cls = _coil_tier(e.get("max_tier"))
+        lz, le = COIL_LAMP.get(e.get("lamp"), COIL_LAMP[None])
+        mv = "—" if e.get("max_move") is None else f"{e['max_move']:.1f}%"
+        rt = e.get("ret30")
+        rtx = T("未满 30 天", "pending") if rt is None else (f'<span class="{"up" if rt >= 0 else "dn"}">{"▲" if rt >= 0 else "▼"} {rt:+.1f}%</span>')
+        rows += (f'<tr><td class="l num">{esc(e["date"])}</td><td class="l"><span class="co-pill {cls}">{esc(T(zh, en))}</span></td>'
+                 f'<td class="sec num">{e.get("box_days")} {T("天", "d")} · {e.get("amp")}%</td>'
+                 f'<td class="sec l">{esc(T(lz, le))} <span class="num csub">{e.get("vol30")}% / {e.get("conc")}%</span></td>'
+                 f'<td class="sec num">{mv}</td><td class="num">{rtx}</td></tr>')
+    if not rows:
+        return f'<p class="csub">{T("暂无记录。", "No records yet.")}</p>'
+    return (f'<div class="tw"><table class="ce" id="coil-tb"><thead><tr><th class="l">{T("首次进入", "Entered")}</th><th class="l">{T("30 天内最高", "Highest in 30d")}</th>'
+            f'<th class="sec">{T("横盘天数 · 振幅", "Sideways · range")}</th><th class="sec l">{T("L3 预警（波动 / 筹码）", "L3 warning (vol / conc.)")}</th>'
+            f'<th class="sec">{T("30 天最大单边波幅", "Max 30d one-way move")}</th><th>{T("30 天实际涨跌", "30d change")}</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<div class="mx"><button type="button" onclick="const t=document.getElementById(\'coil-tb\');t.classList.toggle(\'all\');this.textContent=t.classList.contains(\'all\')?\'{T("收起", "Collapse")}\':\'{T("展开全部列", "Show all columns")}\'">{T("展开全部列", "Show all columns")}</button></div>')
+
+
+def coil_method(c):
+    st = c.get("stats") or {}
+    t1 = st.get("task1") or {}
+    t75, t90 = st.get("t75") or {}, st.get("t90") or {}
+
+    def r1(k):
+        x = t1.get(k) or {}
+        return f'<td class="num">{x.get("n7", "—")}</td><td class="num">{x.get("n14", "—")}</td><td class="num">{x.get("n21", "—")}</td><td class="num">{(x.get("med") or 0):.0f} / {(x.get("p90") or 0):.0f}</td>'
+    plan = "".join(f'<tr><td class="l">{nm}</td>{r1(k + "|2017–2026")}{r1(k + "|2022–2026")}</tr>' for nm, k in (
+        (T("A 极值后驻留 · 0%", "A since extreme · 0%"), "A · 0%"), (T("A · 1% 容差", "A · 1% tolerance"), "A · 1%"), (T("A · 2% 容差", "A · 2% tolerance"), "A · 2%"),
+        (T("B 10% 箱体（上线）", "B 10% box (live)"), "B · 10%"), (T("B 12% 箱体", "B 12% box"), "B · 12%")))
+    era = "".join(f'<tr><td class="l">≥{th}</td><td class="l">{o["era"]}</td><td class="num">{o["n"]}</td><td class="num">{o["h30"]} / {o["n"]}</td>'
+                  f'<td class="num">{"—" if o.get("rel") is None else f"{o["rel"]:.2f}×"}</td><td class="num">{o["up"]} : {o["n"] - o["up"]}</td></tr>'
+                  for th, tt in (("75", t75), ("90", t90)) for o in tt.get("oos") or [])
+    rho = st.get("rho") or {}
+    th1 = (f'<th class="l">{T("口径", "Definition")}</th>' + (f'<th>≥7</th><th>≥14</th><th>≥21</th><th>{T("中位 / 九成", "Half / 9 in 10")}</th>') * 2)
+    return f"""<details open><summary>{T("1. 横盘口径：为什么用 10% 箱体（方案 B）", "1. Sideways definition: why the 10% box (plan B)")}</summary><div>
+<p>{T("任务单并行测了两套当天收盘就能算、零后视镜的口径。方案 A：当前涨跌腿里，自最近一次腿内极值以来没破极值（容差 0 / 1 / 2%）也没触发 10% 反转的天数。方案 B：不看涨跌腿，截至当天最长连续多少天收盘振幅 ≤ 10%（12% 作对照）。",
+     "Two same-day, look-ahead-free definitions were tested. Plan A: days since the last in-leg extreme without breaking it (0 / 1 / 2% tolerance) or triggering the 10% reversal. Plan B: ignoring legs, the longest run of closes up to today within a 10% range (12% as a control).")}</p>
+<div class="tw"><table><thead><tr><th></th><th colspan="4">2017–2026</th><th colspan="4">2022–2026</th></tr><tr>{th1}</tr></thead><tbody>{plan}</tbody></table></div>
+<p>{T("独立事件 = 计数连续 ≥ k 天的一段算一次；中位 / 九成 = 这些段（≥ 7 天）最长走到几天。", "Independent episode = one continuous run at ≥ k days; half / 9 in 10 = how long those runs (≥ 7 days) lasted.")}</p>
+<p>{T(f"选 B 的理由：① A 在跌腿里每破一次新低就清零，阶梯式阴跌时一直是个位数，量不出「横着磨」；1% 容差把单日插针假清零从 7 次降到 5 次，但没有改变这个问题。② 预测力上 B 也更好：合成后 B 版分位 ≥ 90 的日子，之后 30 天波幅是同年代普通日子的 {rho.get('rel90', 0):.2f} 倍，A 版 {((st.get('c1a') or {}).get('rel90') or 0):.2f} 倍。③ 现在的盘面两者差不多（11-29：A 9 天，B 11 天，振幅 7.0%）。",
+     f"Why B: (1) in a down-leg A resets on every new low, so a stair-step decline keeps it in single digits; a 1% tolerance cut one-day wick resets from 7 to 5 without fixing that. (2) B also predicts better: on days the B blend ranks ≥ 90, the next 30-day range was {rho.get('rel90', 0):.2f}× an ordinary day of the same era, vs {((st.get('c1a') or {}).get('rel90') or 0):.2f}× for A. (3) On today's tape the two agree (Nov 29: A 9 days, B 11 days, 7.0% range).")}</p></div></details>
+<details><summary>{T("2. 合成与四档：为什么只作描述", "2. Blend and four tiers: why descriptive only")}</summary><div>
+<p>{T("合成 = 0.5 × 横盘天数分位 + 0.5 × 现价 ±5% 筹码集中度分位，再取合成值的历史分位（2013-12 起，每天只和以前比）。分位 0–50 常规波动、50–75 波动收窄、75–90 压缩明显、≥ 90 压缩超九成。加 30 天波动反向分位（三因子）或涨跌腿天数分位都没有更好，所以不加。",
+     "Blend = 0.5 × sideways-days percentile + 0.5 × ±5% supply-concentration percentile, then the blend's own historical percentile (from Dec 2013, each day vs earlier days only). 0–50 normal, 50–75 narrowing, 75–90 compressed, ≥ 90 beyond 9 in 10. Adding inverse 30-day volatility (three factors) or leg age did not help, so neither is used.")}</p>
+<p>{T(f"结论：首次进入「压缩明显」{t75.get('n_done')} 次，之后 30 天出现 ≥ 15% 单边 {t75.get('h30')} 次；首次超九成 {t90.get('n_done')} 次，{t90.get('h30')} 次；所有日子的比例是 {_pct(st.get('base_hit15'))}。分年代看倍数从 0.6 到 1.3 来回摆，2017–2021 年合成分位和之后波幅甚至负相关（{rho.get('rho_1721', 0):+.2f}），2022 年后正相关（{rho.get('rho_2226', 0):+.2f}）——没有通过样本外检验。方向上收涨收跌接近一半一半，「方向不定」成立。",
+     f"Result: first entries into 'Compressed' {t75.get('n_done')}, followed by a 15%+ one-way move within 30 days {t75.get('h30')} times; first entries beyond 9 in 10 {t90.get('n_done')}, {t90.get('h30')} times; across all days the rate is {_pct(st.get('base_hit15'))}. By era the multiple swings between 0.6 and 1.3; in 2017–2021 the blend was even negatively correlated with the next range ({rho.get('rho_1721', 0):+.2f}), positive since 2022 ({rho.get('rho_2226', 0):+.2f}) — it fails out-of-sample. Up vs down is close to half and half, so 'direction unknown' holds.")}</p>
+<div class="tw"><table><thead><tr><th class="l">{T("档位", "Tier")}</th><th class="l">{T("年代", "Era")}</th><th>{T("事件", "Events")}</th><th>{T("30 天 ≥15%", "30d ≥15%")}</th><th>{T("年代调整倍数", "Era-adjusted ×")}</th><th>{T("收涨 : 收跌", "Up : down")}</th></tr></thead><tbody>{era}</tbody></table></div>
+<p>{T("年代调整倍数 = 之后 30 天最大单边波幅 ÷ 前后一年所有日子的中位（BTC 早年整体波动大，直接比绝对幅度会被年代混淆）。所以页面只说「现在压缩到什么程度」，档位名不用「变盘在即 / 一触即发」这类预测说法。2026-11-29 起每天的读数另存一份不回改（data/coil/coil_history.json），攒够样本再复检。",
+     "Era-adjusted multiple = next 30-day max one-way move ÷ the median of all days within a year either side (BTC was far more volatile early on). So the page only says how compressed things are now, and tier names avoid predictive words. From Nov 29, 2026 each day's reading is also stored unrevised (data/coil/coil_history.json) for a later re-test.")}</p></div></details>
+<details><summary>{T("3. L3 大波动预警口径（已验证·方向）", "3. L3 large-move warning (verified · direction)")}</summary><div>
+<div class="tags">{grade_chip("已验证·方向")}</div><p>{esc(coil_tip_l3(c)).replace(chr(10), "<br>")}</p>
+<p><a href="{U("/macro/")}#layer-3">{T("看 L3 筹码层 →", "L3 supply layer →")}</a></p></div></details>
+<details><summary>{T("4. 为什么不纳入高费率 / OI 堆积 / 恐慌贪婪 / 低 DVOL", "4. Why high funding / OI build-up / Fear & Greed / low DVOL are left out")}</summary><div>
+<p>{T("L4 衍生品层的历史检验里，这些常见说法用我们的口径都不成立（方向随机或幅度没有差别），所以不进压缩程度的计算。单看横盘天数、单看低波动也一样没有预测力（见第 2 条）。",
+     "In the L4 derivatives study these popular claims failed on our definitions (random direction or no difference in magnitude), so none enters the compression read. Sideways days alone and low volatility alone show no predictive power either (see 2).")}</p>
+<div class="tags">{grade_chip("已证伪")}<span class="csub">{T("高资金费率见顶 · OI 持仓堆积会瀑布 · 恐慌贪婪极值是买点 · 低 DVOL 是大行情前夜", "high funding marks tops · OI build-up cascades · Fear & Greed extremes are entries · low DVOL precedes big moves")}</span></div></div></details>"""
+
+
+def build_coil():
+    c = coil_data()
+    if not c.get("score"):
+        return
+    cr = crumbs([(T("宏观仪表盘", "Macro"), "/macro/"), (T("变盘预警", "Volatility Coil"), None)])
+    sc, bx, l3 = c["score"], c.get("box") or {}, c.get("l3") or {}
+    lz, le = COIL_LAMP.get(l3.get("lamp"), COIL_LAMP[None])
+    zh, en, cls = _coil_tier(sc.get("tier"))
+    body = f"""{cr}<div class="cow">
+<div class="ph"><div><div class="eyebrow">Volatility Coil</div><h1>{T("变盘预警 · 规则与历史对账", "Volatility Coil · rules and track record")}</h1>
+<p class="lede">{T("横盘时间和现价附近的筹码集中度合成一个压缩程度：只描述波动在不在收窄，不预测什么时候变盘、往哪边变。回测显示压缩本身没有预测力，所以检验等级是描述读数。", "Sideways time and supply concentration near price, blended into one compression read. It describes whether volatility is narrowing, not when a break comes or which way. The backtest shows compression alone has no predictive power, so it is graded descriptive.")}</p></div>
+<div class="stamp">{coil_pill(c)}<br>{TDAY(c.get("asof"))} · {T(f"历史第 {sc.get('pct', 0):.0f} 分位", f"{sc.get('pct', 0):.0f}th percentile")}</div></div>
+<section class="card"><div class="chd"><div><h2 class="ct">{T("近 90 天压缩程度", "Compression, last 90 days")}</h2><p class="csub">{T("历史分位 0–100，越高越压缩", "Historical percentile 0–100; higher = more compressed")}</p></div><div class="rd num" id="coil-rd"></div></div>
+<div class="lgd"><span><i></i>{T("压缩程度", "Compression")}</span><span><i class="d"></i>{T("九成线（90）", "9 in 10 line (90)")}</span></div>
+{coil_chart(c)}
+<div class="fac"><div><div class="k">{T("横盘震荡时长", "Sideways duration")}</div><div class="v num">{T(f"第 {bx.get('days')} 天 · 振幅 {bx.get('amp')}%", f"Day {bx.get('days')} · {bx.get('amp')}%")}</div><div class="s num">{T("区间", "Range")} {bx.get("lo", 0):,.0f} – {bx.get("hi", 0):,.0f} · {T("分位", "pct")} {bx.get("pct", 0):.0f}</div></div>
+<div><div class="k">{T("±5% 筹码集中度 · L3 预警", "±5% supply concentration · L3 warning")}</div><div class="v num">{l3.get("conc", "—")}% · {esc(T(lz, le))}</div><div class="s num">{T("分位", "pct")} {(l3.get("conc_pct") or 0):.0f} · {T("30 天波动", "30d vol")} {l3.get("vol30", "—")}% · {T("数据日", "as of")} {esc(l3.get("conc_date") or "—")}</div></div>
+<div><div class="k">{T("当前涨跌腿背景", "Current leg backdrop")}</div><div class="v">{esc(coil_leg_bg().replace("背景：", "").replace("Backdrop: ", ""))}</div><div class="s">{T("只作背景，不进合成", "Backdrop only, not in the blend")}</div></div></div>
+<p class="co-take" style="margin-bottom:0">{esc(coil_take(c))}</p></section>
+<section class="card"><h2 class="ct">{T("方向参考 · 来自 L4 衍生品层", "Direction reference · from the L4 derivatives layer")}</h2>{coil_l4_block()}</section>
+<section class="card"><div class="chd"><div><h2 class="ct">{T("历史「压缩明显 / 超九成」记录", "History: entries into 'Compressed' / 'Beyond 9 in 10'")}</h2>
+<p class="csub">{T(f"首次进入 ≥ 75 分位（冷却 30 天）共 {c.get('n_events')} 次，这里列最近 10 次；之后 30 天的实际波幅和涨跌，对的错的都摆出来", f"{c.get('n_events')} first entries at ≥ 75 (30-day cool-off); the latest 10 with what actually happened over the next 30 days")}</p></div></div>
+{coil_events(c)}</section>
+<section class="card"><h2 class="ct">{T("口径与证伪说明", "Definitions and what failed")}</h2>{coil_method(c)}</section>
+</div>"""
+    emit("macro/breakout-watch/index.html", T(f"变盘预警 · 横盘压缩与历史对账 · {BRAND}", f"Volatility Coil · range compression and track record · {BRAND_EN}"), body, active="macro",
+         extra_head=COIL_CSS, kind="dataset", updated=c.get("generated"),
+         desc=T(f"BTC 横盘天数与现价附近筹码集中度合成的压缩程度（当前：{zh}，横盘第 {bx.get('days')} 天、振幅 {bx.get('amp')}%），附 2013 年以来的历史对账和 L4 方向参考。只描述，不预测方向。",
+                f"BTC range compression from sideways days and supply concentration near price (now: {en}, day {bx.get('days')} sideways, {bx.get('amp')}% range), with a track record since 2013 and the L4 direction reference. Descriptive only."))
+
+
 def build_leg_tracker():
     """/leg-tracker/：设计稿 PAGE B。骨架在这里，文案 / 统计数字 / 当前读数由 leg.js 填。"""
     cr = crumbs([(T("宏观仪表盘", "Macro"), "/macro/"), (T("涨跌腿追踪", "Leg Tracker"), None)])
@@ -5555,7 +5889,7 @@ AIA_TABS = [("", "赛道总览", "Overview", "冷热 · 四层 · 市值 · 时�
             ("agent-id/", "币安 Agent ID", "Binance Agent ID", "注册 · 发行 · 交易（链上）", "Registry · launches · trading"),
             ("launchpads/", "发射台功能卡", "Launchpad cards", "18 个版本 · 功能矩阵", "18 versions · feature matrix"),
             ("research/", "研究进度", "Progress", "缺口 · 口径 · 分工", "Gaps · rules · tasks")]
-AIA_LAYER_TONE = {"launch": "t-warn", "commerce": "t-up", "defai": "t-cool", "infra": "t-neutral", "identity": "t-cool", "market": "t-neutral"}
+AIA_LAYER_TONE = {"launch": "t-warn", "commerce": "t-cool", "defai": "t-cool", "infra": "t-neutral", "identity": "t-cool", "market": "t-neutral"}
 AIA_LAYER_EXTRA = {"identity": ("身份 · 注册", "Identity"), "market": ("市场 · 代币", "Market · tokens")}
 
 
@@ -5658,7 +5992,7 @@ def aia_overview():
     EVN = {"new_protocol": T("新进名单", "Newly tracked"), "dormant": T("手续费归零", "Fees went to zero"), "spike": T("单日事件", "Single-day spike")}
     evh = ""
     if ev:
-        items = "".join(f'<li><span class="chip {"t-warn" if e["type"] != "new_protocol" else "t-up"}">{EVN.get(e["type"], e["type"])}</span> <b>{esc(e["name"])}</b> <small>{aia_layer_name(e["layer"])}'
+        items = "".join(f'<li><span class="chip {"t-warn" if e["type"] != "new_protocol" else "t-cool"}">{EVN.get(e["type"], e["type"])}</span> <b>{esc(e["name"])}</b> <small>{aia_layer_name(e["layer"])}'
                         + (T(f" · 最高一天占近 30 天的 {e['share']:.0f}%，看去峰环比", f" · top day = {e['share']:.0f}% of 30d; use ex-peak change") if e["type"] == "spike" else "")
                         + (T(" · 前 30 天有手续费，近 30 天为 0", " · fees in prior 30d, none in last 30d") if e["type"] == "dormant" else "") + '</small></li>' for e in ev)
         evh = f'<h2>{T("今天的变化", "Today’s changes")}</h2><div class="card" style="padding:10px 16px"><ul class="plain">{items}</ul></div>'
@@ -5710,7 +6044,7 @@ def aia_overview():
               + (T(f" 前 30 名里第一名占 {ts['top1']:.0f}%、前五名占 {ts['top5']:.0f}%。", f" Within the top 30, #1 holds {ts['top1']:.0f}% and the top five {ts['top5']:.0f}%.") if ts.get("top1") is not None else "")
               + f' {T("列名单只为说明分类构成，不是推荐。", "Listed only to show what the category contains; not a recommendation.")}</p>')
     # 监控地图
-    ST = {"live": ("t-up", T("已接", "Live")), "pending": ("t-warn", T("待接入", "Pending"))}
+    ST = {"live": ("t-cool", T("已接", "Live")), "pending": ("t-warn", T("待接入", "Pending"))}
     mrows = ""
     for it in reg.get("monitor_map") or []:
         tone, lab = ST.get(it["status"], ("", it["status"]))
@@ -5722,7 +6056,7 @@ def aia_overview():
             f'<div class="tw scroll"><table><thead><tr><th class="l">{T("层", "Layer")}</th><th class="l">{T("监控项", "Item")}</th><th class="l">{T("状态", "Status")}</th><th class="l">{T("来源 / 卡在哪", "Source / blocker")}</th></tr></thead><tbody>{mrows}</tbody></table></div>'
             f'<p class="tnote">{T("待接入的项由 Codex 核数据源、Claude 接进日更，进度见", "Pending items: Codex verifies sources, Claude wires them in; see")} <a href="{U("/ai-agent/research/")}">{T("研究进度", "Progress")}</a>。</p>')
     # 时间线
-    KIND = {"launch": ("t-up", T("上线", "Launch")), "stop": ("t-dn", T("停新 / 下线", "Stopped")), "pivot": ("t-warn", T("转型", "Pivot")), "peak": ("t-cool", T("峰值", "Peak"))}
+    KIND = {"launch": ("t-cool", T("上线", "Launch")), "stop": ("t-neutral", T("停新 / 下线", "Stopped")), "pivot": ("t-warn", T("转型", "Pivot")), "peak": ("t-cool", T("峰值", "Peak"))}
     evs = sorted(reg.get("events") or [], key=lambda e: e["date"], reverse=True)
     tl = "".join(f'<li><span class="mono" style="display:inline-block;min-width:84px">{esc(e["date"])}</span> <span class="chip {KIND.get(e["kind"], ("", ""))[0]}">{KIND.get(e["kind"], ("", e["kind"]))[1]}</span> '
                  f'<b>{esc(e["who"])}</b> {esc(T(e["zh"], e["en"]))} <small class="muted">· {esc(e["grade"])} · {esc(e["src"])}</small></li>' for e in evs)
@@ -5775,9 +6109,9 @@ def aia_launchpads():
     cards, srcs = cj.get("cards") or [], cj.get("sources") or {}
     if not cards:
         return ""
-    GR = {"A": "t-up", "B": "t-cool", "C": "t-warn", "U": "t-neutral"}
+    GR = {"A": "t-cool", "B": "t-cool", "C": "t-warn", "U": "t-neutral"}
     feats = list(cards[0]["flags"].keys())
-    CELL = {"✓": ("var(--up)", "✓"), "✗": ("var(--dn)", "✗"), "U": ("var(--muted)", "·")}
+    CELL = {"✓": ("var(--text-primary)", "✓"), "✗": ("var(--text-muted)", "✗"), "U": ("var(--text-muted)", "·")}   # 功能有 / 没有不是涨跌，不用涨跌色（UI 规范 §1）
     head = "".join(f'<th title="{esc(c["name"])} · {esc(c["version"])}"><a href="#{c["id"]}">{c["id"][1:]}</a></th>' for c in cards)
     mrows = ""
     for f in feats:
@@ -6224,7 +6558,7 @@ def build_journal(S, logs, weeks, months, sd):
                        f'<th>{T("日环比", "DoD")}</th><th>{T("赛道份额", "Share")}</th></tr></thead>'
                        f'<tbody>{trs}</tbody></table></div>' + (f'<p class="tnote">{esc(lp.get("一句话") or "")}</p>' if LANG["v"] == "zh" else ""))
         cm = commentary(lg["日期"])
-        srcs = "".join(tone_chip(f'{T(k, SRC_EN.get(k, k))} {"✓" if v.get("ok") else "✗"}', "up" if v.get("ok") else "dn") for k, v in (lg.get("数据源") or {}).items())
+        srcs = "".join(tone_chip(f'{T(k, SRC_EN.get(k, k))} {"✓" if v.get("ok") else "✗"}', "cool" if v.get("ok") else "warn") for k, v in (lg.get("数据源") or {}).items())
         nm_en = {**{x["名称"]: x["EN"] for x in R.REGISTRY}, "L2 周期状态机": "L2 cycle state machine", "BTC 未平仓合约（7 日变化）": "BTC open interest (7d change)"}
         miss = (f'<p class="tnote">{T("当天缺失的核心指标：", "Core indicators missing that day: ")}{esc(T("、".join(lg["核心缺失"]), ", ".join(nm_en.get(x, x) for x in lg["核心缺失"])))}</p>'
                 if lg.get("核心缺失") else "")
@@ -6545,13 +6879,19 @@ def build_corrections(sd, fixes):
 
 
 def build_about():
-    txt = T(f"""<p>写这个站的人在 web3 做了快十年，做过项目运营、产品设计，也做过 AMM DEX。现在把自己的研究方式搬到台面上：
-先看宏观在推还是在拖，再看周期位置（贵不贵），再看筹码结构（哪些价位有人在守、波动会不会放大），再看情绪（会不会超调），最后落到发射台一级市场——每天赚多少钱、钱从哪来。</p>
-<p>所有判断都按公开规则自动生成，每天一篇解读日志，写入即冻结；每周、每月再复盘一次；系统性的研究整理成分析报告。对了错了都留在这里，不做事后诸葛亮。</p>
+    txt = T(f"""<p>链上大叔研究台是一个 web3 链上数据情报终端，做三件事：</p>
+<ul><li><b>用周期刻度感知价格位置</b>：宏观四层（流动性 / 周期 / 筹码 / 情绪）加涨跌腿、横盘压缩这些刻度，回答「现在处在什么阶段、这算高还是低」。</li>
+<li><b>用龙头选币和 Alpha 雷达筛标的</b>：成熟代币看收入、成交额和筹码的连续读数；还没成熟的新协议、新玩法、上所事件进 Alpha 雷达逐个补证。</li>
+<li><b>用 Web3 研报做研究支撑</b>：系统性的问题单独成文，结论和数据一起公开。</li></ul>
+<p>方法只有一条：<b>用历史事件和数据回溯来屏蔽噪音</b>。不看别人说什么，看链上玩家在做什么——钱从哪来、筹码在谁手里、发射台每天真实赚多少。每个读数都和历史同类情况比，给出分母和检验等级；没通过检验的只作描述，拿不到真实数据的标「待接入」，不拿近似值冒充。</p>
+<p>所有判断按公开规则自动生成：每天一篇解读日志，写入即冻结；每周、每月复盘；规则改动和数据更正都公开记录。对了错了都留在这里。</p>
 <p>{esc(DISCLAIMER)}</p>
-<p class="muted">访问统计：本站用 Umami 统计页面访问、站内点击（导航、卡片、链接）、滚动深度和模块曝光，只为了解哪些板块、哪些内容有人看。不用 cookie，不收集个人身份信息，不跨站追踪。</p>""", f"""<p>The author has spent close to ten years in web3 — operations, product design and an AMM DEX. This site puts the research process in public:
-first how much risk budget the macro backdrop allows, then the cycle (cheap or expensive), supply structure (which levels are defended and whether moves will get bigger), sentiment (is it overshooting), and finally the launchpad primary market — how much money is made every day and where it comes from.</p>
-<p>Every judgement is generated from public rules; one log per day, frozen once written; weekly and monthly reviews; deeper research as reports. Right or wrong, it all stays here.</p>
+<p class="muted">访问统计：本站用 Umami 统计页面访问、站内点击（导航、卡片、链接）、滚动深度和模块曝光，只为了解哪些板块、哪些内容有人看。不用 cookie，不收集个人身份信息，不跨站追踪。</p>""", f"""<p>Uncle Onchain Terminal is a web3 on-chain data intelligence terminal. It does three things:</p>
+<ul><li><b>Cycle scales to locate price</b>: the four macro layers (liquidity / cycle / supply / sentiment) plus scales such as up/down legs and range compression answer "what phase are we in, and is this high or low".</li>
+<li><b>Leaders and the Alpha Radar to screen assets</b>: mature tokens are tracked on continuous readings of revenue, volume and supply; young protocols, new mechanisms and exchange listings go into the Alpha Radar and are checked one by one.</li>
+<li><b>Web3 research reports as the backbone</b>: systematic questions get their own write-ups, with conclusions and data published together.</li></ul>
+<p>One method: <b>filter out noise with historical events and backtested data</b>. Ignore what people say; watch what on-chain players do — where the money comes from, who holds the supply, what launchpads really earn each day. Every reading is compared with similar cases in history, with a denominator and an evidence grade; anything that failed testing is descriptive only, and anything we can't source for real is marked "Pending" rather than filled with a proxy.</p>
+<p>Every judgement is generated from public rules: a daily log, frozen once written; weekly and monthly reviews; rule changes and data corrections recorded in public. Right or wrong, it all stays here.</p>
 <p>{esc(DISCLAIMER_EN)}</p>
 <p class="muted">Analytics: this site uses Umami to count page visits, on-site clicks (navigation, cards, links), scroll depth and module views, to learn which sections and content are useful. No cookies, no personal identity data, no cross-site tracking.</p>""")
     body = f"""{crumbs([(T("关于", "About"), None)])}<div class="eyebrow">About</div>
@@ -6726,6 +7066,7 @@ def main():
     G["L4H"] = load(os.path.join(DATA, "l4", "l4_history.json"), []) or []
     G["CAL"] = load(os.path.join(DATA, "cal", "cal_latest.json"))
     G["LEG"] = load(os.path.join(DATA, "leg", "leg_latest.json"))
+    G["COIL"] = load(os.path.join(DATA, "coil", "coil_latest.json"))
     upd = [(L.get("更新时间UTC") or sd.get("生成时间UTC") or "")[:16].replace("T", " "), (G["L2"] or {}).get("updated_utc") or ""]
     G["更新"] = max(upd)
     os.makedirs(SITE, exist_ok=True)
@@ -6796,6 +7137,7 @@ def main():
         build_narrative()
         build_calendar()
         build_leg_tracker()
+        build_coil()
         build_core()
         build_alpha()
         build_rwa()

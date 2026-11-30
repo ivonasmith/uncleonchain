@@ -212,7 +212,7 @@
       <p class="small" style="margin:6px 0 0">${promo.length ? T('达到工作阈值：', 'Meets working threshold: ') + promo.map(esc).join('、') : T('未达到任何晋级工作阈值', 'Below all working thresholds')} <span class="muted">（${esc(sc.promote[0].note)}）</span></p></div>`;
     h += `<div class="card" style="margin-top:12px"><b>${T('估值该用什么', 'Valuation to use')}</b> <span class="muted small">${esc(f.valuation.sec)}</span>
       ${cc ? `<p class="small" style="margin:6px 0">${esc(cc.name)} → ${esc(cc.then)}</p>` : ''}
-      ${vrows.length ? vrows.map(r => `<p class="small" style="margin:6px 0"><b>${esc(r.name)}</b><br>${T('用：', 'Use: ')}${esc(r.use)}<br><span style="color:var(--dn)">${T('别：', 'Avoid: ')}</span>${esc(r.avoid)}</p>`).join('') : `<p class="small muted">${T('先选需求来源和资产权利', 'Pick demand source and asset right first')}</p>`}</div>`;
+      ${vrows.length ? vrows.map(r => `<p class="small" style="margin:6px 0"><b>${esc(r.name)}</b><br>${T('用：', 'Use: ')}${esc(r.use)}<br><span style="color:var(--status-warn)">${T('别：', 'Avoid: ')}</span>${esc(r.avoid)}</p>`).join('') : `<p class="small muted">${T('先选需求来源和资产权利', 'Pick demand source and asset right first')}</p>`}</div>`;
     h += `<div class="card" style="margin-top:12px"><b>${T('历史量级对照（预期管理）', 'Historical analogs (expectation management)')}</b>
       ${sims.length ? `<div class="tw" style="margin-top:8px"><table><thead><tr><th class="l">${T('最相近的案例', 'Closest cases')}</th><th>${T('相似', 'Sim')}</th><th>${T('估值峰值', 'Peak val.')}</th><th>${T('首周后倍数', 'From wk-1')}</th><th>${T('到峰', 'To peak')}</th></tr></thead><tbody>
         ${sims.map(x => `<tr><td class="l">${esc(x.c.name)}${x.c.control ? `<span class="tag ctl">${T('对照', 'control')}</span>` : ''}</td><td>${Math.round(x.s.sim * 100)}% <span class="muted">(${x.s.n}/7)</span></td><td>${x.o.tok ? usd(x.o.tok.val_peak) : '—'}</td><td>${x.o.tok ? mx(x.o.tok.mult_p7) : '—'}</td><td>${x.o.tok ? dd(x.o.tok.days_to_peak) : '—'}</td></tr>`).join('')}</tbody></table></div>
@@ -418,7 +418,7 @@
   function mTile(card) {
     const it = FW.scores.mech.items.find(i => i.k === 'M'), sc = card.scores.M || {}, k = known(sc.v);
     return `<div class="glass hero"><div class="k">${T('玩法创新级别 M', 'Novelty of the play (M)')}${tip(T('这个玩法新在哪：0 只是改名 · 1 改参数 · 2 老机制新组合 · 3 有能跑的新资产 / 新生产动作 · 4 被多个独立产品验证可复用。要研究判断，系统不自动打。', 'How new the mechanism is, 0–4. Needs research; never auto-scored.'))}</div>
-      <div class="v${k && sc.v >= 3 ? ' t-up' : ''}">${k ? 'M' + sc.v : T('待研究', 'Pending')}</div><div class="s">${k ? esc(it.anchors[sc.v]) : T('这个玩法新在哪，还没查', 'not researched yet')}</div></div>`;
+      <div class="v${k && sc.v >= 3 ? ' t-cool' : ''}">${k ? 'M' + sc.v : T('待研究', 'Pending')}</div><div class="s">${k ? esc(it.anchors[sc.v]) : T('这个玩法新在哪，还没查', 'not researched yet')}</div></div>`;
   }
   function scoreTable(card, grp, max) {
     const g = FW.scores[grp];
@@ -567,7 +567,7 @@
         <li>${T('再看三件事：<b>量从哪来</b>（积分空投、新链首发、补贴还是自然需求）、<b>量是不是真的</b>、<b>激励结束后还剩多少</b>。成交和收入只是读数，不等于代币有价值。', 'Then: where volume comes from, whether it is real, what is left after incentives.')}</li>
         <li>${T('带下划线的数字，鼠标放上去看口径；历史对照默认收起，它不是目标价。', 'Underlined numbers have definitions on hover; analogs are collapsed — not targets.')}</li></ol></details>
       <div class="grid g4 ax-top">
-        ${cardBF('invest', T('有参与入口', 'Has entry'), OPPS.counts.invest || 0, 't-up', tip(T('有资金参与的方式（买币、质押、交易赚积分等）。只说明「能参与」，不代表研究过、更不代表可以执行：研究状态看每张卡的标签（原始线索 → 待核验 → 研究观察）。', 'Capital can take part. Not a research verdict.')), T('有资金参与方式（不等于研究过）', 'capital can take part — not a verdict'))}
+        ${cardBF('invest', T('有参与入口', 'Has entry'), OPPS.counts.invest || 0, 't-cool', tip(T('有资金参与的方式（买币、质押、交易赚积分等）。只说明「能参与」，不代表研究过、更不代表可以执行：研究状态看每张卡的标签（原始线索 → 待核验 → 研究观察）。', 'Capital can take part. Not a research verdict.')), T('有资金参与方式（不等于研究过）', 'capital can take part — not a verdict'))}
         ${cardBF('watch', T('预警观察', 'Watchlist'), OPPS.counts.watch || 0, '', tip(T('新东西，但暂时没有资金参与的入口（没币、没积分、没开放）。和「有参与入口」加起来 = 看板上全部机会（不含已拒绝）。', 'No capital entry yet. Together with Has entry = all cards (excluding rejected).')), T('新东西，暂时没有资金入口', 'no capital entry yet'))}
         ${cardBF('all', T('全部', 'All'), os.filter(o => o.bucket !== 'reject').length, '', '', `<span class="klink" data-bf="reject">${T('已拒绝', 'Rejected')} ${os.filter(o => o.bucket === 'reject').length}</span>`)}
         <div role="button" tabindex="0" class="glass hero ktop${BF === 'fresh' ? ' on' : ''}" data-bf="fresh"><div class="k">${T('新发现', 'New')}${tip(T('3 天内新进看板的机会（不含已拒绝），不等补证先放出来；下面一行是这些机会的补证进度。点卡片只看新发现。', 'Cards added in the last 3 days (excluding rejected), shown before research; the line below is their research progress. Click to show only these.'))}</div><div class="v">${act.filter(o => o.fresh).length}</div><div class="s">${(() => { const f = act.filter(o => o.fresh); const n = st => f.filter(o => o.status === st).length; const dn = f.filter(o => DONE.includes(o.status)).length; return T(`研究观察${dn} 待核验${n('待核验')} 未补证${n('原始线索')}`, `Researched ${dn} · checking ${n('待核验')} · raw ${n('原始线索')}`); })()}</div></div>

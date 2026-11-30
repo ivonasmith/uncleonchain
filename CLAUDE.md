@@ -46,6 +46,9 @@ Claude 是这个产品的操盘手：自己判断、自己做完、自己提交�
 - `l4/`：L4 情绪衍生品（《L4网页数据维度规格》，2026-10-22）。`l4-daily.yml` 每天 UTC 03:17 跑 `l4/l4_daily.py` → `data/l4/l4_latest.json` / `l4_history.json`。
   层结论读 `conclusion.level`（过热 / 偏热 / 中性 / 偏冷）+ 信号；`data_status` 非 ok 或 funding stale 时「今天不判断」。资金费率要 repo secret `COINALYZE_KEY`（BitMEX 在 Actions 里 403）。
   fng / hl_funding / hl_oi 已 retired；altseason、btc_dom 降为 L4 观察。宏观页 `l4_tab`。
+- `coil/`：变盘预警 Volatility Coil（2026-11-30，PRD v1 + 回测任务单）。口径唯一实现 `coil/coil_core.py`：横盘 = 方案 B（截至当天最长连续多少天收盘振幅 ≤ 10%），合成 = 0.5 × 横盘天数分位 + 0.5 × 现价 ±5% 筹码集中度分位，再取合成值的扩张窗口历史分位；0–50 常规波动 / 50–75 波动收窄 / 75–90 压缩明显 / ≥90 压缩超九成。
+  回测 `coil/coil_backtest.py`（手动，研究升版才跑）→ `coil/research/回测报告.md` + `data/coil/coil_backtest.json`：**压缩程度没有预测力**（首次进入 ≥75 后 30 天 ≥15% 单边 56%，普通日子 60%，分年代不稳），等级 = 描述读数，档位名不许用「变盘在即 / 一触即发」这类预测词。
+  日更 `coil/coil_daily.py`（总调度 publish 里出看板之前跑，收盘 = 涨跌腿同源，取不到退回 l3_series）→ `data/coil/coil_latest.json` + `coil_history.json`（样本外，只追加）。页面：宏观页涨跌腿卡下 `出网站.coil_card`、详情 /macro/breakout-watch/ `build_coil`，全部静态直出，L3 预警单列、L4 资金费率只作独立方向参考不合成。
 - `cal/`：事件日历。`cal-daily.yml` 每天 UTC 00:37 跑 `cal/cal_daily.py` → `data/cal/cal_latest.json`；页面 /calendar/、首页卡片、宏观页综合研判下「下一个：…」。CoinMarketCal / Coindar 没 key 就「未接入」。
   监管 / 立法二元表决（type=REG，`origin` = auto:sec / manual）。只收有官方日期、结果二元的表决 / 最终决定日，每条必须有官方来源，没钟点就不写 time_utc。
   ① SEC 对加密产品的最终批准 / 否决期限：`cal/reg_sec.py` 每天自动扫 Federal Register 官方接口（全文走 govinfo，federalregister.gov 全文链接会转人机验证），

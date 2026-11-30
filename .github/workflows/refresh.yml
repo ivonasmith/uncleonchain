@@ -327,6 +327,7 @@ jobs:
           LP_DATA: ${{ github.workspace }}/data
           LP_OUT: ${{ github.workspace }}/build
         run: |
+          python3 coil/coil_daily.py || echo "⚠️ 变盘预警失败（沿用上一版 data/coil）"   # 读本次解包后的 L3 + 币安日线
           cd pipeline
           python3 出看板.py || echo "⚠️ 出看板失败"
           SURV_TIME=0 python3 平台质量.py || echo "⚠️ 平台质量失败"   # 用本次链上数据重算发币数，存活沿用 lpquality 查到的
@@ -348,7 +349,7 @@ jobs:
           BASE=$(git rev-parse HEAD~1)
           for i in 1 2 3 4; do
             git pull -q --rebase -X theirs origin main
-            if ! git diff --quiet "$BASE" HEAD -- pipeline leg core alpha rwa aiagent config content assets; then
+            if ! git diff --quiet "$BASE" HEAD -- pipeline leg coil core alpha rwa aiagent config content assets; then
               LP_DATA="$GITHUB_WORKSPACE/data" LP_OUT="$GITHUB_WORKSPACE/build" python3 pipeline/出看板.py
               LP_DATA="$GITHUB_WORKSPACE/data" LP_OUT="$GITHUB_WORKSPACE/build" python3 pipeline/出网站.py
               git add site/ && (git diff --cached --quiet || git commit -q -m "重出网站（运行期间有代码更新）")
