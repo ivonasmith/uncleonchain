@@ -654,7 +654,7 @@ ul.cl li{display:flex;gap:10px;align-items:baseline}
 .scen .r{color:var(--ink2);font-size:12px}
 .scen .c b{display:block;font:600 16px/1.3 var(--mono)}
 .scen .c span{font-size:11px;color:var(--muted)}
-.scen .c.on{outline:2px solid var(--lime);outline-offset:-2px;background:var(--lime-bg)}
+.scen .c.on{outline:2px solid var(--status-info);outline-offset:-2px;background:var(--status-info-bg)}   /* 当前所在格：信息色，品牌青柠只给导航 / 按钮（UI 规范 §1） */
 .scen .c.worst:after{content:attr(data-w);display:block;font-size:10.5px;color:var(--warn);margin-top:2px}
 @media(max-width:760px){.scen{grid-template-columns:110px repeat(4,minmax(86px,1fr));overflow-x:auto}}
 .scen-wrap{overflow-x:auto}
@@ -736,7 +736,7 @@ padding:8px 10px;font-size:12px;min-width:150px;box-shadow:0 6px 24px rgba(0,0,0
 .uc-empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed var(--line2);border-radius:10px}
 .uc-note{font-size:11.5px;color:var(--muted);margin-top:6px}
 .uc-plot .mk{stroke:var(--ink2);stroke-width:1;stroke-dasharray:3 4;opacity:.55}
-.uc-plot .mk.live{stroke:var(--lime-ink);stroke-dasharray:none;opacity:.9;stroke-width:1.5}
+.uc-plot .mk.live{stroke:var(--status-info);stroke-dasharray:none;opacity:.9;stroke-width:1.5}
 .uc-plot .mkl{fill:var(--muted);font-size:10px;font-family:var(--sans)}
 .uc-plot .shl{fill:var(--muted);font-size:10px;font-family:var(--sans)}
 .uc-plot .stl{font-size:10.5px;font-family:var(--sans);font-weight:600;opacity:.95}
@@ -879,6 +879,52 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .chip.t-alert{color:var(--status-alert);border-color:var(--status-alert-border);background:var(--status-alert-bg)}
 @media(max-width:767px){.btn,.btn-dl,.pill,.tab,details.fold>summary,details.raw>summary,.crumbs a,.lang a,.thm{min-height:40px}
 .thm{min-width:40px}.snav a.nsub{min-height:40px;display:flex;align-items:center}}
+/* ---- 11-30 宏观页改版：图表开关 / 说明弹窗 / 分区标题 / 三卡一排 ---- */
+.uc-tg{display:inline-flex;align-items:center;gap:6px}
+.uc-tg:before{content:"";width:22px;height:12px;border-radius:6px;background:var(--border-default);box-shadow:inset -10px 0 0 2px var(--bg-surface);transition:box-shadow .15s,background .15s}
+.uc-tg.is-on{color:var(--text-primary);border-color:var(--border-strong);background:var(--bg-surface-hover)}.uc-tg.is-on:before{background:var(--status-info);box-shadow:inset 10px 0 0 2px var(--bg-surface)}
+.uc-bar .uc-tg{margin-left:auto}.uc-bar .uc-tg~.uc-dlgb{margin-left:0}.uc-bar .uc-dlgb{margin-left:auto}
+dialog.uc-dlg{width:min(720px,calc(100vw - 32px));max-height:min(80vh,760px);padding:0;border:1px solid var(--border-default);border-radius:12px;background:var(--bg-surface);color:var(--text-primary);box-shadow:var(--shadow-lg)}
+dialog.uc-dlg::backdrop{background:var(--scrim)}
+dialog.uc-dlg .dh{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--bg-surface);border-bottom:1px solid var(--border-subtle)}
+dialog.uc-dlg .dh h3{margin:0;font-size:15px}
+dialog.uc-dlg .dh button{min-width:40px;min-height:40px;border:0;background:transparent;color:var(--text-secondary);font-size:20px;cursor:pointer;border-radius:8px}
+dialog.uc-dlg .dh button:hover{background:var(--bg-surface-hover)}
+dialog.uc-dlg .db{padding:4px 16px 16px;font-size:13.5px;line-height:1.75;color:var(--text-secondary)}
+dialog.uc-dlg .db h4{margin:14px 0 4px;font-size:13.5px;color:var(--text-primary)}
+dialog.uc-dlg .db p{margin:0 0 6px}
+.mph{margin-bottom:14px}.mph h1{margin-top:0}
+.msec{margin:0 0 22px}
+.msh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 10px}
+.msh h2{margin:0;font-size:18px}
+.msh .sub{font-size:12.5px;color:var(--text-muted)}
+.msh .go{margin-left:auto;font-size:12.5px;color:var(--brand-text);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.msh .go:hover{text-decoration:underline}
+.linkbtn{border:0;background:none;padding:0;font:inherit;cursor:pointer}
+.fmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:10px 0 14px}.fmeta .calnext{margin:0}.fmeta .srcd{margin:0}
+.cyc-now{display:block;font-size:13px;color:var(--text-secondary);margin:6px 0 0}
+.cyc-now b{color:var(--text-primary)}
+.fedcmp{margin-top:12px;padding-top:12px;border-top:1px solid var(--border-subtle)}
+.fedcmp h4{margin:0 0 6px;font-size:13.5px}
+.fedcmp .sum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.fedcmp .sum div{flex:1 1 150px;background:var(--bg-surface-sunken);border:1px solid var(--border-subtle);border-radius:8px;padding:8px 10px;font-size:12.5px;color:var(--text-secondary)}
+.fedcmp .sum b{display:block;font-size:14px;color:var(--text-primary)}
+.fedcmp table{font-size:12.5px}.fedcmp .up{color:var(--signal-up)}.fedcmp .dn{color:var(--signal-down)}
+.fedcmp p{font-size:12.5px;color:var(--text-secondary);margin:8px 0 0}
+.mentry{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:0 0 22px;padding:12px 16px;border:1px solid var(--border-default);border-radius:8px;background:var(--bg-surface);font-size:13px;color:var(--text-secondary)}
+.mentry b{color:var(--text-primary);font-size:13.5px}
+.mentry a{color:var(--text-primary);text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.mentry a:hover{color:var(--brand-text)}
+.cflow{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:0 0 16px}
+.cflow .cfi{display:flex;flex-direction:column;min-width:0;scroll-margin-top:80px}.cflow .cfi>.card{flex:1;margin:0}
+.cflow .cg{font-size:11.5px;color:var(--text-muted);margin:0 0 4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h3 .sub{font-weight:400;font-size:12px;color:var(--text-muted);margin-left:6px}
+.st3{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch}
+.lg.legh.st3 #leg-card,.lg.legh.st3 #leg-card>.card{display:contents}
+.st3 .mod{margin:0!important}.st3 .mod.m1{order:1}.st3 .co-cell{order:2;display:flex}.st3 .mod.m3{order:3}.st3 .card-foot,.st3 #leg-card>.card>div:not(.mod){order:4;grid-column:1/-1}
+.st3 .co-cell .coil{flex:1}
+@media (min-width:700px){.st3{grid-template-columns:repeat(2,minmax(0,1fr))}.st3 .co-cell{order:4;grid-column:1/-1}.st3 .card-foot{order:5}}
+@media (min-width:1240px){.st3{grid-template-columns:repeat(3,minmax(0,1fr))}.st3 .co-cell{order:2;grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 """
 
@@ -928,6 +974,9 @@ document.addEventListener('touchstart',e=>{const a=e.target.closest&&e.target.cl
 document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',()=>{if(location.hash)a.href=a.getAttribute('href')+location.hash}));
 })();
 
+// 说明弹窗：[data-dlg=id] 打开 <dialog id>；点遮罩或 [data-close] 关闭（11-30）
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dlg]');if(!b)return;const d=document.getElementById(b.dataset.dlg);if(d&&d.showModal){e.preventDefault();d.showModal()}});
+document.querySelectorAll('dialog.uc-dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||(e.target.closest&&e.target.closest('[data-close]')))d.close()}));
 if(innerWidth<641)document.querySelectorAll('details.segd').forEach(d=>d.removeAttribute('open'));
 // ---- 宏观页四层 Tab（M1）：#layer-N 锚点直达；切换用 replaceState 不跳动；左右方向键；从详情页回来恢复原 Tab 原位置
 (function(){
@@ -1112,6 +1161,7 @@ function Chart(el,cfg){if(!cfg.v2&&cfg.last===undefined)cfg.last=false;this.el=e
 Chart.prototype.init=function(){
  const c=this.cfg,el=this.el,self=this;el.classList.add('uc-chart');el.innerHTML='';
  const bar=document.createElement('div');bar.className='uc-bar';this.bar=bar;
+ if(c.lanesToggle&&c.lanes&&c.lanes.length&&!c._lanes){c._lanes=c.lanes;c._events=c.events||[];c.lanes=[];c.events=[]}   // 泳道默认收起，按钮打开（大叔 11-30）
  if(c.stack){const g=document.createElement('div');g.className='fg';
   [['abs',ZH?'金额':'Amount'],['pct',ZH?'份额 %':'Share %']].forEach(([m,l])=>{const b=document.createElement('button');
    b.className='pill';b.textContent=l;b.dataset.m=m;b.onclick=()=>{self.mode=m;self.draw()};g.appendChild(b)});bar.appendChild(g)}
@@ -1139,7 +1189,7 @@ Chart.prototype.init=function(){
    self.zoomAt(fr,Math.exp(e.deltaY*.0015))},{passive:false});
   pl.addEventListener('dblclick',()=>{self.win=null;self._pend=null;self.draw()})}
 
- this.leg=document.createElement('div');this.leg.className='legend';if(c.v2)el.appendChild(this.leg);else bar.appendChild(this.leg);
+ this.leg=document.createElement('div');this.leg.className='legend';if(c.v2){if(!c.nolegend)el.appendChild(this.leg)}else bar.appendChild(this.leg);
  if(c.note){const n=document.createElement('button');n.type='button';n.className='info uc-info';n.textContent='i';n.setAttribute('aria-label',ZH?'图表说明':'Chart notes');n.dataset.tip=c.note;bar.appendChild(n)}
  if(c.group){(groups[c.group]=groups[c.group]||[]).push(this)}
  this.fetch();
@@ -1165,7 +1215,11 @@ Chart.prototype.buttons=function(){const c=this.cfg,self=this,j=this.data;if(!c.
  if(!g.querySelector('[data-r="'+this.range+'"]'))this.range='ALL';
  this.bar.insertBefore(g,this.bar.firstChild);
  if(c.zoom){const z=document.createElement('div');z.className='fg uc-zoom';const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=ZH?'复位':'Reset';b.onclick=()=>{self.win=null;self._pend=null;self.draw()};z.appendChild(b);g.after(z);
-  const h=document.createElement('span');h.className='uc-hint';h.textContent=ZH?'滚轮缩放 · 拖动平移 · 双指捏合 · 双击复位':'Scroll to zoom · drag to pan · pinch · double-click to reset';this.bar.appendChild(h)}
+  if(!c.nohint){const h=document.createElement('span');h.className='uc-hint';h.textContent=ZH?'滚轮缩放 · 拖动平移 · 双指捏合 · 双击复位':'Scroll to zoom · drag to pan · pinch · double-click to reset';this.bar.appendChild(h)}}
+ if(c._lanes){const b=document.createElement('button');b.type='button';b.className='pill uc-tg';b.setAttribute('aria-pressed','false');b.textContent=c.lanesToggle;
+  b.onclick=()=>{const on=!c.lanes.length;c.lanes=on?c._lanes:[];c.events=on?c._events:[];b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('is-on',on);
+   const pn=c.lanesPanel&&document.getElementById(c.lanesPanel);if(pn)pn.hidden=!on;self.draw()};this.bar.appendChild(b)}
+ if(c.dlg){const b=document.createElement('button');b.type='button';b.className='pill uc-dlgb';b.dataset.dlg=c.dlg.id;b.textContent=c.dlg.t;this.bar.appendChild(b)}
  if(c.hint){const h=document.createElement('span');h.className='uc-hint';h.textContent=c.hint;this.bar.appendChild(h)}};
 Chart.prototype.draw=function(){
  const c=this.cfg,j=this.data,self=this;

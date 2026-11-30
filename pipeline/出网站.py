@@ -573,10 +573,25 @@ def seo_head(title, desc, path, body, kind=None, updated=None, published=None, n
             + f'\n<script type="application/ld+json">{ldj}</script>')
 
 
+_EB_RE = re.compile(r'<div class="eyebrow">(.*?)</div>', re.S)
+_EB_KEEP = {"AI Agent", "RWA", "ETF", "BTC"}
+
+
+def zh_eyebrows(body):
+    """中文站页头小标题去掉纯英文段（大叔 11-30：中文里别夹英文）；「Daily Log · 每日解读」→「每日解读」，整段都是英文的直接不显示。"""
+    def fix(m):
+        parts = [x.strip() for x in m.group(1).split("·")]
+        keep = [x for x in parts if x and not (re.fullmatch(r"[A-Za-z][A-Za-z0-9 &/\-]+", x) and x not in _EB_KEEP and not re.fullmatch(r"L\d.*", x))]
+        return f'<div class="eyebrow">{" · ".join(keep)}</div>' if keep else ""
+    return _EB_RE.sub(fix, body)
+
+
 def page(title, body, active="", desc="", extra_head="", narrow=False, share=False, scripts="", chart=False,
          kind=None, updated=None, published=None, noindex=False, canonical=None):
     """kind / updated / published / noindex / canonical 都可不传（按路径自动推），见 docs/SEO规范.md。"""
     desc = seo_desc(desc or T(SLOGAN, SLOGAN_EN))
+    if LANG["v"] == "zh":
+        body = zh_eyebrows(body)
     d = esc(desc)
     t = esc(title)
     path = G["url"]
@@ -1307,6 +1322,32 @@ def cards_by_group(layer, as_of, extra_fn=None):
     return out
 
 
+def cards_flow(layer, as_of):
+    """宏观页改版（11-30）：一层的指标卡排进同一个网格（组名写在卡片上方），不再按组断行留大片空白。
+    返回 ([(组, 锚点 id)], 网格 HTML, 折叠的「辅助与观察」HTML)。"""
+    inds = ind_layer_list(layer)
+    groups = []
+    for ind in inds:
+        if (ind["组"], ind["组EN"]) not in groups:
+            groups.append((ind["组"], ind["组EN"]))
+    items, anchors, folded, n_fold = [], [], "", 0
+    card = lambda x: ind_card(x, G["JBY"].get(x["key"]), as_of, "")
+    for n, g in enumerate(groups):
+        gi = [x for x in inds if x["组"] == g[0]]
+        core = [x for x in gi if x["级别"] == "核心"]
+        aux = [x for x in gi if x["级别"] != "核心"]
+        if core:
+            gid = f"grp-{layer}-{n}"
+            anchors.append((g, gid))
+            for k, x in enumerate(core + aux):
+                items.append(f'<div class="cfi{" aux" if x["级别"] != "核心" else ""}"{f" id={chr(34)}{gid}{chr(34)}" if k == 0 else ""}><span class="cg">{esc(T(*g))}</span>{card(x)}</div>')
+        else:
+            folded += f'<div class="auxg">{esc(T(*g))}</div><div class="grid g4 auxgrid">{"".join(card(x) for x in aux)}</div>'
+            n_fold += len(aux)
+    fold = (f'<details class="card fold auxfold"><summary>{T(f"辅助与观察（不进本层判定）· {n_fold} 项", f"Auxiliary & watch (not in the verdict) · {n_fold}")}</summary><div style="padding:0 14px 14px">{folded}</div></details>') if folded else ""
+    return anchors, f'<div class="cflow">{"".join(items)}</div>', fold
+
+
 def pending_block(layer):
     ps = [p for p in R.PENDING if p["层"] == layer]
     if not ps:
@@ -1401,8 +1442,8 @@ def l1_method_faq():
 net liquidity correlates only 0.28–0.32 with BTC and its lead has weakened since May 2024; M2's return correlation is 0.08. Liquidity is therefore only a discount condition; the signal comes from optimism and credit.""")
     qa = "".join(f'<details class="card faq"><summary>{esc(T(q, qe))}</summary><p>{esc(T(a, ae))}</p></details>' for q, qe, a, ae in FAQ)
     return (f'<details class="card fold"><summary>{T("方法说明：价格 vs 数量", "Method note: price vs quantity")}</summary><div class="note" style="margin:0 14px 14px">{pq}</div></details>'
-            f'<h3>{T("常见问题", "FAQ")} <span style="font-weight:400;font-size:12px;color:var(--muted)">{T("数字出处：", "Sources: ")}<a href="{U("/reports/2026-10-04-macro-vs-bitcoin/")}">{T("《宏观到底管不管比特币？》", "the macro weekend report")}</a>{T("与 BTC 全周期宏观研究", " and the BTC full-cycle macro study")}</span></h3>'
-            f'<div class="faqs">{qa}</div>')
+            f'<details class="card fold"><summary>{T(f"常见问题（{len(FAQ)}）", f"FAQ ({len(FAQ)})")}</summary><div style="margin:0 14px 14px"><p class="tnote" style="margin:0 0 8px">{T("数字出处：", "Sources: ")}<a href="{U("/reports/2026-10-04-macro-vs-bitcoin/")}">{T("《宏观到底管不管比特币？》", "the macro weekend report")}</a>{T("与 BTC 全周期宏观研究", " and the BTC full-cycle macro study")}</p>'
+            f'<div class="faqs">{qa}</div></div></details>')
 
 
 # ---------------------------------------------------------------- L2 周期状态机（只读 data/l2/*.json 展示，规则和计算都在 l2/）
@@ -2103,7 +2144,7 @@ def l1_table(rs, v1, rot):
     trs = "".join(f'<tr><td class="l">' + (f'<a href="{ind_href(k)}">{esc(a)}</a>' if k else esc(a)) + f'</td><td>{esc(b)}</td><td class="l">{tone_chip(c, t)}</td></tr>'
                   for a, b, c, t, k in rows)
     l1zh, l1en = R.l1_line(rs, v1, rot)
-    return (f'<details class="card fold" open><summary>{T("判定明细", "Verdict details")}</summary><div class="tw" style="margin:0;border:0"><table><thead><tr><th class="l">{T("项目", "Item")}</th>'
+    return (f'<details class="card fold"><summary>{T(f"判定明细 · 全部 {len(rows)} 项读数", f"Verdict details · all {len(rows)} readings")}</summary><div class="tw" style="margin:0;border:0"><table><thead><tr><th class="l">{T("项目", "Item")}</th>'
             f'<th>{T("读数", "Reading")}</th><th class="l">{T("状态", "State")}</th></tr></thead><tbody>{trs}</tbody></table></div>{l1_raw(T(l1zh, l1en))}</details>')
 
 
@@ -2174,24 +2215,17 @@ def build_macro(L, S, logs):
                  f'<span class="ts t-{lay.get("tone", "neutral")}">{esc(LF(lay, "短") or "—")}</span>{chg}</a>')
         head = layer_head(i, lay, comp, logs, as_of, l2)
         if i == 1:
-            groups = cards_by_group(1, as_of)
-            anchors = [(T("情境格", "Scenario"), "scen")] + [(T(*L1_ANCHOR.get(g[0], g)), f"grp-1-{n}") for n, (g, _) in enumerate(groups)]
-            n_sc = next((n for n, (g, _) in enumerate(groups) if g[0] == R.G_SC[0]), None)
-            if n_sc is not None:
-                anchors.insert(n_sc + 2, (T("资金矩阵", "Matrix"), "rotm"))
+            fl_groups, fl_grid, fl_fold = cards_flow(1, as_of)
+            anchors = [(T("情境格", "Scenario"), "scen")] + [(T(*L1_ANCHOR.get(g[0], g)), gid) for g, gid in fl_groups]
+            if any(g[0] == R.G_SC[0] for g, _ in fl_groups):
+                anchors.append((T("资金矩阵", "Matrix"), "rotm"))
             anchors.append((T("方法与 FAQ", "Method & FAQ"), "l1-faq"))
             bar = '<nav class="anch" aria-label="L1">' + "".join(f'<a href="#{h}" data-anchor="{h}">{esc(t)}</a>' for t, h in anchors) + "</nav>"
-            body = ""
-            for n, (g, c) in enumerate(groups):
-                body += f'<div class="grp" id="grp-1-{n}">{esc(T(*g))}</div>'
-                if g[0] == R.G_SC[0]:
-                    body += f'<p class="tnote" style="margin:-2px 0 10px">{T("价格先动、稳定币后增，只确认、不埋伏。", "Price moves first, stablecoins follow — confirm, never front-run.")}</p>'
-                body += c
-                if g[0] == R.G_SC[0]:
-                    body += f'<div id="rotm">{rotation_matrix(rot)}</div>'
-            content = (bar + l1_table(rs, lay, rot) + f'<div class="note">{esc(T(R.L1_POSITION, R.L1_POSITION_EN))}</div>'
+            content = (bar + l1_table(rs, lay, rot)
                        + f'<h3 id="scen">{T("情境格：实际利率状态 × 乐观度 / 信用条件", "Scenario grid: real-yield state × optimism / credit")}</h3>{scenario_grid(lay)}'
-                       + body + pending_block(1) + f'<div id="l1-faq">{l1_method_faq()}</div>')
+                       + f'<h3>{T("指标卡片", "Indicator cards")} <span class="sub">{T("核心指标在前，虚线小卡 = 辅助，不进本层判定；点卡片看全部历史", "Core first; dashed = auxiliary, not in the verdict; click for full history")}</span></h3>{fl_grid}'
+                       + f'<div id="rotm">{rotation_matrix(rot)}</div>' + fl_fold
+                       + pending_block(1) + f'<p class="tnote">{esc(T(R.L1_POSITION, R.L1_POSITION_EN))}</p><div id="l1-faq">{l1_method_faq()}</div>')
         elif i == 2:
             content = l2_tab(l2, as_of) + pending_block(2)
         else:
@@ -2229,20 +2263,21 @@ def build_macro(L, S, logs):
     plist = "".join(f'<li><span class="d">{esc(x["日期"])}</span><span><a href="{U("/macro/" + x["slug"] + "/")}">{esc(x["标题"])}</a>'
                     f'<span class="s">{esc(x["摘要"])}</span></span></li>' for x in posts)
     deep = (f'<h2>{T("宏观深度分析", "Macro deep dives")}</h2><div class="card"><ul class="list">{plist}</ul></div>') if plist else ""   # M10：没有内容前不显示
-    body = f"""<div class="ph"><div><div class="eyebrow">Macro · 4-Layer Framework</div><h1>{T("宏观四层仪表盘", "Four-layer macro dashboard")}</h1>
-<p class="lede">{T("综合研判把四层合成一句话：周期定方向，宏观管节奏，筹码和情绪用来确认和提醒。下面按层切换，每张指标卡都能点开看全部历史、区间规则和「正常波动范围」。拿不到真实数据的标「待接入」，不拿近似值冒充。",
-                   "The overall read rolls four layers into one line: the cycle sets direction, macro sets pace, flows and sentiment confirm and caution. Switch layers below; every card opens its full history, zone rules and normal range. Anything without real data is marked pending.")}</p></div></div>
+    body = f"""<div class="ph mph"><div><h1>{T("BTC 宏观仪表盘", "BTC macro dashboard")}</h1>
+<p class="lede">{T("从上往下：价格周期图看 BTC 在牛熊周期里的位置，三张卡看这一腿和波动，四层框架按月看方向和节奏。拿不到真实数据的标「待接入」，不拿近似值冒充。",
+                   "Top to bottom: the cycle chart shows where BTC sits in the bull/bear cycle, three cards show the current leg and volatility, and the four-layer framework reads direction and pace month by month. Anything without real data is marked pending.")}</p></div>
+<div class="stamp">{T("数据更新", "Updated")} {TT(G.get("更新"))}</div></div>
 {leg_macro_card()}
-{coil_card()}
-<div class="hzrow"><span class="hz">{T("长期 · 周期", "Long term · cycle")}</span>{T("按月看：处在四年周期的哪一段、宏观在推还是在拖", "In months: where we are in the four-year cycle, and whether macro is pushing or dragging")}</div>
+{method_entry()}
+<section class="msec" id="framework"><div class="msh"><h2>{T("BTC 四层框架", "BTC four-layer framework")}</h2><span class="sub">{T("按月看：周期定方向，宏观管节奏，筹码和情绪用来确认和提醒", "In months: the cycle sets direction, macro sets pace, supply and sentiment confirm and caution")}</span>
+<button type="button" class="go linkbtn" data-dlg="dlg-tags">{T("标签说明", "What the tags mean")}</button></div>
 {comp_block(comp, prev_comp, tlog, full=True)}
 {leg_short_context()}
-{cal_next_line(G.get("CAL"))}
-{src_summary(st)}
+<div class="fmeta">{cal_next_line(G.get("CAL"))}{src_summary(st)}</div>
 <div id="tabs-anchor"></div><div class="tabwrap"><nav class="tabs" role="tablist" aria-label="{T("四层", "Four layers")}" data-tabs>{tabs}</nav></div>
-<details class="legend-d"><summary>{T("标签说明", "What the tags mean")}</summary>{tag_legend()}</details>
 {panels}
-{deep}"""
+{deep}</section>
+<dialog class="uc-dlg" id="dlg-tags" aria-labelledby="dlg-tags-t"><div class="dh"><h3 id="dlg-tags-t">{T("标签说明", "What the tags mean")}</h3><button type="button" data-close aria-label="{T("关闭", "Close")}">×</button></div><div class="db">{tag_legend()}</div></dialog>"""
     emit("macro/index.html", T(f"宏观四层仪表盘 · {BRAND}", f"Macro dashboard · {BRAND_EN}"), body, active="macro", chart=True,
          extra_head=leg_assets()[0] + COIL_CSS, scripts=leg_assets()[1],
          desc=T(PILLARS[0]["desc"], PILLARS[0]["descEN"]))
@@ -5127,17 +5162,85 @@ def leg_cycle_chart():
                        "lastPct": lastpct if bl.get("direction") == "up" else None, "segPct": segpct["up"]},
                       {"k": "dn", "n": T("跌腿", "Down-leg"), "lab": T("跌腿", "Down"), "c": "dn", "w": 1.8,
                        "lastPct": lastpct if bl.get("direction") == "down" else None, "segPct": segpct["down"]}]}
-    lane_note = ""
+    cfg["note"] = None
+    cfg["nohint"], cfg["nolegend"] = True, True
+    cfg["dlg"] = {"id": "dlg-cyc", "t": T("图例与说明", "Legend & notes")}
     if cfg.get("lanes"):
-        zh = ("背景色 = L2 周期状态，线色 = 涨腿 / 跌腿；下方灰色泳道 = 宏观（美联储利率阶段、10 年实际利率、纳指）。"
-              "加息 / 降息的方向本身不决定 BTC 方向（2015 年以来 5 个周期中 2 个方向相反），起作用的是实际利率的变化速度，并主要通过纳指传导到 BTC。"
-              "泳道图例：美联储利率 实心 = 加息、斜线 = 降息、点 = 零利率、淡灰 = 暂停；实际利率灰底 = 13 周急升（升幅 ≥ 0.40 个百分点）；纳指虚线 = 200 日均线、灰底 = 跌破该均线。")
-        en = ("Background = L2 cycle state, line colour = up-leg / down-leg; the grey lanes below are macro (Fed policy phase, 10y real yield, Nasdaq). "
-              "The direction of Fed hikes / cuts does not by itself decide the direction of BTC (2 of the 5 cycles since 2015 went the other way); what matters is how fast real yields move, and it works mainly through the Nasdaq into BTC. "
-              "Lanes: Fed solid = hiking, hatched = cutting, dotted = zero rates, pale = on hold; real-yield grey shading = a sharp 13-week rise (≥ +0.40pp); Nasdaq dashed line = 200-day average, grey = below it.")
-        lane_note = (f'<p class="tnote">{T(zh, en)}</p><p class="tnote">{T("数据：美联储议息 = data/macro/fomc_decisions.json（FOMC 声明）；实际利率 DFII10、纳指 100（NASDAQ100）= FRED，最新读数滞后 1～2 个交易日。", "Data: Fed decisions = data/macro/fomc_decisions.json (FOMC statements); real yield DFII10 and Nasdaq-100 (NASDAQ100) = FRED, latest reading lags 1–2 trading days.")}</p>')
-    return (f'<div class="card chartcard legcyc"><div class="l2leg">{T("背景色 = 周期状态（L2）：", "Background = cycle state (L2): ")}{leg}</div>' + chart_div(cfg)
-            + lane_note + l2_lag_note() + '</div>')
+        cfg["lanesToggle"], cfg["lanesPanel"] = T("美联储与宏观", "Fed & macro"), "fedcmp"
+    return (f'<div class="card chartcard legcyc">' + chart_div(cfg) + cyc_now_line()
+            + (f'<div class="fedcmp" id="fedcmp" hidden>{fed_btc_compare()}</div>' if cfg.get("lanes") else "")
+            + '</div>' + cyc_dialog(cfg, codes))
+
+
+def cyc_now_line():
+    """周期图下面一行：现在的 L2 阶段 + 退回熊市那条收盘线（原「牛熊分段是滞后的」长段落收进说明弹窗）。"""
+    l2 = G.get("L2") or {}
+    stt, cyc = l2.get("state") or {}, l2.get("cycle") or {}
+    code = stt.get("code")
+    if not code or code not in R.L2_STATES:
+        return ""
+    out = T(f'现在：<b>{esc(R.L2_STATES[code][0])}</b>，第 {stt.get("days", "—")} 天', f'Now: <b>{esc(R.L2_STATES[code][1])}</b>, day {stt.get("days", "—")}')
+    low, px = cyc.get("cycle_low"), l2.get("price")
+    if code == "RECOVERY" and low and px:
+        out += T(f' · 本轮最低收盘 {low:,.0f}，日线收盘跌破才退回熊市（现在高 {(px / low - 1) * 100:+.1f}%）',
+                 f' · cycle-low close {low:,.0f}; only a daily close below it returns to bear (now {(px / low - 1) * 100:+.1f}%)')
+    return f'<div class="cyc-now num">{out}</div>'
+
+
+def fed_btc_compare():
+    """打开「美联储与宏观」后的对比：2015-12 首次加息以来每个美联储阶段里 BTC 的同期涨跌（价格 = l2_series Coin Metrics 收盘）。"""
+    fo, ser = fomc_load(), G.get("L2S")
+    if not fo or not ser:
+        return ""
+    d0 = dt.date.fromisoformat(ser["start"])
+    px = {(d0 + dt.timedelta(days=i)).isoformat(): v for i, v in enumerate(ser["series"].get("price") or []) if v}
+    end = max(px)
+    segs = [x for x in fomc_phases(fo[0], fo[2], end) if x["a"] >= "2015-12-16"]
+
+    def at(d):
+        d = min(d, end)
+        while d not in px and d < end:
+            d = (dt.date.fromisoformat(d) + dt.timedelta(days=1)).isoformat()
+        return px.get(d)
+    names = {"zero": T("零利率", "Zero rates"), "hike": T("加息", "Hiking"), "cut": T("降息", "Cutting"), "hold": T("暂停", "On hold")}
+    rows, agg = "", {}
+    for x in segs:
+        a, b = at(x["a"]), at(x["b"])
+        if not a or not b:
+            continue
+        r = (b / a - 1) * 100
+        k = agg.setdefault(x["k"], [0, 0])
+        k[0 if r >= 0 else 1] += 1
+        days = (dt.date.fromisoformat(min(x["b"], end)) - dt.date.fromisoformat(x["a"])).days
+        ong = x["b"] >= end
+        rows += (f'<tr><td class="l">{names[x["k"]]}{T("（进行中）", " (ongoing)") if ong else ""}</td><td class="l num">{x["a"]} → {"" if ong else x["b"]}</td>'
+                 f'<td class="num">{days}</td><td class="num {"up" if r >= 0 else "dn"}">{"▲" if r >= 0 else "▼"} {r:+.0f}%</td></tr>')
+    sm = "".join(f'<div>{names[k]} · {v[0] + v[1]} {T("段", "phases")}<b>{T(f"BTC 涨 {v[0]} 跌 {v[1]}", f"BTC up {v[0]}, down {v[1]}")}</b></div>'
+                 for k, v in agg.items() if k in ("hike", "cut", "hold"))
+    return (f'<h4>{T("加息 / 降息期间 BTC 怎么走（2015-12 首次加息起）", "How BTC moved in each Fed phase (since the first hike in Dec 2015)")}</h4><div class="sum">{sm}</div>'
+            f'<div class="tw"><table><thead><tr><th class="l">{T("美联储阶段", "Fed phase")}</th><th class="l">{T("起止", "Dates")}</th><th>{T("天数", "Days")}</th><th>{T("BTC 同期", "BTC over the phase")}</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p>{T("加息、降息里 BTC 都是有涨有跌：利率方向本身不决定 BTC 方向。起作用的是扣掉通胀后的实际利率涨得有多快，主要通过纳指传导到 BTC——图上灰色泳道里实际利率「急升」和纳指「跌破 200 日均线」的时段，可以和上面的涨跌腿对照着看。只作描述。",
+                    "BTC rose in some hiking and cutting phases and fell in others: the direction of rates does not by itself set the direction of BTC. What matters is how fast real yields move, transmitted mainly through the Nasdaq — compare the grey lanes (real-yield spikes, Nasdaq below its 200-day average) with the legs above. Descriptive only.")}</p>')
+
+
+def cyc_dialog(cfg, codes):
+    """周期图「图例与说明」弹窗：原来平铺在图上下的说明文字全收在这里。"""
+    leg = " · ".join(f'<span style="white-space:nowrap"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:var(--{R.L2_STATES[c][4]})"></i>{esc(T(R.L2_STATES[c][0], R.L2_STATES[c][1]))}</span>' for c in codes)
+    lanes = ""
+    if cfg.get("lanes") or cfg.get("lanesToggle"):
+        lanes = (f'<h4>{T("美联储与宏观泳道（点「美联储与宏观」打开）", "Fed & macro lanes (toggle “Fed & macro”)")}</h4><p>'
+                 + T("美联储利率：实心 = 加息、斜线 = 降息、点 = 零利率、淡灰 = 暂停；实际利率灰底 = 13 周急升（升幅 ≥ 0.40 个百分点）；纳指虚线 = 200 日均线、灰底 = 跌破该均线。"
+                     "加息 / 降息的方向本身不决定 BTC 方向（2015 年以来 5 个周期中 2 个方向相反），起作用的是实际利率的变化速度，并主要通过纳指传导到 BTC。",
+                     "Fed: solid = hiking, hatched = cutting, dotted = zero rates, pale = on hold; real-yield grey shading = a sharp 13-week rise (≥ +0.40pp); Nasdaq dashed line = 200-day average, grey = below it. "
+                     "The direction of hikes / cuts does not by itself decide BTC's direction (2 of the 5 cycles since 2015 went the other way); what matters is how fast real yields move, mainly through the Nasdaq.") + '</p>'
+                 + f'<p class="small muted">{T("数据：美联储议息 = FOMC 声明（本站议息表）；实际利率 DFII10、纳指 100（NASDAQ100）= FRED，最新读数滞后 1～2 个交易日。", "Data: Fed decisions = FOMC statements (site table); real yield DFII10 and Nasdaq-100 = FRED, latest reading lags 1–2 trading days.")}</p>')
+    body = (f'<h4>{T("怎么看", "How to read it")}</h4><p>'
+            + T("线的颜色 = 当时在涨腿还是跌腿（收盘从高 / 低点反向走出 10% 换腿，按币安收盘价切）；背景色 = 当天的 L2 周期状态。对数坐标。价格线画的是 Coin Metrics 收盘价（和 L2 图同源），与币安收盘每天相差零点几个百分点。",
+                "Line colour = up-leg or down-leg at the time (a 10% reversal off a high/low switches legs, cut on Binance closes); background = the L2 cycle state of the day. Log scale. The line is the Coin Metrics close (same as the L2 chart), within a few tenths of a percent of Binance.")
+            + f'</p><p>{leg}</p><p>{T("操作：滚轮缩放（以鼠标位置为中心）、按住拖动平移、手机双指捏合，双击或点「复位」回到默认范围。", "Scroll to zoom, drag to pan, pinch on phones; double-click or Reset to go back.")}</p>'
+            + f'<h4>{T("牛熊分段是滞后的", "The bull/bear shading lags")}</h4>{l2_lag_note()}' + lanes)
+    return (f'<dialog class="uc-dlg" id="dlg-cyc" aria-labelledby="dlg-cyc-t"><div class="dh"><h3 id="dlg-cyc-t">{T("价格周期图 · 图例与说明", "Cycle chart · legend & notes")}</h3>'
+            f'<button type="button" data-close aria-label="{T("关闭", "Close")}">×</button></div><div class="db">{body}</div></dialog>')
 
 
 def l2_lag_note():
@@ -5224,14 +5327,24 @@ def leg_short_context():
             f'{T("BTC 这一腿在历史里的位置", "Where the current BTC leg sits in history")}</div>{body}<span>{esc(note)}</span></div></div>')
 
 
+def method_entry():
+    """周期图和四层框架之间的方法论入口（大叔 11-30）：四层框架的研究依据在 BTC 研报里。"""
+    have = {r["slug"]: r for r in ALL_REPORTS}
+    picks = [("2026-10-04-macro-vs-bitcoin", "L1"), ("2026-10-11-btc-cycle-rules-37", "L2"), ("2026-08-22-btc-cycle-backtest", "L2")]
+    links = "".join(f'<a href="{U("/reports/" + k + "/")}">{esc(LF(have[k], "标题"))}<span class="muted" style="margin-left:4px">· {lv}</span></a>' for k, lv in picks if k in have)
+    if not links:
+        return ""
+    return (f'<div class="mentry"><b>{T("四层框架怎么来的", "Where the framework comes from")}</b><span>{T("研究依据和回测在 BTC 研报里：", "Research and backtests behind it:")}</span>{links}'
+            f'<a href="{U("/methodology/")}">{T("口径与规则 →", "Methodology →")}</a></div>')
+
+
 def leg_macro_card():
-    """宏观页最上面（四层综合研判之上）：涨腿追踪 + 山寨窗口卡（同首页卡片，leg.js 渲染）。"""
-    return (f'<div class="lg legh legm"><div class="legm-h"><span class="hz">{T("长期周期 × 短期波段", "Long-term cycle × short-term swings")}</span>{T("周期里的涨跌腿", "Legs inside the cycle")}'
-            f'<a class="sub" href="{U("/leg-tracker/")}">{T("看规律说明 →", "How it works →")}</a></div>'
-            + leg_cycle_chart()
-            + f'<div class="hzrow"><span class="hz">{T("短期 · 波段", "Short term · swings")}</span>{T("按天看：BTC 和山寨整体这一波在涨还是在跌、走了多久，一条腿通常一到两周", "In days: whether BTC and altcoins are in an up- or down-leg and for how long; a leg usually lasts one to two weeks")}</div>'
-            f'<div id="leg-card" data-src="{leg_src()}" data-href="{U("/leg-tracker/")}">'
-            f'{leg_static()}</div></div>')
+    """宏观页上半部（大叔 11-30 改版）：①价格周期图 ②短期 · 波段 —— BTC 涨跌腿 / 变盘预警 / 山寨整体 一排三卡（leg.js 渲染两张，变盘预警静态直出，CSS order 排位）。"""
+    return (f'<section class="msec" id="cycle"><div class="msh"><h2>{T("价格周期", "Price cycle")}</h2><span class="sub">{T("BTC 在牛熊周期里走到哪、每一腿涨还是跌", "Where BTC sits in the bull/bear cycle, leg by leg")}</span></div>'
+            + leg_cycle_chart() + '</section>'
+            f'<section class="msec" id="swing"><div class="msh"><h2>{T("短期 · 波段", "Short term · swings")}</h2><span class="sub">{T("按天看：这一腿走了多久、波动有没有在收窄", "In days: how far the current leg has run, and whether volatility is narrowing")}</span>'
+            f'<a class="go" href="{U("/leg-tracker/")}">{T("涨跌腿规律 →", "How legs work →")}</a></div>'
+            f'<div class="lg legh legm st3"><div id="leg-card" data-src="{leg_src()}" data-href="{U("/leg-tracker/")}">{leg_static()}</div>{coil_card()}</div></section>')
 
 
 # ---- 换腿过渡期（2026-11-28；11-28 大叔要求先下线，页面不调用，等讨论定方案再接回）：从高低点到反向确认要多久。读 leg_latest.json 的 transition_now + leg_history.json 的 transition；全部在出网站阶段写进 HTML
@@ -5431,11 +5544,13 @@ def leg_transition_method():
 COIL_TIER = [("常规波动", "Normal range", "neutral"), ("波动收窄", "Narrowing", "info"), ("压缩明显", "Compressed", "warn"), ("压缩超九成", "Beyond 9 in 10", "alert")]
 COIL_LAMP = {"on": ("已亮灯", "Lit"), "near": ("接近亮灯", "Near"), "off": ("未亮灯", "Off"), None: ("—", "—")}
 COIL_CSS = """<style>
-.coil{position:relative;background:var(--bg-surface);border:1px solid var(--border-default);border-radius:8px;padding:14px;box-shadow:var(--shadow-inset-top)}
+.coil{position:relative;background:var(--bg-surface);border:1px solid var(--border-subtle);border-top:2px solid var(--border-default);border-radius:10px;padding:12px 12px 10px;box-shadow:var(--shadow-inset-top);display:flex;flex-direction:column}
+.coil .co-ft{margin-top:auto}.coil .co-grid{margin-bottom:10px}
+.uc-dlg .l2lag{background:none;border:0;padding:0;margin:0;color:inherit}
 .coil.rail-warn{box-shadow:inset 3px 0 0 var(--status-warn),var(--shadow-inset-top)}.coil.rail-alert{box-shadow:inset 3px 0 0 var(--status-alert),var(--shadow-inset-top)}
 .co-row{margin-top:12px}@media (min-width:900px){.co-row{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;padding:0 14px}}
 .co-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.co-t{margin:0;font:650 15px/1.4 var(--sans);display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}.co-t em{font-style:normal;font-weight:400;font-size:12px;color:var(--text-muted)}
+.co-t{margin:0;font:650 14.5px/1.4 var(--sans);display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}.co-t em{font-style:normal;font-weight:400;font-size:12px;color:var(--text-muted)}
 .co-t .info{margin-left:0}
 .co-sub{margin:2px 0 0;font-size:12.5px;color:var(--text-secondary)}
 .co-pill{flex:none;font-size:12px;line-height:1;padding:6px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
@@ -5443,7 +5558,7 @@ COIL_CSS = """<style>
 .co-pill.info{color:var(--status-info);background:var(--status-info-bg);border-color:var(--status-info-border)}
 .co-pill.warn{color:var(--status-warn);background:var(--status-warn-bg);border-color:var(--status-warn-border)}
 .co-pill.alert{color:var(--status-alert);background:var(--status-alert-bg);border-color:var(--status-alert-border)}
-.co-hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:12px 0 10px}.co-hero b{font-size:22px;font-weight:700}
+.co-hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;margin:10px 0 4px;color:var(--text-secondary);font-size:13px}.co-hero b{font-size:30px;font-weight:700;color:var(--text-primary);line-height:1.1}.co-hero em{font-style:normal;margin-left:8px;font-size:15px;font-weight:650;color:var(--text-primary)}
 .co-hero b.neutral{color:var(--text-primary)}.co-hero b.info{color:var(--status-info)}.co-hero b.warn{color:var(--status-warn)}.co-hero b.alert{color:var(--status-alert)}
 .co-hero span{font-size:14px;color:var(--text-secondary)}
 .co-track{position:relative;height:10px;border-radius:5px;display:flex;overflow:visible;margin:18px 0 0}
@@ -5601,19 +5716,19 @@ def coil_card():
     zh, en, cls = _coil_tier(t)
     rail = " rail-warn" if t == 2 else " rail-alert" if t == 3 else ""
     lz, le = COIL_LAMP.get(l3.get("lamp"), COIL_LAMP[None])
-    return (f'<div class="co-row"><section class="coil{rail}" id="coil" aria-labelledby="coil-t">'
-            f'<div class="co-hd"><div><h3 class="co-t" id="coil-t">{T("变盘预警", "Volatility Coil")}<em>{T("Volatility Coil", "range compression")}</em>{_info(coil_tip_main(c), T("口径与历史对账", "Method and track record"))}</h3>'
-            f'<p class="co-sub">{T("横盘时间 × 筹码集中度 · 只看压缩程度，不预测方向", "Sideways time × supply concentration · compression only, no direction")}</p></div>{coil_pill(c)}</div>'
-            f'<div class="co-hero"><b class="{cls}">{esc(T(zh, en))}</b><span class="num">{T(f"横盘第 {bx.get("days")} 天 · 振幅 {bx.get("amp")}%", f"Day {bx.get("days")} sideways · range {bx.get("amp")}%")}</span></div>'
+    return (f'<div class="co-cell"><section class="coil{rail}" id="coil" aria-labelledby="coil-t">'
+            f'<div class="co-hd"><div><h3 class="co-t" id="coil-t">{T("变盘预警", "Volatility coil")}{_info(coil_tip_main(c), T("口径与历史对账", "Method and track record"))}</h3>'
+            f'<p class="co-sub">{T("横盘时间 × 筹码集中度，只看压缩不看方向", "Sideways time × supply concentration; no direction")}</p></div>{coil_pill(c)}</div>'
+            f'<div class="co-hero"><span class="num">{T("横盘", "Sideways")}</span><b class="num">{bx.get("days")}</b><span>{T("天", "days")}</span><em class="num">{T("振幅", "range")} {bx.get("amp")}%</em></div>'
             f'{coil_scale(sc.get("pct"))}<p class="co-take">{esc(coil_take(c))}</p>'
             f'<div class="co-grid"><div class="co-box"><div class="k"><span>{T("横盘震荡区间", "Sideways range")}</span>{_info(coil_tip_box(c), T("横盘口径", "Sideways definition"))}</div>'
-            f'<div class="v num">{T(f"第 {bx.get("days")} 天 · 振幅 {bx.get("amp")}%", f"Day {bx.get("days")} · {bx.get("amp")}%")}</div>'
-            f'<div class="s num">{T("区间", "Range")} {bx.get("lo", 0):,.0f} – {bx.get("hi", 0):,.0f}</div></div>'
+            f'<div class="v num">{bx.get("lo", 0):,.0f} – {bx.get("hi", 0):,.0f}</div>'
+            f'<div class="s">{T(f"比 {bx.get("n_peaks")} 段横盘里的 {bx.get("longer")} 段磨得久", f"Longer than {bx.get("longer")} of {bx.get("n_peaks")} past ranges")}</div></div>'
             f'<div class="co-box"><div class="k"><span>{T("L3 大波动预警", "L3 large-move warning")}</span>{_info(coil_tip_l3(c), T("L3 预警口径", "L3 warning definition"))}</div>'
-            f'<div class="v"><span class="co-lamp-{esc(l3.get("lamp") or "off")}">{esc(T(lz, le))}</span><small class="num">{T("波动", "vol")} {l3.get("vol30", "—")}% · {T("筹码", "conc.")} {l3.get("conc", "—")}%</small></div>'
-            f'<div class="s">{T("亮灯线：30 天波动 <40% 且 筹码 ≥12%", "Lit when 30d vol <40% and conc. ≥12%")}</div></div></div>'
-            f'<div class="co-ft"><span class="num">{esc(coil_leg_bg())} · {TDAY(c.get("asof"))}</span>'
-            f'<a href="{U("/macro/breakout-watch/")}">{T("查看规则、L4 方向参考与历史记录 →", "Rules, L4 direction reference and history →")}</a></div></section></div>')
+            f'<div class="v"><span class="co-lamp-{esc(l3.get("lamp") or "off")}">{esc(T(lz, le))}</span></div>'
+            f'<div class="s num">{T("波动", "vol")} {l3.get("vol30", "—")}%（{T("要", "need")} &lt;40）· {T("筹码", "conc.")} {l3.get("conc", "—")}%（{T("要", "need")} ≥12）</div></div></div>'
+            f'<div class="co-ft"><span class="num">{T("数据截至", "As of")} {esc(c.get("asof") or "—")}</span>'
+            f'<a href="{U("/macro/breakout-watch/")}">{T("规则、方向参考与历史记录 →", "Rules, direction reference, history →")}</a></div></section></div>')
 
 
 def coil_chart(c):

@@ -281,7 +281,7 @@ function bgsHTML(b,dir){
 }
 function btcModuleHTML(b){
   var dir=dirOf(b), pv=prevOf(b);
-  var head='<div class="mod-head"><div class="mod-title">'+t('cardTitle')+(lang==='zh'?'<small>Leg Tracker</small>':'')+'</div>'+bgsHTML(b,dir)+'</div><div class="mod-sub">'+t('cardSub')+'</div>';
+  var head='<div class="mod-head"><div class="mod-title">'+t('cardTitle')+'</div>'+bgsHTML(b,dir)+'</div><div class="mod-sub">'+t('cardSub')+'</div>';
   var prev=pv?'<div class="prev">'+t('prevLeg',pv)+'</div>':'';
   if(dir==='none'||!b.leg){
     return '<div class="mod m1">'+head+'<div class="empty"><b>'+t('noneT')+'</b>'+t('noneP')+'</div></div>';
@@ -417,14 +417,14 @@ function histHTML(){
 /* ===== 山寨整体涨跌腿（站点自写，2026-11-09；设计稿 v3 没有这块，样式照 BTC 涨跌腿模块）=====
    数据 = leg_latest.json 的 alt_leg（schema 4）：成交额前 50 左右的山寨币等权指数，15% 折线。指数点位不展示，只用百分比。 */
 var LT={
-zh:{t:'山寨整体',sub:function(a){return '成交额前 50 左右的山寨币等权指数 · 15% 折线 · 今日 '+a.basket.coins_today+' 个币';},
+zh:{t:'山寨整体',sub:function(a){return '币安成交额前 50～75 名山寨币等权 · 今日 '+a.basket.coins_today+' 个';},
  missing:'山寨整体数据未生成', missingP:'今天没取到足够的山寨币日线，明天自动重试。',
  dnK:'现在距高点', dnC:function(l){return '高点 '+l.start_date+' · '+l.confirm_date.slice(5)+' 确认';},
  revK:'反弹确认线', revC:'指数收盘从最低点反弹 15% ＝ 涨腿重新开始',
  upK:'腿内最大回撤', upC:'回撤到 15% 这一腿结束',
  stK:'起点', stC:function(l){return l.confirm_date.slice(5)+' 确认';},
  gainLbl:'距起点涨幅', dropLbl:'高点至最低收盘', excl:'不含 BTC、ETH、稳定币和代币化股票'},
-en:{t:'Altcoins overall',sub:function(a){return 'Equal-weight index of ~50 top-volume altcoins · 15% zigzag · '+a.basket.coins_today+' coins today';},
+en:{t:'Altcoins overall',sub:function(a){return 'Equal-weight top 50–75 Binance alts by volume · '+a.basket.coins_today+' today';},
  missing:'Altcoin index not generated', missingP:'Not enough altcoin candles today; it retries tomorrow.',
  dnK:'From the peak', dnC:function(l){return 'Peak '+l.start_date+' · confirmed '+l.confirm_date.slice(5);},
  revK:'Reversal line', revC:'A 15% bounce off the low restarts an up-leg',
@@ -437,7 +437,7 @@ function altLegModuleHTML(d){
   if(!a||!a.leg||!a.basket){return '<div class="mod m3"><div class="mod-head"><div class="mod-title">'+lt('t')+'</div></div><div class="empty"><b>'+lt('missing')+'</b>'+lt('missingP')+'</div></div>';}
   var dir=dirOf(a), L=a.leg, pv=prevOf(a);
   function tile(k,v,c){return '<div class="tile"><div class="k">'+k+'</div><div class="v">'+v+'</div><div class="c">'+c+'</div></div>';}
-  var head='<div class="mod-head"><div class="mod-title">'+lt('t')+'</div>'+bgsHTML({badge:null},dir)+'</div><div class="mod-sub">'+lt('sub',a)+'</div>';
+  var head='<div class="mod-head"><div class="mod-title">'+lt('t')+'</div>'+bgsHTML({badge:null},dir)+'</div><div class="mod-sub" title="'+lt('excl')+'">'+lt('sub',a)+'</div>';
   var prev=pv?'<div class="prev">'+t('prevLeg',pv)+'</div>':'';
   var big='<div class="reading"><div class="big"><small>'+t('dayPre')+'</small>'+L.day+'<small>'+t('dayPost')+'</small></div>';
   var body;
@@ -448,7 +448,7 @@ function altLegModuleHTML(d){
     body=big+'<div class="gain">+'+f1(L.gain_pct)+'%<small>'+lt('gainLbl')+'</small></div></div>'+altScaleHTML(L,'up')
       +'<div class="tiles">'+tile(lt('upK'),f1(L.max_dd_pct)+'%',lt('upC'))+tile(lt('stK'),L.start_date,lt('stC',L))+'</div>';
   }
-  return '<div class="mod m3">'+head+body+prev+'<div class="prev muted">'+lt('excl')+'</div></div>';
+  return '<div class="mod m3">'+head+body+prev+'</div>';
 }
 function altLegOk(a){
   if(a==null){return true;}
@@ -514,9 +514,11 @@ function pctMeterHTML(v,Q,dir){   // 配色照原来的回撤刻度条：灰（�
 function dayTrackHTML(day,Q,line){   // 天数条：填充色同涨腿天数条；中位 / P90 细刻度在下；有提示线才画（BTC 跌腿 45 天）
   var mx=Math.max(70,Math.ceil(day*1.1/10)*10,Q?Math.ceil(Q.p90*1.2/10)*10:0);
   function P(x){return clamp(x/mx*100,0,100);}
-  return '<div class="track dtrack" role="img" aria-label="'+t('dayPre')+day+t('dayPost')+'"><div class="fill" style="width:'+P(day)+'%"></div>'
+  var cut=Q&&day>Q.p90?Q.p90:day;   // 超过同阶段九成的那段天数 = 越界色斜纹（大叔 11-30：用进度条本身提醒，不再单写一行字）
+  return '<div class="track dtrack" role="img" aria-label="'+t('dayPre')+day+t('dayPost')+'"><div class="fill" style="width:'+P(cut)+'%"></div>'
+   +(cut<day?'<div class="fill over" style="left:'+P(cut)+'%;width:'+(P(day)-P(cut))+'%"></div>':'')
    +(Q?'<div class="pq" style="left:'+P(Q.p50)+'%"><span>'+st('half')+' ≤'+st('dd',Math.round(Q.p50))+'</span></div><div class="pq" style="left:'+P(Q.p90)+'%"><span>'+st('ninety')+' ≤'+st('dd',Math.round(Q.p90))+'</span></div>':'')
-   +(line?'<div class="m89" style="left:'+P(line)+'%"><span>'+st('mark')+'</span></div>':'')
+   +(line?'<div class="m89" style="left:'+P(line)+'%" title="'+st('l45',day-line)+' · '+st('hyp')+'"><span>'+st('mark')+'</span></div>':'')
    +'<i class="now" style="left:'+P(day)+'%"></i></div>';
 }
 function below(xs,v){var c=0;(xs||[]).forEach(function(x){if(x<v)c++;});return c;}
@@ -529,7 +531,6 @@ function dnScaleHTML(L){   // BTC 跌腿：天数条（45 天线 + 同阶段中�
   if(!okScale(S,'down')){return '<div class="bw">'+meterHTML(L.drop_pct)+'<div class="small muted" style="margin:-18px 0 10px">'+t('meterCap')+'</div></div>';}
   var Q=S.down;
   return '<div class="bw">'+dayTrackHTML(L.day,Q.days,DN45.line)
-   +'<div class="d45s">'+st('l45',L.day-DN45.line)+' · <span>'+st('hyp')+'</span></div>'
    +pctMeterHTML(L.drop_pct,Q.pct,'down')+readHTML(Q,'down',L.day,L.drop_pct,'btc',S,true)+'</div>';
 }
 function upScaleHTML(L){    // BTC 涨腿：涨幅刻度（同阶段分位）；天数条和 89 天线照设计稿

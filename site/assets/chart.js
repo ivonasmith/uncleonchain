@@ -39,6 +39,7 @@ function Chart(el,cfg){if(!cfg.v2&&cfg.last===undefined)cfg.last=false;this.el=e
 Chart.prototype.init=function(){
  const c=this.cfg,el=this.el,self=this;el.classList.add('uc-chart');el.innerHTML='';
  const bar=document.createElement('div');bar.className='uc-bar';this.bar=bar;
+ if(c.lanesToggle&&c.lanes&&c.lanes.length&&!c._lanes){c._lanes=c.lanes;c._events=c.events||[];c.lanes=[];c.events=[]}   // 泳道默认收起，按钮打开（大叔 11-30）
  if(c.stack){const g=document.createElement('div');g.className='fg';
   [['abs',ZH?'金额':'Amount'],['pct',ZH?'份额 %':'Share %']].forEach(([m,l])=>{const b=document.createElement('button');
    b.className='pill';b.textContent=l;b.dataset.m=m;b.onclick=()=>{self.mode=m;self.draw()};g.appendChild(b)});bar.appendChild(g)}
@@ -66,7 +67,7 @@ Chart.prototype.init=function(){
    self.zoomAt(fr,Math.exp(e.deltaY*.0015))},{passive:false});
   pl.addEventListener('dblclick',()=>{self.win=null;self._pend=null;self.draw()})}
 
- this.leg=document.createElement('div');this.leg.className='legend';if(c.v2)el.appendChild(this.leg);else bar.appendChild(this.leg);
+ this.leg=document.createElement('div');this.leg.className='legend';if(c.v2){if(!c.nolegend)el.appendChild(this.leg)}else bar.appendChild(this.leg);
  if(c.note){const n=document.createElement('button');n.type='button';n.className='info uc-info';n.textContent='i';n.setAttribute('aria-label',ZH?'图表说明':'Chart notes');n.dataset.tip=c.note;bar.appendChild(n)}
  if(c.group){(groups[c.group]=groups[c.group]||[]).push(this)}
  this.fetch();
@@ -92,7 +93,11 @@ Chart.prototype.buttons=function(){const c=this.cfg,self=this,j=this.data;if(!c.
  if(!g.querySelector('[data-r="'+this.range+'"]'))this.range='ALL';
  this.bar.insertBefore(g,this.bar.firstChild);
  if(c.zoom){const z=document.createElement('div');z.className='fg uc-zoom';const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=ZH?'复位':'Reset';b.onclick=()=>{self.win=null;self._pend=null;self.draw()};z.appendChild(b);g.after(z);
-  const h=document.createElement('span');h.className='uc-hint';h.textContent=ZH?'滚轮缩放 · 拖动平移 · 双指捏合 · 双击复位':'Scroll to zoom · drag to pan · pinch · double-click to reset';this.bar.appendChild(h)}
+  if(!c.nohint){const h=document.createElement('span');h.className='uc-hint';h.textContent=ZH?'滚轮缩放 · 拖动平移 · 双指捏合 · 双击复位':'Scroll to zoom · drag to pan · pinch · double-click to reset';this.bar.appendChild(h)}}
+ if(c._lanes){const b=document.createElement('button');b.type='button';b.className='pill uc-tg';b.setAttribute('aria-pressed','false');b.textContent=c.lanesToggle;
+  b.onclick=()=>{const on=!c.lanes.length;c.lanes=on?c._lanes:[];c.events=on?c._events:[];b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('is-on',on);
+   const pn=c.lanesPanel&&document.getElementById(c.lanesPanel);if(pn)pn.hidden=!on;self.draw()};this.bar.appendChild(b)}
+ if(c.dlg){const b=document.createElement('button');b.type='button';b.className='pill uc-dlgb';b.dataset.dlg=c.dlg.id;b.textContent=c.dlg.t;this.bar.appendChild(b)}
  if(c.hint){const h=document.createElement('span');h.className='uc-hint';h.textContent=c.hint;this.bar.appendChild(h)}};
 Chart.prototype.draw=function(){
  const c=this.cfg,j=this.data,self=this;
