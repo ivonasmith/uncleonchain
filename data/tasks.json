@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T01:15:40+00:00",
+ "generated": "2026-11-30T10:34:45+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -10,7 +10,7 @@
   {
    "board": "launchpad",
    "name": "发射台",
-   "tasks": 3,
+   "tasks": 2,
    "issues": 0
   },
   {
@@ -89,8 +89,15 @@
      "kind": "surge"
     },
     {
-     "key": "g:5806",
-     "name": "Bloom Trading Bot",
+     "key": "s:3320",
+     "name": "Safe",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "surge"
+    },
+    {
+     "key": "g:parent#wagyu",
+     "name": "Wagyu",
      "status": "原始线索",
      "fresh": true,
      "kind": "tokenless"
@@ -103,8 +110,8 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:parent#wagyu",
-     "name": "Wagyu",
+     "key": "g:5806",
+     "name": "Bloom Trading Bot",
      "status": "原始线索",
      "fresh": true,
      "kind": "tokenless"
@@ -131,13 +138,6 @@
      "kind": "surge"
     },
     {
-     "key": "s:parent#paperstrategy",
-     "name": "Paperstrategy",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "surge"
-    },
-    {
      "key": "s:4063",
      "name": "Peapods Finance",
      "status": "原始线索",
@@ -145,8 +145,8 @@
      "kind": "surge"
     },
     {
-     "key": "s:6771",
-     "name": "Yield Basis",
+     "key": "s:parent#paperstrategy",
+     "name": "Paperstrategy",
      "status": "原始线索",
      "fresh": false,
      "kind": "surge"
@@ -236,15 +236,15 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:parent#azverse",
-     "name": "Azverse",
+     "key": "g:4983",
+     "name": "Flap sh",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
     },
     {
-     "key": "g:4983",
-     "name": "Flap sh",
+     "key": "g:parent#azverse",
+     "name": "Azverse",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
@@ -717,6 +717,10 @@
      "name": "BONK.fun Launchpad"
     },
     {
+     "slug": "ascend-launchpad",
+     "name": "Ascend Launchpad"
+    },
+    {
      "slug": "binance-alpha",
      "name": "Binance Alpha"
     },
@@ -739,10 +743,6 @@
     {
      "slug": "four.meme",
      "name": "four.meme"
-    },
-    {
-     "slug": "ascend-launchpad",
-     "name": "Ascend Launchpad"
     },
     {
      "slug": "o1-launchpad",
@@ -789,8 +789,8 @@
      "name": "Argus World"
     },
     {
-     "slug": "glazecorp-launchpad",
-     "name": "GlazeCorp Launchpad"
+     "slug": "elyspump-v2",
+     "name": "ElysPump V2"
     }
    ],
    "n": 25,
@@ -818,7 +818,7 @@
   {
    "board": "alpha",
    "id": "alpha:cmc",
-   "title": "CMC 页面地址核对登记（7 个币）",
+   "title": "CMC 页面地址核对登记（8 个币）",
    "who": "codex",
    "pri": 3,
    "deliver": "alpha/cmc_slugs.json",
@@ -830,9 +830,10 @@
     "frankencoin-shares",
     "nullmask",
     "peapods-finance",
-    "pons"
+    "pons",
+    "safe"
    ],
-   "n": 7,
+   "n": 8,
    "note": null
   },
   {
@@ -891,8 +892,8 @@
    "ref": null,
    "items": [
     "研究进度.md",
-    "Alpha标的筛选研究体系.md",
     "交易所上币回报研究.md",
+    "Alpha标的筛选研究体系.md",
     "案例库.md"
    ],
    "n": 4,
@@ -942,23 +943,6 @@
    "note": null
   },
   {
-   "board": "launchpad",
-   "id": "launchpad:intro",
-   "title": "平台介绍（前 25 里 1 家没有）",
-   "who": "codex",
-   "pri": 3,
-   "deliver": "按 pipeline/导入平台介绍.py 的格式",
-   "ref": null,
-   "items": [
-    {
-     "slug": "glazecorp-launchpad",
-     "name": "GlazeCorp Launchpad"
-    }
-   ],
-   "n": 1,
-   "note": null
-  },
-  {
    "board": "core",
    "id": "core:cards-confirm",
    "title": "核对六问卡草稿（只有大叔核对过的才算，R1 要七栏齐）",
@@ -982,6 +966,7 @@
     {
      "字段": "交易者",
      "待接入平台": [
+      "ascend-launchpad",
       "clanker",
       "montra",
       "pons-v2",
@@ -991,6 +976,7 @@
     {
      "字段": "发币人",
      "待接入平台": [
+      "ascend-launchpad",
       "clanker",
       "montra"
      ]
@@ -1121,11 +1107,36 @@
    "deliver": "alpha/review/codex_2026-11-30_checks.json"
   },
   {
-   "key": "alpha:g:5806",
+   "key": "alpha:s:3320",
    "board": "alpha",
    "priority": 1,
    "task_type": "research",
-   "name": "Bloom Trading Bot",
+   "name": "Safe",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "TE"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-11-30_checks.json"
+  },
+  {
+   "key": "alpha:g:parent#wagyu",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "Wagyu",
    "missing": [
     "M",
     "A",
@@ -1169,11 +1180,11 @@
    "deliver": "alpha/review/codex_2026-11-30_checks.json"
   },
   {
-   "key": "alpha:g:parent#wagyu",
+   "key": "alpha:g:5806",
    "board": "alpha",
    "priority": 1,
    "task_type": "research",
-   "name": "Wagyu",
+   "name": "Bloom Trading Bot",
    "missing": [
     "M",
     "A",
@@ -1245,34 +1256,9 @@
   {
    "key": "alpha:s:8481",
    "board": "alpha",
-   "priority": 1,
-   "task_type": "research",
-   "name": "Fables",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "TE"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-11-30_checks.json"
-  },
-  {
-   "key": "alpha:s:parent#paperstrategy",
-   "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Paperstrategy",
+   "name": "Fables",
    "missing": [
     "M",
     "A",
@@ -1318,11 +1304,11 @@
    "deliver": "alpha/review/codex_2026-11-30_checks.json"
   },
   {
-   "key": "alpha:s:6771",
+   "key": "alpha:s:parent#paperstrategy",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Yield Basis",
+   "name": "Paperstrategy",
    "missing": [
     "M",
     "A",
@@ -1643,11 +1629,11 @@
    "deliver": "alpha/review/codex_2026-11-30_checks.json"
   },
   {
-   "key": "alpha:g:parent#azverse",
+   "key": "alpha:g:4983",
    "board": "alpha",
    "priority": 2,
    "task_type": "evidence",
-   "name": "Azverse",
+   "name": "Flap sh",
    "missing": [
     "M",
     "F",
@@ -1670,11 +1656,11 @@
    "deliver": "alpha/review/codex_2026-11-30_checks.json"
   },
   {
-   "key": "alpha:g:4983",
+   "key": "alpha:g:parent#azverse",
    "board": "alpha",
    "priority": 2,
    "task_type": "evidence",
-   "name": "Flap sh",
+   "name": "Azverse",
    "missing": [
     "M",
     "F",

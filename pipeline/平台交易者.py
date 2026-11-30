@@ -14,6 +14,7 @@
 逐日结果只追加（自录数据，不可再生，见 docs/备份方案.md）。
 """
 import os, sys, json, gzip, time, datetime as dt, urllib.request
+import concurrent.futures as cf
 from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -24,6 +25,7 @@ CACHE = os.environ.get("TRADERS_CACHE") or os.path.join(os.path.dirname(os.path.
 RPCS = [u for u in (os.environ.get("BSC_RPC") or "https://bsc-rpc.publicnode.com,https://bsc-dataseed.bnbchain.org").split(",") if u]
 BUDGET = int(os.environ.get("TRADERS_TIME", "900"))
 CHUNK = 5000
+WORKERS = int(os.environ.get("TRADERS_WORKERS", "8"))
 ALCHEMY = f"https://bnb-mainnet.g.alchemy.com/v2/{os.environ['ALCHEMY_KEY'].strip()}" if os.environ.get("ALCHEMY_KEY", "").strip() else None
 # 往回补几天：有 Alchemy（存档节点）补 7 天；只有公共节点（日志只留 25～30 小时）只看昨天
 BACK = int(os.environ.get("TRADERS_BACK") or (7 if ALCHEMY else 1))
@@ -77,23 +79,25 @@ class RPC:
 
     deadline = None   # 超过就抛错，这天不记（main 设）
 
-    def batch(self, calls, size=100):
-        out = []
-        t0 = time.time()
-        for i in range(0, len(calls), size):
+    def _one(self, part):
+        for t in range(4):
             if self.deadline and time.time() > self.deadline:
-                raise RuntimeError(f"超时间预算（批量 {i}/{len(calls)}）")
-            if i and i % 20000 == 0:
-                print(f"    批量 {calls[0][0]} {i}/{len(calls)}（{time.time() - t0:.0f} 秒）", flush=True)
-            part = calls[i:i + size]
-            for t in range(4):
-                j = self._post([{"jsonrpc": "2.0", "id": n, "method": m, "params": p} for n, (m, p) in enumerate(part)])
-                if isinstance(j, list) and len(j) == len(part) and not any("error" in x for x in j):
-                    break
-                time.sleep(2 + t)
-            else:
-                raise RuntimeError(f"批量请求失败：{(j if not isinstance(j, list) else [x for x in j if 'error' in x][:1])}")
-            out += [x["result"] for x in sorted(j, key=lambda x: x["id"])]
+                raise RuntimeError("超时间预算")
+            j = self._post([{"jsonrpc": "2.0", "id": n, "method": m, "params": p} for n, (m, p) in enumerate(part)])
+            if isinstance(j, list) and len(j) == len(part) and not any("error" in x for x in j):
+                return [x["result"] for x in sorted(j, key=lambda x: x["id"])]
+            time.sleep(2 + t)
+        raise RuntimeError(f"批量请求失败：{(j if not isinstance(j, list) else [x for x in j if 'error' in x][:1])}")
+
+    def batch(self, calls, size=100):
+        """每 100 个一批，WORKERS 路并发（11-30 实测 publicnode 8 路约 2300 笔 / 秒，单路约 315）；顺序和输入一致。"""
+        parts = [calls[i:i + size] for i in range(0, len(calls), size)]
+        out, t0 = [], time.time()
+        with cf.ThreadPoolExecutor(WORKERS) as ex:
+            for k, res in enumerate(ex.map(self._one, parts)):
+                out += res
+                if k and k % 400 == 0:
+                    print(f"    批量 {calls[0][0]} {k * size}/{len(calls)}（{time.time() - t0:.0f} 秒）", flush=True)
         return out
 
 
@@ -208,12 +212,18 @@ def main():
     for slug, cfg in PLATFORMS.items():
         p = plats.setdefault(slug, {"逐日": {}})
         p["名称"], p["范围"] = cfg["name"], cfg["scope"]
-        for d in days:
+    # 日子在外、平台在里：先把两家的「昨天」都扫完再往回补（11-24～11-29 Four.meme 回补先吃掉预算，Flap 的昨天反复扫一半作废）；
+    # 剩余预算不够扫一整天（按这家上次一天的耗时估）就不开扫
+    for d in days:
+        for slug, cfg in PLATFORMS.items():
+            p = plats[slug]
             if d in p["逐日"]:
                 continue
-            if time.time() - t0 > BUDGET:
-                print(f"  {slug} {d}：超时间预算，下次接着扫")
-                break
+            left = BUDGET - (time.time() - t0)
+            est = max([x.get("耗时秒") or 0 for x in p["逐日"].values()][-3:] or [0])
+            if left <= 0 or est > left:
+                print(f"  {slug} {d}：剩余预算 {left:.0f} 秒不够（上次一天约 {est} 秒），下次接着扫")
+                continue
             if d not in bounds:
                 t = int(dt.datetime.fromisoformat(d).replace(tzinfo=dt.timezone.utc).timestamp())
                 bounds[d] = (block_at(rpc, t, head), block_at(rpc, t + 86400, head) - 1)
@@ -231,9 +241,11 @@ def main():
                 json.dump({"traders": r["traders"], "creators": r["creators"]}, f)
             p["逐日"][d] = {"块": [a, b], "日志段走Alchemy": used.get("alchemy", 0), "买卖笔数": r["trades"], "合约下单笔数": r["via_contract"], "未解析笔数": r["unresolved"],
                           "交易者": len(r["traders"]), "发币": r["creates"], "发币人": len(r["creators"]),
-                          "前10地址笔数占比": round(r["top10"] / r["trades"], 4) if r["trades"] else None}
+                          "前10地址笔数占比": round(r["top10"] / r["trades"], 4) if r["trades"] else None, "耗时秒": round(time.time() - s)}
             print(f"  {slug} {d}：{r['trades']} 笔 · 交易者 {len(r['traders'])} · 发币 {r['creates']} / 发币人 {len(r['creators'])}"
                   f" · 合约下单 {r['via_contract']}（{time.time() - s:.0f} 秒）")
+    for slug in PLATFORMS:
+        p = plats[slug]
         # 汇总：1d = 最近一个扫完的日子；7d = 最近 7 个扫过的日子里缓存还在的去重
         ds = sorted(p["逐日"])
         if not ds:

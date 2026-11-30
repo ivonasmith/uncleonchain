@@ -1,6 +1,6 @@
 [
  {
-  "version": "2026.11.30.2",
+  "version": "2026.11.30.3",
   "date": "2026-11-30",
   "notify": true,
   "title_zh": "宏观页改版：一眼看清结论",
@@ -20,6 +20,25 @@
     "type": "improve",
     "zh": "综合研判一句话改成连贯的一句：先说大周期在哪个阶段，再补充宏观、筹码、短期里有信号的几条；不再写「方向偏多 / 向上」这类像预测的词，短期统一叫「温度」。",
     "en": "The overall read is now one connected sentence: the big-cycle phase first, then whichever of macro, supply and short-term readings have something to say; no more forecast-like words such as \"leaning up\"."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.30.2",
+  "date": "2026-11-30",
+  "notify": false,
+  "title_zh": "发射台交易者扫描提速；拉宏观加总时限",
+  "title_en": "Faster launchpad trader scan; time cap on macro fetch",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "Flap 内盘一天的买卖从 11 月中的约 14 万笔涨到约 30 万笔，逐笔查发起钱包单天要 13 分钟，超出预算，11-23 / 26 等几天扫了一大半又整天作废。现在并发查询（单天约 3～4 分钟），并且先把两家的昨天扫完再往回补；口径不变。",
+    "en": "Flap curve trades grew from ~140k to ~300k a day, so one day's sender lookups took 13 minutes and several days were discarded half-done. Lookups now run in parallel (~3–4 minutes a day) and yesterday is scanned for both platforms before any backfill. Method unchanged."
+   },
+   {
+    "type": "fix",
+    "zh": "11-28 总调度的发布步骤在拉宏观处无输出挂了 45 分钟被取消，当天各板块数据都没更新。拉宏观现在最多跑 12 分钟，超时沿用上一版宏观数据，其余板块照常发布。",
+    "en": "On 11-28 the publish step hung for 45 minutes while fetching macro data and was cancelled, so nothing updated that day. The macro fetch is now capped at 12 minutes; on timeout the previous macro data is kept and everything else still publishes."
    }
   ]
  },
