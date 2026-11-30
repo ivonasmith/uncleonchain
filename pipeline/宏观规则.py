@@ -989,6 +989,16 @@ RULE_CHANGES = [
 ]
 
 RULE_CHANGES.append(
+    {"日期": "2026-11-30", "锚": "alt-fixed-50", "范围": "涨跌腿 · 山寨整体", "EN范围": "Legs · altcoins", "原因EN": "The old basket admitted coins in the top 50 and dropped them only below 75, so membership floated between 50 and 75 (57 on Nov 29) and readers could not tell how many coins were compared.", "原因": "原篮子是「成交额前 50 进、掉出前 75 才出」，每天成员数在 50～75 之间浮动（如 11-29 是 57 个），读者不知道到底比的是多少个币。",
+     "内容": "山寨整体改成每天固定 50 个：每月 1 日按 30 日成交额中位取前 50，月中停牌 / 崩盘剔除后由下一名补上，缺 K 线的日子沿用上一收盘；仍是等权、链式。全部历史按新规则重算，15% 换腿线校准后不变（完整腿 132 条，原 128 条）。另起市值加权（单币封顶 10%）指数并行记录，只展示不进判定。",
+     "EN": "The altcoin basket is now always 50 coins (top 50 by 30-day median volume each month; delisted or collapsed coins are replaced by the next one; missing candles carry the last close); still equal-weight and chain-linked. History recomputed; the 15% threshold is unchanged after calibration (132 completed legs vs 128). A cap-weighted index (each coin ≤ 10%) is recorded alongside for display only."})
+
+RULE_CHANGES.append(
+    {"日期": "2026-11-30", "锚": "2026-11-30-expr", "范围": "综合研判", "EN范围": "Overall read", "原因EN": "The old line stitched four short clauses together, had no hierarchy, and 'leaning up' read like a forecast.", "原因": "原一句话是四层短句拼接（「周期底部已确认，方向偏多；宏观中性。短期情绪偏冷。」），读不出主次，「方向偏多」读起来像预测。",
+     "内容": "综合研判一句话改成「大周期定调 + 连接词（但 / 且 / 不过）+ 有信号的补充」的连贯句；去掉「方向偏多 / 向上 / 向下」；L4 统一叫「温度」；L1「·警戒」不进一句话和层标签。判定规则不变，已冻结的日志不改。",
+     "EN": "The overall line is now one connected sentence (big-cycle phase + but / and / though + whichever readings have something to say); forecast-like words removed; L4 is called 'temperature'; the L1 alert flag stays in the L1 details. Verdict rules unchanged; frozen logs untouched."})
+
+RULE_CHANGES.append(
     {"日期": "2026-10-04", "原因": "稳定币总量里混着三类不是来交易的钱：支付与机构稳定币（和 BTC 的 13 周相关是 −0.43）、用 USDT/USDC 抵押再铸造的生息合成币（会重复计算），以及和 BTC 几乎不相关的 Tron 链稳定币。剔除之后，剩下的才像交易资金。ETF 已经成为边际买盘的主通道（ETF 时代同周相关 0.67），所以和稳定币放在一起。这组数据只确认、不预测，是 L1 的一部分而不是独立一层，名字随之改为 L1-B。", "原因EN": "Total stablecoin supply mixes in three kinds of money that is not there to trade: payment and institutional coins (−0.43 with BTC over 13 weeks), yield/synthetic coins minted against USDT/USDC (double-counted), and Tron stablecoins that barely track BTC. What is left after removing them looks like trading money. ETFs have become the main pipe for marginal buying (0.67 same-week correlation in the ETF era), so they sit with stablecoins. This group confirms but does not predict, so it is part of L1 rather than a layer of its own — hence 'L1-B'.", "范围": "L1-B 加密资金通道", "EN范围": "L1-B crypto funding channels",
      "内容": "「L1.5」更名为「L1-B 加密资金通道（只确认、不预测）」。稳定币主线改为去重口径：总供给 − 支付/机构类 − 生息/合成类（原为只剔除支付机构）；"
              "交易子弹旁并列「含 Tron」口径；Tron 链和支付机构稳定币单列观察、不计入；卡片补 52 周变化。新增现货 ETF 13 周净流入和"

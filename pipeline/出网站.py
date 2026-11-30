@@ -5976,6 +5976,52 @@ def build_coil():
                 f"BTC range compression from sideways days and supply concentration near price (now: {en}, day {bx.get('days')} sideways, {bx.get('amp')}% range), with a track record since 2013 and the L4 direction reference. Descriptive only."))
 
 
+def alt_index_chart():
+    """涨跌腿详情页「山寨整体指数」（大叔 11-30）：等权（固定 50 个，正式口径）+ 市值加权（单币封顶 10%，并行记录）两条线；
+    从这一腿的起点画对标线：反转确认线（15%）和同阶段历史涨腿 / 跌腿的「一半」「九成」幅度。只摆历史幅度，不是目标价。"""
+    j = load(os.path.join(DATA, "leg", "alt_index.json"))
+    if not j or not j.get("d"):
+        return ""
+    if "ALTIDX" not in G:
+        d, eq, cap = j["d"], j["eq"], j.get("cap") or []
+        k0 = next((k for k, v in enumerate(cap) if v), None)
+        capn = {}
+        if k0 is not None:   # 市值加权线在它起点处对齐到等权指数，两条线才好比
+            f = eq[k0] / cap[k0]
+            capn = {d[k]: v * f for k, v in enumerate(cap) if v}
+        G["ALTIDX"] = write_data("leg/alt_index.json", d, {"eq": dict(zip(d, eq)), "cap": capn})
+        G["ALTIDX_CAP0"] = d[k0] if k0 is not None else None
+    al = (G.get("LEG") or {}).get("alt_leg") or {}
+    L, dirn = al.get("leg") or {}, al.get("direction")
+    sc = ((leg_scale() or {}).get("alt") or {})
+    lines = []
+    if L and dirn == "down" and L.get("low_close"):
+        lo = L["low_close"]
+        lines.append({"v": round(lo * 1.15, 4), "label": T("反弹确认线 +15%", "reversal +15%"), "tone": "neutral"})
+        q = ((sc.get("up") or {}).get("pct") or {})
+        for k, zh, en in (("p50", "一半涨腿", "half of up-legs"), ("p90", "九成涨腿", "9 in 10 up-legs")):
+            if q.get(k):
+                lines.append({"v": round(lo * (1 + q[k] / 100), 4), "label": T(f"{zh} ≤ +{q[k]:.0f}%", f"{en} ≤ +{q[k]:.0f}%"), "tone": "neutral"})
+    elif L and dirn == "up" and L.get("start_close"):
+        st = L["start_close"]
+        q = ((sc.get("up") or {}).get("pct") or {})
+        for k, zh, en in (("p50", "一半涨腿", "half of up-legs"), ("p90", "九成涨腿", "9 in 10 up-legs")):
+            if q.get(k):
+                lines.append({"v": round(st * (1 + q[k] / 100), 4), "label": T(f"{zh} ≤ +{q[k]:.0f}%", f"{en} ≤ +{q[k]:.0f}%"), "tone": "neutral"})
+    cfg = {"v2": True, "src": G["ALTIDX"], "fmt": "idx", "log": True, "ranges": ["1Y", "3Y", "ALL"], "range": "1Y", "lines": lines,
+           "series": [{"k": "eq", "n": T("等权（固定 50 个）", "Equal weight (fixed 50)"), "c": "s1", "w": 1.8},
+                      {"k": "cap", "n": T("市值加权（单币 ≤ 10%）", "Cap weighted (≤ 10% each)"), "c": "s3", "w": 1.4}],
+           "note": T("等权 = 50 个币每天涨跌幅的平均，连乘成指数（链式，换币不跳点），涨跌腿和卡片刻度都用它。"
+                     f"市值加权 = 按前一天流通市值分配权重、单币最多 10%，{G.get('ALTIDX_CAP0') or '—'} 起并行记录（CoinGecko 免费接口只给近一年市值），起点对齐到等权线方便对比。"
+                     "横线从这一腿的最低收盘量：+15% 是确认换成涨腿的线；「一半 / 九成」= 同一周期阶段历史上已走完的山寨涨腿，一半 / 九成涨幅不超过这个数——是历史幅度，不是目标价。",
+                     "Equal weight = the average daily move of the 50 coins, chained into an index (no jumps when members change); legs and card scales use it. "
+                     f"Cap weighted = previous-day circulating cap weights, capped at 10% each, recorded in parallel since {G.get('ALTIDX_CAP0') or '—'} (the free CoinGecko API only gives a year of caps), rebased to the equal-weight line at its start. "
+                     "Lines are measured from this leg's lowest close: +15% confirms a new up-leg; half / 9 in 10 = how far completed alt up-legs in the same cycle phase went. Historical sizes, not targets.")}
+    return (f'<section class="blk" id="altidx"><h2>{T("山寨整体指数", "Altcoin index")}<span class="tag desc" data-i18n="tag_desc"></span></h2>'
+            f'<p>{T("两条线：等权是正式口径（卡片和涨跌腿都按它算），市值加权并行记录。横线是这一腿从最低点算起的历史对标幅度。", "Two lines: equal weight is the official basis; cap weighting is recorded alongside. Horizontal lines are historical move sizes measured from this leg’s low.")}</p>'
+            + chart_div(cfg) + '</section>')
+
+
 def build_leg_tracker():
     """/leg-tracker/：设计稿 PAGE B。骨架在这里，文案 / 统计数字 / 当前读数由 leg.js 填。"""
     cr = crumbs([(T("宏观仪表盘", "Macro"), "/macro/"), (T("涨跌腿追踪", "Leg Tracker"), None)])
@@ -5987,6 +6033,7 @@ def build_leg_tracker():
 <div class="callout" data-i18n="callout"></div>
 <nav class="chips" id="legChips"></nav>
 <div id="liveMount"></div>
+{alt_index_chart()}
 <section class="blk" id="how"><h2 data-i18n="how_h"></h2><ul class="plain" data-i18n="how_ul"></ul><p class="small" id="scaleNote"></p></section>
 <section class="blk" id="def"><h2 data-i18n="def_h"></h2><div data-i18n="def_body"></div></section>
 <section class="blk" id="len"><h2><span data-i18n="len_h"></span>{tags["desc"]}</h2><p data-i18n="len_p1"></p>
@@ -6008,7 +6055,7 @@ def build_leg_tracker():
 </div>
 <noscript><p class="muted">{T("这一页需要开启 JavaScript。", "This page needs JavaScript.")}</p></noscript>"""
     css, js = leg_assets()
-    emit("leg-tracker/index.html", T(f"涨跌腿追踪 · {BRAND}", f"Leg Tracker · {BRAND_EN}"), body, active="macro", narrow=True,
+    emit("leg-tracker/index.html", T(f"涨跌腿追踪 · {BRAND}", f"Leg Tracker · {BRAND_EN}"), body, active="macro", narrow=True, chart=True,
          extra_head=css, scripts=js,
          desc=T("比特币每一条涨腿、跌腿走了多久、涨跌了多少，放到同一周期阶段的历史里看在什么位置：历史规律和当前读数。",
                 "How long each BTC up- and down-leg lasts and how far it goes, compared with legs from the same cycle phase: historical patterns and current readings."))

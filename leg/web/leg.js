@@ -415,16 +415,16 @@ function histHTML(){
 
 
 /* ===== 山寨整体涨跌腿（站点自写，2026-11-09；设计稿 v3 没有这块，样式照 BTC 涨跌腿模块）=====
-   数据 = leg_latest.json 的 alt_leg（schema 4）：成交额前 50 左右的山寨币等权指数，15% 折线。指数点位不展示，只用百分比。 */
+   数据 = leg_latest.json 的 alt_leg（schema 4）：币安成交额前 50 名山寨币（固定 50 个，每月 1 日换）等权指数，15% 折线。指数点位不展示，只用百分比。 */
 var LT={
-zh:{t:'山寨整体',sub:function(a){return '币安成交额前 50～75 名山寨币等权 · 今日 '+a.basket.coins_today+' 个';},
+zh:{t:'山寨整体',sub:function(a){return '币安成交额前 50 名山寨币 · 等权 · 每月 1 日换一次';},
  missing:'山寨整体数据未生成', missingP:'今天没取到足够的山寨币日线，明天自动重试。',
  dnK:'现在距高点', dnC:function(l){return '高点 '+l.start_date+' · '+l.confirm_date.slice(5)+' 确认';},
  revK:'反弹确认线', revC:'指数收盘从最低点反弹 15% ＝ 涨腿重新开始',
  upK:'腿内最大回撤', upC:'回撤到 15% 这一腿结束',
  stK:'起点', stC:function(l){return l.confirm_date.slice(5)+' 确认';},
  gainLbl:'距起点涨幅', dropLbl:'高点至最低收盘', excl:'不含 BTC、ETH、稳定币和代币化股票'},
-en:{t:'Altcoins overall',sub:function(a){return 'Equal-weight top 50–75 Binance alts by volume · '+a.basket.coins_today+' today';},
+en:{t:'Altcoins overall',sub:function(a){return 'Top 50 Binance alts by volume · equal weight · monthly';},
  missing:'Altcoin index not generated', missingP:'Not enough altcoin candles today; it retries tomorrow.',
  dnK:'From the peak', dnC:function(l){return 'Peak '+l.start_date+' · confirmed '+l.confirm_date.slice(5);},
  revK:'Reversal line', revC:'A 15% bounce off the low restarts an up-leg',

@@ -124,6 +124,7 @@ jobs:
         env: { LEG_OUT: data/leg/leg_latest.json, LEG_HIST_OUT: data/leg/leg_history.json }
         run: |
           python3 leg/leg_data.py --selftest
+          timeout 900 python3 leg/alt_caps.py || echo "⚠️ 山寨市值（CoinGecko）没取到，市值加权线沿用旧数据"
           python3 leg/leg_data.py
       - name: 核心选币
         continue-on-error: true

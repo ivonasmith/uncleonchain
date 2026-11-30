@@ -76,6 +76,8 @@ EPS = 1e-9
 ALT_THR = 0.15        # 山寨涨腿/跌腿反向确认幅度（BTC 是 10%；山寨对 BTC 的 β 约 1.25~1.9，按 ~1.5 倍取 15%；用 --alt-scan 看 10/15/20/25/30% 的对比）
 ALT_MIN_COINS = 8     # 指数起算条件：当天至少 8 个成员有「连续两天」收盘
 # 篮子成员规则（每月 1 日按「前一天及以前」的数据重新评定，全程只用当时已知的数据，不看后来的结果）：
+ALT_CAP_MAX = 0.10    # 市值加权指数（并行记录）的单币上限
+ALT_FIXED_N = int(os.environ.get("LEG_ALT_FIXED_N", "50"))      # 设 0 = 旧版 50 进 / 75 留（对照用）。 11-30 大叔定：篮子固定 50 个（每月 1 日按 30 日成交额中位取前 50，月中有币下架 / 崩盘由下一名补上，缺 K 线的日子沿用上一收盘），不再用 50 进 / 75 留缓冲带
 ALT_N_ENTER = 50      # 进：30 日成交额中位数排名 ≤ 50（BTC、ETH、稳定币、包装币不参与排名）
 ALT_N_KEEP = 75       # 留：老成员排名 ≤ 75 就不踢（缓冲带，避免在 50 名边缘天天进出）
 ALT_VOL_ENTER = 2e6   # 进：30 日成交额中位数 ≥ 200 万美元/天
@@ -378,7 +380,7 @@ def load_alt_cache():
 
 
 def alt_rules():
-    return {"n_enter": ALT_N_ENTER, "n_keep": ALT_N_KEEP, "vol_enter_usd": ALT_VOL_ENTER, "vol_keep_usd": ALT_VOL_KEEP,
+    return {"fixed_n": ALT_FIXED_N, "n_enter": ALT_FIXED_N or ALT_N_ENTER, "n_keep": ALT_FIXED_N or ALT_N_KEEP, "vol_enter_usd": ALT_VOL_ENTER, "vol_keep_usd": ALT_VOL_KEEP,
             "min_age_days": ALT_MIN_AGE, "vol_window_days": ALT_VOL_WIN, "stale_days": ALT_STALE,
             "collapse_pct": round(ALT_COLLAPSE * 100), "collapse_window_days": ALT_COLLAPSE_WIN,
             "stable_band": list(ALT_STABLE_BAND), "rebalance": "monthly", "min_coins": ALT_MIN_COINS,
@@ -410,7 +412,24 @@ def _alt_state(c, first, rd):
     return None, _median(vols)
 
 
-def build_alt_index(coins, dates):
+def _capped_weights(caps, cap=0.10):
+    """市值权重，单币封顶 cap：超出的部分按市值比例摊给其余的币，反复直到没人超。"""
+    w = {k: v for k, v in caps.items() if v and v > 0}
+    fixed = {}
+    while w:
+        tot = sum(w.values())
+        left = 1 - sum(fixed.values())
+        over = {k for k, v in w.items() if v / tot * left > cap + 1e-12}
+        if not over:
+            fixed.update({k: v / tot * left for k, v in w.items()})
+            break
+        for k in over:
+            fixed[k] = cap
+            w.pop(k)
+    return fixed
+
+
+def build_alt_index(coins, dates, caps=None):
     """动态篮子的等权、每日再平衡指数（基期 100）。dates 是 BTC 的日期轴（只取币安时期）。
     成员：每月 1 日按规则评定（进/留/出），期间遇到停牌或崩盘立刻剔除；全程只用评定日以前的数据（无前视）。
     当天收益 = 成员里「昨天和今天都有收盘」的币的日收益的简单平均。
@@ -421,6 +440,7 @@ def build_alt_index(coins, dates):
     ever = set()
     idates, lv, ns = [], [], []
     level, started = 100.0, False
+    cap_lv, cap_d, cap_v, cap_n = None, [], [], []
 
     def recon(rd):
         ranked = []
@@ -433,19 +453,26 @@ def build_alt_index(coins, dates):
         ranked.sort(key=lambda x: -x[1])
         rank = {sym: (i + 1, vol) for i, (sym, vol) in enumerate(ranked)}
         new = set()
-        for sym in members:
-            r = rank.get(sym)
-            if r and r[0] <= ALT_N_KEEP and r[1] >= ALT_VOL_KEEP:
-                new.add(sym)
-        for sym, (r, vol) in rank.items():
-            if sym not in members and r <= ALT_N_ENTER and vol >= ALT_VOL_ENTER:
-                new.add(sym)
+        if ALT_FIXED_N:
+            for sym, (r, vol) in sorted(rank.items(), key=lambda x: x[1][0]):
+                if len(new) >= ALT_FIXED_N:
+                    break
+                if vol >= ALT_VOL_KEEP:
+                    new.add(sym)
+        else:
+            for sym in members:
+                r = rank.get(sym)
+                if r and r[0] <= ALT_N_KEEP and r[1] >= ALT_VOL_KEEP:
+                    new.add(sym)
+            for sym, (r, vol) in rank.items():
+                if sym not in members and r <= ALT_N_ENTER and vol >= ALT_VOL_ENTER:
+                    new.add(sym)
         for sym in sorted(members - new):
             r = rank.get(sym)
             if r is None:
                 reason = _alt_state(coins[sym], first[sym], rd)[0] or "rank"
             else:
-                reason = "rank" if r[0] > ALT_N_KEEP else "volume"
+                reason = "rank" if r[0] > (ALT_FIXED_N or ALT_N_KEEP) else "volume"
             events.append({"date": rd.isoformat(), "symbol": sym, "action": "exit", "reason": reason})
         for sym in sorted(new - members):
             events.append({"date": rd.isoformat(), "symbol": sym, "action": "join", "reason": "rank", "rank": rank[sym][0]})
@@ -473,7 +500,42 @@ def build_alt_index(coins, dates):
             if why:
                 members.discard(sym)
                 events.append({"date": d1.isoformat(), "symbol": sym, "action": "exit", "reason": why})
-        rets = [coins[s][d1][0] / coins[s][d0][0] - 1 for s in members if d0 in coins[s] and d1 in coins[s] and coins[s][d0][0] > 0]
+        if ALT_FIXED_N and len(members) < ALT_FIXED_N:   # 月中补位：按最近一次评定的名次往下找，当天以前仍在交易的
+            for sym, (r, vol) in sorted(last_rank.items(), key=lambda x: x[1][0]):
+                if len(members) >= ALT_FIXED_N:
+                    break
+                c = coins.get(sym) or {}
+                if sym in members or vol < ALT_VOL_KEEP or d0 not in c:
+                    continue
+                members.add(sym)
+                joined[sym] = d1.isoformat()
+                ever.add(sym)
+                events.append({"date": d1.isoformat(), "symbol": sym, "action": "join", "reason": "replace", "rank": r})
+        if ALT_FIXED_N:   # 固定人数：缺当天 K 线的币沿用上一收盘（收益 0），恢复交易那天按上一收盘算收益
+            rmap = {}
+            for s_ in members:
+                c = coins[s_]
+                if d1 not in c:
+                    rmap[s_] = 0.0
+                    continue
+                prev = next((c[d0 - one * i][0] for i in range(0, ALT_STALE + 1) if (d0 - one * i) in c), None)
+                if prev and prev > 0:
+                    rmap[s_] = c[d1][0] / prev - 1
+            rets = list(rmap.values())
+            if caps and started:   # 并行：市值加权（单币封顶 10%），权重用前一天收盘的流通市值；成员里有市值的 ≥ 80% 才算
+                cw = {s_: (caps.get(s_) or {}).get(d0.isoformat()) for s_ in rmap}
+                cw = {k: v for k, v in cw.items() if v}
+                if len(cw) >= 0.8 * len(rmap):
+                    w = _capped_weights(cw, ALT_CAP_MAX)
+                    if cap_lv is None:
+                        cap_lv = 100.0
+                        cap_d.append(d0); cap_v.append(cap_lv); cap_n.append(len(cw))
+                    cap_lv *= 1 + sum(w[k] * rmap[k] for k in w)
+                    cap_d.append(d1); cap_v.append(cap_lv); cap_n.append(len(cw))
+                elif cap_lv is not None:
+                    cap_d.append(d1); cap_v.append(cap_lv); cap_n.append(len(cw))
+        else:
+            rets = [coins[s][d1][0] / coins[s][d0][0] - 1 for s in members if d0 in coins[s] and d1 in coins[s] and coins[s][d0][0] > 0]
         if not started:
             if len(rets) < ALT_MIN_COINS:
                 continue
@@ -484,7 +546,8 @@ def build_alt_index(coins, dates):
     mem = [{"symbol": s, "rank": last_rank.get(s, (None, 0))[0], "vol_m": round(last_rank.get(s, (None, 0))[1] / 1e6, 1), "joined": joined.get(s)}
            for s in members]
     mem.sort(key=lambda m: (m["rank"] is None, m["rank"] or 0))
-    return idates, lv, ns, {"members": mem, "events": events, "n_ever": len(ever)}
+    return idates, lv, ns, {"members": mem, "events": events, "n_ever": len(ever),
+                            "cap": {"dates": cap_d, "levels": cap_v, "n": cap_n} if cap_d else None}
 
 
 def _cache_path():
@@ -640,7 +703,7 @@ def alt_leg_block(adates, alevels, ns, cov, binfo):
     b["basket"] = {"threshold_pct": ALT_THR * 100, "coins_today": ns[-1], "n_members": len(binfo["members"]), "n_ever": binfo["n_ever"],
                    "members": binfo["members"], "rules": alt_rules(), "recent_changes": binfo["events"][-20:], "coverage": cov,
                    "index_from": adates[0].isoformat(), "asof": adates[-1].isoformat(),
-                   "note": "动态篮子：每月 1 日按 30 日成交额排名评定进出，停牌/崩盘立刻剔除；等权、每日再平衡；对 USDT。"}
+                   "note": "固定 50 个：每月 1 日按 30 日成交额中位取前 50，停牌 / 崩盘立刻剔除并由下一名补上；等权、每日再平衡（链式）；对 USDT。"}
     return b
 
 
@@ -1447,7 +1510,22 @@ if __name__ == "__main__":
             bi = [k for k, d in enumerate(dates) if d >= dt.date.fromisoformat(FETCH_FROM)]
             cut_d = dates[-1]
             coins = {k: {d: c for d, c in v.items() if d <= cut_d} for k, v in coins.items()}
-            idates, lv, ns, binfo = build_alt_index(coins, dates[bi[0]:])
+            caps = None
+            try:   # 市值加权并行记录（leg/alt_caps.py 先跑）；没有就只出等权
+                cp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "leg", "alt_caps_history.json")
+                caps = (json.load(open(cp, encoding="utf-8")) or {}).get("caps") if os.path.exists(cp) else None
+            except Exception as e:  # noqa
+                print(f"⚠ 市值数据读不到：{e}", file=sys.stderr)
+            idates, lv, ns, binfo = build_alt_index(coins, dates[bi[0]:], caps)
+            try:   # 指数走势（等权 + 市值加权），涨跌腿详情页的山寨指数图用
+                ip = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "leg", "alt_index.json")
+                cpm = dict(zip((binfo.get("cap") or {}).get("dates") or [], (binfo.get("cap") or {}).get("levels") or []))
+                json.dump({"note": "山寨整体指数：等权（固定 50 个，链式）+ 市值加权（单币封顶 10%，2025 年末起，CoinGecko 市值）；基期 100", "asof": idates[-1].isoformat(),
+                           "d": [d.isoformat() for d in idates], "eq": [round(x, 4) for x in lv], "n": ns,
+                           "cap": [round(cpm[d], 4) if d in cpm else None for d in idates]},
+                          open(ip, "w", encoding="utf-8"), separators=(",", ":"))
+            except Exception as e:  # noqa
+                print(f"⚠ alt_index.json 没写出：{e}", file=sys.stderr)
             if len(lv) < 400:
                 raise RuntimeError("山寨指数不足 400 天")
             alt_blk = alt_leg_block(idates, lv, ns, cov, binfo)

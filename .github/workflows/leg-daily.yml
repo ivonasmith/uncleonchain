@@ -45,6 +45,10 @@ jobs:
       - name: 自测（离线合成数据）
         run: python3 leg/leg_data.py --selftest
 
+      - name: 山寨市值（CoinGecko，市值加权线并行记录；失败不影响）
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python3 leg/alt_caps.py
       - name: 跑涨腿追踪
         env:
           LEG_OUT: data/leg/leg_latest.json
