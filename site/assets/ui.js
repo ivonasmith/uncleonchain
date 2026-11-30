@@ -37,6 +37,8 @@ document.addEventListener('touchstart',e=>{const a=e.target.closest&&e.target.cl
 document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',()=>{if(location.hash)a.href=a.getAttribute('href')+location.hash}));
 })();
 
+// 层卡片「Lx 完整指标 →」：切到对应页签并滚到页签处（11-30）
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-goto-tab]');if(!a)return;const t=document.getElementById('tab-'+a.dataset.gotoTab);if(!t)return;e.preventDefault();t.click();const an=document.getElementById('tabs-anchor');if(an)an.scrollIntoView({behavior:'smooth',block:'start'})});
 // 说明弹窗：[data-dlg=id] 打开 <dialog id>；点遮罩或 [data-close] 关闭（11-30）
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dlg]');if(!b)return;const d=document.getElementById(b.dataset.dlg);if(d&&d.showModal){e.preventDefault();d.showModal()}});
 document.querySelectorAll('dialog.uc-dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||(e.target.closest&&e.target.closest('[data-close]')))d.close()}));

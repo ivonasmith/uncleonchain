@@ -94,8 +94,8 @@ Chart.prototype.buttons=function(){const c=this.cfg,self=this,j=this.data;if(!c.
  this.bar.insertBefore(g,this.bar.firstChild);
  if(c.zoom){const z=document.createElement('div');z.className='fg uc-zoom';const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=ZH?'复位':'Reset';b.onclick=()=>{self.win=null;self._pend=null;self.draw()};z.appendChild(b);g.after(z);
   if(!c.nohint){const h=document.createElement('span');h.className='uc-hint';h.textContent=ZH?'滚轮缩放 · 拖动平移 · 双指捏合 · 双击复位':'Scroll to zoom · drag to pan · pinch · double-click to reset';this.bar.appendChild(h)}}
- if(c._lanes){const b=document.createElement('button');b.type='button';b.className='pill uc-tg';b.setAttribute('aria-pressed','false');b.textContent=c.lanesToggle;
-  b.onclick=()=>{const on=!c.lanes.length;c.lanes=on?c._lanes:[];c.events=on?c._events:[];b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('is-on',on);
+ if(c._lanes){const b=document.createElement('button');b.type='button';b.className='pill uc-tg';b.setAttribute('role','switch');b.setAttribute('aria-checked','false');const lb=document.createElement('span');lb.textContent=c.lanesToggle;const sv=document.createElement('span');sv.className='st';sv.textContent=ZH?'关':'off';b.append(lb,sv);
+  b.onclick=()=>{const on=!c.lanes.length;c.lanes=on?c._lanes:[];c.events=on?c._events:[];b.setAttribute('aria-checked',on?'true':'false');sv.textContent=on?(ZH?'开':'on'):(ZH?'关':'off');b.classList.toggle('is-on',on);
    const pn=c.lanesPanel&&document.getElementById(c.lanesPanel);if(pn)pn.hidden=!on;self.draw()};this.bar.appendChild(b)}
  if(c.dlg){const b=document.createElement('button');b.type='button';b.className='pill uc-dlgb';b.dataset.dlg=c.dlg.id;b.textContent=c.dlg.t;this.bar.appendChild(b)}
  if(c.hint){const h=document.createElement('span');h.className='uc-hint';h.textContent=c.hint;this.bar.appendChild(h)}};

@@ -1629,7 +1629,8 @@ def l2_tab(l2, as_of):
             f' · {T("运行", "run")} {TT(l2.get("updated_utc"))} {chips}</div>'
             f'<h3 class="st">{esc(T(zh, en))} <span>· {T("第", "day ")}{st.get("days")}{T(" 天", "")}</span></h3>'
             f'<p class="desc">{esc(T(st.get("desc_zh") or "", desc_en.rstrip(".")))}{T("。自 ", ". Since ")}{esc(st.get("since") or "")}{T(" 起。", ".")}</p>'
-            f'{inval}<div class="l2next"><b>{T("接下来看什么：", "What next: ")}</b>{esc(nxt or "")}</div>'
+            f'{inval}<div class="l2basis"><b>{T("依据", "Evidence")}</b>{basis_chips(2, {}, l2)}<a class="sub" href="#l2-signals">{T("看 14 条信号 →", "14 signals →")}</a></div>'
+            f'<div class="l2next"><b>{T("历史回放：", "Historical replay: ")}</b>{esc(nxt or "")}</div>'
             f'<details class="raw"><summary>{T("每日结论原文", "Daily summary text")}</summary><div class="l2sum">{summ_h}</div></details></div>')
     nums = [(T("价格", "Price"), m(l2.get("price"))), (T("距历史高点", "From ATH"), f'{cy.get("drawdown_pct")}%'.replace("-", "−")),
             (T("新高已过", "ATH age"), f'{cy.get("days_since_ath")} {T("天", "d")}'), (T("距本轮最低收盘", "From cycle low"), f'+{cy.get("rebound_pct")}%'),
@@ -1645,9 +1646,9 @@ def l2_tab(l2, as_of):
     rp = next((r for r in ALL_REPORTS if "cycle" in r["slug"]), None)
     if rp:
         rep = f'<p class="tnote">{T("相关研究：", "Related research: ")}<a href="{U("/reports/" + rp["slug"] + "/")}">{esc(LF(rp, "标题"))}</a></p>'
-    return (card + nums_h + cards
+    return (card + nums_h
             + f'<h3 id="l2-signals">{T("14 条信号", "14 signals")} <span class="sub">{T("实心 = 亮起；描边小标签 = 证据等级；§ = 研究文档章节", "filled = on; outlined tag = evidence grade; § = study section")}</span></h3>' + l2_signals(l2)
-            + f'<h3 id="l2-levels">{T("关键价位刻度尺", "Key level ruler")}</h3>' + l2_levels(l2)
+            + f'<h3 id="l2-levels">{T("关键价位刻度尺", "Key level ruler")}</h3>' + l2_levels(l2) + cards
             + f'<div class="card chartcard" style="margin-top:12px">{l2_chart()}</div>'
             + method_h + rep + f'<p class="l2disc">{esc(T(*R.L2_DISCLAIMER))}</p>')
 
@@ -2119,8 +2120,7 @@ def layer_head(i, lay, comp, logs, as_of, l2):
     else:
         cmp_ = "—"
     mean = esc(LF(seg, "文本")) if seg else ""
-    return (f'<div class="card lhead t-{lay.get("tone", "neutral")}"><div class="lh1"><span class="big t-{lay.get("tone", "neutral")}">{esc(LF(lay, "结论") or "—")}</span>'
-            f'<span class="mean">{mean}</span></div>'
+    return (f'<div class="card lhead t-{lay.get("tone", "neutral")}">'   # 结论句已在上方层卡片里，这里只留依据 / 切换条件 / 与昨日比（11-30 去重）
             f'<div class="lrow"><b>{T("主要依据", "Main evidence")}</b><span class="chips">{basis_chips(i, lay, l2) or "—"}</span></div>'
             f'<div class="lrow"><b>{T("切换条件", "Switch conditions")}</b><span>{esc(switch_text(i, lay, l2))}</span></div>'
             f'<div class="lrow"><b>{T("与昨日比", "Vs yesterday")}</b><span>{esc(cmp_)}</span></div></div>')
@@ -2213,7 +2213,7 @@ def build_macro(L, S, logs):
         tabs += (f'<a role="tab" id="tab-{i}" href="#layer-{i}" aria-controls="layer-{i}" data-tab="{i}" class="tab{" on" if i == 1 else ""}" aria-selected="{"true" if i == 1 else "false"}">'
                  f'<span class="tn"><i class="dot t-{lay.get("tone", "neutral")}"></i>L{i} <em>{esc(T(meta["名称"], meta["EN"]))}</em></span>'
                  f'<span class="ts t-{lay.get("tone", "neutral")}">{esc(LF(lay, "短") or "—")}</span>{chg}</a>')
-        head = layer_head(i, lay, comp, logs, as_of, l2)
+        head = "" if i == 2 and l2 else layer_head(i, lay, comp, logs, as_of, l2)   # L2 的状态卡自带结论 / 依据 / 失效条件，不再叠一层（大叔 11-30：避免重复）
         if i == 1:
             fl_groups, fl_grid, fl_fold = cards_flow(1, as_of)
             anchors = [(T("情境格", "Scenario"), "scen")] + [(T(*L1_ANCHOR.get(g[0], g)), gid) for g, gid in fl_groups]
@@ -2271,10 +2271,10 @@ def build_macro(L, S, logs):
 {method_entry()}
 <section class="msec" id="framework"><div class="msh"><h2>{T("BTC 四层框架", "BTC four-layer framework")}</h2><span class="sub">{T("按月看：周期定方向，宏观管节奏，筹码和情绪用来确认和提醒", "In months: the cycle sets direction, macro sets pace, supply and sentiment confirm and caution")}</span>
 <button type="button" class="go linkbtn" data-dlg="dlg-tags">{T("标签说明", "What the tags mean")}</button></div>
-{comp_block(comp, prev_comp, tlog, full=True)}
+{framework_cards()}
 {leg_short_context()}
 <div class="fmeta">{cal_next_line(G.get("CAL"))}{src_summary(st)}</div>
-<div id="tabs-anchor"></div><div class="tabwrap"><nav class="tabs" role="tablist" aria-label="{T("四层", "Four layers")}" data-tabs>{tabs}</nav></div>
+<div id="tabs-anchor"></div><h3 class="fdet">{T("每层完整指标", "Full metrics by layer")}</h3><div class="tabwrap"><nav class="tabs" role="tablist" aria-label="{T("四层", "Four layers")}" data-tabs>{tabs}</nav></div>
 {panels}
 {deep}</section>
 <dialog class="uc-dlg" id="dlg-tags" aria-labelledby="dlg-tags-t"><div class="dh"><h3 id="dlg-tags-t">{T("标签说明", "What the tags mean")}</h3><button type="button" data-close aria-label="{T("关闭", "Close")}">×</button></div><div class="db">{tag_legend()}</div></dialog>"""
@@ -5224,21 +5224,23 @@ def fed_btc_compare():
 
 
 def cyc_dialog(cfg, codes):
-    """周期图「图例与说明」弹窗：原来平铺在图上下的说明文字全收在这里。"""
-    leg = " · ".join(f'<span style="white-space:nowrap"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:var(--{R.L2_STATES[c][4]})"></i>{esc(T(R.L2_STATES[c][0], R.L2_STATES[c][1]))}</span>' for c in codes)
-    lanes = ""
-    if cfg.get("lanes") or cfg.get("lanesToggle"):
-        lanes = (f'<h4>{T("美联储与宏观泳道（点「美联储与宏观」打开）", "Fed & macro lanes (toggle “Fed & macro”)")}</h4><p>'
-                 + T("美联储利率：实心 = 加息、斜线 = 降息、点 = 零利率、淡灰 = 暂停；实际利率灰底 = 13 周急升（升幅 ≥ 0.40 个百分点）；纳指虚线 = 200 日均线、灰底 = 跌破该均线。"
-                     "加息 / 降息的方向本身不决定 BTC 方向（2015 年以来 5 个周期中 2 个方向相反），起作用的是实际利率的变化速度，并主要通过纳指传导到 BTC。",
-                     "Fed: solid = hiking, hatched = cutting, dotted = zero rates, pale = on hold; real-yield grey shading = a sharp 13-week rise (≥ +0.40pp); Nasdaq dashed line = 200-day average, grey = below it. "
-                     "The direction of hikes / cuts does not by itself decide BTC's direction (2 of the 5 cycles since 2015 went the other way); what matters is how fast real yields move, mainly through the Nasdaq.") + '</p>'
-                 + f'<p class="small muted">{T("数据：美联储议息 = FOMC 声明（本站议息表）；实际利率 DFII10、纳指 100（NASDAQ100）= FRED，最新读数滞后 1～2 个交易日。", "Data: Fed decisions = FOMC statements (site table); real yield DFII10 and Nasdaq-100 = FRED, latest reading lags 1–2 trading days.")}</p>')
-    body = (f'<h4>{T("怎么看", "How to read it")}</h4><p>'
-            + T("线的颜色 = 当时在涨腿还是跌腿（收盘从高 / 低点反向走出 10% 换腿，按币安收盘价切）；背景色 = 当天的 L2 周期状态。对数坐标。价格线画的是 Coin Metrics 收盘价（和 L2 图同源），与币安收盘每天相差零点几个百分点。",
-                "Line colour = up-leg or down-leg at the time (a 10% reversal off a high/low switches legs, cut on Binance closes); background = the L2 cycle state of the day. Log scale. The line is the Coin Metrics close (same as the L2 chart), within a few tenths of a percent of Binance.")
-            + f'</p><p>{leg}</p><p>{T("操作：滚轮缩放（以鼠标位置为中心）、按住拖动平移、手机双指捏合，双击或点「复位」回到默认范围。", "Scroll to zoom, drag to pan, pinch on phones; double-click or Reset to go back.")}</p>'
-            + f'<h4>{T("牛熊分段是滞后的", "The bull/bear shading lags")}</h4>{l2_lag_note()}' + lanes)
+    """周期图「图例与说明」弹窗（大叔 11-30：说短一点，三段要点）。"""
+    l2 = G.get("L2") or {}
+    low = (l2.get("cycle") or {}).get("cycle_low")
+    code = (l2.get("state") or {}).get("code")
+    li = lambda xs: "<ul>" + "".join(f"<li>{x}</li>" for x in xs if x) + "</ul>"
+    body = (f'<h4>{T("怎么看", "How to read it")}</h4>' + li([
+                T("线色：<b>绿 = 涨腿，红 = 跌腿</b>。收盘从高 / 低点反向走出 10% 才换腿。", "Line: <b>green = up-leg, red = down-leg</b>; a 10% reversal in closes switches legs."),
+                T("背景色：当天的 L2 周期阶段，名称已标在色块上。", "Background: the L2 cycle phase of the day, labelled on the chart."),
+                T("对数坐标。滚轮缩放、拖动平移、手机双指捏合，双击复位。", "Log scale. Scroll to zoom, drag to pan, pinch on phones, double-click to reset.")])
+            + f'<h4>{T("背景色为什么会晚", "Why the colours lag")}</h4>' + li([
+                T("阶段要等收盘和链上条件确认才变色，转折处总会晚一段——是当天的判定，不是预测。", "A phase changes colour only once closes and on-chain conditions confirm it, so turns show up late — it is the day's call, not a forecast."),
+                T(f"现在是熊末→牛初：日线<b>收盘</b>跌破 {low:,.0f} 才退回熊市，盘中跌破不算。", f"Now late bear → early bull: only a daily <b>close</b> below {low:,.0f} returns it to bear.") if code == "RECOVERY" and low else ""])
+            + (f'<h4>{T("美联储与宏观（打开开关后）", "Fed & macro (when switched on)")}</h4>' + li([
+                T("利率阶段：实心 = 加息，斜线 = 降息，点 = 零利率，淡灰 = 暂停。", "Fed: solid = hiking, hatched = cutting, dotted = zero, pale = on hold."),
+                T("实际利率：灰底 = 13 周急升（≥ 0.40 个百分点）。", "Real yield: grey = a 13-week spike (≥ +0.40pp)."),
+                T("纳指：虚线 = 200 日均线，灰底 = 跌破均线。", "Nasdaq: dashed = 200-day average, grey = below it.")]) if cfg.get("lanesToggle") else "")
+            + f'<p class="small muted">{T("数据：价格 = Coin Metrics 收盘（涨跌腿按币安收盘切，每天差零点几个百分点）；议息 = FOMC 声明；实际利率 DFII10、纳指 100 = FRED，滞后 1～2 个交易日。", "Data: price = Coin Metrics close (legs cut on Binance closes); Fed = FOMC statements; DFII10 and Nasdaq-100 = FRED, lagging 1–2 trading days.")}</p>')
     return (f'<dialog class="uc-dlg" id="dlg-cyc" aria-labelledby="dlg-cyc-t"><div class="dh"><h3 id="dlg-cyc-t">{T("价格周期图 · 图例与说明", "Cycle chart · legend & notes")}</h3>'
             f'<button type="button" data-close aria-label="{T("关闭", "Close")}">×</button></div><div class="db">{body}</div></dialog>')
 
@@ -5325,6 +5327,109 @@ def leg_short_context():
     body = "".join(f"<p>{esc(x)}</p>" for x in lines)
     return (f'<div class="lg"><div class="legbridge"><div class="lbt"><span class="hz">{T("结合短期", "Short-term context")}</span>'
             f'{T("BTC 这一腿在历史里的位置", "Where the current BTC leg sits in history")}</div>{body}<span>{esc(note)}</span></div></div>')
+
+
+# ---- 宏观页四层框架概览（大叔 11-30 第二轮：参考 Gemini 原型——一句话 + 2×2 层卡片，每张 = 状态胶囊 / 一句结论 / 两个关键读数带位置条 / 次要读数 / 进完整指标）
+def _bar(pos, tone="info", ticks=(), lab=None):
+    """迷你位置条：pos 0–100；ticks = [(位置, 文字)]。颜色只用状态色（UI 规范 §1）。"""
+    p = max(0.0, min(100.0, pos))
+    tk = "".join(f'<span class="tk" style="left:{x:.1f}%"></span>' + (f'<em style="left:{x:.1f}%">{esc(t)}</em>' if t else "") for x, t in ticks)
+    return f'<div class="mbar f-{tone}"{f" aria-label={chr(34)}{esc(lab)}{chr(34)}" if lab else ""}><i style="width:{p:.1f}%"></i>{tk}<b style="left:{p:.1f}%"></b></div>'
+
+
+def _kpi(title, val, sub, bar, sub_tone=""):
+    return (f'<div class="fk"><div class="fkt">{title}</div><div class="fkv"><span class="num">{val}</span>'
+            f'<small class="{sub_tone}">{sub}</small></div>{bar}</div>')
+
+
+def _chips(xs):
+    return '<div class="fch">' + "".join(f'<span class="num">{x}</span>' for x in xs if x) + '</div>'
+
+
+def framework_cards():
+    comp, vs, jby = G.get("COMP") or {}, G.get("VS") or {}, G.get("JBY") or {}
+    l2, l3, l4 = G.get("L2") or {}, G.get("L3") or {}, G.get("L4") or {}
+    segs = {x["层"]: x for x in comp.get("段", [])}
+
+    def J(k, f="显示"):
+        return (jby.get(k) or {}).get(f)
+
+    def card(i, name, kpis, chips, foot):
+        lay, sg = vs.get(i) or {}, segs.get(i) or {}
+        tone = lay.get("tone", "neutral")
+        return (f'<article class="fcard"><div class="fhd"><span class="ftag">L{i}</span><h3>{name}</h3>'
+                f'<span class="chip t-{tone}"><i></i>{esc(LF(lay, "短") or "—")}</span></div>'
+                f'<p class="fv">{esc(LF(sg, "文本") or LF(lay, "结论") or "—")}</p><div class="fks">{kpis}</div>{chips}'
+                f'<div class="fft"><span>{foot}</span><a href="#layer-{i}" data-goto-tab="{i}">{T(f"L{i} 完整指标 →", f"All L{i} metrics →")}</a></div></article>')
+    # L1：实际利率（13 周变化 vs 急升线 0.40）+ 乐观度 z
+    r13 = J("real13", "值")
+    oz = J("optimism_z", "值")
+    k1 = _kpi(T("10 年实际利率", "10y real yield"), esc(J("real13") or "—"),
+              T(f"13 周 {r13:+.2f}pp", f"13w {r13:+.2f}pp") if r13 is not None else "—",
+              _bar((r13 or 0) / 0.6 * 100, "warn" if (r13 or 0) >= 0.4 else "info", [(0.4 / 0.6 * 100, T("急升线", "spike"))]),
+              "t-warn" if (r13 or 0) >= 0.4 else "")
+    k2 = _kpi(T("乐观度综合 z", "Optimism z"), esc(J("optimism_z") or "—"), esc(T(J("optimism_z", "区间") or "", J("optimism_z", "区间EN") or "")),
+              _bar(((oz or 0) + 2) / 4 * 100, "info", [(50, "0")]))
+    c1 = _chips([f'NFCI 13{T("周", "w")} {esc(J("nfci13") or "—")}', f'BAA 13{T("周", "w")} {esc(J("baa13") or "—")}',
+                 f'{T("高收益利差", "HY")} 13{T("周", "w")} {esc(J("hy13") or "—")}', f'{T("净流动性", "Net liq.")} 13{T("周", "w")} {esc(J("netliq13") or "—")}'])
+    out = card(1, T("宏观流动性", "Macro liquidity"), k1 + k2, c1, T("实际利率变化速度 + 纳指是主要传导", "Real-yield speed + Nasdaq carry it"))
+    # L2：六阶段步进 + 信号计数
+    st = l2.get("state") or {}
+    code = st.get("code")
+    steps = "".join(f'<i class="{"on" if c == code else ""}" title="{esc(T(R.L2_STATES[c][0], R.L2_STATES[c][1]))}"></i>' for c in R.L2_ORDER)
+    pos = (R.L2_ORDER.index(code) + 1) if code in R.L2_ORDER else 0
+    k1 = (f'<div class="fk"><div class="fkt">{T("周期阶段（六段）", "Cycle phase (six)")}</div><div class="fkv"><span>{esc(re.sub(r"（.*?）|\s*\(.*?\)", "", T(R.L2_STATES[code][0], R.L2_STATES[code][1]))) if code in R.L2_STATES else "—"}</span>'
+          f'<small class="num">{T(f"第 {st.get("days", "—")} 天", f"day {st.get("days", "—")}")}</small></div><div class="fstep" title="{T(f"第 {pos}/6 段", f"phase {pos}/6")}">{steps}</div></div>')
+    sig = l2.get("signals") or []
+    cnt = {cat: (sum(1 for x in sig if x["category"] == cat and x["on"]), sum(1 for x in sig if x["category"] == cat)) for cat in ("底部区", "底部确认", "顶部风险")}
+    bz, bc, tr = cnt["底部区"], cnt["底部确认"], cnt["顶部风险"]
+    k2 = _kpi(T("底部信号亮了几条", "Bottom signals lit"), f'{bz[0] + bc[0]}/{bz[1] + bc[1]}',
+              T(f"底部区 {bz[0]}/{bz[1]} · 确认 {bc[0]}/{bc[1]} · 顶部 {tr[0]}/{tr[1]}", f"zone {bz[0]}/{bz[1]} · confirm {bc[0]}/{bc[1]} · top {tr[0]}/{tr[1]}"),
+              _bar((bz[0] + bc[0]) / max(1, bz[1] + bc[1]) * 100, "info"))
+    cyc, val = l2.get("cycle") or {}, l2.get("valuation") or {}
+    c2 = _chips([f'{T("失效线", "Fail line")} {cyc.get("cycle_low", 0):,.0f}' if cyc.get("cycle_low") else "",
+                 f'{T("距历史高点", "From ATH")} {cyc.get("drawdown_pct", 0):+.1f}%' if cyc.get("drawdown_pct") is not None else "",
+                 f'MVRV {val.get("mvrv")}' if val.get("mvrv") else "", f'{T("价 / 200 周均", "Px / 200w")} {val.get("price_to_200w")}' if val.get("price_to_200w") else "",
+                 f'{T("距上次减半", "Since halving")} {cyc.get("days_since_halving")} {T("天", "d")}' if cyc.get("days_since_halving") else ""])
+    out += card(2, T("周期定位", "Cycle position"), k1 + k2, c2, T("周期定方向；颜色要等条件确认，会滞后", "Sets direction; confirmation lags"))
+    # L3：现价 vs STH 成本 / +1σ；大波动预警两条件
+    px, sth, p1 = l3.get("price"), (l3.get("sth") or {}).get("value"), (l3.get("p1s") or {}).get("value")
+    w = l3.get("warning") or {}
+    if px and sth and p1:
+        lo = min(px, sth) * 0.9
+        rng = p1 - lo
+        bar = _bar((px - lo) / rng * 100, "info", [((sth - lo) / rng * 100, T("STH 成本", "STH cost")), (99.5, "+1σ")])
+        k1 = _kpi(T("现价 vs 短期持有者成本", "Price vs STH cost"), f"{(px / sth - 1) * 100:+.1f}%", T(f"成本 {sth:,.0f} · 压力区 {p1:,.0f}", f"cost {sth:,.0f} · zone {p1:,.0f}"), bar)
+    else:
+        k1 = ""
+    vol, conc = w.get("vol30"), w.get("conc")
+    k2 = (f'<div class="fk"><div class="fkt">{T("大波动预警", "Large-move warning")} · <b class="{"t-warn" if w.get("on") else ""}">{T("亮", "on") if w.get("on") else T("未亮", "off")}</b></div>'
+          f'<div class="fk2"><span class="num">{T("波动", "vol")} {vol}%<small>{T("要 <40", "need <40")}</small></span>{_bar(min(100, (vol or 0) / 80 * 100), "info", [(50, "")])}</div>'
+          f'<div class="fk2"><span class="num">{T("筹码", "conc.")} {conc}%<small>{T("要 ≥12", "need ≥12")}</small></span>{_bar(min(100, (conc or 0) / 24 * 100), "info", [(50, "")])}</div></div>')
+    ss = l3.get("sth_state") or {}
+    c3 = _chips([f'STH-MVRV {ss.get("sth_mvrv")}' if ss.get("sth_mvrv") else "",
+                 f'{T("交易所余额 4 周", "Exch. bal. 4w")} {(l3.get("flows") or {}).get("ex_bal4w_pct", 0):+.2f}%' if (l3.get("flows") or {}).get("ex_bal4w_pct") is not None else ""])
+    out += card(3, T("筹码结构", "Supply structure"), k1 + k2, c3, T("只有压力区、成本参考、大波动预警过了检验", "Only three supply rules passed testing"))
+    # L4：资金费率 30 日均（唯一已验证信号）+ 情绪温度
+    sgn = l4.get("signal") or {}
+    fv = sgn.get("value_pct")
+    k1 = _kpi(T("资金费率 30 日均（已验证信号）", "Funding 30d avg (verified)"), "—" if fv is None else f"{fv:+.1f}%",
+              T("转负才亮 · 现在", "lights below 0 · now") + (T("已亮", " on") if sgn.get("on") else T("未亮", " off")),
+              _bar(((fv or 0) + 10) / 40 * 100, "warn" if sgn.get("on") else "info", [(25, "0")]))
+    th = {x["key"]: x for x in l4.get("thermometer") or []}
+    fng = th.get("fng") or {}
+    segs5 = "".join(f'<i style="background:var(--temp-{n + 1})" class="{"on" if fng.get("pct_730d") is not None and n == min(4, int(fng["pct_730d"] // 20)) else ""}"></i>' for n in range(5))
+    k2 = (f'<div class="fk"><div class="fkt">{T("情绪温度", "Sentiment temperature")}</div><div class="fkv"><span class="num">{fng.get("value", "—")}</span>'
+          f'<small>{T(f"恐慌贪婪 · 过去两年第 {fng.get("pct_730d", 0):.0f} 分位", f"Fear & Greed · {fng.get("pct_730d", 0):.0f}th pct (2y)")}</small></div><div class="ftemp">{segs5}</div></div>')
+    cc = l4.get("conclusion") or {}
+    c4 = _chips([f'{T("杠杆", "Leverage")} {esc(cc.get("leverage_band_zh") or "—")}' if LANG["v"] == "zh" else "",
+                 f'CME {T("升水", "prem.")} {(th.get("cme_prem") or {}).get("value")}%' if (th.get("cme_prem") or {}).get("value") is not None else "",
+                 f'OI ÷ {T("市值", "mcap")} {(th.get("agg_oi_mcap") or {}).get("value")}%' if (th.get("agg_oi_mcap") or {}).get("value") is not None else "",
+                 f'DVOL {(th.get("dvol") or {}).get("value")}' if (th.get("dvol") or {}).get("value") is not None else ""])
+    out += card(4, T("情绪衍生品", "Sentiment & derivatives"), k1 + k2, c4, T("温度计不是方向标；只有费率转负过了检验", "A thermometer, not a compass"))
+    head = (f'<div class="fhead"><div class="lbl">{T("综合研判", "Overall read")}</div><div class="txt">{esc(LF(comp, "一句话") or "—")}</div>'
+            f'<div class="sub">{esc(LF(comp, "小字") or "")}</div><div class="stamp tl">{times_line(G.get("TODAY_LOG"))}</div></div>')
+    return head + f'<div class="fgrid">{out}</div>'
 
 
 def method_entry():
