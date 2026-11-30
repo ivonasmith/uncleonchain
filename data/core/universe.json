@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29 09:03 UTC",
+ "generated": "2026-11-30 04:54 UTC",
  "data_day": "2026-11-28",
  "rules": "core/research/选币规则_v1.md",
  "liquidity_med_max": 100,
@@ -19,9 +19,9 @@
   "LINK",
   "TRX",
   "AERO",
-  "JUP",
   "SKY",
-  "AVAX"
+  "AAVE",
+  "CRV"
  ],
  "default_extra": [],
  "by_class": {
@@ -115,10 +115,10 @@
    "vtags": [
     "regular"
    ],
-   "rev30": 955420,
-   "rev_prev30": 2780947,
-   "hold30": 955420,
-   "hold1y": 24288587,
+   "rev30": 943962,
+   "rev_prev30": 2703405,
+   "hold30": 943962,
+   "hold1y": 24228550,
    "llama_cat": "Canonical Bridge",
    "llama_names": [
     "Solana Farm",
@@ -141,7 +141,7 @@
    "fact": 2,
    "pick": "共识储备型全列",
    "in": true,
-   "fact_rank": 18
+   "fact_rank": 15
   },
   {
    "sym": "ZEC",
@@ -256,8 +256,8 @@
    "vtags": [
     "regular"
    ],
-   "rev30": 240819,
-   "rev_prev30": 263949,
+   "rev30": 239946,
+   "rev_prev30": 263977,
    "hold30": 0,
    "hold1y": 0,
    "llama_cat": "Canonical Bridge",
@@ -292,10 +292,10 @@
    "vtags": [
     "regular"
    ],
-   "rev30": 378465,
-   "rev_prev30": 331769,
-   "hold30": 378465,
-   "hold1y": 2507289,
+   "rev30": 332013,
+   "rev_prev30": 364508,
+   "hold30": 332013,
+   "hold1y": 2508776,
    "llama_cat": "Canonical Bridge",
    "llama_names": [
     "Avalanche Core Bridge",
@@ -311,14 +311,14 @@
    "cond": {
     "liq": true,
     "rev": false,
-    "grow": true,
+    "grow": false,
     "hold": true,
     "cap": false
    },
-   "fact": 3,
+   "fact": 2,
    "pick": "共识储备型全列",
    "in": true,
-   "fact_rank": 10
+   "fact_rank": 18
   },
   {
    "sym": "LTC",
@@ -433,8 +433,8 @@
    "vtags": [
     "regular"
    ],
-   "rev30": 9072,
-   "rev_prev30": 28105,
+   "rev30": 8937,
+   "rev_prev30": 28004,
    "hold30": 0,
    "hold1y": 0,
    "llama_cat": "Chain",
@@ -465,10 +465,10 @@
    "qv30": 78081600.0,
    "fut_share": 92.8165,
    "vtags": [],
-   "rev30": 48516,
-   "rev_prev30": 122596,
-   "hold30": 48516,
-   "hold1y": 1836798,
+   "rev30": 47863,
+   "rev_prev30": 122271,
+   "hold30": 47863,
+   "hold1y": 1834777,
    "llama_cat": "Chain",
    "llama_names": [
     "Filecoin"
@@ -488,7 +488,7 @@
    "fact": 2,
    "pick": "主流公链型按流动性第 2",
    "in": true,
-   "fact_rank": 21
+   "fact_rank": 19
   },
   {
    "sym": "ARB",
@@ -497,8 +497,8 @@
    "qv30": 76812800.0,
    "fut_share": 85.4394,
    "vtags": [],
-   "rev30": 71579,
-   "rev_prev30": 124583,
+   "rev30": 68294,
+   "rev_prev30": 120167,
    "hold30": 0,
    "hold1y": 0,
    "llama_cat": "Foundation",
@@ -531,8 +531,8 @@
    "qv30": 14416600.0,
    "fut_share": 85.3545,
    "vtags": [],
-   "rev30": 28617,
-   "rev_prev30": 82230,
+   "rev30": 26578,
+   "rev_prev30": 69813,
    "hold30": 0,
    "hold1y": 0,
    "llama_cat": "AI Agents",
@@ -570,8 +570,8 @@
    "vtags": [
     "regular"
    ],
-   "rev30": 683613,
-   "rev_prev30": 1013009,
+   "rev30": 667476,
+   "rev_prev30": 991567,
    "hold30": 0,
    "hold1y": 0,
    "llama_cat": "Launchpad",
@@ -600,7 +600,7 @@
    "fact": 2,
    "pick": "交易所和DEX按流动性第 1",
    "in": true,
-   "fact_rank": 19
+   "fact_rank": 16
   },
   {
    "sym": "UNI",
@@ -611,24 +611,24 @@
    "vtags": [
     "regular"
    ],
-   "rev30": 7002814,
-   "rev_prev30": 8064796,
-   "hold30": 7002814,
-   "hold1y": 67299114,
+   "rev30": 6369524,
+   "rev_prev30": 8417861,
+   "hold30": 6369524,
+   "hold1y": 67392365,
    "llama_cat": "Dexs",
    "llama_names": [
-    "Uniswap V3",
     "Uniswap V4",
+    "Uniswap V3",
     "Uniswap V2"
    ],
    "tags": [],
    "liquid": true,
    "class": "现金流有用型",
    "sub": "交易所和DEX",
-   "why": "DefiLlama 近 30 天协议收入 $7.0M，类别 Dexs",
+   "why": "DefiLlama 近 30 天协议收入 $6.4M，类别 Dexs",
    "capture": "已执行·回购销毁",
    "capture_note": "2025-12-27～29 费用开关执行，token jar 销毁 UNI",
-   "buyback_12m": 67299114,
+   "buyback_12m": 67392365,
    "cond": {
     "liq": true,
     "rev": true,
@@ -648,10 +648,10 @@
    "qv30": 24921000.0,
    "fut_share": 90.0829,
    "vtags": [],
-   "rev30": 1564613,
-   "rev_prev30": 1963019,
-   "hold30": 1485137,
-   "hold1y": 23184043,
+   "rev30": 1516725,
+   "rev_prev30": 1837807,
+   "hold30": 1442107,
+   "hold1y": 23176962,
    "llama_cat": "Dexs",
    "llama_names": [
     "Curve DEX",
@@ -662,10 +662,10 @@
    "liquid": true,
    "class": "现金流有用型",
    "sub": "交易所和DEX",
-   "why": "DefiLlama 近 30 天协议收入 $1.6M，类别 Dexs",
+   "why": "DefiLlama 近 30 天协议收入 $1.5M，类别 Dexs",
    "capture": "已执行·分红",
    "capture_note": "约 50% 交易费给 veCRV",
-   "buyback_12m": 23184043,
+   "buyback_12m": 23176962,
    "cond": {
     "liq": false,
     "rev": true,
@@ -676,7 +676,7 @@
    "fact": 3,
    "pick": "交易所和DEX按流动性第 3",
    "in": true,
-   "fact_rank": 12
+   "fact_rank": 10
   },
   {
    "sym": "AERO",
@@ -685,10 +685,10 @@
    "qv30": 20992100.0,
    "fut_share": 87.6804,
    "vtags": [],
-   "rev30": 8289330.0,
-   "rev_prev30": 7818850.0,
-   "hold30": 8102770.0,
-   "hold1y": 84532600.0,
+   "rev30": 8199700.0,
+   "rev_prev30": 7687410.0,
+   "hold30": 8031000.0,
+   "hold1y": 84636100.0,
    "llama_cat": "Dexs",
    "llama_names": [
     "Aero Slipstream",
@@ -699,10 +699,10 @@
    "liquid": true,
    "class": "现金流有用型",
    "sub": "交易所和DEX",
-   "why": "DefiLlama 近 30 天协议收入 $8.3M，类别 Dexs",
+   "why": "DefiLlama 近 30 天协议收入 $8.2M，类别 Dexs",
    "capture": "已执行·分红",
    "capture_note": "交易费全部给 veAERO 投票者",
-   "buyback_12m": 84532600.0,
+   "buyback_12m": 84636100.0,
    "cond": {
     "liq": false,
     "rev": true,
@@ -723,10 +723,10 @@
    "qv30": 9230220.0,
    "fut_share": 73.699,
    "vtags": [],
-   "rev30": 3355730.0,
-   "rev_prev30": 3975110.0,
-   "hold30": 2155100.0,
-   "hold1y": 35508200.0,
+   "rev30": 3276850.0,
+   "rev_prev30": 3893930.0,
+   "hold30": 2106050.0,
+   "hold1y": 35394000.0,
    "llama_cat": "Dexs",
    "llama_names": [
     "PancakeSwap AMM",
@@ -737,10 +737,10 @@
    "liquid": true,
    "class": "现金流有用型",
    "sub": "交易所和DEX",
-   "why": "DefiLlama 近 30 天协议收入 $3.4M，类别 Dexs",
+   "why": "DefiLlama 近 30 天协议收入 $3.3M，类别 Dexs",
    "capture": "已执行·回购销毁",
    "capture_note": "多产品手续费回购销毁，净通缩",
-   "buyback_12m": 35508200.0,
+   "buyback_12m": 35394000.0,
    "cond": {
     "liq": false,
     "rev": true,
@@ -752,7 +752,7 @@
    "miss": "交易所和DEX第 5，只取前 3",
    "pick": "原观测池保留",
    "in": true,
-   "fact_rank": 15
+   "fact_rank": 13
   },
   {
    "sym": "RAY",
@@ -761,10 +761,10 @@
    "qv30": 2653880.0,
    "fut_share": 0.0,
    "vtags": [],
-   "rev30": 1743802,
-   "rev_prev30": 2583777,
-   "hold30": 1087183,
-   "hold1y": 17238708,
+   "rev30": 1694837,
+   "rev_prev30": 2439660,
+   "hold30": 1055134,
+   "hold1y": 17146950,
    "llama_cat": "Dexs",
    "llama_names": [
     "Raydium AMM",
@@ -780,7 +780,7 @@
    "why": "DefiLlama 近 30 天协议收入 $1.7M，类别 Dexs",
    "capture": "已执行·回购持有",
    "capture_note": "12% 交易费回购持有",
-   "buyback_12m": 17238708,
+   "buyback_12m": 17146950,
    "cond": {
     "liq": false,
     "rev": true,
@@ -791,7 +791,7 @@
    "fact": 3,
    "pick": "原观测池保留",
    "in": true,
-   "fact_rank": 16
+   "fact_rank": 14
   },
   {
    "sym": "AAVE",
@@ -800,10 +800,10 @@
    "qv30": 120661000.0,
    "fut_share": 86.8819,
    "vtags": [],
-   "rev30": 7025978,
-   "rev_prev30": 5072904,
+   "rev30": 7327102,
+   "rev_prev30": 5931724,
    "hold30": 0,
-   "hold1y": 16040855,
+   "hold1y": 15898119,
    "llama_cat": "Lending",
    "llama_names": [
     "Aave V3",
@@ -814,10 +814,10 @@
    "liquid": true,
    "class": "现金流有用型",
    "sub": "借贷与抵押",
-   "why": "DefiLlama 近 30 天协议收入 $7.0M，类别 Lending",
+   "why": "DefiLlama 近 30 天协议收入 $7.3M，类别 Lending",
    "capture": "暂停中",
    "capture_note": "2025-04-09 起回购，2026-04-19 起暂停",
-   "buyback_12m": 16040855,
+   "buyback_12m": 15898119,
    "cond": {
     "liq": true,
     "rev": true,
@@ -828,7 +828,7 @@
    "fact": 3,
    "pick": "借贷与抵押按流动性第 1",
    "in": true,
-   "fact_rank": 11
+   "fact_rank": 9
   },
   {
    "sym": "LDO",
@@ -837,8 +837,8 @@
    "qv30": 12423700.0,
    "fut_share": 86.2533,
    "vtags": [],
-   "rev30": 2829496,
-   "rev_prev30": 2587343,
+   "rev30": 2290908,
+   "rev_prev30": 3081260,
    "hold30": 1827254,
    "hold1y": 8889005,
    "llama_cat": "Liquid Staking",
@@ -849,21 +849,21 @@
    "liquid": true,
    "class": "现金流有用型",
    "sub": "借贷与抵押",
-   "why": "DefiLlama 近 30 天协议收入 $2.8M，类别 Liquid Staking",
+   "why": "DefiLlama 近 30 天协议收入 $2.3M，类别 Liquid Staking",
    "capture": "承诺未执行",
    "capture_note": "NEST 自动回购 2026-08-14 上线，收入未过阈值从未触发",
    "buyback_12m": 8889005,
    "cond": {
     "liq": false,
     "rev": true,
-    "grow": true,
+    "grow": false,
     "hold": true,
     "cap": false
    },
-   "fact": 3,
+   "fact": 2,
    "pick": "借贷与抵押按流动性第 2",
    "in": true,
-   "fact_rank": 13
+   "fact_rank": 21
   },
   {
    "sym": "PENDLE",
@@ -872,10 +872,10 @@
    "qv30": 12954000.0,
    "fut_share": 81.5849,
    "vtags": [],
-   "rev30": 484911,
-   "rev_prev30": 414389,
-   "hold30": 380854,
-   "hold1y": 8313428,
+   "rev30": 479132,
+   "rev_prev30": 415590,
+   "hold30": 376226,
+   "hold1y": 8290775,
    "llama_cat": "Yield",
    "llama_names": [
     "Pendle V2",
@@ -888,7 +888,7 @@
    "why": "DefiLlama 近 30 天协议收入 $0.5M，类别 Yield",
    "capture": "已执行·回购分给质押者",
    "capture_note": "sPENDLE：80% 收入回购（2026-01-20 起）",
-   "buyback_12m": 8313428,
+   "buyback_12m": 8290775,
    "cond": {
     "liq": false,
     "rev": false,
@@ -899,7 +899,7 @@
    "fact": 3,
    "pick": "借贷与抵押按流动性第 3",
    "in": true,
-   "fact_rank": 14
+   "fact_rank": 12
   },
   {
    "sym": "MORPHO",
@@ -928,9 +928,9 @@
    "capture": "承诺未执行",
    "capture_note": "费用开关最高 25%，未开",
    "buyback_12m": null,
-   "unlock_12m": 174283000.0,
+   "unlock_12m": 167294000.0,
    "unlock_note": "每月约 910 万（第三方），待核",
-   "scissors": -174283000.0,
+   "scissors": -167294000.0,
    "cond": {
     "liq": false,
     "rev": false,
@@ -950,10 +950,10 @@
    "qv30": 18835500.0,
    "fut_share": 80.9983,
    "vtags": [],
-   "rev30": 14085221,
-   "rev_prev30": 13338594,
-   "hold30": 10965982,
-   "hold1y": 58191812,
+   "rev30": 14167519,
+   "rev_prev30": 13333418,
+   "hold30": 11026402,
+   "hold1y": 58146796,
    "llama_cat": "CDP",
    "llama_names": [
     "Sky Lending",
@@ -966,10 +966,10 @@
    "liquid": false,
    "class": "现金流有用型",
    "sub": "借贷与抵押",
-   "why": "DefiLlama 近 30 天协议收入 $14.1M，类别 CDP",
+   "why": "DefiLlama 近 30 天协议收入 $14.2M，类别 CDP",
    "capture": "已执行·回购销毁",
    "capture_note": "Smart Burn Engine，净盈余回购",
-   "buyback_12m": 58191812,
+   "buyback_12m": 58146796,
    "cond": {
     "liq": false,
     "rev": true,
@@ -980,7 +980,7 @@
    "fact": 4,
    "pick": "原观测池保留",
    "in": true,
-   "fact_rank": 9
+   "fact_rank": 8
   },
   {
    "sym": "NEAR",
@@ -991,10 +991,10 @@
    "vtags": [
     "regular"
    ],
-   "rev30": 1576756,
-   "rev_prev30": 2171279,
-   "hold30": 1576756,
-   "hold1y": 8969950.0,
+   "rev30": 1550273,
+   "rev_prev30": 2143004,
+   "hold30": 1550273,
+   "hold1y": 9019050.0,
    "llama_cat": "Bridge",
    "llama_names": [
     "NEAR Intents",
@@ -1010,7 +1010,7 @@
    "why": "人工：Intents 跨链兑换收费并回购",
    "capture": "已执行·回购销毁",
    "capture_note": "Intents 费用回购（2026-02 起）",
-   "buyback_12m": 8969950.0,
+   "buyback_12m": 9019050.0,
    "cond": {
     "liq": true,
     "rev": true,
@@ -1071,8 +1071,8 @@
    "qv30": 15394400.0,
    "fut_share": 81.2611,
    "vtags": [],
-   "rev30": 621715.0,
-   "rev_prev30": 554931.0,
+   "rev30": 621702.0,
+   "rev_prev30": 554913.0,
    "hold30": 0,
    "hold1y": 1.16,
    "llama_cat": "Oracle",
@@ -1110,10 +1110,10 @@
    "vtags": [
     "regular"
    ],
-   "rev30": 38725800.0,
-   "rev_prev30": 61814600.0,
-   "hold30": 16962307,
-   "hold1y": 285006445,
+   "rev30": 38046000.0,
+   "rev_prev30": 61079000.0,
+   "hold30": 16719600,
+   "hold1y": 284280301,
    "llama_cat": "Launchpad",
    "llama_names": [
     "PumpSwap",
@@ -1127,10 +1127,10 @@
    "why": "人工：pump.fun 发射台（CoinGecko 把它标成 meme，以收入为准）",
    "capture": "已执行·回购销毁",
    "capture_note": "2026-04-28 起 50% 净收入",
-   "buyback_12m": 285006445,
-   "unlock_12m": 209962000.0,
+   "buyback_12m": 284280301,
+   "unlock_12m": 220275000.0,
    "unlock_note": "每月约 68.75 亿（Notion 11-13），另有 92 亿 / 月的第三方说法，待核",
-   "scissors": 75043900.0,
+   "scissors": 64005300.0,
    "cond": {
     "liq": true,
     "rev": true,
@@ -1152,8 +1152,8 @@
    "vtags": [
     "regular"
    ],
-   "rev30": 119403.0,
-   "rev_prev30": 93633.7,
+   "rev30": 119841.0,
+   "rev_prev30": 93472.9,
    "hold30": 0,
    "hold1y": 0,
    "llama_cat": "Basis Trading",
@@ -1171,9 +1171,9 @@
    "capture": "承诺未执行",
    "capture_note": "USDe 达 75 亿美元才触发回购，当前约 49.7 亿",
    "buyback_12m": null,
-   "unlock_12m": 162973000.0,
+   "unlock_12m": 160555000.0,
    "unlock_note": "每月约 1.34 亿（团队 + 基金会，第三方），待核",
-   "scissors": -162973000.0,
+   "scissors": -160555000.0,
    "cond": {
     "liq": true,
     "rev": false,
@@ -1184,7 +1184,7 @@
    "fact": 2,
    "pick": "现实摩擦解决按流动性第 1",
    "in": true,
-   "fact_rank": 20
+   "fact_rank": 17
   },
   {
    "sym": "TRX",
@@ -1193,10 +1193,10 @@
    "qv30": 91802400.0,
    "fut_share": 61.7663,
    "vtags": [],
-   "rev30": 23053973,
-   "rev_prev30": 24192357,
-   "hold30": 23053973,
-   "hold1y": 328745597,
+   "rev30": 22087453,
+   "rev_prev30": 24197384,
+   "hold30": 22087453,
+   "hold1y": 327926895,
    "llama_cat": "Chain",
    "llama_names": [
     "Tron"
@@ -1211,7 +1211,7 @@
    "why": "人工：USDT 支付主干道，手续费收入大",
    "capture": "已执行·直接销毁",
    "capture_note": "能量 / 带宽费销毁（待核比例）",
-   "buyback_12m": 328745597,
+   "buyback_12m": 327926895,
    "cond": {
     "liq": true,
     "rev": true,
@@ -1231,8 +1231,8 @@
    "qv30": 29103700.0,
    "fut_share": 85.1187,
    "vtags": [],
-   "rev30": 3723797,
-   "rev_prev30": 3736872,
+   "rev30": 3513112,
+   "rev_prev30": 3870050,
    "hold30": 0,
    "hold1y": 6019837,
    "llama_cat": "Crypto Card Issuer",
@@ -1251,9 +1251,9 @@
    "capture": "已执行·回购持有",
    "capture_note": "回购后多用于返利 / 基金会持有",
    "buyback_12m": 6019837,
-   "unlock_12m": 44973500.0,
+   "unlock_12m": 45048200.0,
    "unlock_note": "每月约 890 万至 2027-03，这里按 12 个月上限，待核",
-   "scissors": -38953600.0,
+   "scissors": -39028400.0,
    "cond": {
     "liq": false,
     "rev": true,
@@ -1264,7 +1264,7 @@
    "fact": 2,
    "pick": "现实摩擦解决按流动性第 3",
    "in": true,
-   "fact_rank": 22
+   "fact_rank": 20
   },
   {
    "sym": "HYPE",
@@ -1275,10 +1275,10 @@
    "vtags": [
     "regular"
    ],
-   "rev30": 77419919,
-   "rev_prev30": 65950297,
-   "hold30": 77419919,
-   "hold1y": 682494944,
+   "rev30": 73708066,
+   "rev_prev30": 67894884,
+   "hold30": 73708066,
+   "hold1y": 681637675,
    "llama_cat": "Derivatives",
    "llama_names": [
     "Hyperliquid Bridge",
@@ -1294,7 +1294,7 @@
    "why": "人工：永续 DEX，99% 手续费回购",
    "capture": "已执行·回购销毁",
    "capture_note": "perps 99% 手续费；spot 2025-08-30 起 99%",
-   "buyback_12m": 682494944,
+   "buyback_12m": 681637675,
    "cond": {
     "liq": true,
     "rev": true,
@@ -1316,8 +1316,8 @@
    "vtags": [],
    "rev30": 0,
    "rev_prev30": 0,
-   "hold30": 2867648,
-   "hold1y": 31576936,
+   "hold30": 2804217,
+   "hold1y": 31638289,
    "llama_cat": "Basis Trading",
    "llama_names": [
     "Aster USDF",
@@ -1331,7 +1331,7 @@
    "why": "人工：永续 DEX，DefiLlama 有持有人收入（回购）记录",
    "capture": "DefiLlama 有记录·未核",
    "capture_note": "近 30 天持有人收入约 $2.7M（回购），未人工核实",
-   "buyback_12m": 31576936,
+   "buyback_12m": 31638289,
    "cond": {
     "liq": true,
     "rev": false,
@@ -1351,10 +1351,10 @@
    "qv30": 22011500.0,
    "fut_share": 85.5871,
    "vtags": [],
-   "rev30": 6774060.0,
-   "rev_prev30": 6769570.0,
-   "hold30": 4124960.0,
-   "hold1y": 37883800.0,
+   "rev30": 6482420.0,
+   "rev_prev30": 6764480.0,
+   "hold30": 4049910.0,
+   "hold1y": 37874400.0,
    "llama_cat": "Derivatives",
    "llama_names": [
     "Jupiter Lend",
@@ -1370,18 +1370,18 @@
    "why": "人工：收入主要来自永续，Litterbox 回购持有",
    "capture": "已执行·回购持有",
    "capture_note": "50% 链上收入进 Litterbox",
-   "buyback_12m": 37883800.0,
+   "buyback_12m": 37874400.0,
    "cond": {
     "liq": false,
     "rev": true,
-    "grow": true,
+    "grow": false,
     "hold": true,
     "cap": true
    },
-   "fact": 4,
+   "fact": 3,
    "pick": "衍生品按流动性第 3",
    "in": true,
-   "fact_rank": 8
+   "fact_rank": 11
   },
   {
    "sym": "GMX",
@@ -1390,10 +1390,10 @@
    "qv30": 2487230.0,
    "fut_share": 87.5569,
    "vtags": [],
-   "rev30": 474371,
-   "rev_prev30": 445632,
-   "hold30": 346178,
-   "hold1y": 6732410,
+   "rev30": 448882,
+   "rev_prev30": 466967,
+   "hold30": 327578,
+   "hold1y": 6726317,
    "llama_cat": "Derivatives",
    "llama_names": [
     "GMX EVM",
@@ -1406,21 +1406,21 @@
    "liquid": false,
    "class": "现金流有用型",
    "sub": "衍生品",
-   "why": "DefiLlama 近 30 天协议收入 $0.5M，类别 Derivatives",
+   "why": "DefiLlama 近 30 天协议收入 $0.4M，类别 Derivatives",
    "capture": "已执行·回购持有",
    "capture_note": "V2 约 27% 手续费回购",
-   "buyback_12m": 6732410,
+   "buyback_12m": 6726317,
    "cond": {
     "liq": false,
     "rev": false,
-    "grow": true,
+    "grow": false,
     "hold": true,
     "cap": true
    },
-   "fact": 3,
+   "fact": 2,
    "pick": "原观测池保留",
    "in": true,
-   "fact_rank": 17
+   "fact_rank": 22
   },
   {
    "sym": "WLD",
@@ -1699,10 +1699,10 @@
    "qv30": 103135000.0,
    "fut_share": 85.0712,
    "vtags": [],
-   "rev30": 271499,
-   "rev_prev30": 272976,
-   "hold30": 271499,
-   "hold1y": 3383968,
+   "rev30": 268736,
+   "rev_prev30": 272032,
+   "hold30": 268736,
+   "hold1y": 3384810,
    "llama_cat": "Chain",
    "llama_names": [
     "Injective Bridge",
@@ -1794,10 +1794,10 @@
    "qv30": 34186600.0,
    "fut_share": 86.6614,
    "vtags": [],
-   "rev30": 98457,
-   "rev_prev30": 134277,
-   "hold30": 98457,
-   "hold1y": 919726,
+   "rev30": 96407,
+   "rev_prev30": 133523,
+   "hold30": 96407,
+   "hold1y": 921782,
    "llama_cat": "Canonical Bridge",
    "llama_names": [
     "Apricot Finance",
@@ -1828,10 +1828,10 @@
    "qv30": 41092500.0,
    "fut_share": 81.5809,
    "vtags": [],
-   "rev30": 4391,
-   "rev_prev30": 6864,
-   "hold30": 4391,
-   "hold1y": 87263.6,
+   "rev30": 3672,
+   "rev_prev30": 7079,
+   "hold30": 3672,
+   "hold1y": 86743.6,
    "llama_cat": "Chain",
    "llama_names": [
     "Plasma"
@@ -2041,10 +2041,10 @@
    "qv30": 31092600.0,
    "fut_share": 68.2924,
    "vtags": [],
-   "rev30": 31967,
-   "rev_prev30": 34507,
-   "hold30": 31967,
-   "hold1y": 830295,
+   "rev30": 30917,
+   "rev_prev30": 34312,
+   "hold30": 30917,
+   "hold1y": 827126,
    "llama_cat": "Chain",
    "llama_names": [
     "TON"
@@ -2072,8 +2072,8 @@
    "qv30": 18388500.0,
    "fut_share": 83.3882,
    "vtags": [],
-   "rev30": 460,
-   "rev_prev30": 2237,
+   "rev30": 416,
+   "rev_prev30": 2197,
    "hold30": 0,
    "hold1y": 0,
    "llama_cat": "Chain",
@@ -2103,7 +2103,7 @@
    "qv30": 14847200.0,
    "fut_share": 83.8335,
    "vtags": [],
-   "rev30": 871,
+   "rev30": 897.96,
    "rev_prev30": 0,
    "hold30": 0,
    "hold1y": 0,
@@ -2224,10 +2224,10 @@
    "qv30": 9833400.0,
    "fut_share": 86.7606,
    "vtags": [],
-   "rev30": 346220,
-   "rev_prev30": 446704,
-   "hold30": 4893,
-   "hold1y": 4893,
+   "rev30": 340987,
+   "rev_prev30": 438195,
+   "hold30": 5198,
+   "hold1y": 5198,
    "llama_cat": "DAO Service Provider",
    "llama_names": [
     "Jito Liquid Staking",
@@ -2241,7 +2241,7 @@
    "why": "DefiLlama 近 30 天协议收入 $0.3M，类别 DAO Service Provider",
    "capture": "承诺未执行",
    "capture_note": "JIP-38：JTX 80% 手续费回购销毁（待核执行情况）",
-   "buyback_12m": 4893,
+   "buyback_12m": 5198,
    "cond": {
     "liq": false,
     "rev": false,
@@ -2260,8 +2260,8 @@
    "qv30": 60820600.0,
    "fut_share": 79.5356,
    "vtags": [],
-   "rev30": 9280489,
-   "rev_prev30": 11785909,
+   "rev30": 8920198,
+   "rev_prev30": 11728614,
    "hold30": 8691434,
    "hold1y": 8691434,
    "llama_cat": "Lending",
@@ -2299,7 +2299,7 @@
    "rev30": 0,
    "rev_prev30": 0,
    "hold30": 0,
-   "hold1y": 2575892,
+   "hold1y": 2205081,
    "llama_cat": "Bridge",
    "llama_names": [
     "LayerZero V2",
@@ -2551,10 +2551,10 @@
    "qv30": 19849200.0,
    "fut_share": 85.4123,
    "vtags": [],
-   "rev30": 1258100.0,
-   "rev_prev30": 2084530.0,
-   "hold30": 1191090.0,
-   "hold1y": 14514700.0,
+   "rev30": 1235620.0,
+   "rev_prev30": 1911020.0,
+   "hold30": 1170280.0,
+   "hold1y": 14518400.0,
    "llama_cat": "Launchpad",
    "llama_names": [
     "Bonk Staked SOL",
@@ -2646,10 +2646,10 @@
    "qv30": 17589000.0,
    "fut_share": 79.853,
    "vtags": [],
-   "rev30": 224219,
-   "rev_prev30": 835848,
-   "hold30": 213017,
-   "hold1y": 2441210,
+   "rev30": 222187,
+   "rev_prev30": 832405,
+   "hold30": 211087,
+   "hold1y": 2441167,
    "llama_cat": "DePIN",
    "llama_names": [
     "Render Network BME"
@@ -2708,8 +2708,8 @@
    "qv30": 11817300.0,
    "fut_share": 76.9217,
    "vtags": [],
-   "rev30": 98870,
-   "rev_prev30": 487859,
+   "rev30": 44623,
+   "rev_prev30": 544975,
    "hold30": 0,
    "hold1y": 0,
    "llama_cat": "RWA",
