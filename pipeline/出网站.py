@@ -2268,9 +2268,9 @@ def build_macro(L, S, logs):
                    "Top to bottom: the cycle chart shows where BTC sits in the bull/bear cycle, three cards show the current leg and volatility, and the four-layer framework reads direction and pace month by month. Anything without real data is marked pending.")}</p></div>
 <div class="stamp">{T("数据更新", "Updated")} {TT(G.get("更新"))}</div></div>
 {leg_macro_card()}
-{method_entry()}
 <section class="msec" id="framework"><div class="msh"><h2>{T("BTC 四层框架", "BTC four-layer framework")}</h2><span class="sub">{T("按月看：周期定方向，宏观管节奏，筹码和情绪用来确认和提醒", "In months: the cycle sets direction, macro sets pace, supply and sentiment confirm and caution")}</span>
 <button type="button" class="go linkbtn" data-dlg="dlg-tags">{T("标签说明", "What the tags mean")}</button></div>
+{method_entry()}
 {framework_cards()}
 {leg_short_context()}
 <div class="fmeta">{cal_next_line(G.get("CAL"))}{src_summary(st)}</div>
@@ -5229,13 +5229,10 @@ def cyc_dialog(cfg, codes):
     low = (l2.get("cycle") or {}).get("cycle_low")
     code = (l2.get("state") or {}).get("code")
     li = lambda xs: "<ul>" + "".join(f"<li>{x}</li>" for x in xs if x) + "</ul>"
-    body = (f'<h4>{T("怎么看", "How to read it")}</h4>' + li([
-                T("线色：<b>绿 = 涨腿，红 = 跌腿</b>。收盘从高 / 低点反向走出 10% 才换腿。", "Line: <b>green = up-leg, red = down-leg</b>; a 10% reversal in closes switches legs."),
-                T("背景色：当天的 L2 周期阶段，名称已标在色块上。", "Background: the L2 cycle phase of the day, labelled on the chart."),
-                T("对数坐标。滚轮缩放、拖动平移、手机双指捏合，双击复位。", "Log scale. Scroll to zoom, drag to pan, pinch on phones, double-click to reset.")])
-            + f'<h4>{T("背景色为什么会晚", "Why the colours lag")}</h4>' + li([
-                T("阶段要等收盘和链上条件确认才变色，转折处总会晚一段——是当天的判定，不是预测。", "A phase changes colour only once closes and on-chain conditions confirm it, so turns show up late — it is the day's call, not a forecast."),
-                T(f"现在是熊末→牛初：日线<b>收盘</b>跌破 {low:,.0f} 才退回熊市，盘中跌破不算。", f"Now late bear → early bull: only a daily <b>close</b> below {low:,.0f} returns it to bear.") if code == "RECOVERY" and low else ""])
+    body = (f'<h4>{T("怎么看", "How to read it")}</h4>' + li([   # 大叔 11-30 定稿原话
+                T("换腿规则：收盘价从高 / 低点反向走满 10% 才确认换腿。", "Leg rule: a leg switches only after the close reverses a full 10% from the high / low."),
+                T("阶段变色：需等收盘和链上条件确认才变色，转折处总会晚一段——是当天的判定，不是预测。", "Phase colours: they change only once closes and on-chain conditions confirm, so turns show up late — the day's call, not a forecast."),
+                T(f"当前状态（熊末 → 牛初）：日线收盘跌破 {low:,.0f} 才退回熊市，盘中插针跌破不算。", f"Current state (late bear → early bull): only a daily close below {low:,.0f} returns it to bear; intraday wicks do not count.") if code == "RECOVERY" and low else ""])
             + (f'<h4>{T("美联储与宏观（打开开关后）", "Fed & macro (when switched on)")}</h4>' + li([
                 T("利率阶段：实心 = 加息，斜线 = 降息，点 = 零利率，淡灰 = 暂停。", "Fed: solid = hiking, hatched = cutting, dotted = zero, pale = on hold."),
                 T("实际利率：灰底 = 13 周急升（≥ 0.40 个百分点）。", "Real yield: grey = a 13-week spike (≥ +0.40pp)."),
@@ -5427,8 +5424,9 @@ def framework_cards():
                  f'OI ÷ {T("市值", "mcap")} {(th.get("agg_oi_mcap") or {}).get("value")}%' if (th.get("agg_oi_mcap") or {}).get("value") is not None else "",
                  f'DVOL {(th.get("dvol") or {}).get("value")}' if (th.get("dvol") or {}).get("value") is not None else ""])
     out += card(4, T("情绪衍生品", "Sentiment & derivatives"), k1 + k2, c4, T("温度计不是方向标；只有费率转负过了检验", "A thermometer, not a compass"))
-    head = (f'<div class="fhead"><div class="lbl">{T("综合研判", "Overall read")}</div><div class="txt">{esc(LF(comp, "一句话") or "—")}</div>'
-            f'<div class="sub">{esc(LF(comp, "小字") or "")}</div><div class="stamp tl">{times_line(G.get("TODAY_LOG"))}</div></div>')
+    head = (f'<section class="fhero" aria-labelledby="fhero-t"><div class="fhl"><span class="fbadge">{T("综合研判", "Overall read")}</span>'
+            f'<span class="fhs">{esc(LF(comp, "小字") or "")}</span></div>'
+            f'<h3 class="fht" id="fhero-t">{esc(LF(comp, "一句话") or "—")}</h3><div class="stamp tl">{times_line(G.get("TODAY_LOG"))}</div></section>')
     return head + f'<div class="fgrid">{out}</div>'
 
 
@@ -5439,8 +5437,8 @@ def method_entry():
     links = "".join(f'<a href="{U("/reports/" + k + "/")}">{esc(LF(have[k], "标题"))}<span class="muted" style="margin-left:4px">· {lv}</span></a>' for k, lv in picks if k in have)
     if not links:
         return ""
-    return (f'<div class="mentry"><b>{T("四层框架怎么来的", "Where the framework comes from")}</b><span>{T("研究依据和回测在 BTC 研报里：", "Research and backtests behind it:")}</span>{links}'
-            f'<a href="{U("/methodology/")}">{T("口径与规则 →", "Methodology →")}</a></div>')
+    return (f'<p class="mentry">{T("研究依据：", "Research behind it: ")}{links}'
+            f'<a href="{U("/methodology/")}">{T("口径与规则 →", "Methodology →")}</a></p>')
 
 
 def leg_macro_card():

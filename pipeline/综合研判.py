@@ -2,7 +2,7 @@
 """综合研判 · L1~L4 四层合成（纯函数，不联网）
 
 分工沿用研究里定下的：L2 给方向的底色；L1 说宏观在推还是在拖、不管方向；L3 只描述价格离筹码压力区多远、波动会不会放大（不给方向）；L4 只描述短期温度。
-一句话 =「{方向句}；{但}{节奏句}。{筹码提示}{短期提示}」，四段固定顺序：方向 · L2 → 节奏 · L1 → 筹码 · L3 → 短期 · L4。
+一句话 =「{大周期定调}{，但 / ，不过}{宏观、筹码、短期里有信号的几条}」（2026-11-30 起；之前是四段电报式拼接）。分段固定顺序：方向 · L2 → 节奏 · L1 → 筹码 · L3 → 短期 · L4。
 2026-11-15 起按 docs/表达规范.md 只说状态和历史、不给动作（原「风险预算照常 / 打七折 / 不追高」去掉；研究框架的档位仍可由 方向 + L1档 推出）。
 所有短句、逆风触发原因都在 config/composite.json，改措辞只改配置，不改代码。
 """
@@ -105,25 +105,27 @@ def compose(vs, rs, l2, l3=None, l4=None):
              "value": "—" if v4 is None else f"{v4:+.1f}%".replace("-", "\u2212"), "days": sg4.get("days_on", "—")}
     seg4 = (d4["分段"].format(**fill4), d4["分段EN"].format(**fill4))
     num4 = ((f"资金费率 30 日均 {fill4['value']}", f"funding 30d avg {fill4['value']}") if v4 is not None else ("", ""))
-    # ---- 一句话（确定性拼接）
-    but = (direction == "偏多" and tier in ("中性偏谨慎", "逆风")) or (direction in ("偏空", "防顶") and tier == "顺风")
-    if tier:
-        head = f"{d2['一句话']}；{'但' if but else ''}{d1['一句话']}。"
-        head_en = f"{d2['一句话EN']}; {'but ' if but else ''}{d1['一句话EN']}."
+    # ---- 一句话（2026-11-30 大叔定）：「大周期定调」+ 连接词 + 宏观 / 筹码 / 短期补充，连成一句人话
+    J = C.get("连接") or {"但": ["，但", "; but "], "不过": ["，不过", "; though "], "并列": ["，", ", "]}
+    adv1 = (direction == "偏多" and tier in ("中性偏谨慎", "逆风")) or (direction in ("偏空", "防顶") and tier == "顺风")
+    extra = []                                   # 主句后面的补充，按 宏观（非中性）→ 筹码 → 短期 的顺序
+    if tier and tier != "中性":
+        extra.append((d1["一句话"], d1["一句话EN"]))
+    if hint3[0]:
+        extra.append((hint3[0], hint3[1]))
+    if d4.get("一句话"):
+        extra.append((d4["一句话"], d4["一句话EN"]))
+    if extra and tier == "中性":                  # 宏观中性：只在已经有别的补充时，放在句末交代一句
+        extra.append((d1["一句话"], d1["一句话EN"]))
+    main_zh, main_en = d2["一句话"], d2["一句话EN"]
+    agree1 = tier and tier != "中性" and ((direction == "偏多" and tier == "顺风") or (direction in ("偏空", "防顶") and tier in ("中性偏谨慎", "逆风")))
+    if extra:
+        con = J["但"] if adv1 else (J.get("且") or ["，且", ", and "]) if agree1 else J["不过"]
+        one = main_zh + con[0] + J["并列"][0].join(x[0] for x in extra) + "。"
+        en_body = main_en + con[1] + J["并列"][1].join(x[1] for x in extra) + "."
     else:
-        head = f"{d2['一句话']}；{d1['一句话']}。"
-        head_en = f"{d2['一句话EN']}; {d1['一句话EN']}."
-    div = hint3
-    sh = (d4.get("一句话") or "", d4.get("一句话EN") or "")
-    sh = (sh[0] + "。" if sh[0] else "", (sh[1][:1].upper() + sh[1][1:] + ".") if sh[1] else "")
-    cap = C.get("一句话上限", 60)
-    parts = [(head, head_en), tuple(div), sh]
-    if len(head + div[0] + sh[0]) > cap:
-        parts[2] = ("", "")
-    if len(head + parts[1][0] + parts[2][0]) > cap:
-        parts[1] = ("", "")
-    one = "".join(p[0] for p in parts)
-    one_en = " ".join(p[1] for p in parts if p[1])
+        one, en_body = main_zh + "。", main_en + "."
+    one_en = en_body[:1].upper() + en_body[1:]
     segs = [
         {"层": 2, "标签": "方向", "标签EN": "Direction", "文本": seg2[0], "文本EN": seg2[1], "数字": num2[0], "数字EN": num2[1],
          "tone": (vs.get(2) or {}).get("tone", "neutral"), "短": (vs.get(2) or {}).get("短"), "短EN": (vs.get(2) or {}).get("短EN")},

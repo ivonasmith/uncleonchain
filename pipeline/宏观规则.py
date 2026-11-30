@@ -1329,7 +1329,7 @@ def l1_verdict(rs):
     if alert:
         basis.append(f"高收益利差 13 周 {st['hy']:+.2f}pp，快速走阔（先行提示）")
         basis_en.append(f"High-yield spread 13w {st['hy']:+.2f}pp, widening fast (early warning)")
-    return {"层": 1, "结论": f"{v}", "结论EN": ve, "短": short + ("·警戒" if alert else ""), "短EN": se + (" · alert" if alert else ""),
+    return {"层": 1, "结论": f"{v}", "结论EN": ve, "短": short, "短EN": se,   # 11-30 大叔定：「·警戒」不进标签和一句话，只在 L1 详情（依据 / 分段）里提示
             "tone": tone, "分": None, "依据": basis, "依据EN": basis_en, "状态": st,
             "情境": {"纳指口径": a, "信用口径": b, "较差": worse}, "闸门": gate, "警戒": alert}
 
