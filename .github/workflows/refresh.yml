@@ -331,8 +331,10 @@ jobs:
           cd pipeline
           python3 出看板.py || echo "⚠️ 出看板失败"
           SURV_TIME=0 python3 平台质量.py || echo "⚠️ 平台质量失败"   # 用本次链上数据重算发币数，存活沿用 lpquality 查到的
-          python3 拉宏观.py || echo "⚠️ 拉宏观有失败"
-          python3 写日志.py || echo "⚠️ 写日志有失败"
+          # 11-28 拉宏观在这里无输出挂满 45 分钟、整档没提交：urllib 超时按每次读算，慢慢吐数据的服务器能一直挂住。
+          # 给总时限 12 分钟，超了就沿用上一版宏观（数据状态会标 macro 未到）；-u 让日志实时输出，下次能看出卡在哪个源
+          timeout 720 python3 -u 拉宏观.py || echo "⚠️ 拉宏观失败或超时（沿用上一版）"
+          timeout 300 python3 -u 写日志.py || echo "⚠️ 写日志有失败"
           cd ..
           OUT='{"btc":"${{ needs.btc.result }}","legcore":"${{ needs.legcore.result }}","side":"${{ needs.side.result }}","alpha":"${{ needs.alpha.result }}","launchpad":"${{ needs.launchpad.result }}"}'
           python3 pipeline/数据状态.py --write "${{ needs.guard.outputs.slot }}" --outcomes "$OUT" \
