@@ -272,7 +272,7 @@ def board_cal():
     d = days_since(R.get("checked_utc"))
     if d is None or d >= 7:
         T.append(task("cal", "reg-check", f"立法 / 外国议会表决核对（上次 {R.get('checked_utc') or '没有'}，每周一次）", "codex", 1 if (d or 99) >= 14 else 2,
-                      deliver="cal/reg_events.json（改 checked_utc；不收的写进 excluded；每条官方来源）", ref="CLAUDE.md cal/ ③"))
+                      deliver="cal/reg_events.json（改 checked_utc；不收的写进 excluded；每条官方来源）", ref="docs/板块/日历.md ③"))
     return T, I
 
 

@@ -1,7 +1,7 @@
 # AGENTS.md · 给 Codex（和其它代理）的协作说明
 
 链上大叔研究台（uncleonchain.com）。仓库主人是「大叔」，只给方向。**Claude 是网站和代码的操盘手；Codex 负责查证、出数据、复核**，
-两边都直接连 GitHub 干活。项目全貌、每个板块的规则在 `CLAUDE.md`，开工前先读它和 `docs/SEO规范.md`（改页面才需要）。
+两边都直接连 GitHub 干活。项目全貌在 `CLAUDE.md`，每个板块的规则在 `docs/板块/<板块>.md`；开工前先读 CLAUDE.md 和要改的板块笔记，改页面再加 `docs/SEO规范.md`。
 
 ## 1. 分工
 
