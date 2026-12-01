@@ -257,7 +257,7 @@ def dashboard(data, reading, T, esc, artifact_dir, money_html='', close='', hist
     return body.replace('{MONEY}', money_html).replace('{HISTORY}', history_html)
 
 
-def compact(data, reading, T, esc, link=''):
+def compact(data, reading, T, esc, link='', long=True):
     """矩阵页首屏左半边（12-01 大叔：首屏要给新台起量让位置）：缩小的温度表 + 当前阶段 + 三个读数。完整版仍在周期页 hero。"""
     s = data['series']['fees']; P = s['points']; r = reading(P); ph = state(r); x = r['position']; d = r['direction_change']
     st = STAGE.get(ph[0])
@@ -269,11 +269,12 @@ def compact(data, reading, T, esc, link=''):
             f'<div class="cd-st on"><b>{T(ph[1], ph[2])}</b></div>')
     pulse = '—' if r['pulse'] is None else f"{r['pulse']:.2f}"
     dtxt = '—' if d is None else f'{d:+.1%}'
-    return (f'{STYLE}<section class="card cdc"><div class="eyebrow">{T("赛道温度 · 近 2 年", "Sector temperature · last 2 years")}</div>'
+    return (f'{STYLE}<section class="card cdc"><div class="eyebrow">{T("赛道温度 · 先看现在在什么位置", "Sector temperature · where are we")}</div>'
             f'<div class="cdc-g">{gauge(r, T)}<div class="cdc-r">{chip}</div></div>'
             f'<div class="cdc-k"><div><small>{T("近一周", "Week")}</small><b>{dtxt}</b></div><div><small>{T("相对近一月", "Vs month")}</small><b>{pulse}{T(" 倍", "×")}</b></div>'
             f'<div><small>{T("在这个阶段", "In stage")}</small><b>{age}{T(" 天", "d")}</b>{f"<em>{typical}</em>" if typical else ""}</div></div>'
-            f'<small class="cdc-f">{T("数据日 ", "Data ")}{r["date"]}{(" · " + link) if link else ""}</small></section>')
+            + (lambda lp: (f'<div class="cdc-l"><div class="eyebrow">{T("放到全部历史里", "Against all history")}</div>{lp[0]}{lp[1]}</div>') if (long and lp[0]) else '')(long_parts(data, reading, T, esc))
+            + f'<small class="cdc-f">{T("数据日 ", "Data ")}{r["date"]}{(" · " + link) if link else ""}</small></section>')
 
 
 def long_parts(data, reading, T, esc):
