@@ -5,6 +5,8 @@ Claude 是这个产品的操盘手：自己判断、自己做完、自己提交�
 
 ## 工作方式
 
+- **动页面 / 样式 / 文案前，先读三份规范，不读不许开工**：`docs/UI规范.md`（颜色语义、两层 ⓘ、三态左轨）、`docs/SEO规范.md`「板块约定」、`docs/表达规范.md`。
+  说明文字言简意赅：页面第一层只放结论和一句话，口径 / 解释进 ⓘ 或折叠，不平铺大段（12-01 大叔批评过）。
 - 用中文沟通。改完直接 commit + push 到 `main`，不开 PR。Cloudflare Pages 从 `site/` 自动部署，1～2 分钟上线。
 - 推送前本地跑一遍 `LP_DATA=$PWD/data LP_OUT=$PWD/build python3 pipeline/出网站.py`，用 Playwright 截图自查（Chromium 在 /opt/pw-browsers/chromium）。
 - 数字先自己核对再说；拿不到真实数据的指标标「待接入」，绝不编数字或拿近似值冒充。
@@ -163,9 +165,11 @@ Claude 是这个产品的操盘手：自己判断、自己做完、自己提交�
   重点 = 上线 ≤ 180 天平台的第 2、3 波，提醒 = 第 1 波 / 老平台超上一波峰值，观察 = 其余；单日尖峰（前后 2 天只有 1 天 ≥ $5K）降为观察；币价异动 = own 币 7 天 ≥ +100% 且手续费没起量。
   **v2（12-01 同日）级别 = 波次类型 × 规模档**（`LEVEL` 表；规模 = 这一波峰值 3 日均占全赛道同期份额：手续费 大 ≥3% / 中 ≥1% / 小 ≥0.2% / 微，链上新币 ≥5% / 1% / 0.3%）。
   链上发币起量：`发射台名录.collect()` 实体合并各链工厂逐日新币（0 当没扫到），门槛 300 个/天；老平台（> 180 天）链上「首波」按老平台；同 slug 手续费也在起量就并进那条（字段 `链上`），没上 DefiLlama 的单列（id `oc:<key>`）。
-  关注池 `出网站.lp_watch_pool`（份额 ≥ 0.3% / 正在预警 / 有 own 币，按各自刻度 60 天小图）放在汇总图下；汇总图仍是前 12。
+  **页面（12-01 大叔定稿）**：两个页签做成信息卡（`出网站.lp_head`，像 Alpha 雷达）——「赛道大盘」/launchpad/（温度 hero 原样，只把底部说明收进 ⓘ `tidy=True` → 全网手续费汇总趋势（前 12）→ 跨链排行）、
+  「新币挖掘」/launchpad/radar/（`build_launchpad_radar`：起量预警 → 链上新币监控 → 新上榜 → Arc）。卡上直接写重点 / 提醒条数和第一条。起量卡 `lpa_item`：左平台起量大数字 + 45 天小图（序列色），右平台币现价 + 30 天价格图（涨跌色），虚线 = 起量日，卡片底色静默只留左轨。
+  关注池 12-01 上线当天撤掉（和汇总趋势图重复）。手机上长周期图默认滚到最右（UI_JS）。
   `事件` 第一次出现时冻结（当时读数 + 币价，只追加，之后 30 / 90 天对账），`回看` = 历史起量后 own 币 +7 / +30 天 / 至今（样本小，只作描述）。改规则升 `RULES_VERSION`。
-  页面：`出网站.lpa_card`（终端总览 full=False 前 4 条，矩阵页温度仪表下 full=True 带规则和回看）。
+  `出网站.lpa_card`：终端总览 full=False 前 4 条，新币挖掘页 full=True 带规则和回看。
   平台深度 `pipeline/拉平台深度.py` → `data/平台深度.json`：有二级页的平台拉 DefiLlama dailyRevenue / dailyHoldersRevenue；平台币 = DefiLlama 协议详情的 symbol / gecko_id / address，人工修正 `config/launchpad_tokens.json`
   （kind own / parent / eco / none，只有 own 算市盈率）；行情 DexScreener 最深池，逐日收盘 CoinGecko（有 id）或 GeckoTerminal 同池；`快照` 每天一行只追加。
   平台二级页 `出网站.platform_deep_html` = 原日更看板维度的通用版（当日 / 7 日均 / 收入与分账 / 矩阵份额 / 距峰值 / 近 7 天表 / 走势 / 今日异常 / 平台币与估值 / 起量记录）；PUMP / STONK / PONS 估值仍用 拉估值.py 的 burn-adjusted。

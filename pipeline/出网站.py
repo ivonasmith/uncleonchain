@@ -732,7 +732,7 @@ def fmt_pct(v, dp=1):
     return "—" if v is None else f"{v*100:.{dp}f}%"
 
 
-TONE_VAR = {"up": "--up", "dn": "--dn", "warn": "--warn", "cool": "--cool", "neutral": "--ink2"}
+TONE_VAR = {"up": "--up", "dn": "--dn", "warn": "--warn", "cool": "--cool", "neutral": "--ink2", "series": "--chart-1"}
 
 
 def spark(vals, tone="up", w=92, h=26, area=False):
@@ -2802,13 +2802,13 @@ def lpa_mini(vals, dates, mark=None, tone="up", w=260, h=56):
     n = len(vals)
     X = lambda i: w * i / (n - 1)  # noqa: E731
     Y = lambda v: h - 4 - (v - lo) / rng * (h - 10)  # noqa: E731
-    var = TONE_VAR.get(tone, "--up")
+    var = {"up": "--signal-up", "dn": "--signal-down"}.get(tone, "--chart-1")
     line = " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in pts)
     area = f'<polygon points="{X(pts[0][0]):.1f},{h} {line} {X(pts[-1][0]):.1f},{h}" style="fill:var({var});opacity:.12"/>'
     mk = ""
     if mark and mark in dates:
         mx = X(dates.index(mark))
-        mk = f'<line x1="{mx:.1f}" x2="{mx:.1f}" y1="0" y2="{h}" style="stroke:var(--status-warn)" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>'
+        mk = f'<line x1="{mx:.1f}" x2="{mx:.1f}" y1="0" y2="{h}" style="stroke:var(--status-info)" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>'
     li, lv_ = pts[-1]
     return (f'<svg class="lpm" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">{area}{mk}'
             f'<polyline points="{line}" fill="none" style="stroke:var({var})" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'
@@ -2844,7 +2844,7 @@ def lpa_item(x, pslugs):
             big, unit = "0", T(" · 近 3 天没数", " · none in 3 days")
     left = (f'<div class="lpc-b"><div class="lpc-k">{T("链上发币（近 3 天日均）", "On-chain launches (3d avg)") if oc else T("平台手续费（近 3 天日均）", "Venue fees (3d avg)")}</div>'
             f'<div class="lpc-v">{big}<small>{unit}</small></div><div class="lpc-s">{sub}</div>'
-            + lpa_mini(sq.get("v") or [], sq.get("d") or [], x.get("起量日"), "up") + '</div>')
+            + lpa_mini(sq.get("v") or [], sq.get("d") or [], x.get("起量日"), "series") + '</div>')
     # ---- 右：平台币
     tk = x.get("代币") or {}
     full = ((G.get("LPD") or {}).get("代币") or {}).get(s) or {} if s else {}
@@ -2869,7 +2869,7 @@ def lpa_item(x, pslugs):
     else:
         q = urllib.parse.quote(x.get("名称") or s or "")
         right = (f'<div class="lpc-b lpc-tok lpc-none"><div class="lpc-k">{T("平台币", "Platform token")}</div><div class="lpc-v lpc-nv">{T("未登记币", "None listed")}</div>'
-                 f'<div class="lpc-s">{T("DefiLlama 没登记，可能还没发币，留意发币 / 积分 / 空投消息", "Not on DefiLlama; may not have launched one yet")}</div>'
+                 f'<div class="lpc-s">{T("DefiLlama 没登记，可能还没发币", "Not on DefiLlama; may not have one yet")}</div>'
                  f'<a class="lpc-q" href="https://dexscreener.com/search?q={q}" target="_blank" rel="noopener">{T("DexScreener 按名字搜", "search DexScreener")} ↗</a></div>')
     # ---- 底部一行背景
     bits = []
@@ -2885,58 +2885,6 @@ def lpa_item(x, pslugs):
         bits.append(T("DefiLlama 还没收录" if not s else "手续费还没跟上起量线", "not on DefiLlama yet" if not s else "fees not ramping yet"))
     foot = f'<div class="lpc-f">{" · ".join(bits)}</div>' if bits else ""
     return f'<div class="lpa-i lpc lv-{lv}">{head}<div class="lpc-g">{left}{right}</div>{foot}</div>'
-
-
-WATCH_SHARE = 0.003     # 关注池：近 7 日或 30 日手续费份额 ≥ 0.3%（大叔 12-01：主图前 12 不够看，又怕挤）
-
-
-def lp_watch_pool(matrix):
-    """关注池：主图只画前 12 名看全局；份额 ≥ 0.3% 的、正在预警的、有自己平台币的都进这里，每个平台按自己的刻度画近 60 天，小平台起量也看得见。"""
-    P = matrix.get("协议") or []
-    hist = matrix.get("历史") or {}
-    ds = sorted(hist)[-60:]
-    t7 = sum(p.get("7日") or 0 for p in P) or 1
-    t30 = sum(p.get("30日") or 0 for p in P) or 1
-    al = {x.get("slug"): x for x in (G.get("LPA") or {}).get("当前") or [] if x.get("slug") and x.get("级别") in ("重点", "提醒")}
-    toks = (G.get("LPD") or {}).get("代币") or {}
-    ps = [p for p in P if (p.get("7日") or 0) / t7 >= WATCH_SHARE or (p.get("30日") or 0) / t30 >= WATCH_SHARE or p["slug"] in al
-          or ((toks.get(p["slug"]) or {}).get("kind") == "own" and (p.get("7日") or 0) / t7 >= 0.001)]
-    ps.sort(key=lambda p: (p["slug"] not in al, -(p.get("7日") or 0)))
-    pslugs = platform_page_slugs(matrix)
-    n_mon = len({k for d in ds for k, v in (hist[d] or {}).items() if v})
-    cards = ""
-    for p in ps[:30]:
-        s = p["slug"]
-        vals = [hist[d].get(s) for d in ds]
-        d7, p7 = p.get("7日") or 0, p.get("上7日") or 0
-        wow = (d7 / p7 - 1) if p7 >= 100 else None
-        x = al.get(s)
-        lv = LPA_LV.get(x["级别"])[0] if x else ""
-        chip = f'<span class="chip lpa-lv">{T(LPA_LV[x["级别"]][1], LPA_LV[x["级别"]][2])}</span>' if x else ""
-        tk = toks.get(s) or {}
-        if tk.get("符号"):
-            px = tk.get("价格") or {}
-            pk = sorted(px)
-            r7 = (px[pk[-1]] / px[pk[-8]] - 1) if len(pk) >= 8 and px[pk[-8]] else None
-            ktag = {"parent": T("母协议币", "parent"), "eco": T("生态币", "eco")}.get(tk.get("kind"), "")
-            tline = f'{esc(tk["符号"])}{(" · " + ktag) if ktag else ""} {f_ret(r7, False) if r7 is not None else ""}'
-        else:
-            tline = f'<span class="t-cool" title="{esc(T("DefiLlama 没登记平台币，可能还没发币", "No token listed on DefiLlama; may not have one yet"))}">{T("未登记币", "none listed")}</span>'
-        logo = f'<img src="{esc(p["logo"])}" alt="" loading="lazy" referrerpolicy="no-referrer">' if p.get("logo") else ""
-        href = U(f"/launchpad/platforms/{s}/") if s in pslugs else f"https://defillama.com/protocol/{esc(s)}"
-        tone = "up" if (wow or 0) >= 0 else "dn"
-        cards += (f'<a class="wp {("lv-" + lv) if lv else ""}" href="{href}"><div class="wp-h">{logo}<span>{esc(p["名称"])}</span>{chip}</div>'
-                  f'<div class="wp-v"><span>{T("7 日", "7d")} <b>{f_usd(d7)}</b></span><span>{d7 / t7 * 100:.1f}% · {fmt_delta(wow)}</span></div>'
-                  f'{spark(vals, tone, w=200, h=38, area=True)}<div class="wp-t">{T("币", "Token")} {tline}</div></a>')
-    nn = len(ps[:30])
-    per_day = t7 / 7 * WATCH_SHARE
-    return (f'<h2 id="watch">{T("关注池：值得单独盯的平台", "Watch pool: venues worth watching")} <span class="sub">{T(f"今天 {nn} 个，每天按条件自动入选", f"{nn} today, picked automatically each day")}</span></h2>'
-            f'<p class="tnote" style="margin-top:-4px">{T(f"上面的大图只画前 12 名，小平台在里面只是一条细线，起量了也看不出来。所以把值得盯的平台单独拎出来，每个一张小卡。满足任一条就进池：① 近 7 天或 30 天手续费占全赛道 ≥ {WATCH_SHARE * 100:g}%（现在约每天 {f_usd(per_day)} 以上）；② 正在起量预警；③ 有自己的平台币。正在预警的排最前，其余按 7 天手续费排。",
-                                                       f"The big chart only shows the top 12; smaller venues are thin lines there. So venues worth watching get their own card. Any one of: ① ≥ {WATCH_SHARE * 100:g}% of sector fees over 7 or 30 days (about {f_usd(per_day)}/day now); ② an active ramp alert; ③ their own token. Alerting venues first, then by 7-day fees.")}</p>'
-            f'<p class="tnote wp-how">{T("每张卡怎么读：名字（右上角 = 预警级别）→ 近 7 天手续费 · 占全赛道份额 · 比前 7 天涨跌 → 近 60 天每日手续费小图（按这个平台自己的高低画，小平台的起伏也看得清，不能拿两张图比大小）→ 平台币和它近 7 天涨跌。点卡片进这个平台的详情页。",
-                                     "How to read a card: name (top right = alert level) → 7-day fees · share of sector · change vs prior 7 days → 60-day daily fees on the venue’s own scale (don’t compare heights across cards) → platform token and its 7-day change. Click for the venue page.")}</p>'
-            f'<div class="wpool">{cards}</div>'
-            f'<p class="tnote">{T(f"上面的汇总图只画前 12 名看全局；起量监控覆盖近 60 天有逐日手续费的全部 {n_mon} 个平台，加链上扫描到的发币工厂，不受这里的名单限制。", f"The stacked chart shows the top 12 for the big picture; ramp monitoring covers all {n_mon} platforms with daily fees in the last 60 days plus on-chain factories, not just this pool.")}</p>')
 
 
 def lpa_matrix_html(pa):
@@ -2956,7 +2904,7 @@ def lpa_matrix_html(pa):
 
 
 LP_TABS = [("", "赛道大盘", "Sector", "温度 · 全网手续费 · 跨链排行", "Temperature · fees · ranking"),
-           ("radar/", "新币挖掘", "Token discovery", "起量预警 · 关注池 · 链上新币", "Ramp alerts · watch pool · on-chain launches")]
+           ("radar/", "新币挖掘", "Token discovery", "起量预警 · 链上新币", "Ramp alerts · on-chain launches")]
 
 
 def lp_head(cur, lede_zh, lede_en, date_html=""):
@@ -3027,12 +2975,12 @@ def lpa_card(full=True):
                         f'<td>{esc(r["起量日"])}</td><td>{f_px(r["p0"])}</td><td>{f_ret(r.get("r7"), False)}</td><td>{f_ret(r.get("r30"), False)}</td><td>{f_ret(r.get("至今"), False)}</td></tr>'
                         for r in sorted(det, key=lambda r: r["起量日"], reverse=True))
         foot = (f'<details class="lpa-more"><summary>{T("规则、历史回看（起量后平台币表现）", "Rules and look-back (token performance after ramps)")}</summary>'
-                f'<p class="tnote">{T(f"起量 = 近 3 天日均手续费 ≥ ${floor_:,.0f}（或链上新币 ≥ {ocf_} 个）且 ≥ 前 14 天日中位数的 {k_} 倍；连续 {cool_} 天没起量且近 7 天日均跌到这一波峰值一半以下，这一波算结束，之后再起量就是下一波。级别 = 波次类型 × 规模档（下表）：规模档看这一波峰值占全赛道同期的份额——手续费占 DefiLlama 矩阵合计，链上新币占本站扫描的全部 EVM 链。单日尖峰（前后 2 天只有 1 天过门槛）一律观察；平台自己的币 7 天涨一倍以上而手续费没起量 = 币价异动。链上扫描 2026-10-30 才开始，老平台（上线超过半年）的链上「首次」按老平台算。「首次」只说本站记录里第一次（Top60 以外的平台 2026-09 前历史不全）。同一平台手续费和链上发币都起量时并成一条。每条第一次出现时冻结当时读数和币价，之后不改（{rule_}）。",
-                                   f"Ramp = 3-day average fees ≥ ${floor_:,.0f}/day (or ≥ {ocf_} new tokens/day on-chain) and ≥ {k_}× the median of the prior 14 days; a wave ends after {cool_} days without a ramp once the 7-day average falls below half its peak. Level = wave type × size (table): size is the wave's peak share of the whole sector at the time (fees vs DefiLlama matrix total; new tokens vs all scanned EVM chains). One-day spikes are Watch; a platform-own token up 100%+ in 7 days without a fee ramp is a token jump. Each alert is frozen when first seen ({rule_}).")}</p>'
+                f'<p class="tnote">{T(f"起量 = 近 3 天日均手续费 ≥ ${floor_:,.0f}（链上新币 ≥ {ocf_} 个）且 ≥ 前 14 天中位数 {k_} 倍。连续 {cool_} 天没起量、7 日均跌破峰值一半 = 这一波结束，再起量算下一波。规模 = 峰值占全赛道份额。单日尖峰算观察。首次出现时冻结读数（{rule_}）。",
+                                   f"Ramp = 3-day avg fees ≥ ${floor_:,.0f} (or ≥ {ocf_} new tokens) and ≥ {k_}× the prior 14-day median. A wave ends after {cool_} quiet days below half its peak. Size = peak share of the sector. One-day spikes = Watch. Frozen when first seen ({rule_}).")}</p>'
                 + lpa_matrix_html(pa) +
                 f'<h4>{T("历史回看：起量后平台自己的币涨跌（中位数）", "Look-back: platform token after ramps (median)")}</h4>'
                 f'<div class="tw"><table><thead><tr><th class="l">{T("级别", "Level")}</th><th>{T("+7 天", "+7d")}</th><th>{T("+30 天", "+30d")}</th><th>{T("至今", "to date")}</th></tr></thead><tbody>{rows}</tbody></table></div>'
-                f'<p class="tnote">{T("起点 = 起量数据日的下一天收盘（那天才看得到数据）。只算平台自己的币（不含母协议币、生态币），币价历史 CoinGecko 一年、GeckoTerminal 半年，够不着的波次不算。样本很小，涨得多的几乎都是币和平台一起刚上线的那几周，这是描述，不是检验，也不是买卖建议。", "Start = close of the day after the ramp's data day (when it becomes visible). Platform-own tokens only; price history is one year (CoinGecko) or six months (GeckoTerminal). Tiny sample, and the big gains are mostly launch weeks of both token and platform: descriptive, not a test, not advice.")}</p>'
+                f'<p class="tnote">{T("起点 = 起量后第一个收盘。只算平台自己的币。样本小，大涨多在刚上线几周，只是描述。", "Start = first close after the ramp. Own tokens only. Small sample, big gains mostly in launch weeks; descriptive only.")}</p>'
                 f'<div class="tw scroll"><table><thead><tr><th class="l">{T("平台", "Platform")}</th><th>{T("波次", "Wave")}</th><th>{T("起量数据日", "Ramp day")}</th><th>{T("起点价", "Start price")}</th><th>+7d</th><th>+30d</th><th>{T("至今", "To date")}</th></tr></thead><tbody>{drows}</tbody></table></div></details>')
     return f'<section class="card lpa" id="alerts">{head}<div class="lpa-list">{body}</div>{foot}</section>'
 
@@ -3601,7 +3549,7 @@ def carry_chip(last):
 
 MATRIX_JS = r"""<script>
 (function(){
-const tb=document.querySelector('#mx tbody'),rows=[...tb.rows],st={chain:'all',p:'d7',tier:'all',tok:'all'};
+const tb=document.querySelector('#mx tbody'),rows=[...tb.rows],st={chain:'all',p:'d7',tier:'all',tok:'all',al:'all'};
 const pd={d1:1,d7:7,d30:30};
 function fmt(v){const a=Math.abs(v);return a>=1e9?'$'+(v/1e9).toFixed(2)+'B':a>=1e6?'$'+(v/1e6).toFixed(2)+'M':a>=1e3?'$'+(v/1e3).toFixed(1)+'K':'$'+Math.round(v).toLocaleString()}
 const MAIN=%MAIN%;
@@ -3618,7 +3566,8 @@ function apply(){
   const v=val(r,st.p),avg=v/pd[st.p];
   const okT=st.tier==='all'||(st.tier==='big'&&avg>=1e5)||(st.tier==='mid'&&avg>=1e4&&avg<1e5)||(st.tier==='small'&&avg<1e4&&avg>0);
   const tk=r.dataset.tok,okK=st.tok==='all'||(st.tok==='own'&&tk==='own')||(st.tok==='any'&&tk!=='');
-  r._v=v;const ok=okC&&okT&&okK&&v>0;r.style.display=ok?'':'none';if(ok)vis.push(r);
+  const okA=st.al==='all'||r.dataset.al!=='';
+  r._v=v;const ok=okC&&okT&&okK&&okA&&v>0;r.style.display=ok?'':'none';if(ok)vis.push(r);
   if(st.chain!=='all'){r.querySelector('.v1').textContent=fmt(val(r,'d1'));r.querySelector('.v7').textContent='≈'+fmt(val(r,'d7'));r.querySelector('.v30').textContent=fmt(val(r,'d30'))}
   else{r.querySelector('.v1').textContent=fmt(+r.dataset.d1);r.querySelector('.v7').textContent=fmt(+r.dataset.d7);r.querySelector('.v30').textContent=fmt(+r.dataset.d30)}});
  vis.sort((a,b)=>b._v-a._v);
@@ -3632,7 +3581,7 @@ function apply(){
  if(touched)history.replaceState(null,'','#'+new URLSearchParams(st).toString());window._vis=vis;window._sum=sum;}
 let touched=location.hash.includes('=');   // #alerts 这类锚点不覆盖，免得首页跳过来定位不到
 document.querySelectorAll('.pill[data-f]').forEach(b=>b.onclick=()=>{st[b.dataset.f]=b.dataset.v;touched=true;apply()});
-try{const h=new URLSearchParams(location.hash.slice(1));['chain','p','tier','tok'].forEach(k=>{if(h.get(k))st[k]=h.get(k)})}catch(e){}
+try{const h=new URLSearchParams(location.hash.slice(1));['chain','p','tier','tok','al'].forEach(k=>{if(h.get(k))st[k]=h.get(k)})}catch(e){}
 apply();
 const lab=%LAB%;
 window.shareMatrix=function(){
@@ -3695,7 +3644,7 @@ def build_launchpad(sd, matrix):
             nm += new_chip(p)
         al = ALERT.get(p["slug"])
         if al:
-            nm += f'<a class="chip lpa-chip" href="{U("/launchpad/radar/#alerts")}" title="{esc(T("起量预警：", "Ramp alert: ") + al["起量日"])}">{lpa_type(al)}</a>'
+            nm += f'<a class="chip lpa-chip{" lpa-chip-info" if al["级别"] == "提醒" else ""}" href="{U("/launchpad/radar/#alerts")}" title="{esc(T("起量预警：", "Ramp alert: ") + al["起量日"])}">{lpa_type(al)}</a>'
         tk = TOKS.get(p["slug"]) or {}
         if tk.get("符号"):
             px = tk.get("价格") or {}
@@ -3712,9 +3661,10 @@ def build_launchpad(sd, matrix):
                  "d1": p.get("当日") or 0, "d7": p.get("7日") or 0, "d30": p.get("30日") or 0, "chg": p.get("日环比"),
                  "c1": json.dumps({k: round(v) for k, v in (p.get("分链当日") or {}).items()}),
                  "c30": json.dumps({k: round(v) for k, v in c30.items()}), "tok7": tok7,
-                 "tok": (tk.get("kind") or "") if tk.get("符号") else ""}
+                 "tok": (tk.get("kind") or "") if tk.get("符号") else "", "al": al["级别"] if al else ""}
         da = " ".join(f'data-{k}="{esc(v if v is not None else "")}"' for k, v in attrs.items())
-        rows += (f'<tr {da}><td class="rk"></td><td class="l"><span class="pname">{logo}{nm}</span></td><td class="l">{tok_td}</td><td class="l">{badges}</td>'
+        alc = {"重点": " class=\"al-warn\"", "提醒": " class=\"al-info\""}.get(al["级别"], "") if al else ""
+        rows += (f'<tr {da}{alc}><td class="rk"></td><td class="l"><span class="pname">{logo}{nm}</span></td><td class="l">{tok_td}</td><td class="l">{badges}</td>'
                  f'<td class="l"><span class="share"><span class="bar"><i style="background:var(--c-{ck})"></i></span><b class="sv"></b></span></td>'
                  f'<td data-col="d1" class="v1">{f_usd(p.get("当日"))}</td><td>{fmt_delta(p.get("日环比"), pct_input=True)}</td>'
                  f'<td data-col="d7" class="v7">{f_usd(p.get("7日"))}</td><td data-col="d30" class="v30">{f_usd(p.get("30日"))}</td>'
@@ -3736,8 +3686,8 @@ def build_launchpad(sd, matrix):
     stamp = (f'<div class="stamp">{T("数据截至", "Data as of")} <b>{matrix["日期"]}</b>{T("（UTC 完整日）", " (UTC)")}<br>{T("生成", "Generated")} <b>{TT(matrix.get("生成时间UTC"))}</b>'
              f'<br><a href="{U("/launchpad/report/")}">{T("今日文字解读 →", "Today's narrative →")}</a></div>')
     G["LP_STAMP"] = stamp
-    body = f"""{lp_head("", f"DefiLlama Launchpad 类目全部 {len(matrix['协议'])} 个协议：赛道温度、全网手续费、跨链排行；新台起量、平台币和扫链线索在「新币挖掘」。口径统一用手续费（fees），日期是 UTC 完整日。",
-                 f"All {len(matrix['协议'])} protocols in DefiLlama's Launchpad category: temperature, sector fees, cross-chain ranking; ramps, tokens and on-chain leads are under Token discovery. Fees, UTC full days.", stamp)}
+    body = f"""{lp_head("", f"DefiLlama Launchpad 类目 {len(matrix['协议'])} 个协议的手续费（UTC 完整日）。",
+                 f"Fees of {len(matrix['协议'])} protocols in DefiLlama's Launchpad category (UTC days).", stamp)}
 {cycle_hero()}
 {total_html}
 <h2 id="rank">{T("跨链排行 · 手续费市场份额", "Cross-chain ranking · fee market share")} <span class="sub">{T("按手续费排 · 链接会记住筛选", "By fees · the URL keeps your filters")}</span></h2>
@@ -3745,6 +3695,7 @@ def build_launchpad(sd, matrix):
 <div class="fg"><span class="fl">{T("生态", "Chain")}</span>{chain_pills}</div>
 <div class="fg"><span class="fl">{T("周期", "Period")}</span><button class="pill" data-f="p" data-v="d1">{T("当日", "Day")}</button><button class="pill on" data-f="p" data-v="d7">{T("7 日", "7d")}</button><button class="pill" data-f="p" data-v="d30">{T("30 日", "30d")}</button></div>
 <div class="fg"><span class="fl">{T("金额档", "Tier")}</span><button class="pill on" data-f="tier" data-v="all">{T("全部", "All")}</button><button class="pill" data-f="tier" data-v="big">{T("主力", "Major")} ≥$100K</button><button class="pill" data-f="tier" data-v="mid">{T("腰部", "Mid")} $10K–100K</button><button class="pill" data-f="tier" data-v="small">{T("黑马", "Small")} &lt;$10K</button></div>
+<div class="fg"><span class="fl">{T("起量", "Ramp")}</span><button class="pill on" data-f="al" data-v="all">{T("全部", "All")}</button><button class="pill" data-f="al" data-v="on">{T("正在起量", "Ramping")}{f"<small>{len(ALERT)}</small>" if ALERT else ""}</button></div>
 <div class="fg"><span class="fl">{T("平台币", "Token")}</span><button class="pill on" data-f="tok" data-v="all">{T("全部", "All")}</button><button class="pill" data-f="tok" data-v="own">{T("有自己的币", "Own token")}</button><button class="pill" data-f="tok" data-v="any">{T("有币（含母协议）", "Any token")}</button></div>
 <span class="fcount" id="fcount"></span><button class="btn" onclick="shareMatrix()">📸 {T("生成今日排行长图", "Share ranking image")}</button>
 </div>
@@ -3765,15 +3716,14 @@ def build_launchpad(sd, matrix):
 
 
 def build_launchpad_radar(sd, matrix):
-    """新币挖掘（12-01 大叔：扫链和新币单独一块，重点是起量预警；用户是为了币来的）：起量预警 → 关注池 → 链上新币监控 → DefiLlama 新上榜 → Arc。"""
+    """新币挖掘（12-01 大叔：扫链和新币单独一块，重点是起量预警；用户是为了币来的）：起量预警 → 链上新币监控 → DefiLlama 新上榜 → Arc。关注池 12-01 撤掉（和汇总趋势图重复）。"""
     if not matrix:
         return
     arc = (sd or {}).get("Arc") or {}
     first_arc = str(((arc.get("发射台") or [{}])[0]).get("slug", ""))
-    body = f"""{lp_head("radar/", "找新台子和它的币：手续费或链上发币起量就提醒（分重点 / 提醒 / 观察），附平台币涨跌；关注池按各自刻度看每个平台；下面是链上扫描和 DefiLlama 新收录的原始线索。只描述发生了什么，不是买卖建议。",
-                 "Finding new venues and their tokens: alerts when fees or on-chain launches ramp (priority / alert / watch) with token moves; the watch pool shows each venue on its own scale; raw leads from on-chain scans and new DefiLlama listings below. Descriptive, not advice.", G.get("LP_STAMP", ""))}
+    body = f"""{lp_head("radar/", "发射台手续费或链上发币起量就提醒，附平台币走势。只描述，不是买卖建议。",
+                 "Alerts when launchpad fees or on-chain launches ramp, with the platform token. Descriptive, not advice.", G.get("LP_STAMP", ""))}
 {lpa_card(full=True)}
-{lp_watch_pool(matrix)}
 <h2 id="newradar">{T("新台子线索", "New venue leads")} <span class="sub">{T("起量预警之外的原始线索：链上自动发现的新工厂、DefiLlama 新收录", "Raw leads beyond the alerts: on-chain factory discovery and new DefiLlama listings")}</span></h2>
 {discovery_card()}
 {new_listings_html(matrix)}
@@ -3782,8 +3732,8 @@ def build_launchpad_radar(sd, matrix):
 {T("全链手续费", "chain fees")} <b class="num">{f_usd(arc.get("全链手续费"))}</b> · {T("升级条件", "upgrade condition")} {esc(arc.get("升级条件") or "—")} ·
 {len(arc.get("发射台") or [])} {T("家发射台", "launchpads")}，<a href="{U("/launchpad/platforms/arc-" + first_arc + "/")}">{T("逐个看 →", "see each →")}</a></div>"""
     emit("launchpad/radar/index.html", T(f"新币挖掘 · 发射台起量预警 · {BRAND}", f"Token discovery · launchpad ramp alerts · {BRAND_EN}"), body, active="launchpad",
-         desc=T(f"发射台起量预警（数据日 {(G.get('LPA') or {}).get('数据日') or ''}）：手续费和链上发币数起量的平台、预警级别、平台币涨跌，关注池与链上新发射台线索。",
-                f"Launchpad ramp alerts (data {(G.get('LPA') or {}).get('数据日') or ''}): venues whose fees or on-chain launches ramped, alert level, token moves, watch pool and on-chain leads."))
+         desc=T(f"发射台起量预警（数据日 {(G.get('LPA') or {}).get('数据日') or ''}）：手续费和链上发币数起量的平台、预警级别、平台币涨跌，链上新发射台线索。",
+                f"Launchpad ramp alerts (data {(G.get('LPA') or {}).get('数据日') or ''}): venues whose fees or on-chain launches ramped, alert level, token moves, and on-chain leads."))
 
 
 # ---------------------------------------------------------------- 平台二级页面（份额 ≥ 0.1%）：数据 + 产品与基本面 + 官网入口 + 数据来源
