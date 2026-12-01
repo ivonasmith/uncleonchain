@@ -2903,7 +2903,13 @@ def lp_watch_pool(matrix):
         cards += (f'<a class="wp {("lv-" + lv) if lv else ""}" href="{href}"><div class="wp-h">{logo}<span>{esc(p["名称"])}</span>{chip}</div>'
                   f'<div class="wp-v"><span>{T("7 日", "7d")} <b>{f_usd(d7)}</b></span><span>{d7 / t7 * 100:.1f}% · {fmt_delta(wow)}</span></div>'
                   f'{spark(vals, tone, w=200, h=38, area=True)}<div class="wp-t">{T("币", "Token")} {tline}</div></a>')
-    return (f'<h2 id="watch">{T("关注池", "Watch pool")} <span class="sub">{T(f"{len(ps[:30])} 个平台：近 7 日或 30 日手续费份额 ≥ {WATCH_SHARE * 100:g}%、正在预警、或有自己平台币的；每张小图按这个平台自己的刻度画近 60 天，排在前面的是正在预警的", f"{len(ps[:30])} venues: ≥ {WATCH_SHARE * 100:g}% fee share (7d or 30d), alerting, or with their own token; each sparkline is 60 days on its own scale, alerting ones first")}</span></h2>'
+    nn = len(ps[:30])
+    per_day = t7 / 7 * WATCH_SHARE
+    return (f'<h2 id="watch">{T("关注池：值得单独盯的平台", "Watch pool: venues worth watching")} <span class="sub">{T(f"今天 {nn} 个，每天按条件自动入选", f"{nn} today, picked automatically each day")}</span></h2>'
+            f'<p class="tnote" style="margin-top:-4px">{T(f"上面的大图只画前 12 名，小平台在里面只是一条细线，起量了也看不出来。所以把值得盯的平台单独拎出来，每个一张小卡。满足任一条就进池：① 近 7 天或 30 天手续费占全赛道 ≥ {WATCH_SHARE * 100:g}%（现在约每天 {f_usd(per_day)} 以上）；② 正在起量预警；③ 有自己的平台币。正在预警的排最前，其余按 7 天手续费排。",
+                                                       f"The big chart only shows the top 12; smaller venues are thin lines there. So venues worth watching get their own card. Any one of: ① ≥ {WATCH_SHARE * 100:g}% of sector fees over 7 or 30 days (about {f_usd(per_day)}/day now); ② an active ramp alert; ③ their own token. Alerting venues first, then by 7-day fees.")}</p>'
+            f'<p class="tnote wp-how">{T("每张卡怎么读：名字（右上角 = 预警级别）→ 近 7 天手续费 · 占全赛道份额 · 比前 7 天涨跌 → 近 60 天每日手续费小图（按这个平台自己的高低画，小平台的起伏也看得清，不能拿两张图比大小）→ 平台币和它近 7 天涨跌。点卡片进这个平台的详情页。",
+                                     "How to read a card: name (top right = alert level) → 7-day fees · share of sector · change vs prior 7 days → 60-day daily fees on the venue’s own scale (don’t compare heights across cards) → platform token and its 7-day change. Click for the venue page.")}</p>'
             f'<div class="wpool">{cards}</div>'
             f'<p class="tnote">{T(f"上面的汇总图只画前 12 名看全局；起量监控覆盖近 60 天有逐日手续费的全部 {n_mon} 个平台，加链上扫描到的发币工厂，不受这里的名单限制。", f"The stacked chart shows the top 12 for the big picture; ramp monitoring covers all {n_mon} platforms with daily fees in the last 60 days plus on-chain factories, not just this pool.")}</p>')
 
