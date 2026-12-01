@@ -2778,15 +2778,6 @@ def lpa_type(x):
 LPA_TIER = {"大": ("大", "Large"), "中": ("中", "Mid"), "小": ("小", "Small"), "微": ("微", "Tiny")}
 
 
-def lpa_tier(x):
-    tr = x.get("规模")
-    if not tr:
-        return ""
-    sh = x.get("份额") or 0
-    what = T("新币", "of new tokens") if x.get("来源") == "链上发币" else T("手续费", "of fees")
-    return T(f"规模{LPA_TIER[tr][0]} · 峰值占全赛道{what} {sh * 100:.1f}%", f"{LPA_TIER[tr][1]} · peak {sh * 100:.1f}% {what}")
-
-
 def f_px(v):
     if v is None:
         return "—"
@@ -2801,65 +2792,99 @@ def f_ret(v, bold=True):
     return f'<b class="{cls}">{txt}</b>' if bold else f'<span class="{cls}">{txt}</span>'
 
 
-def lpa_token_line(x, plat_url=None):
-    tk = x.get("代币") or {}
-    if not tk.get("符号"):
-        q = urllib.parse.quote(x.get("名称") or x.get("slug") or "")
-        return (f'<span class="muted">{T("DefiLlama 没登记平台币（可能还没发币）", "No token listed on DefiLlama (may not have one yet)")}</span> · '
-                f'<a href="https://dexscreener.com/search?q={q}" target="_blank" rel="noopener">{T("DexScreener 按名字搜", "search DexScreener")} ↗</a>')
-    sym = esc(tk["符号"])
-    kind = tk.get("kind")
-    tag = {"parent": T("母协议的币", "parent's token"), "eco": T("生态币，和平台收入无关", "ecosystem token, not tied to fees")}.get(kind, T("平台币", "platform token"))
-    bits = [f'{tag} <b>{sym}</b>']
-    if x.get("币_起量后") is not None:
-        bits.append(T(f'起量后（{esc(str(x.get("币_买入日") or "")[5:])} 收盘起）', f'since the ramp ({esc(str(x.get("币_买入日") or "")[5:])} close)') + " " + f_ret(x["币_起量后"]))
-    if x.get("币_7日") is not None:
-        bits.append(T("近 7 天 ", "7d ") + f_ret(x["币_7日"], False))
-    if tk.get("市值"):
-        bits.append(T("市值 ", "mcap ") + f_usd(tk["市值"]))
-    if tk.get("流动性"):
-        bits.append(T("池子流动性 ", "liquidity ") + f_usd(tk["流动性"]))
-    url = tk.get("图表") or (f'https://www.coingecko.com/en/coins/{tk["gecko_id"]}' if tk.get("gecko_id") else None)
-    if url:
-        bits.append(f'<a href="{esc(url)}" target="_blank" rel="noopener">{T("看 K 线", "chart")} ↗</a>')
-    return " · ".join(bits)
+def lpa_mini(vals, dates, mark=None, tone="up", w=260, h=56):
+    """预警卡小图：近 N 天折线 + 面积，竖虚线标起量 / 起点那天，末点打圆点。null 断开不补零。"""
+    pts = [(i, v) for i, v in enumerate(vals) if v is not None]
+    if len(pts) < 2:
+        return ""
+    lo, hi = min(v for _, v in pts), max(v for _, v in pts)
+    rng = (hi - lo) or (abs(hi) or 1)
+    n = len(vals)
+    X = lambda i: w * i / (n - 1)  # noqa: E731
+    Y = lambda v: h - 4 - (v - lo) / rng * (h - 10)  # noqa: E731
+    var = TONE_VAR.get(tone, "--up")
+    line = " ".join(f"{X(i):.1f},{Y(v):.1f}" for i, v in pts)
+    area = f'<polygon points="{X(pts[0][0]):.1f},{h} {line} {X(pts[-1][0]):.1f},{h}" style="fill:var({var});opacity:.12"/>'
+    mk = ""
+    if mark and mark in dates:
+        mx = X(dates.index(mark))
+        mk = f'<line x1="{mx:.1f}" x2="{mx:.1f}" y1="0" y2="{h}" style="stroke:var(--status-warn)" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>'
+    li, lv_ = pts[-1]
+    return (f'<svg class="lpm" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">{area}{mk}'
+            f'<polyline points="{line}" fill="none" style="stroke:var({var})" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'
+            f'<circle cx="{X(li):.1f}" cy="{Y(lv_):.1f}" r="2.6" style="fill:var({var})"/></svg>')
 
 
 def lpa_item(x, pslugs):
+    """起量预警卡（12-01 大叔：有币的直接放币价缩略图；文字太密要有重点）：
+    头部 名字 + 级别 → 左「平台起量」大数字 + 45 天小图 → 右「平台币」现价 + 30 天价格小图 → 底部一行背景。"""
     lv, zh, en = LPA_LV.get(x.get("级别"), LPA_LV["观察"])
     s = x.get("slug")
-    href = U(f"/launchpad/platforms/{s}/") if s in pslugs else f"https://defillama.com/protocol/{esc(s or '')}"
+    href = U(f"/launchpad/platforms/{s}/") if s in pslugs else (esc(x.get("官网") or "") if not s else f"https://defillama.com/protocol/{esc(s)}")
+    if not s and not x.get("官网"):
+        href = U("/launchpad/discovery/")
     logo = f'<img src="{esc(x["logo"])}" alt="" loading="lazy" referrerpolicy="no-referrer">' if x.get("logo") else ""
-    if x.get("类型") == "币价异动":
-        mid = T(f"平台币近 7 天收盘涨 {x.get('币_7日', 0) * 100:.0f}%，平台手续费没有同步起量", f"Platform token up {x.get('币_7日', 0) * 100:.0f}% in 7 days without a fee ramp")
-    elif x.get("来源") == "链上发币":
-        a3, b = x.get("a3") or 0, x.get("base") or 0
-        mult = T(f"是前两周常态（{b:,.0f} 个/天）的 <b>{a3 / b:.1f}×</b>", f"<b>{a3 / b:.1f}×</b> the prior two weeks ({b:,.0f}/day)") if b >= 10 else T("前两周几乎没有", "near zero in the prior two weeks")
-        mid = (T(f"链上发币起量（{esc(x['起量日'][5:])}）：近 3 天日均新币 <b>{a3:,.0f}</b> 个，{mult}", f"On-chain launches ramp ({esc(x['起量日'][5:])}): <b>{a3:,.0f}</b> new tokens/day, {mult}")
-               + T(f" → 现在 <b>{x.get('当前a3') or 0:,.0f}</b> 个/天", f" → now <b>{x.get('当前a3') or 0:,.0f}</b>/day")
-               + (T("；DefiLlama 还没收录这个平台", "; not on DefiLlama yet") if not x.get("slug") else T("；手续费还没跟上起量线", "; fees haven't ramped yet")))
-    else:
-        a3, b = x.get("a3") or 0, x.get("base") or 0
-        mult = T(f"是前两周常态（${b:,.0f}/天）的 <b>{a3 / b:.1f}×</b>", f"<b>{a3 / b:.1f}×</b> the prior two weeks (${b:,.0f}/day)") if b >= 100 else T("前两周几乎没量", "near zero in the prior two weeks")
-        mid = (T(f"起量（{esc(x['起量日'][5:])}）：近 3 天日均手续费 <b>{f_usd(a3)}</b>，{mult}", f"Ramp ({esc(x['起量日'][5:])}): 3-day avg fees <b>{f_usd(a3)}</b>, {mult}")
-               + (T(f" → 现在 <b>{f_usd(x.get('当前a3'))}</b>/天", f" → now <b>{f_usd(x.get('当前a3'))}</b>/day") if x.get("当前a3")
-                  else T(" → 近 3 天没有手续费", " → no fees in the last 3 days")))
-        if x.get("上一波峰值"):
-            mid += T(f"；上一波峰值 {f_usd(x['上一波峰值'])}/天（{esc(str(x.get('上一波峰值日'))[5:])}）", f"; previous wave peaked at {f_usd(x['上一波峰值'])}/day ({esc(str(x.get('上一波峰值日'))[5:])})")
-        lk = x.get("链上") or {}
-        if lk:
-            mid += T(f"<br>链上发币同步起量（{esc(lk['起量日'][5:])}）：近 3 天日均 <b>{lk['a3']:,}</b> 个新币 → 现在 <b>{lk['当前a3']:,}</b> 个/天，占全部扫描链新币 {lk['份额'] * 100:.0f}%",
-                     f"<br>On-chain launches ramped too ({esc(lk['起量日'][5:])}): {lk['a3']:,} → now {lk['当前a3']:,} new tokens/day, {lk['份额'] * 100:.0f}% of all scanned chains")
     ch = "".join(chain_badge(c) for c in (x.get("链") or [chain_name(k) for k in x.get("链key") or []])[:2])
-    if not s:
-        href = esc(x.get("官网") or "") or U("/launchpad/discovery/")
+    tier = f'<span class="lpc-tier">{T("规模", "size")} {T(LPA_TIER[x["规模"]][0], LPA_TIER[x["规模"]][1])}</span>' if x.get("规模") else ""
+    head = (f'<div class="lpc-h"><span class="pname">{logo}<a href="{href}">{esc(x.get("名称") or s or "")}</a></span>{ch}{tier}'
+            f'<span class="chip lpa-lv">{T(zh, en)} · {lpa_type(x)}</span></div>')
+    # ---- 左：平台起量
+    sq = x.get("序列") or {}
+    oc = x.get("来源") == "链上发币"
+    a3, b, now = x.get("a3") or 0, x.get("base") or 0, x.get("当前a3") or 0
+    if x.get("类型") == "币价异动":
+        big, unit, sub = "—", "", T("手续费没有同步起量", "fees have not ramped")
+    else:
+        big = f"{now:,.0f}" if oc else f_usd(now)
+        unit = T(" 个新币/天", " new tokens/day") if oc else T(" /天", "/day")
+        mult = (f'{T("是前两周常态的", "")} <b>{now / b:.1f}×</b>{T("", " the prior 2 weeks")}' if b >= (10 if oc else 100) else T("前两周几乎没量", "near zero before"))
+        sh = x.get("份额")
+        sub = mult + (f' · {T("峰值占全赛道", "peak share")} <b>{sh * 100:.1f}%</b>' if sh else "")
+        if not now:
+            big, unit = "0", T(" · 近 3 天没数", " · none in 3 days")
+    left = (f'<div class="lpc-b"><div class="lpc-k">{T("链上发币（近 3 天日均）", "On-chain launches (3d avg)") if oc else T("平台手续费（近 3 天日均）", "Venue fees (3d avg)")}</div>'
+            f'<div class="lpc-v">{big}<small>{unit}</small></div><div class="lpc-s">{sub}</div>'
+            + lpa_mini(sq.get("v") or [], sq.get("d") or [], x.get("起量日"), "up") + '</div>')
+    # ---- 右：平台币
     tk = x.get("代币") or {}
-    nt = (f'<span class="chip lpa-nt" title="{esc(T("DefiLlama 没登记平台币：可能还没发币，留意发币 / 积分 / 空投消息", "No token listed: may not have launched one yet"))}">{T("未登记币", "no token listed")}</span>'
-          if not tk.get("符号") and x.get("类型") != "币价异动" else "")
-    trh = f'<span class="lpa-tr">{lpa_tier(x)}</span>' if x.get("规模") else ""
-    return (f'<div class="lpa-i lv-{lv}"><div class="lpa-n"><span class="pname">{logo}<a href="{href}">{esc(x.get("名称") or s or "")}</a></span>{ch}{nt}{trh}'
-            f'<span class="chip lpa-lv">{T(zh, en)} · {lpa_type(x)}</span></div>'
-            f'<div class="lpa-m">{mid}</div><div class="lpa-t">{lpa_token_line(x)}</div></div>')
+    full = ((G.get("LPD") or {}).get("代币") or {}).get(s) or {} if s else {}
+    if tk.get("符号"):
+        px = full.get("价格") or {}
+        pd_ = sorted(px)[-30:]
+        kind = {"parent": T("母协议币", "parent token"), "eco": T("生态币", "eco token")}.get(tk.get("kind"), T("平台币", "platform token"))
+        url = tk.get("图表") or (f'https://www.coingecko.com/en/coins/{tk["gecko_id"]}' if tk.get("gecko_id") else None)
+        r_up = x.get("币_起量后")
+        tone = "up" if (r_up if r_up is not None else (x.get("币_7日") or 0)) >= 0 else "dn"
+        facts = []
+        if r_up is not None:
+            facts.append(T("起量后 ", "since ramp ") + f_ret(r_up))
+        if x.get("币_7日") is not None:
+            facts.append(T("7 天 ", "7d ") + f_ret(x["币_7日"], False))
+        if tk.get("市值"):
+            facts.append(T("市值 ", "mcap ") + f_usd(tk["市值"]))
+        right = (f'<div class="lpc-b lpc-tok"><div class="lpc-k">{kind} · <b>{esc(tk["符号"])}</b>'
+                 + (f' <a href="{esc(url)}" target="_blank" rel="noopener">{T("K 线", "chart")} ↗</a>' if url else "") + '</div>'
+                 f'<div class="lpc-v">{f_px(tk.get("现价"))}</div><div class="lpc-s">{" · ".join(facts)}</div>'
+                 + lpa_mini([px[d] for d in pd_], pd_, x.get("币_买入日"), tone) + '</div>')
+    else:
+        q = urllib.parse.quote(x.get("名称") or s or "")
+        right = (f'<div class="lpc-b lpc-tok lpc-none"><div class="lpc-k">{T("平台币", "Platform token")}</div><div class="lpc-v lpc-nv">{T("未登记币", "None listed")}</div>'
+                 f'<div class="lpc-s">{T("DefiLlama 没登记，可能还没发币，留意发币 / 积分 / 空投消息", "Not on DefiLlama; may not have launched one yet")}</div>'
+                 f'<a class="lpc-q" href="https://dexscreener.com/search?q={q}" target="_blank" rel="noopener">{T("DexScreener 按名字搜", "search DexScreener")} ↗</a></div>')
+    # ---- 底部一行背景
+    bits = []
+    if x.get("起量日") and x.get("类型") != "币价异动":
+        bits.append(T(f"起量数据日 {esc(x['起量日'][5:])}（图中虚线；当时 3 日均 ", f"ramp day {esc(x['起量日'][5:])} (dashed line; then ")
+                    + (f"{a3:,.0f}" if oc else f_usd(a3)) + T("）", ")"))
+    if x.get("上一波峰值"):
+        bits.append(T(f"上一波峰值 {f_usd(x['上一波峰值'])}/天（{esc(str(x.get('上一波峰值日'))[5:])}）", f"previous peak {f_usd(x['上一波峰值'])}/day ({esc(str(x.get('上一波峰值日'))[5:])})"))
+    lk = x.get("链上") or {}
+    if lk:
+        bits.append(T(f"链上发币同步起量：{lk['当前a3']:,} 个/天（{esc(lk['起量日'][5:])} 起）", f"on-chain launches ramped too: {lk['当前a3']:,}/day (from {esc(lk['起量日'][5:])})"))
+    if oc:
+        bits.append(T("DefiLlama 还没收录" if not s else "手续费还没跟上起量线", "not on DefiLlama yet" if not s else "fees not ramping yet"))
+    foot = f'<div class="lpc-f">{" · ".join(bits)}</div>' if bits else ""
+    return f'<div class="lpa-i lpc lv-{lv}">{head}<div class="lpc-g">{left}{right}</div>{foot}</div>'
 
 
 WATCH_SHARE = 0.003     # 关注池：近 7 日或 30 日手续费份额 ≥ 0.3%（大叔 12-01：主图前 12 不够看，又怕挤）

@@ -215,6 +215,7 @@ def main():
                       "kind": kd, "份额": round(sh, 4), "名称": ent.get("名称"), "链key": ent.get("链") or [],
                       "当前a3": round(sum(xs) / len(xs)) if xs else 0, "上一波峰值": prev["峰值"] if prev else None,
                       "上一波峰值日": prev["峰值日"] if prev else None, "官网": ent.get("官网")})
+            e["_ser"] = ser
             e["规模"] = tier_of(sh, OC_TIERS)
             e["级别"] = level(e["kind"], e["规模"])
             e["当前份额"] = round(e["当前a3"] / (a3_of(octot, oc_end) or 1), 4)
@@ -301,6 +302,14 @@ def main():
                         "7日": p.get("7日"), "上7日": p.get("上7日"), "发现日": fz.get("发现日"),
                         "代币": tok_now(s), "币_起量后": round(pnow / p0 - 1, 4) if (p0 and pnow) else None, "币_买入日": d0 if px_on(t, d0) else fz.get("发现日"),
                         "币_7日": round(p7a / p7b - 1, 4) if (p7a and p7b) else None})
+    # 卡片小图：近 45 天逐日（手续费 / 链上新币；链上缺的日子记 null）
+    for x, e in zip(current, cur):
+        if e.get("来源") == "链上发币":
+            dd = ocds[-45:]
+            x["序列"] = {"d": dd, "v": [e["_ser"].get(d) for d in dd], "单位": "个"}
+        elif x.get("slug"):
+            dd = ds[-45:]
+            x["序列"] = {"d": dd, "v": [round(hist[d].get(x["slug"]) or 0) for d in dd], "单位": "usd"}
     current = sorted(current, key=lambda x: (rank.get(x["级别"], 3), trank.get(x.get("规模"), 4), -(x.get("当前份额") or 0)))
     out = {"规则": RULES_VERSION, "数据日": end, "链上数据日": oc_end, "生成时间UTC": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
            "参数": {"floor": FLOOR, "oc_floor": OC_FLOOR, "k": K, "base_days": BASE_N, "cool": COOL, "recent": RECENT, "token_jump": TOKEN_JUMP,
