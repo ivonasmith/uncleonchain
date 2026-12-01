@@ -2715,6 +2715,24 @@ def cycle_hero():
     return CD.hero(c[0], CO.reading, T, esc, more, TDAY(c[0]['cutoff']))
 
 
+def lp_compact():
+    c = G.get("CYC_DATA")
+    if not c:
+        return ""
+    import 周期观察 as CO
+    import 周期仪表盘 as CD
+    return CD.compact(c[0], CO.reading, T, esc, f'<a href="{U("/launchpad/cycle/")}">{T("温度怎么算 →", "How it works →")}</a>')
+
+
+def lp_long_parts():
+    c = G.get("CYC_DATA")
+    if not c:
+        return "", ""
+    import 周期观察 as CO
+    import 周期仪表盘 as CD
+    return CD.long_parts(c[0], CO.reading, T, esc)
+
+
 def cycle_tag():
     c = G.get("CYC_SUM")
     if not c or c["temp"] is None:
@@ -2930,6 +2948,64 @@ def lpa_matrix_html(pa):
             + "".join(f"<th>{th(i)}</th>" for i in range(4)) + f'</tr></thead><tbody>{rows}</tbody></table></div>')
 
 
+LP_TABS = [("", "赛道大盘", "Sector", "温度 · 全网手续费 · 跨链排行", "Temperature · fees · ranking"),
+           ("radar/", "新台挖掘", "New venues", "起量预警 · 关注池 · 链上新币", "Ramp alerts · watch pool · on-chain launches")]
+
+
+def lp_head(cur, lede_zh, lede_en, date_html=""):
+    """发射台两个页签（12-01 大叔：赛道整体一块、扫链和新币一块；各自独立网址，方便直链）。"""
+    a = G.get("LPA") or {}
+    hot = sum(1 for x in a.get("当前") or [] if x.get("级别") in ("重点", "提醒"))
+    tabs = "".join(f'<a role="tab" href="{U("/launchpad/" + p)}" class="tab{" on" if p == cur else ""}"><span class="tn">{T(zh, en)}'
+                   + (f' <span class="lpa-cnt">{hot}</span>' if p == "radar/" and hot else "") + f'</span><span class="ts">{T(dz, de)}</span></a>'
+                   for p, zh, en, dz, de in LP_TABS)
+    name = next(T(zh, en) for p, zh, en, _, _ in LP_TABS if p == cur)
+    cr = crumbs([(T("发射台矩阵", "Launchpads"), "/launchpad/"), (name, None)]) if cur else ""
+    return (f'{cr}<div class="ph"><div><div class="eyebrow">Launchpad</div><h1>{T("发射台矩阵", "Launchpad matrix")}</h1>'
+            f'<p class="lede">{T(lede_zh, lede_en)}</p></div>{date_html}</div>'
+            f'<div class="tabwrap"><nav class="tabs" role="tablist">{tabs}</nav></div>')
+
+
+def lpa_brief():
+    """首屏右半边：北极星（新台起量 + 它的币）摘要，只放重点 / 提醒的前 3 条，全部看「新台挖掘」。"""
+    a = G.get("LPA") or {}
+    cur = a.get("当前") or []
+    top = [x for x in cur if x.get("级别") in ("重点", "提醒")]
+    cnt = {k: sum(1 for x in cur if x.get("级别") == k) for k in LPA_LV}
+    summ = " · ".join(f'{T(v[1], v[2])} {cnt[k]}' for k, v in LPA_LV.items() if cnt[k]) or T("近 14 天没有平台起量", "no ramps in 14 days")
+    try:
+        pslugs = platform_page_slugs(G.get("MATRIX"))
+    except Exception:
+        pslugs = set()
+    rows = ""
+    for x in top[:3]:
+        lv, zh, en = LPA_LV[x["级别"]]
+        s = x.get("slug")
+        href = U(f"/launchpad/platforms/{s}/") if s in pslugs else U("/launchpad/radar/#alerts")
+        if x.get("来源") == "链上发币":
+            m = T(f'链上新币 {x.get("当前a3") or 0:,}/天（前两周 {x.get("base") or 0:,}）', f'{x.get("当前a3") or 0:,} new tokens/day (prior {x.get("base") or 0:,})')
+        elif x.get("类型") == "币价异动":
+            m = T("平台币 7 天 ", "token 7d ") + f_ret(x.get("币_7日"), False)
+        else:
+            b = x.get("base") or 0
+            m = T(f'手续费 {f_usd(x.get("当前a3"))}/天', f'fees {f_usd(x.get("当前a3"))}/day') + (T(f'（前两周 {f_usd(b)}）', f' (prior {f_usd(b)})') if b >= 100 else T("（前两周几乎没量）", " (near zero before)"))
+        tk = x.get("代币") or {}
+        if tk.get("符号"):
+            tline = f'<b>{esc(tk["符号"])}</b> ' + (T("起量后 ", "since ramp ") + f_ret(x.get("币_起量后")) if x.get("币_起量后") is not None else "")
+        else:
+            tline = f'<span class="t-cool">{T("未登记币", "no token listed")}</span>'
+        logo = f'<img src="{esc(x["logo"])}" alt="" loading="lazy" referrerpolicy="no-referrer">' if x.get("logo") else ""
+        rows += (f'<a class="lpb-i lv-{lv}" href="{href}"><div class="lpb-n">{logo}<b>{esc(x.get("名称") or s or "")}</b>'
+                 f'<span class="chip lpa-lv">{T(zh, en)} · {lpa_type(x)}</span></div>'
+                 f'<div class="lpb-m">{m}<span class="lpb-t">{tline}</span></div></a>')
+    if not rows:
+        rows = f'<p class="tnote">{T("近 14 天没有重点 / 提醒级别的起量。", "No priority or alert-level ramps in the last 14 days.")}</p>'
+    more = len(cur) - len(top[:3])
+    return (f'<section class="card lpb"><div class="lpb-h"><div><div class="eyebrow">{T("北极星 · 新台起量", "North star · new venue ramps")} · {T("数据日", "data")} {esc(a.get("数据日") or "—")}</div>'
+            f'<h3>{T("近 14 天", "Last 14 days")}{T("：", ": ")}{summ}</h3></div></div><div class="lpb-l">{rows}</div>'
+            f'<a class="btn pri lpb-go" href="{U("/launchpad/radar/")}">{T(f"全部预警、关注池、链上新币（另 {more} 条）→", f"All alerts, watch pool, on-chain launches ({more} more) →") if more > 0 else T("全部预警、关注池、链上新币 →", "All alerts, watch pool, on-chain launches →")}</a></section>')
+
+
 def lpa_card(full=True):
     """发射台起量预警卡：终端总览（full=False，前 4 条）+ 矩阵页最上面（full=True，全部 + 规则 + 回看）。"""
     a = G.get("LPA") or {}
@@ -2944,7 +3020,7 @@ def lpa_card(full=True):
     summ = " · ".join(f'{T(v[1], v[2])} {cnt[k]}' for k, v in LPA_LV.items() if cnt[k])
     head = (f'<div class="lpa-h"><div><div class="eyebrow">{T("发射台起量预警", "Launchpad ramp alerts")} · {T("数据日", "data")} {esc(a.get("数据日") or "—")}</div>'
             f'<h3>{T(f"近 {recent} 天", f"Last {recent} days")}{T("：", ": ")}{summ or T("没有平台起量", "no platform ramped")}</h3></div>'
-            + (f'<a class="btn" href="{U("/launchpad/#alerts")}">{T("全部预警与规则 →", "All alerts & rules →")}</a>' if not full else "") + '</div>')
+            + (f'<a class="btn" href="{U("/launchpad/radar/#alerts")}">{T("全部预警与规则 →", "All alerts & rules →")}</a>' if not full else "") + '</div>')
     if not a:
         return ""
     items = cur if full else [x for x in cur if x.get("级别") != "观察"][:4]
@@ -3512,7 +3588,7 @@ def build_launchpad_discovery():
 
 
 LP_TOP_N = 12      # 大叔 12-01：汇总趋势图前 8 名不够看，扩到 12（颜色 s1–s8、s10–s12，s9 留给「其他」）
-LP_COLORS = [f"s{i}" for i in (1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12)]
+LP_COLORS = [f"s{i}" for i in (1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13)]
 
 
 def lp_color(k):
@@ -3572,6 +3648,8 @@ function apply(){
  document.querySelectorAll('.pill[data-f]').forEach(b=>b.classList.toggle('on',st[b.dataset.f]===b.dataset.v));
  document.getElementById('fcount').textContent='%SHOW% '+vis.length+' / '+rows.length;
  if(touched)history.replaceState(null,'','#'+new URLSearchParams(st).toString());window._vis=vis;window._sum=sum;}
+document.querySelectorAll('.lfc .seg button').forEach(b=>b.onclick=()=>{const c=b.closest('.lfc');c.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));
+ c.querySelectorAll('.lfp').forEach(p=>p.hidden=p.dataset.p!==b.dataset.p);window.dispatchEvent(new Event('resize'))});
 let touched=location.hash.includes('=');   // #alerts 这类锚点不覆盖，免得首页跳过来定位不到
 document.querySelectorAll('.pill[data-f]').forEach(b=>b.onclick=()=>{st[b.dataset.f]=b.dataset.v;touched=true;apply()});
 try{const h=new URLSearchParams(location.hash.slice(1));['chain','p','tier','tok'].forEach(k=>{if(h.get(k))st[k]=h.get(k)})}catch(e){}
@@ -3637,7 +3715,7 @@ def build_launchpad(sd, matrix):
             nm += new_chip(p)
         al = ALERT.get(p["slug"])
         if al:
-            nm += f'<a class="chip lpa-chip" href="#alerts" title="{esc(T("起量预警：", "Ramp alert: ") + al["起量日"])}">{lpa_type(al)}</a>'
+            nm += f'<a class="chip lpa-chip" href="{U("/launchpad/radar/#alerts")}" title="{esc(T("起量预警：", "Ramp alert: ") + al["起量日"])}">{lpa_type(al)}</a>'
         tk = TOKS.get(p["slug"]) or {}
         if tk.get("符号"):
             px = tk.get("价格") or {}
@@ -3668,21 +3746,24 @@ def build_launchpad(sd, matrix):
     tpath, bk = launchpad_history(matrix)
     total_html = ""
     if tpath:
-        total_html = (f'<h2>{T("全网手续费汇总趋势", "Sector-wide fee trend")} <span class="sub">{T("看赛道水多没多；切到「份额 %」看资金在平台之间怎么挪", "Is the sector heating up? Switch to Share % to see money moving between venues")}</span></h2>'
-                      f'<div class="card" style="padding:14px 18px">'
-                      + chart_div({"src": tpath, "fmt": "usd", "stack": True, "ranges": ["1M", "3M", "6M", "1Y", "ALL"], "range": "3M", "series": bk["cfg"],
-                                   "note": T(f"DefiLlama Launchpad 类目 Top60 逐日手续费（{bk['起']} 起，{bk['天数']} 天），前 {len(bk['cfg']) - 1} 名和下面「跨链排行」一样按近 7 日手续费排序、颜色跟着平台走，其余并入「其他」。口径是手续费不是成交量：各平台费率不同，份额按手续费算。",
-                                             f"Daily fees of DefiLlama's top-60 launchpads since {bk['起']} ({bk['天数']} days). Top {len(bk['cfg']) - 1} by 7-day fees, same order as the cross-chain ranking below, colors per platform, the rest folded into Other. Fees, not volume: fee rates differ by venue.")})
-                      + '</div>')
+        strip, longc = lp_long_parts()
+        ncfg = len(bk["cfg"])
+        plat = chart_div({"src": tpath, "fmt": "usd", "stack": True, "ranges": ["1M", "3M", "6M", "1Y", "ALL"], "range": "3M", "series": bk["cfg"],
+                          "note": T(f"DefiLlama Launchpad 类目 Top60 逐日手续费（{bk['起']} 起，{bk['天数']} 天），前 {len(bk['cfg']) - 1} 名和下面「跨链排行」一样按近 7 日手续费排序、颜色跟着平台走，其余并入「其他」。口径是手续费不是成交量：各平台费率不同，份额按手续费算。",
+                                    f"Daily fees of DefiLlama's top-60 launchpads since {bk['起']} ({bk['天数']} days). Top {len(bk['cfg']) - 1} by 7-day fees, same order as the cross-chain ranking below, colors per platform, the rest folded into Other. Fees, not volume: fee rates differ by venue.")})
+        seg = (f'<div class="seg" role="tablist"><button class="on" data-p="plat">{T(f"分平台 · 前 {ncfg - 1}", "By venue")}</button>'
+               f'<button data-p="long">{T("长周期 · 全部历史", "Long run · all history")}</button></div>') if longc else ""
+        total_html = (f'<h2 id="fees">{T("全网手续费", "Sector fees")} <span class="sub">{T("赛道水多没多、钱在哪些平台之间挪；切到「份额 %」看份额，切到「长周期」看放到全部历史里在什么位置", "Is money flowing in and between which venues; Share % for shares, Long run for the all-history position")}</span></h2>'
+                      f'<div class="card lfc">{strip}{seg}<div class="lfp" data-p="plat">{plat}</div>'
+                      + (f'<div class="lfp" data-p="long" hidden>{longc}</div>' if longc else "") + '</div>')
     first_arc = str(((arc.get("发射台") or [{}])[0]).get("slug", ""))
-    body = f"""<div class="ph"><div><div class="eyebrow">Launchpad Matrix</div><h1>{T("发射台矩阵", "Launchpad matrix")}</h1>
-<p class="lede">{T(f"DefiLlama Launchpad 类目全部 {len(matrix['协议'])} 个协议。先看赛道温度和起量预警（新台子放量、平台币异动），再看全网手续费趋势和跨链排行；每个平台点进去是二级页：手续费 / 协议收入 / 分账 / 份额 / 平台币估值。口径统一用手续费（fees），日期是 UTC 完整日。",
-                   f"All {len(matrix['协议'])} protocols in DefiLlama's Launchpad category. Temperature and ramp alerts first (new venues heating up, platform tokens moving), then the sector fee trend and the cross-chain ranking; each platform has its own page with fees, revenue, take rate, share and token valuation. Fees, UTC full days.")}</p></div>
-<div class="stamp">{T("数据截至", "Data as of")} <b>{matrix["日期"]}</b>{T("（UTC 完整日）", " (UTC)")}<br>{T("生成", "Generated")} <b>{TT(matrix.get("生成时间UTC"))}</b><br><a href="{U("/launchpad/report/")}">{T("今日文字解读 →", "Today's narrative →")}</a></div></div>
-{cycle_hero()}
-{lpa_card(full=True)}
+    stamp = (f'<div class="stamp">{T("数据截至", "Data as of")} <b>{matrix["日期"]}</b>{T("（UTC 完整日）", " (UTC)")}<br>{T("生成", "Generated")} <b>{TT(matrix.get("生成时间UTC"))}</b>'
+             f'<br><a href="{U("/launchpad/report/")}">{T("今日文字解读 →", "Today's narrative →")}</a></div>')
+    G["LP_STAMP"] = stamp
+    body = f"""{lp_head("", f"DefiLlama Launchpad 类目全部 {len(matrix['协议'])} 个协议：赛道温度、全网手续费、跨链排行；新台起量和扫链线索在「新台挖掘」。口径统一用手续费（fees），日期是 UTC 完整日。",
+                 f"All {len(matrix['协议'])} protocols in DefiLlama's Launchpad category: temperature, sector fees, cross-chain ranking; ramps and on-chain leads are under New venues. Fees, UTC full days.", stamp)}
+<div class="lp-fs">{lp_compact()}{lpa_brief()}</div>
 {total_html}
-{lp_watch_pool(matrix)}
 <h2 id="rank">{T("跨链排行 · 手续费市场份额", "Cross-chain ranking · fee market share")} <span class="sub">{T("按手续费（fees）排，不是成交量；份额条 = 手续费占当前筛选范围合计的百分比，颜色 = 主力所在链；生态按钮上的百分比 = 当日手续费按链拆分；链接会记住当前筛选，可直接分享", "Ranked by fees, not volume; share bar = % of the filtered fee total, color = main chain; chain buttons show today's fee split by chain; the URL keeps your filters")}</span></h2>
 <div class="glass fbar">
 <div class="fg"><span class="fl">{T("生态", "Chain")}</span>{chain_pills}</div>
@@ -3695,13 +3776,7 @@ def build_launchpad(sd, matrix):
 <th data-col="d7">{T("7 日手续费", "Fees (7d)")}</th><th data-col="d30">{T("30 日手续费", "Fees (30d)")}</th><th>{T("30 日手续费走势", "30d fee trend")}</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="tnote">{T("金额档按当前选中周期的金额判断（选 7 日 / 30 日时按日均换算）。选了某条链时，当日和 30 日用 DefiLlama 分链数据精确拆分，7 日按该协议 30 日分链占比折算（标 ≈）。平台币 = DefiLlama 登记的代币（人工修正在 config/launchpad_tokens.json），「母协议币」「生态币」的价格和这个平台的收入不挂钩；7 天涨跌按收盘价。带名字链接的平台有二级页（手续费、协议收入、分账、份额、平台币估值），其余链接到 DefiLlama。",
                   "Tiers use the selected period (daily average for 7d/30d). With a chain selected, day and 30d use DefiLlama's per-chain split and 7d is pro-rated (≈). Token = the one DefiLlama lists (manual fixes in config/launchpad_tokens.json); parent / ecosystem tokens are not tied to this platform's fees; 7d change on closes. Linked names have their own page (fees, revenue, take rate, share, token valuation); others open DefiLlama.")}</p>
-<h2 id="newradar">{T("新台子线索", "New venue leads")} <span class="sub">{T("起量预警之外的原始线索：链上自动发现的新工厂、DefiLlama 新收录", "Raw leads beyond the alerts: on-chain factory discovery and new DefiLlama listings")}</span></h2>
-{discovery_card()}
-{new_listings_html(matrix)}
-<h2 id="arc">{T("Arc 整链观察", "Arc chain watch")} <span class="sub">{T("本站链上节点自算口径（和 DefiLlama 口径不同，单独列）", "own node data (differs from DefiLlama)")}</span></h2>
-<div class="card" style="padding:14px 18px;font-size:13px;color:var(--ink2)">Arc {esc(arc.get("日期") or "")}{CN}{T("发射台合计", "launchpads")} <b class="num">{f_usd(arc.get("发射台手续费"))}</b> ·
-{T("全链手续费", "chain fees")} <b class="num">{f_usd(arc.get("全链手续费"))}</b> · {T("升级条件", "upgrade condition")} {esc(arc.get("升级条件") or "—")} ·
-{len(arc.get("发射台") or [])} {T("家发射台", "launchpads")}，<a href="{U("/launchpad/platforms/arc-" + first_arc + "/")}">{T("逐个看 →", "see each →")}</a></div>"""
+<p class="tnote" style="margin-top:18px">{T("温度怎么算、这一轮走到哪、各阶段一般持续多久：", "How the temperature works and stage durations: ")}<a href="{U("/launchpad/cycle/")}">{T("发射台活动温度 →", "Launchpad activity temperature →")}</a></p>"""
     lab = {"chain": {"all": T("全部生态", "All chains"), "other": T("其他链", "Other chains")}, "p": {"d1": T("当日", "Day"), "d7": T("7 日", "7d"), "d30": T("30 日", "30d")},
            "tier": {"all": T("全部金额档", "All tiers"), "big": T("主力 ≥$100K", "Major ≥$100K"), "mid": T("腰部 $10K–100K", "Mid $10K–100K"), "small": T("黑马 <$10K", "Small <$10K")}}
     js = (MATRIX_JS.replace("%MAIN%", json.dumps(MAIN_CHAINS)).replace("%DATE%", matrix["日期"]).replace("%LAB%", json.dumps(lab, ensure_ascii=False))
@@ -3711,6 +3786,28 @@ def build_launchpad(sd, matrix):
     emit("launchpad/index.html", T(f"发射台矩阵 · 跨链 Launchpad 手续费排行 · {BRAND}", f"Launchpad matrix · cross-chain fees · {BRAND_EN}"), body,
          active="launchpad", share=True, chart=True, scripts=js,
          desc=T(f'{matrix["日期"]} 发射台全类目当日手续费 {f_usd(tot_day)}，第一 {lead["名称"]}。', f'{matrix["日期"]}: launchpad fees {f_usd(tot_day)}, #1 {lead["名称"]}.'))
+
+
+def build_launchpad_radar(sd, matrix):
+    """新台挖掘（12-01 大叔：扫链和新币单独一块，重点是起量预警）：起量预警 → 关注池 → 链上新币监控 → DefiLlama 新上榜 → Arc。"""
+    if not matrix:
+        return
+    arc = (sd or {}).get("Arc") or {}
+    first_arc = str(((arc.get("发射台") or [{}])[0]).get("slug", ""))
+    body = f"""{lp_head("radar/", "找新台子和它的币：手续费或链上发币起量就提醒（分重点 / 提醒 / 观察），附平台币涨跌；关注池按各自刻度看每个平台；下面是链上扫描和 DefiLlama 新收录的原始线索。只描述发生了什么，不是买卖建议。",
+                 "Finding new venues and their tokens: alerts when fees or on-chain launches ramp (priority / alert / watch) with token moves; the watch pool shows each venue on its own scale; raw leads from on-chain scans and new DefiLlama listings below. Descriptive, not advice.", G.get("LP_STAMP", ""))}
+{lpa_card(full=True)}
+{lp_watch_pool(matrix)}
+<h2 id="newradar">{T("新台子线索", "New venue leads")} <span class="sub">{T("起量预警之外的原始线索：链上自动发现的新工厂、DefiLlama 新收录", "Raw leads beyond the alerts: on-chain factory discovery and new DefiLlama listings")}</span></h2>
+{discovery_card()}
+{new_listings_html(matrix)}
+<h2 id="arc">{T("Arc 整链观察", "Arc chain watch")} <span class="sub">{T("本站链上节点自算口径（和 DefiLlama 口径不同，单独列）", "own node data (differs from DefiLlama)")}</span></h2>
+<div class="card" style="padding:14px 18px;font-size:13px;color:var(--ink2)">Arc {esc(arc.get("日期") or "")}{CN}{T("发射台合计", "launchpads")} <b class="num">{f_usd(arc.get("发射台手续费"))}</b> ·
+{T("全链手续费", "chain fees")} <b class="num">{f_usd(arc.get("全链手续费"))}</b> · {T("升级条件", "upgrade condition")} {esc(arc.get("升级条件") or "—")} ·
+{len(arc.get("发射台") or [])} {T("家发射台", "launchpads")}，<a href="{U("/launchpad/platforms/arc-" + first_arc + "/")}">{T("逐个看 →", "see each →")}</a></div>"""
+    emit("launchpad/radar/index.html", T(f"新台挖掘 · 发射台起量预警 · {BRAND}", f"New venues · launchpad ramp alerts · {BRAND_EN}"), body, active="launchpad",
+         desc=T(f"发射台起量预警（数据日 {(G.get('LPA') or {}).get('数据日') or ''}）：手续费和链上发币数起量的平台、预警级别、平台币涨跌，关注池与链上新发射台线索。",
+                f"Launchpad ramp alerts (data {(G.get('LPA') or {}).get('数据日') or ''}): venues whose fees or on-chain launches ramped, alert level, token moves, watch pool and on-chain leads."))
 
 
 # ---------------------------------------------------------------- 平台二级页面（份额 ≥ 0.1%）：数据 + 产品与基本面 + 官网入口 + 数据来源
@@ -7650,6 +7747,7 @@ def main():
         build_macro(L, S, logs)
         build_indicator_pages(L, S, logs, files)
         build_launchpad(sd, matrix)
+        build_launchpad_radar(sd, matrix)
         from 周期观察 import build as build_cycle
         globals()["CYCLE_MONEY"] = money_where(matrix)
         if G.get("CYC_DATA"):

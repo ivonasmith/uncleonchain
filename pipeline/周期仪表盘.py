@@ -255,3 +255,37 @@ def dashboard(data, reading, T, esc, artifact_dir, money_html='', close='', hist
 <section id="opportunity"><h2>{T('这种环境下，新币机会能留多久？','How long do new-token opportunities last in this environment?')}</h2><div class="cd-evidence"><div class="card"><small>{T('研究样本','Research sample')}</small><p><strong>1,060 + 299</strong></p><p>{T('1,060 个随机抽的新币，加 299 个按冷热环境补的样本，两组分开看，不合起来冒充全市场胜率。','1,060 randomly drawn new tokens plus 299 added per environment, analysed separately rather than pooled into a market-wide win rate.')}</p></div><div class="card"><b>{T('已经看到的','What we see so far')}</b><p>{T('不同冷热环境下，新币的成交集中在上线后多久并不一样，没有统一的「6 小时规律」。','How quickly a new token’s trading concentrates differs by environment; there is no universal “six-hour rule”.')}</p></div><div class="card"><b>{T('还没验证的','Not yet verified')}</b><p>{T('扣掉成本后能不能赚钱、强势币出现的概率、怎么提前发现，都还没过检验，所以这里不给参与评级，也不给名单。','Net-of-cost returns, how often strong tokens appear and how to spot them early are unverified, so there is no rating or shortlist here.')}</p></div></div></section>
 <details style="margin:20px 0"><summary>{T('这些数是怎么算的？','How is this calculated?')}</summary><p>{T('温度：把过去两年每天的活跃度（发射台手续费的 7 日平均）放在一起，去掉最低和最高各 5% 的极端日，剩下的范围拉成 0–100，看现在落在哪。0–20 低温、20–40 偏凉、40–60 温和、60–80 偏热、80–100 高热。','Temperature: take the past two years of daily activity (7-day average launchpad fees), drop the lowest and highest 5% of days, stretch the rest to 0–100 and see where today lands. 0–20 low, 20–40 cool, 40–60 moderate, 60–80 warm, 80–100 high.')}</p><p>{T('阶段：近一周跌超 10% 为退潮；否则温度 ≥70 为盛夏；否则近一周涨超 10% 为回暖；否则温度 ≤20 为寒冬；否则近两周累计跌超 10% 且近一周仍在跌为缓慢降温，累计涨超 10% 且近一周仍在涨为缓慢升温；其余为盘整。每天只用当天以前的数据判定。','Stage: weekly change ≤ −10% is Cooling; else temperature ≥ 70 Summer; else change ≥ +10% Warming; else temperature ≤ 20 Winter; else a two-week change ≤ −10% with the week still falling is Slow cooling, ≥ +10% with the week still rising is Slow warming; otherwise Steady. Each day uses only data up to that day.')}</p><p>{T('热潮：7 日平均连续 3 天超过前四周常态（中位数）的 1.5 倍，算一轮开始；之后连续 7 天回到常态 1.2 倍以内、或跌到这一轮最高点的 6 成以下，算结束。「最热那几天」= 最高点前后不低于最高点 8 成的日子。','Wave: the 7-day average stays above 1.5× the prior four-week norm (median) for 3 days to start; it ends after 7 straight days back within 1.2× the norm or below 60% of the wave’s peak. “Hottest stretch” = days around the peak within 80% of it.')}</p><a href="/data/cycle/stages.json" download>{T('下载每日阶段','Download daily stages')}</a></details>'''
     return body.replace('{MONEY}', money_html).replace('{HISTORY}', history_html)
+
+
+def compact(data, reading, T, esc, link=''):
+    """矩阵页首屏左半边（12-01 大叔：首屏要给新台起量让位置）：缩小的温度表 + 当前阶段 + 三个读数。完整版仍在周期页 hero。"""
+    s = data['series']['fees']; P = s['points']; r = reading(P); ph = state(r); x = r['position']; d = r['direction_change']
+    st = STAGE.get(ph[0])
+    age = stage_age(P, reading, ph[0])
+    _, done = stage_runs(P, reading)
+    durs = sorted(v['days'] for v in done if v['state'] == ph[0] and v['days'] > SHORT_RUN)
+    typical = T(f'一般持续 {q(durs, .25):.0f}–{q(durs, .75):.0f} 天', f'usually {q(durs, .25):.0f}–{q(durs, .75):.0f} days') if len(durs) >= MIN_RUNS else ''
+    chip = (f'<div class="cd-st on" style="--season:{st[3]}"><b>{T(st[1], st[2])}</b><small>{T(st[4], st[5])}</small></div>' if st else
+            f'<div class="cd-st on"><b>{T(ph[1], ph[2])}</b></div>')
+    pulse = '—' if r['pulse'] is None else f"{r['pulse']:.2f}"
+    dtxt = '—' if d is None else f'{d:+.1%}'
+    return (f'{STYLE}<section class="card cdc"><div class="eyebrow">{T("赛道温度 · 近 2 年", "Sector temperature · last 2 years")}</div>'
+            f'<div class="cdc-g">{gauge(r, T)}<div class="cdc-r">{chip}</div></div>'
+            f'<div class="cdc-k"><div><small>{T("近一周", "Week")}</small><b>{dtxt}</b></div><div><small>{T("相对近一月", "Vs month")}</small><b>{pulse}{T(" 倍", "×")}</b></div>'
+            f'<div><small>{T("在这个阶段", "In stage")}</small><b>{age}{T(" 天", "d")}</b>{f"<em>{typical}</em>" if typical else ""}</div></div>'
+            f'<small class="cdc-f">{T("数据日 ", "Data ")}{r["date"]}{(" · " + link) if link else ""}</small></section>')
+
+
+def long_parts(data, reading, T, esc):
+    """长周期位置拆成两块给矩阵页的「全网手续费」卡：(读数条, 全历史小图 + 说明)。"""
+    s = data['series']['fees']; P = s['points']; lv = data.get('long')
+    if not lv:
+        return '', ''
+    strip = (f'<div class="lfs"><div><small>{T("7 日平均", "7d average")}</small><b>{usd(lv["current"]["mean7"])}<i>{T(" / 天", "/day")}</i></b></div>'
+             f'<div><small>{T("比可比段最高", "Vs comparable peak")}</small><b>{lv["from_peak"]:+.0%}</b><i>{usd(lv["peak"]["mean7"])} · {lv["peak"]["date"]}</i></div>'
+             f'<div><small>{T("常态下沿的", "Vs normal lower edge")}</small><b>{lv["x_q05"]:.1f}{T(" 倍", "×")}</b><i>{T("下沿 ", "edge ")}{usd(lv["q05"])}</i></div>'
+             f'<div><small>{T("可比段最低", "Comparable low")}</small><b>{usd(lv["trough"]["mean7"])}</b><i>{lv["trough"]["date"]}</i></div></div>')
+    early = lv.get('early_platforms') or [0, 0]
+    note = T(f'全部历史 {lv["first"]} → {lv["last"]}，7 日平均。{lv["comparable_from"]} 之前只有 {early[0]}–{early[1]} 家融资型平台报数、口径不同（灰底），比高低只用之后的可比段；读数只作描述。',
+             f'All history {lv["first"]} → {lv["last"]}, 7-day average. Before {lv["comparable_from"]} only {early[0]}–{early[1]} fundraising venues reported (shaded), so highs and lows use the comparable segment only; descriptive.')
+    return strip, f'<div class="cd-miniw">{mini_history(P, lv, T)}</div><p class="tnote">{note}</p>'
