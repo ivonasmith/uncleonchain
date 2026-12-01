@@ -1,4 +1,6 @@
 
+// 横向滚动的长周期图（手机上全部历史放不下）：一打开先停在最右边 = 最近的走势（12-01 大叔）
+document.querySelectorAll('.cd-miniw').forEach(e=>{if(e.scrollWidth>e.clientWidth)e.scrollLeft=e.scrollWidth});
 // 页面导语收进标题旁的 ⓘ：页面只留结论，方法和背景 hover / 点按再看（无 JS 时照常显示原文）
 document.querySelectorAll('.ph p.lede:not(.keep)').forEach(p=>{const h=p.parentElement.querySelector('h1');if(!h||!p.textContent.trim())return;
  const b=document.createElement('button');b.type='button';b.className='info';b.textContent='i';b.setAttribute('aria-label',document.documentElement.lang.startsWith('zh')?'说明':'About this page');
