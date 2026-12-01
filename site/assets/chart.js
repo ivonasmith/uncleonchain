@@ -6,10 +6,11 @@ function nfmt(v,dp){return v.toLocaleString('en-US',{minimumFractionDigits:dp,ma
 const M=s=>String(s).replace(/^-/,'−');
 function usd(v){const a=Math.abs(v),s=v<0?'−':'';return a>=1e12?s+'$'+(a/1e12).toFixed(2)+'T':a>=1e9?s+'$'+(a/1e9).toFixed(2)+'B':a>=1e6?s+'$'+(a/1e6).toFixed(2)+'M':a>=1e3?s+'$'+(a/1e3).toFixed(1)+'K':s+'$'+Math.round(a)}
 const sg=v=>v>0?'+':'';
-const F={usd:usd,usds:v=>sg(v)+usd(v),pct:v=>M(v.toFixed(2))+'%',pct1:v=>M(v.toFixed(1))+'%',pcts:v=>sg(v)+M(v.toFixed(2))+'%',
+const F={usd:usd,usdp:v=>'$'+(Math.abs(v)<1?String(+v.toPrecision(4)):M(v.toFixed(2))),usds:v=>sg(v)+usd(v),pct:v=>M(v.toFixed(2))+'%',pct1:v=>M(v.toFixed(1))+'%',pcts:v=>sg(v)+M(v.toFixed(2))+'%',
  pp:v=>sg(v)+M(v.toFixed(2))+'pp',x:v=>M(v.toFixed(2)),xs:v=>sg(v)+M(v.toFixed(2)),x3:v=>M(v.toFixed(3)),int:v=>M(Math.round(v)+''),idx:v=>M(nfmt(v,2)),
  btc:v=>M(nfmt(Math.round(v),0))+' BTC',bnb:v=>(Math.abs(v)<1?String(+v.toFixed(6)):nfmt(v,2))+' BNB',btcs:v=>sg(v)+M(nfmt(Math.round(v),0))+' BTC',price:v=>'$'+nfmt(Math.round(v),0)};
 function axfmt(f,v){if(f==='usd'||f==='usds'||f==='price'){return usd(v)}
+ if(f==='usdp')return '$'+(Math.abs(v)<1?String(+v.toPrecision(3)):v.toFixed(2));
  if(f==='btc'||f==='btcs'){const a=Math.abs(v);return M(a>=1e6?(v/1e6).toFixed(2)+'M':a>=1e3?(v/1e3).toFixed(0)+'K':Math.round(v)+'')}
  if(f.startsWith('pct')||f==='pp')return M(Math.abs(v)<10?v.toFixed(1):v.toFixed(0))+(f==='pp'?'':'%');
  return M(Math.abs(v)>=1000?nfmt(v,0):(Math.abs(v)<10?v.toFixed(2):v.toFixed(1)))}

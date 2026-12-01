@@ -1,0 +1,22 @@
+{
+  "_说明": "发射台平台币人工修正（拉平台深度.py 读）。默认：DefiLlama 协议详情登记了代币就收；没有母协议 = own（平台自己的币），有母协议 = parent（母协议的币，收入不全归它，不算市盈率）。kind：own / parent / eco（生态或 meme 币，和平台收入无关）/ none（不收）。DefiLlama 没登记、自己核实过的币也写在这里（symbol + chain + address，note 写出处）。",
+  "pump.fun": {
+    "kind": "own",
+    "note": "PUMP 由 pump 全线产品回购，pump.fun 是主体",
+    "gecko_id": "pump-fun"
+  },
+  "pons-v1": {
+    "kind": "own"
+  },
+  "pons-v2": {
+    "kind": "own"
+  },
+  "bonk.fun-launchpad": {
+    "kind": "eco",
+    "note": "BONK 是 meme 币，不是 bonk.fun 的权益币"
+  },
+  "binance-alpha": {
+    "kind": "eco",
+    "note": "BNB 是交易所币，Alpha 收入不归它"
+  }
+}

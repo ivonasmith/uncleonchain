@@ -1,5 +1,29 @@
 [
  {
+  "version": "2026.12.01.1",
+  "date": "2026-12-01",
+  "notify": true,
+  "title_zh": "发射台：起量预警 + 平台币监控",
+  "title_en": "Launchpads: ramp alerts + platform tokens",
+  "items": [
+   {
+    "type": "new",
+    "zh": "新增「发射台起量预警」，放在终端总览和发射台矩阵最上面：平台手续费近 3 天日均 ≥ $5,000 且到前两周常态的 3 倍算起量，一波退潮后再起量是第二波；上线半年内平台的第 2、3 波标「重点」，单日尖峰降为观察。每条预警附平台币：起量后涨跌、近 7 天、市值、流动性和 K 线链接；第一次出现时冻结读数，之后对账。起因：Montra 11-26 第二波放量、MONTRA 几天涨了几倍，原来页面上没有任何提醒。",
+    "en": "New launchpad ramp alerts at the top of the overview and the launchpad page: a ramp is 3-day average fees ≥ $5,000/day and 3× the prior two weeks; a new ramp after a wave fades is a second wave. Waves 2–3 of platforms under six months old are Priority; one-day spikes drop to Watch. Each alert shows the platform token (change since the ramp, 7 days, market cap, liquidity, chart link) and is frozen when first seen for later review."
+   },
+   {
+    "type": "new",
+    "zh": "每个平台二级页都按原「深度追踪」的日更口径出数：当日 / 7 日均（含环比）、协议收入与分账比率、矩阵份额、距单日峰值、近 7 天逐日表、手续费 7 日均线、收入与给持币人走势；有自己平台币的再加行情、收盘价走势和估值（收入 / 回购市盈率、回购收益率，窗口不足 30 天标 ⚠），并列出这个平台的历次起量。跨链排行加「平台币 · 7 天」一列和「有自己的币」筛选。",
+    "en": "Every platform page now carries the former deep-tracked daily dimensions (day / 7-day average with change, revenue and take rate, share, distance from peak, last 7 days, fee and revenue trends), plus token quotes, price chart and valuation (revenue / buyback P/E, yield) for platforms with their own token, and the platform's ramp history. The ranking gains a token column and an own-token filter."
+   },
+   {
+    "type": "improve",
+    "zh": "发射台矩阵做减法：去掉顶部 5 个数字卡、生态份额条（按链百分比已在生态按钮上）、当日手续费变化拆解、深度追踪平台表和它的走势图；全网手续费汇总趋势前 8 名扩到前 12 名；链上新发射台监控和新上榜移到页面底部「新台子线索」。",
+    "en": "Launchpad page trimmed: removed the KPI tiles, chain share bar (chain % now on the filter buttons), day-over-day breakdown and the deep-tracked table and chart; the sector fee trend shows the top 12 instead of 8; on-chain discovery and new listings moved to the bottom."
+   }
+  ]
+ },
+ {
   "version": "2026.11.30.4",
   "date": "2026-11-30",
   "notify": true,
