@@ -1,5 +1,29 @@
 [
  {
+  "version": "2026.12.01.2",
+  "date": "2026-12-01",
+  "notify": true,
+  "title_zh": "起量预警分级 + 链上发币起量 + 关注池",
+  "title_en": "Ramp alert tiers, on-chain launch ramps, watch pool",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "起量预警按「波次类型 × 规模档」分级：规模档看这一波峰值占全赛道同期手续费的份额（大 ≥3% / 中 ≥1% / 小 ≥0.2% / 微），新台子第 2、3 波且规模中以上为重点，第一次起量规模大为重点；老平台再放量多为提醒或观察。级别表在预警卡的「规则」里。",
+    "en": "Ramp alerts are now graded by wave type × size (the wave's peak share of sector fees: large ≥3% / mid ≥1% / small ≥0.2% / tiny); the level matrix is in the alert card's rules."
+   },
+   {
+    "type": "new",
+    "zh": "链上发币数起量也进预警：本站扫描的 22 条 EVM 链按发射台合并逐日新币数，规则同手续费（门槛 300 个/天，规模按占全部扫描链新币的份额）；同一平台手续费也起量时并成一条，DefiLlama 还没收录的新台子单独列出。没登记平台币的标「未登记币」。",
+    "en": "On-chain launch counts now trigger ramp alerts too (22 scanned EVM chains, merged per launchpad, 300 tokens/day floor); merged with the fee alert when both ramp; venues not on DefiLlama yet are listed on their own."
+   },
+   {
+    "type": "new",
+    "zh": "发射台矩阵加「关注池」：近 7 日或 30 日手续费份额 ≥ 0.3%、正在预警、或有自己平台币的平台（现在 21 个），每个按自己的刻度画近 60 天小图；汇总图仍只画前 12 名看全局，起量监控覆盖全部有逐日数据的平台。",
+    "en": "New watch pool on the launchpad page: venues with ≥0.3% fee share, an active alert or their own token, each with a 60-day sparkline on its own scale; the stacked chart stays at the top 12."
+   }
+  ]
+ },
+ {
   "version": "2026.12.01.1",
   "date": "2026-12-01",
   "notify": true,

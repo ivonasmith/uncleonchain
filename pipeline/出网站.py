@@ -2769,7 +2769,22 @@ def lpa_type(x):
     if t == "币价异动":
         return T("币价异动", "Token jump")
     n = x.get("第几次") or 1
-    return T(t, "First ramp" if n == 1 else "Second ramp" if n == 2 else f"Ramp #{n}") + (T(" · 单日尖峰", " · one-day spike") if x.get("尖峰") else "")
+    en = "First ramp" if n == 1 else "Second ramp" if n == 2 else f"Ramp #{n}"
+    if x.get("来源") == "链上发币":
+        en = "On-chain launches · " + en.lower()
+    return T(t, en) + (T(" · 单日尖峰", " · one-day spike") if x.get("尖峰") else "")
+
+
+LPA_TIER = {"大": ("大", "Large"), "中": ("中", "Mid"), "小": ("小", "Small"), "微": ("微", "Tiny")}
+
+
+def lpa_tier(x):
+    tr = x.get("规模")
+    if not tr:
+        return ""
+    sh = x.get("份额") or 0
+    what = T("新币", "of new tokens") if x.get("来源") == "链上发币" else T("手续费", "of fees")
+    return T(f"规模{LPA_TIER[tr][0]} · 峰值占全赛道{what} {sh * 100:.1f}%", f"{LPA_TIER[tr][1]} · peak {sh * 100:.1f}% {what}")
 
 
 def f_px(v):
@@ -2789,7 +2804,7 @@ def f_ret(v, bold=True):
 def lpa_token_line(x, plat_url=None):
     tk = x.get("代币") or {}
     if not tk.get("符号"):
-        q = urllib.parse.quote(x.get("名称") or x["slug"])
+        q = urllib.parse.quote(x.get("名称") or x.get("slug") or "")
         return (f'<span class="muted">{T("DefiLlama 没登记平台币（可能还没发币）", "No token listed on DefiLlama (may not have one yet)")}</span> · '
                 f'<a href="https://dexscreener.com/search?q={q}" target="_blank" rel="noopener">{T("DexScreener 按名字搜", "search DexScreener")} ↗</a>')
     sym = esc(tk["符号"])
@@ -2812,11 +2827,17 @@ def lpa_token_line(x, plat_url=None):
 
 def lpa_item(x, pslugs):
     lv, zh, en = LPA_LV.get(x.get("级别"), LPA_LV["观察"])
-    s = x["slug"]
-    href = U(f"/launchpad/platforms/{s}/") if s in pslugs else f"https://defillama.com/protocol/{esc(s)}"
+    s = x.get("slug")
+    href = U(f"/launchpad/platforms/{s}/") if s in pslugs else f"https://defillama.com/protocol/{esc(s or '')}"
     logo = f'<img src="{esc(x["logo"])}" alt="" loading="lazy" referrerpolicy="no-referrer">' if x.get("logo") else ""
     if x.get("类型") == "币价异动":
         mid = T(f"平台币近 7 天收盘涨 {x.get('币_7日', 0) * 100:.0f}%，平台手续费没有同步起量", f"Platform token up {x.get('币_7日', 0) * 100:.0f}% in 7 days without a fee ramp")
+    elif x.get("来源") == "链上发币":
+        a3, b = x.get("a3") or 0, x.get("base") or 0
+        mult = T(f"是前两周常态（{b:,.0f} 个/天）的 <b>{a3 / b:.1f}×</b>", f"<b>{a3 / b:.1f}×</b> the prior two weeks ({b:,.0f}/day)") if b >= 10 else T("前两周几乎没有", "near zero in the prior two weeks")
+        mid = (T(f"链上发币起量（{esc(x['起量日'][5:])}）：近 3 天日均新币 <b>{a3:,.0f}</b> 个，{mult}", f"On-chain launches ramp ({esc(x['起量日'][5:])}): <b>{a3:,.0f}</b> new tokens/day, {mult}")
+               + T(f" → 现在 <b>{x.get('当前a3') or 0:,.0f}</b> 个/天", f" → now <b>{x.get('当前a3') or 0:,.0f}</b>/day")
+               + (T("；DefiLlama 还没收录这个平台", "; not on DefiLlama yet") if not x.get("slug") else T("；手续费还没跟上起量线", "; fees haven't ramped yet")))
     else:
         a3, b = x.get("a3") or 0, x.get("base") or 0
         mult = T(f"是前两周常态（${b:,.0f}/天）的 <b>{a3 / b:.1f}×</b>", f"<b>{a3 / b:.1f}×</b> the prior two weeks (${b:,.0f}/day)") if b >= 100 else T("前两周几乎没量", "near zero in the prior two weeks")
@@ -2825,10 +2846,82 @@ def lpa_item(x, pslugs):
                   else T(" → 近 3 天没有手续费", " → no fees in the last 3 days")))
         if x.get("上一波峰值"):
             mid += T(f"；上一波峰值 {f_usd(x['上一波峰值'])}/天（{esc(str(x.get('上一波峰值日'))[5:])}）", f"; previous wave peaked at {f_usd(x['上一波峰值'])}/day ({esc(str(x.get('上一波峰值日'))[5:])})")
-    ch = "".join(chain_badge(c) for c in (x.get("链") or [])[:2])
-    return (f'<div class="lpa-i lv-{lv}"><div class="lpa-n"><span class="pname">{logo}<a href="{href}">{esc(x.get("名称") or s)}</a></span>{ch}'
+        lk = x.get("链上") or {}
+        if lk:
+            mid += T(f"<br>链上发币同步起量（{esc(lk['起量日'][5:])}）：近 3 天日均 <b>{lk['a3']:,}</b> 个新币 → 现在 <b>{lk['当前a3']:,}</b> 个/天，占全部扫描链新币 {lk['份额'] * 100:.0f}%",
+                     f"<br>On-chain launches ramped too ({esc(lk['起量日'][5:])}): {lk['a3']:,} → now {lk['当前a3']:,} new tokens/day, {lk['份额'] * 100:.0f}% of all scanned chains")
+    ch = "".join(chain_badge(c) for c in (x.get("链") or [chain_name(k) for k in x.get("链key") or []])[:2])
+    if not s:
+        href = esc(x.get("官网") or "") or U("/launchpad/discovery/")
+    tk = x.get("代币") or {}
+    nt = (f'<span class="chip lpa-nt" title="{esc(T("DefiLlama 没登记平台币：可能还没发币，留意发币 / 积分 / 空投消息", "No token listed: may not have launched one yet"))}">{T("未登记币", "no token listed")}</span>'
+          if not tk.get("符号") and x.get("类型") != "币价异动" else "")
+    trh = f'<span class="lpa-tr">{lpa_tier(x)}</span>' if x.get("规模") else ""
+    return (f'<div class="lpa-i lv-{lv}"><div class="lpa-n"><span class="pname">{logo}<a href="{href}">{esc(x.get("名称") or s or "")}</a></span>{ch}{nt}{trh}'
             f'<span class="chip lpa-lv">{T(zh, en)} · {lpa_type(x)}</span></div>'
             f'<div class="lpa-m">{mid}</div><div class="lpa-t">{lpa_token_line(x)}</div></div>')
+
+
+WATCH_SHARE = 0.003     # 关注池：近 7 日或 30 日手续费份额 ≥ 0.3%（大叔 12-01：主图前 12 不够看，又怕挤）
+
+
+def lp_watch_pool(matrix):
+    """关注池：主图只画前 12 名看全局；份额 ≥ 0.3% 的、正在预警的、有自己平台币的都进这里，每个平台按自己的刻度画近 60 天，小平台起量也看得见。"""
+    P = matrix.get("协议") or []
+    hist = matrix.get("历史") or {}
+    ds = sorted(hist)[-60:]
+    t7 = sum(p.get("7日") or 0 for p in P) or 1
+    t30 = sum(p.get("30日") or 0 for p in P) or 1
+    al = {x.get("slug"): x for x in (G.get("LPA") or {}).get("当前") or [] if x.get("slug") and x.get("级别") in ("重点", "提醒")}
+    toks = (G.get("LPD") or {}).get("代币") or {}
+    ps = [p for p in P if (p.get("7日") or 0) / t7 >= WATCH_SHARE or (p.get("30日") or 0) / t30 >= WATCH_SHARE or p["slug"] in al
+          or ((toks.get(p["slug"]) or {}).get("kind") == "own" and (p.get("7日") or 0) / t7 >= 0.001)]
+    ps.sort(key=lambda p: (p["slug"] not in al, -(p.get("7日") or 0)))
+    pslugs = platform_page_slugs(matrix)
+    n_mon = len({k for d in ds for k, v in (hist[d] or {}).items() if v})
+    cards = ""
+    for p in ps[:30]:
+        s = p["slug"]
+        vals = [hist[d].get(s) for d in ds]
+        d7, p7 = p.get("7日") or 0, p.get("上7日") or 0
+        wow = (d7 / p7 - 1) if p7 >= 100 else None
+        x = al.get(s)
+        lv = LPA_LV.get(x["级别"])[0] if x else ""
+        chip = f'<span class="chip lpa-lv">{T(LPA_LV[x["级别"]][1], LPA_LV[x["级别"]][2])}</span>' if x else ""
+        tk = toks.get(s) or {}
+        if tk.get("符号"):
+            px = tk.get("价格") or {}
+            pk = sorted(px)
+            r7 = (px[pk[-1]] / px[pk[-8]] - 1) if len(pk) >= 8 and px[pk[-8]] else None
+            ktag = {"parent": T("母协议币", "parent"), "eco": T("生态币", "eco")}.get(tk.get("kind"), "")
+            tline = f'{esc(tk["符号"])}{(" · " + ktag) if ktag else ""} {f_ret(r7, False) if r7 is not None else ""}'
+        else:
+            tline = f'<span class="t-cool" title="{esc(T("DefiLlama 没登记平台币，可能还没发币", "No token listed on DefiLlama; may not have one yet"))}">{T("未登记币", "none listed")}</span>'
+        logo = f'<img src="{esc(p["logo"])}" alt="" loading="lazy" referrerpolicy="no-referrer">' if p.get("logo") else ""
+        href = U(f"/launchpad/platforms/{s}/") if s in pslugs else f"https://defillama.com/protocol/{esc(s)}"
+        tone = "up" if (wow or 0) >= 0 else "dn"
+        cards += (f'<a class="wp {("lv-" + lv) if lv else ""}" href="{href}"><div class="wp-h">{logo}<span>{esc(p["名称"])}</span>{chip}</div>'
+                  f'<div class="wp-v"><span>{T("7 日", "7d")} <b>{f_usd(d7)}</b></span><span>{d7 / t7 * 100:.1f}% · {fmt_delta(wow)}</span></div>'
+                  f'{spark(vals, tone, w=200, h=38, area=True)}<div class="wp-t">{T("币", "Token")} {tline}</div></a>')
+    return (f'<h2 id="watch">{T("关注池", "Watch pool")} <span class="sub">{T(f"{len(ps[:30])} 个平台：近 7 日或 30 日手续费份额 ≥ {WATCH_SHARE * 100:g}%、正在预警、或有自己平台币的；每张小图按这个平台自己的刻度画近 60 天，排在前面的是正在预警的", f"{len(ps[:30])} venues: ≥ {WATCH_SHARE * 100:g}% fee share (7d or 30d), alerting, or with their own token; each sparkline is 60 days on its own scale, alerting ones first")}</span></h2>'
+            f'<div class="wpool">{cards}</div>'
+            f'<p class="tnote">{T(f"上面的汇总图只画前 12 名看全局；起量监控覆盖近 60 天有逐日手续费的全部 {n_mon} 个平台，加链上扫描到的发币工厂，不受这里的名单限制。", f"The stacked chart shows the top 12 for the big picture; ramp monitoring covers all {n_mon} platforms with daily fees in the last 60 days plus on-chain factories, not just this pool.")}</p>')
+
+
+def lpa_matrix_html(pa):
+    lv = pa.get("level") or {}
+    tiers, oct_ = pa.get("tiers") or [], pa.get("oc_tiers") or []
+    if not lv:
+        return ""
+    th = lambda i: (f'{T(LPA_TIER[tiers[i][1]][0], LPA_TIER[tiers[i][1]][1])} <small class="muted">≥{tiers[i][0] * 100:g}% · {T("链上", "on-chain")} ≥{oct_[i][0] * 100:g}%</small>'  # noqa: E731
+                    if i < len(tiers) else f'{T("微", "Tiny")} <small class="muted">{T("更小", "below")}</small>')
+    names_ = {"new2": T("新台子第 2、3 波（上线 ≤ 半年）", "Waves 2–3 of a venue under 6 months"), "first": T("第一次起量", "First ramp"),
+              "old_beat": T("老平台再起量，超过上一波峰值", "Older venue, beats previous peak"), "old": T("老平台又一次放量", "Older venue, another ramp")}
+    cls = {"重点": "lv-warn", "提醒": "lv-info", "观察": "lv-neutral"}
+    rows = "".join(f'<tr><td class="l">{names_[k]}</td>' + "".join(f'<td><span class="chip lpa-lv {cls[lv[k][t]]}">{T(LPA_LV[lv[k][t]][1], LPA_LV[lv[k][t]][2])}</span></td>' for t in ("大", "中", "小", "微")) + "</tr>"
+                   for k in ("new2", "first", "old_beat", "old"))
+    return (f'<h4>{T("预警级别 = 波次类型 × 规模档", "Alert level = wave type × size")}</h4><div class="tw"><table class="lpa-mx"><thead><tr><th class="l">{T("波次类型", "Wave type")}</th>'
+            + "".join(f"<th>{th(i)}</th>" for i in range(4)) + f'</tr></thead><tbody>{rows}</tbody></table></div>')
 
 
 def lpa_card(full=True):
@@ -2864,13 +2957,15 @@ def lpa_card(full=True):
         rows = "".join(f'<tr><td class="l">{T(LPA_LV[g][1], LPA_LV[g][2])}</td><td>{cell(g, "r7")}</td><td>{cell(g, "r30")}</td><td>{cell(g, "至今")}</td></tr>' for g in LPA_LV)
         det = (a.get("回看") or {}).get("明细") or []
         floor_, k_, cool_, rule_ = pa.get("floor", 5000), pa.get("k", 3), pa.get("cool", 10), esc(a.get("规则") or "—")
+        ocf_ = pa.get("oc_floor", 300)
         names = {p["slug"]: p["名称"] for p in (G.get("MATRIX") or {}).get("协议") or []}
         drows = "".join(f'<tr><td class="l">{esc(names.get(r["slug"], r["slug"]))}</td><td>{T("第 " + str(r["第几次"]) + " 波", "#" + str(r["第几次"]))} · {T(LPA_LV[r["级别"]][1], LPA_LV[r["级别"]][2])}</td>'
                         f'<td>{esc(r["起量日"])}</td><td>{f_px(r["p0"])}</td><td>{f_ret(r.get("r7"), False)}</td><td>{f_ret(r.get("r30"), False)}</td><td>{f_ret(r.get("至今"), False)}</td></tr>'
                         for r in sorted(det, key=lambda r: r["起量日"], reverse=True))
         foot = (f'<details class="lpa-more"><summary>{T("规则、历史回看（起量后平台币表现）", "Rules and look-back (token performance after ramps)")}</summary>'
-                f'<p class="tnote">{T(f"起量 = 近 3 天日均手续费 ≥ ${floor_:,.0f} 且 ≥ 前 14 天日中位数的 {k_} 倍；连续 {cool_} 天没起量且近 7 天日均跌到这一波峰值一半以下，这一波算结束，之后再起量就是第二波。重点 = 上线半年内的平台第 2、3 波；提醒 = 第一次起量、或老平台超过上一波峰值；观察 = 老平台又一次放量。币价异动 = 平台自己的币 7 天涨一倍以上而手续费没起量。「首次」只说本站记录里第一次（Top60 以外的平台 2026-09 前历史不全）。数据 = DefiLlama Launchpad 逐日手续费（UTC 日），币价 = DexScreener / GeckoTerminal / CoinGecko 收盘。每条第一次出现时冻结当时读数，之后不改（{rule_}）。",
-                                   f"Ramp = 3-day average fees ≥ ${pa.get('floor', 5000):,.0f}/day and ≥ {pa.get('k', 3)}× the median of the prior 14 days; a wave ends after {pa.get('cool', 10)} days without a ramp once the 7-day average falls below half its peak, and the next ramp is a second wave. Priority = waves 2–3 of a platform under six months old; Alert = first ramp, or an older platform beating its previous peak; Watch = another ramp of an older platform. Token jump = a platform's own token up 100%+ in 7 days without a fee ramp. Data: DefiLlama daily launchpad fees (UTC days); prices: DexScreener / GeckoTerminal / CoinGecko closes. Each alert is frozen when first seen ({esc(a.get('规则') or '—')}).")}</p>'
+                f'<p class="tnote">{T(f"起量 = 近 3 天日均手续费 ≥ ${floor_:,.0f}（或链上新币 ≥ {ocf_} 个）且 ≥ 前 14 天日中位数的 {k_} 倍；连续 {cool_} 天没起量且近 7 天日均跌到这一波峰值一半以下，这一波算结束，之后再起量就是下一波。级别 = 波次类型 × 规模档（下表）：规模档看这一波峰值占全赛道同期的份额——手续费占 DefiLlama 矩阵合计，链上新币占本站扫描的全部 EVM 链。单日尖峰（前后 2 天只有 1 天过门槛）一律观察；平台自己的币 7 天涨一倍以上而手续费没起量 = 币价异动。链上扫描 2026-10-30 才开始，老平台（上线超过半年）的链上「首次」按老平台算。「首次」只说本站记录里第一次（Top60 以外的平台 2026-09 前历史不全）。同一平台手续费和链上发币都起量时并成一条。每条第一次出现时冻结当时读数和币价，之后不改（{rule_}）。",
+                                   f"Ramp = 3-day average fees ≥ ${floor_:,.0f}/day (or ≥ {ocf_} new tokens/day on-chain) and ≥ {k_}× the median of the prior 14 days; a wave ends after {cool_} days without a ramp once the 7-day average falls below half its peak. Level = wave type × size (table): size is the wave's peak share of the whole sector at the time (fees vs DefiLlama matrix total; new tokens vs all scanned EVM chains). One-day spikes are Watch; a platform-own token up 100%+ in 7 days without a fee ramp is a token jump. Each alert is frozen when first seen ({rule_}).")}</p>'
+                + lpa_matrix_html(pa) +
                 f'<h4>{T("历史回看：起量后平台自己的币涨跌（中位数）", "Look-back: platform token after ramps (median)")}</h4>'
                 f'<div class="tw"><table><thead><tr><th class="l">{T("级别", "Level")}</th><th>{T("+7 天", "+7d")}</th><th>{T("+30 天", "+30d")}</th><th>{T("至今", "to date")}</th></tr></thead><tbody>{rows}</tbody></table></div>'
                 f'<p class="tnote">{T("起点 = 起量数据日的下一天收盘（那天才看得到数据）。只算平台自己的币（不含母协议币、生态币），币价历史 CoinGecko 一年、GeckoTerminal 半年，够不着的波次不算。样本很小，涨得多的几乎都是币和平台一起刚上线的那几周，这是描述，不是检验，也不是买卖建议。", "Start = close of the day after the ramp's data day (when it becomes visible). Platform-own tokens only; price history is one year (CoinGecko) or six months (GeckoTerminal). Tiny sample, and the big gains are mostly launch weeks of both token and platform: descriptive, not a test, not advice.")}</p>'
@@ -3581,6 +3676,7 @@ def build_launchpad(sd, matrix):
 {cycle_hero()}
 {lpa_card(full=True)}
 {total_html}
+{lp_watch_pool(matrix)}
 <h2 id="rank">{T("跨链排行 · 手续费市场份额", "Cross-chain ranking · fee market share")} <span class="sub">{T("按手续费（fees）排，不是成交量；份额条 = 手续费占当前筛选范围合计的百分比，颜色 = 主力所在链；生态按钮上的百分比 = 当日手续费按链拆分；链接会记住当前筛选，可直接分享", "Ranked by fees, not volume; share bar = % of the filtered fee total, color = main chain; chain buttons show today's fee split by chain; the URL keeps your filters")}</span></h2>
 <div class="glass fbar">
 <div class="fg"><span class="fl">{T("生态", "Chain")}</span>{chain_pills}</div>
