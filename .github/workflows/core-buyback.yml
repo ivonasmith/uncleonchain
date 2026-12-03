@@ -1,14 +1,9 @@
-# 回购 / 销毁 12 个月链上数量（tools/core_mech/buyback.py，Alchemy）。main 上每周一跑一次（约 30–60 分钟，单独 concurrency 组，只提交 data/core/buyback.json，下一次出网站带上）；会话分支推送时试跑。
+# 回购 / 销毁 12 个月链上数量（tools/core_mech/buyback.py，Alchemy）。2026-12-03 起只手动触发（workflow_dispatch）：
+# 11 月这一个任务约占 Alchemy 用量的八成（Solana 约 27 万笔 getTransaction，一次约 1100 万 CU），而 JUP / RENDER / PUMP 仍是 partial、CAKE 待核对，每周重算没有收益。
+# 手动跑一次约 30–60 分钟，单独 concurrency 组，只提交 data/core/buyback.json，下一次出网站带上。
 name: 回购销毁链上统计
 
 on:
-  push:
-    branches: [claude/stoic-gates-xxol8a]
-    paths:
-      - "tools/core_mech/buyback.py"
-      - ".github/workflows/core-buyback.yml"
-  schedule:
-    - cron: "29 6 * * 1"
   workflow_dispatch: {}
 
 concurrency:
