@@ -4172,7 +4172,9 @@ def _bb_daily(slug):
         raw = {d: v for d, v in (G.get("BURNDAY") or {}).items() if d in dl and v}
     else:
         cov = r.get("已追到") or ""
-        raw = {d: v for d, v in (r.get("销毁") or {}).items() if d in dl and d < cov}
+        fresh = (datetime.strptime(today, "%Y-%m-%d") - datetime.strptime(cov, "%Y-%m-%d")).days <= 3 if cov else False
+        # 链上回填还没追平（已追到日落后超过 3 天）时不用，免得 7 日 / 30 日窗口拿旧数据；回落 DefiLlama 给持币人
+        raw = {d: v for d, v in (r.get("销毁") or {}).items() if fresh and d in dl and d < cov}
         if raw:       # 没有销毁的日子是真 0：从第一条销毁到追到日之间补 0
             lo = min(raw)
             raw = {d: raw.get(d, 0) for d in dl if lo <= d < cov}
@@ -6230,7 +6232,7 @@ COIL_CSS = """<style>
 .coil{position:relative;background:var(--bg-surface);border:1px solid var(--border-subtle);border-top:2px solid var(--border-default);border-radius:10px;padding:12px 12px 10px;box-shadow:var(--shadow-inset-top);display:flex;flex-direction:column}
 .coil .co-ft{margin-top:auto}.coil .co-grid{margin-bottom:10px}
 .uc-dlg .l2lag{background:none;border:0;padding:0;margin:0;color:inherit}
-.coil.rail-warn{box-shadow:inset 3px 0 0 var(--status-warn),var(--shadow-inset-top)}.coil.rail-alert{box-shadow:inset 3px 0 0 var(--status-alert),var(--shadow-inset-top)}
+.coil.rail-warn{background:var(--status-warn-bg);border-color:var(--status-warn-border)}.coil.rail-alert{background:var(--status-alert-bg);border-color:var(--status-alert-border)}
 .co-row{margin-top:12px}@media (min-width:900px){.co-row{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;padding:0 14px}}
 .co-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .co-t{margin:0;font:650 14.5px/1.4 var(--sans);display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}.co-t em{font-style:normal;font-weight:400;font-size:12px;color:var(--text-muted)}
