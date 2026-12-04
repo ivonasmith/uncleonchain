@@ -21,6 +21,7 @@ STYLE = '''<style>.cd-hero{display:grid;grid-template-columns:minmax(240px,1fr) 
 .cd-st.on{flex-direction:column;align-items:flex-start;justify-content:center;padding:12px 18px;border-radius:14px;border:1px solid var(--season);background:color-mix(in srgb,var(--season) 16%,transparent);color:var(--ink);min-width:150px}.cd-st.on::before{display:none}.cd-st.on b{font-size:30px;line-height:1.15;color:var(--season)}.cd-st.on small{font-size:13px;color:var(--ink2);margin-top:2px}
 .cd-say{font-size:15px;line-height:1.7;margin:0 0 6px}.cd-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.cd-summary>div{padding:12px 14px;border:1px solid var(--line);border-radius:12px}.cd-summary small{display:block;color:var(--muted);font-size:12px}.cd-summary strong{display:block;font-size:22px;font-family:var(--mono);margin:2px 0}.cd-summary strong small{display:inline;font-size:13px;font-family:var(--sans)}
 .cd-evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.cd-evidence>div{padding:18px}.cd-evidence strong{font-size:25px}.cd-evidence p{color:var(--muted)}.cd-top{display:grid;grid-template-columns:minmax(240px,1fr) 1.7fr;gap:28px}.cd-hero{display:block!important}.cd-prog{position:relative;display:block;height:6px;border-radius:3px;background:var(--line2);margin:6px 0 2px;overflow:visible}.cd-prog i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ink2)}.cd-prog em{position:absolute;top:-3px;width:2px;height:12px;background:var(--muted)}.cd-over{color:var(--warn)!important}.cd-long{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.cd-lnow strong{font:700 26px var(--mono)}.cd-lnow small{color:var(--muted)}.cd-mini{width:100%;height:auto;max-height:190px;display:block;margin:8px 0}.cd-mini .cd-line{fill:none;stroke:var(--ink2);stroke-width:1.6}.cd-mini .cd-early{fill:var(--ink2);opacity:.07}.cd-mini .cd-2y{fill:var(--lime);opacity:.55}.cd-mini .cd-ml{font-size:13px;fill:var(--ink2)}.cd-mini .ax{font-size:12px;fill:var(--muted)}.cd-mini .cd-pk{fill:var(--warn)}.cd-mini .cd-now{fill:var(--lime);stroke:var(--card);stroke-width:1.5}.cd-lstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 8px}.cd-lstats>div{padding:10px 14px;border:1px solid var(--line);border-radius:12px}.cd-lstats small{display:block;color:var(--muted);font-size:12px}.cd-lstats b{display:block;font:700 22px var(--mono);margin:2px 0}.cd-both{font-size:15px;line-height:1.7;margin:14px 0 6px;color:var(--ink)}.cd-cov{display:block;color:var(--muted);font-size:12px;line-height:1.6}.cd-more{font-size:13px;color:var(--lime-ink);text-decoration:none}.cd-more:hover{text-decoration:underline}
+/* 温度记录（12-04）*/.cd-cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0;text-align:left}.cd-cmp>div{padding:8px 10px;border:1px solid var(--line);border-radius:10px}.cd-cmp span{display:block;color:var(--muted);font-size:12px}.cd-cmp b{display:block;font:700 20px var(--mono);margin:1px 0}.cd-cmp small{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap}.cd-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.cd-trec{margin-top:16px}.cd-top>div{min-width:0}.cd-trec .cd-mini{max-height:240px}
 @media(max-width:760px){.cd-miniw{overflow-x:auto;-webkit-overflow-scrolling:touch}.cd-miniw .cd-mini{min-width:680px;max-height:none}.cd-top{grid-template-columns:1fr;gap:16px}.cd-lstats{grid-template-columns:1fr}.cd-evidence{grid-template-columns:1fr}.cd-hero{grid-template-columns:1fr;padding:18px}.cd-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.cd-st.on{min-width:0;width:100%;order:-1}}</style>'''
 
 
@@ -132,6 +133,78 @@ def mini_history(points, lv, T):
             + '</svg>')
 
 
+_TS = {}
+
+
+def temp_series(P, reading, n=365):
+    """逐日温度（0–100）：每一天只用当天以前的数据重算（和 reading 同一函数），所以回看的数是当时看到的数。"""
+    key = (len(P), P[-1][0], n)
+    if key not in _TS:
+        out = []
+        for i in range(max(0, len(P) - n), len(P)):
+            try:
+                r = reading(P[:i + 1])
+            except Exception:
+                continue
+            if r.get('position') is not None:
+                out.append((r['date'], r['position']))
+        _TS[key] = out
+    return _TS[key]
+
+
+def temp_compare(ser, T):
+    """像恐慌贪婪指数那样：昨天 / 上周 / 上月各是多少（按日期往前数，那天没数就不显示）。"""
+    if not ser:
+        return ''
+    import datetime as _dt
+    by = dict(ser)
+    last_d, last_v = ser[-1]
+    d0 = _dt.date.fromisoformat(last_d)
+    rows = []
+    for n, zh, en in ((1, '昨天', 'Yesterday'), (7, '上周', 'Last week'), (30, '上月', 'Last month')):
+        d = (d0 - _dt.timedelta(days=n)).isoformat()
+        v = by.get(d)
+        if v is None:
+            rows.append(f'<div><span>{T(zh, en)}</span><b>—</b><small>{T("待积累", "n/a")}</small></div>')
+            continue
+        i = 0 if v <= 20 else 1 if v < 40 else 2 if v < 60 else 3 if v < 80 else 4
+        diff = last_v - v
+        rows.append(f'<div><span>{T(zh, en)}</span><b>{v:.1f}</b><small><i class="cd-dot" style="background:{COLORS[i]}"></i>{T(*band(v))} · {"▲" if diff > 0 else "▼" if diff < 0 else "·"}{abs(diff):.1f}</small></div>')
+    return f'<div class="cd-cmp" title="{T("括号外是当时的读数，▲▼ = 今天比那天高 / 低多少分", "Readings as of each day; ▲▼ = today vs that day")}">{"".join(rows)}</div>'
+
+
+def temp_chart(ser, T, days=180):
+    """温度记录：近 N 天逐日温度折线，底色 = 五档（低温…高热），悬停看每天的值。"""
+    ser = ser[-days:]
+    if len(ser) < 10:
+        return ''
+    import datetime as _dt
+    W, H, L, R, TP, B = 1000, 230, 8, 40, 10, 24
+    t = lambda d: _dt.date.fromisoformat(d).toordinal()
+    t0, t1 = t(ser[0][0]), t(ser[-1][0])
+    X = lambda d: L + (W - L - R) * (t(d) - t0) / max(1, t1 - t0)
+    hi, lo = 112, -6                      # 刻度只画到 112：超出的（热潮顶部）贴着上沿画，悬停仍给真实值
+    cl = lambda v: max(lo + 1, min(hi - 1, v))
+    Y = lambda v: TP + (H - TP - B) * (1 - (cl(v) - lo) / (hi - lo))
+    bands = ''.join(f'<rect x="{L}" y="{Y(b):.1f}" width="{W - L - R}" height="{Y(a) - Y(b):.1f}" style="fill:{COLORS[i]}" opacity=".13"/>'
+                    for i, (a, b) in enumerate([(0, 20), (20, 40), (40, 60), (60, 80), (80, 100)]) if Y(a) > Y(b))
+    grid = ''.join(f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="var(--line2)" stroke-dasharray="3 4"/><text x="{W - R + 6}" y="{Y(v) + 4:.1f}" class="ax">{v}</text>' for v in (20, 40, 60, 80) if lo < v < hi)
+    path = 'M' + 'L'.join(f'{X(d):.1f},{Y(v):.1f}' for d, v in ser)
+    months = ''
+    seen = set()
+    for d, _ in ser:
+        m = d[:7]
+        if m not in seen and d[8:] <= '07':
+            seen.add(m)
+            months += f'<text x="{X(d):.1f}" y="{H - 6}" class="ax" text-anchor="middle">{d[5:7]}{T("月", "")}</text>'
+    hits = ''.join(f'<circle cx="{X(d):.1f}" cy="{Y(v):.1f}" r="5" fill="transparent"><title>{d} · {v:.1f} · {T(*band(v))}</title></circle>' for d, v in ser)
+    ld, lv_ = ser[-1]
+    return (f'<div class="cd-miniw"><svg viewBox="0 0 {W} {H}" class="cd-mini" role="img" aria-label="{T("近期温度逐日记录", "Daily temperature record")}">{bands}{grid}'
+            f'<path d="{path}" class="cd-line"/>{months}<circle cx="{X(ld):.1f}" cy="{Y(lv_):.1f}" r="4" class="cd-now"/>'
+            f'<text x="{X(ld) - 8:.1f}" y="{Y(lv_) - 9:.1f}" text-anchor="end" class="cd-ml">{T("今天 ", "Today ")}{lv_:.1f}</text>{hits}</svg></div>')
+
+
+
 def hero(data, reading, T, esc, link='', close='', tidy=False):
     """第一屏：近期温度（近 2 年）+ 当前阶段（大字底色卡）+ 长周期位置（全部历史）。矩阵页顶部和周期页共用。"""
     s = data['series']['fees']; P = s['points']; r = reading(P); ph = state(r); x = r['position']; d = r['direction_change']
@@ -155,6 +228,7 @@ def hero(data, reading, T, esc, link='', close='', tidy=False):
         typical = f'<small>{T("历史次数不够，不给一般时长", "Too few past stretches")}</small>'
     tip = esc(T('阶段由「温度高低」和「近一周涨跌」按固定规则自动判定：近一周跌超 10% 为退潮；否则温度 ≥70 为盛夏；否则近一周涨超 10% 为回暖；否则温度 ≤20 为寒冬；否则近两周累计跌超 10% 且近一周仍在跌为缓慢降温，累计涨超 10% 且近一周仍在涨为缓慢升温；其余为盘整。阶段是阅读标签，不按固定顺序轮转，也不是买卖信号。',
                 'Stage = level + weekly direction, by fixed rules: weekly change ≤ −10% is Cooling; else temperature ≥ 70 is Summer; else change ≥ +10% is Warming; else temperature ≤ 20 is Winter; else a two-week change ≤ −10% with the week still falling is Slow cooling, ≥ +10% with the week still rising is Slow warming; otherwise Steady. A reading label, not a fixed sequence or a trading signal.'))
+    ser = temp_series(P, reading)
     pulse = '—' if r['pulse'] is None else f"{r['pulse']:.2f}"
     dtxt = '—' if d is None else f'{d:+.1%}'
     # 覆盖：扫了多少发射台、多少链，计入的占类目手续费多少
@@ -184,9 +258,10 @@ def hero(data, reading, T, esc, link='', close='', tidy=False):
     else:
         long_card = f'<div class="cd-long"><div class="eyebrow">{T("长周期位置 · 全部可用历史", "Long-run position · all history")}</div><p>{T("可比历史不足一年，暂不给长周期读数；全部历史见周期页大图。", "Less than a year of comparable history; see the full chart on the cycles page.")}</p></div>'
         both = ''
-    return f'''{STYLE}<section id="environment" class="card cd-hero"><div class="cd-top"><div><div class="eyebrow">{T('近期温度 · 近 2 年','Recent temperature · last 2 years')}</div>{gauge(r,T)}</div>
+    return f'''{STYLE}<section id="environment" class="card cd-hero"><div class="cd-top"><div><div class="eyebrow">{T('近期温度 · 近 2 年','Recent temperature · last 2 years')}</div>{gauge(r,T)}{temp_compare(ser,T)}</div>
 <div><div class="eyebrow">{T('当前阶段','Current stage')} <button type="button" class="info" data-tip="{tip}">i</button></div><div class="cd-stages">{''.join(chips)}</div>
-<div class="cd-summary"><div><small>{T('已在这个阶段','In this stage for')}</small><strong>{age}<small> {T('天','days')}</small></strong>{typical}</div><div><small>{T('近一周变化','Week over week')}</small><strong>{dtxt}</strong><small>{T('7 日平均对比一周前','7d average vs a week ago')}</small></div><div><small>{T('相对近一个月','Vs the past month')}</small><strong>{pulse}<small> {T('倍','×')}</small></strong><small>{T('1 倍 = 近四周的常态','1× = normal for the last 4 weeks')}</small></div><div><small>{T('数据日期','Data date')}</small><strong style="font-size:17px">{r['date']}</strong><small>{close or T('UTC 日 · 每日更新','UTC day · daily')}</small></div></div></div></div>
+<div class="cd-summary"><div><small>{T('已在这个阶段','In this stage for')}</small><strong>{age}<small> {T('天','days')}</small></strong>{typical}</div><div><small>{T('近一周变化','Week over week')}</small><strong>{dtxt}</strong><small>{T('7 日平均对比一周前','7d average vs a week ago')}</small></div><div><small>{T('相对近一个月','Vs the past month')}</small><strong>{pulse}<small> {T('倍','×')}</small></strong><small>{T('1 倍 = 近四周的常态','1× = normal for the last 4 weeks')}</small></div><div><small>{T('数据日期','Data date')}</small><strong style="font-size:17px">{r['date']}</strong><small>{close or T('UTC 日 · 每日更新','UTC day · daily')}</small></div></div>
+<div class="cd-trec"><div class="eyebrow">{T('温度记录 · 近 180 天','Temperature record · last 180 days')} <button type="button" class="info" data-tip="{esc(T('每一天都只用当天以前的数据重算，所以这条线是当时看到的数，不会被后来的数据改写。底色 = 五档温度；悬停看每天的值；超过 112 的日子贴着上沿画（热潮顶部），悬停是真实值。下载见周期页底部。','Each day is recomputed using only data up to that day, so the line is what was visible then. Bands = the five temperature levels; hover for daily values; days above 112 are drawn at the top edge (wave peaks), hover shows the true value. Download at the bottom of the cycle page.'))}">i</button></div>{temp_chart(ser,T)}</div></div></div>
 {long_card}
 {tail(both, covtxt, link, tidy, T, esc)}</section>'''
 
@@ -211,6 +286,7 @@ def dashboard(data, reading, T, esc, artifact_dir, money_html='', close='', hist
             runs[-1]['end']=date;runs[-1]['days']+=1
     valid_runs=[v for v in runs if v['state']!='unknown']
     complete_runs=valid_runs[1:-1] if len(valid_runs)>2 else []
+    (artifact_dir/'temperature.json').write_text(json.dumps({'scope':'fees only; recomputed per day from data up to that day','daily':[{'date':d,'score':round(v,2)} for d,v in temp_series(P, reading)]},ensure_ascii=False,separators=(',',':')))
     (artifact_dir/'stages.json').write_text(json.dumps({'version':'presentation-stages-v2','scope':'fees only; descriptive rules','rules_in_priority_order':['missing: unknown','weekly change <= -0.10: autumn','position >= 70: summer','weekly change >= 0.10: spring','position <= 20: winter','14-day change <= -0.10 and weekly change < 0: drift_down','14-day change >= 0.10 and weekly change > 0: drift_up','otherwise: steady'],'daily':[{'date':date,'state':st[0]} for date,st in all_sequence],'runs':runs,'duration_inclusion':'all non-unknown runs excluding first and last and runs of <= 2 days; not independent market cycles'},ensure_ascii=False,indent=2))
 
     def q(vals, p):
@@ -261,6 +337,6 @@ def dashboard(data, reading, T, esc, artifact_dir, money_html='', close='', hist
 <section id="phase-position"><h2>{T('这一轮走到哪了？','Where is this wave?')}</h2><div class="card cycle-box">{episode}<b>{T('近 180 天每天的阶段','Stage for each of the last 180 days')}</b><div style="display:flex;height:22px;border-radius:6px;overflow:hidden;margin:12px 0 8px" aria-label="{T('阶段轨迹','Stage trail')}">{strips}</div><div style="font-size:12px;color:var(--muted)">{legend}<span>{seq180[0][0]} → {seq180[-1][0]}</span></div></div>{stage_table}{rhythm}</section>
 {{MONEY}}
 <section id="opportunity"><h2>{T('这种环境下，新币机会能留多久？','How long do new-token opportunities last in this environment?')}</h2><div class="cd-evidence"><div class="card"><small>{T('研究样本','Research sample')}</small><p><strong>1,060 + 299</strong></p><p>{T('1,060 个随机抽的新币，加 299 个按冷热环境补的样本，两组分开看，不合起来冒充全市场胜率。','1,060 randomly drawn new tokens plus 299 added per environment, analysed separately rather than pooled into a market-wide win rate.')}</p></div><div class="card"><b>{T('已经看到的','What we see so far')}</b><p>{T('不同冷热环境下，新币的成交集中在上线后多久并不一样，没有统一的「6 小时规律」。','How quickly a new token’s trading concentrates differs by environment; there is no universal “six-hour rule”.')}</p></div><div class="card"><b>{T('还没验证的','Not yet verified')}</b><p>{T('扣掉成本后能不能赚钱、强势币出现的概率、怎么提前发现，都还没过检验，所以这里不给参与评级，也不给名单。','Net-of-cost returns, how often strong tokens appear and how to spot them early are unverified, so there is no rating or shortlist here.')}</p></div></div></section>
-<details style="margin:20px 0"><summary>{T('这些数是怎么算的？','How is this calculated?')}</summary><p>{T('温度：把过去两年每天的活跃度（发射台手续费的 7 日平均）放在一起，去掉最低和最高各 5% 的极端日，剩下的范围拉成 0–100，看现在落在哪。0–20 低温、20–40 偏凉、40–60 温和、60–80 偏热、80–100 高热。','Temperature: take the past two years of daily activity (7-day average launchpad fees), drop the lowest and highest 5% of days, stretch the rest to 0–100 and see where today lands. 0–20 low, 20–40 cool, 40–60 moderate, 60–80 warm, 80–100 high.')}</p><p>{T('阶段：近一周跌超 10% 为退潮；否则温度 ≥70 为盛夏；否则近一周涨超 10% 为回暖；否则温度 ≤20 为寒冬；否则近两周累计跌超 10% 且近一周仍在跌为缓慢降温，累计涨超 10% 且近一周仍在涨为缓慢升温；其余为盘整。每天只用当天以前的数据判定。','Stage: weekly change ≤ −10% is Cooling; else temperature ≥ 70 Summer; else change ≥ +10% Warming; else temperature ≤ 20 Winter; else a two-week change ≤ −10% with the week still falling is Slow cooling, ≥ +10% with the week still rising is Slow warming; otherwise Steady. Each day uses only data up to that day.')}</p><p>{T('热潮：7 日平均连续 3 天超过前四周常态（中位数）的 1.5 倍，算一轮开始；之后连续 7 天回到常态 1.2 倍以内、或跌到这一轮最高点的 6 成以下，算结束。「最热那几天」= 最高点前后不低于最高点 8 成的日子。','Wave: the 7-day average stays above 1.5× the prior four-week norm (median) for 3 days to start; it ends after 7 straight days back within 1.2× the norm or below 60% of the wave’s peak. “Hottest stretch” = days around the peak within 80% of it.')}</p><a href="/data/cycle/stages.json" download>{T('下载每日阶段','Download daily stages')}</a></details>'''
+<details style="margin:20px 0"><summary>{T('这些数是怎么算的？','How is this calculated?')}</summary><p>{T('温度：把过去两年每天的活跃度（发射台手续费的 7 日平均）放在一起，去掉最低和最高各 5% 的极端日，剩下的范围拉成 0–100，看现在落在哪。0–20 低温、20–40 偏凉、40–60 温和、60–80 偏热、80–100 高热。','Temperature: take the past two years of daily activity (7-day average launchpad fees), drop the lowest and highest 5% of days, stretch the rest to 0–100 and see where today lands. 0–20 low, 20–40 cool, 40–60 moderate, 60–80 warm, 80–100 high.')}</p><p>{T('阶段：近一周跌超 10% 为退潮；否则温度 ≥70 为盛夏；否则近一周涨超 10% 为回暖；否则温度 ≤20 为寒冬；否则近两周累计跌超 10% 且近一周仍在跌为缓慢降温，累计涨超 10% 且近一周仍在涨为缓慢升温；其余为盘整。每天只用当天以前的数据判定。','Stage: weekly change ≤ −10% is Cooling; else temperature ≥ 70 Summer; else change ≥ +10% Warming; else temperature ≤ 20 Winter; else a two-week change ≤ −10% with the week still falling is Slow cooling, ≥ +10% with the week still rising is Slow warming; otherwise Steady. Each day uses only data up to that day.')}</p><p>{T('热潮：7 日平均连续 3 天超过前四周常态（中位数）的 1.5 倍，算一轮开始；之后连续 7 天回到常态 1.2 倍以内、或跌到这一轮最高点的 6 成以下，算结束。「最热那几天」= 最高点前后不低于最高点 8 成的日子。','Wave: the 7-day average stays above 1.5× the prior four-week norm (median) for 3 days to start; it ends after 7 straight days back within 1.2× the norm or below 60% of the wave’s peak. “Hottest stretch” = days around the peak within 80% of it.')}</p><a href="/data/cycle/stages.json" download>{T('下载每日阶段','Download daily stages')}</a> · <a href="/data/cycle/temperature.json" download>{T('下载每日温度','Download daily temperature')}</a></details>'''
     return body.replace('{MONEY}', money_html).replace('{HISTORY}', history_html)
 
