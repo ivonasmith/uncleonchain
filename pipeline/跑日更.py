@@ -55,6 +55,7 @@ def main():
     step("拉新台线索.py", timeout=30 * 60)   # Solana 前端拆分 + GeckoTerminal 目录 + DEX Screener 自称 + 候选补身份
     step("发射台名录.py", timeout=15 * 60)   # 名录：DefiLlama 介绍 + 抓官网简介 / X / logo（data/onchain/档案.json、logo/）
     step("拉平台深度.py", timeout=15 * 60)   # 平台二级页：协议收入 / 给持币人逐日 + 平台币行情与逐日价格 → data/平台深度.json
+    step("拉回购.py", timeout=12 * 60)        # 平台币日线 + 链上回购销毁逐日（MONTRA）→ data/onchain/回购日度.json
     step("发射台预警.py")                     # 起量预警（首次 / 二次起量、币价异动）→ data/发射台预警.json，冻结事件只追加
     step("平台质量.py", timeout=15 * 60)     # 量的质量：发币 / 发币人 / 7 天存活（GeckoTerminal）→ data/onchain/平台质量.json，Alpha 雷达也读
     step("写平台介绍.py", timeout=20 * 60)   # 平台二级页面的 AI 研究摘要（Grok；没配 XAI_API_KEY 就跳过）
