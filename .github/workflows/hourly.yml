@@ -1,0 +1,46 @@
+# 发射台回购小时档（2026-12-04 大叔要求：协议回购 / 成交量变化每 4 小时更新）。
+# 准点靠 Cloudflare Worker（tools/refresh-trigger）UTC 00/04/08/12/16/20 点 :07 dispatch；schedule 只是兜底。
+# 只跑 pipeline/拉回购小时.py：增量读链上销毁 + GeckoTerminal 小时 / 日线，提交 data/onchain/回购小时.json 和 site/data/launchpad/bb-hourly.json，
+# 页面 JS 直接读这个 json，不重建整站（整站 json 由 出网站 在每天两档里同步重写）。单独并发组，不进 daily-pipeline / refresh。
+name: 发射台回购小时档
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "37 */4 * * *"     # 兜底
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hourly
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 采集
+        env:
+          LP_DATA: ${{ github.workspace }}/data
+          BB_BUDGET: "540"
+        run: python3 pipeline/拉回购小时.py
+      - name: 提交
+        run: |
+          git config user.name "uncleonchain-bot"
+          git config user.email "bot@uncleonchain.com"
+          git add data/onchain/回购小时.json site/data/launchpad/bb-hourly.json
+          git diff --cached --quiet && exit 0
+          git commit -m "回购小时档 $(date -u +%Y-%m-%dT%H)"
+          for i in 1 2 3 4; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            sleep $((i*5))
+          done
+          exit 1

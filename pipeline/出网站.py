@@ -4073,11 +4073,181 @@ def platform_deep_html(p, matrix, sd):
     return top, rest
 
 
+# ---------------------------------------------------------------- 回购与买入位置（大叔 12-04）
+BB_JS = r"""<script>(function(){var ZH=document.documentElement.lang!=='en',TZ=ZH?'Asia/Singapore':'America/New_York';
+function f$(v){if(v==null)return'—';var a=Math.abs(v);return'$'+(a>=1e6?(v/1e6).toFixed(2)+'M':a>=1e3?(v/1e3).toFixed(1)+'K':v.toFixed(0))}
+function fn(v){if(v==null)return'—';var a=Math.abs(v);return a>=1e6?(v/1e6).toFixed(2)+'M':a>=1e3?(v/1e3).toFixed(1)+'K':v.toFixed(0)}
+function lab(k){var d=new Date(k+':00:00Z'),p={};new Intl.DateTimeFormat('en-GB',{timeZone:TZ,month:'2-digit',day:'2-digit',hour:'2-digit',hour12:false}).formatToParts(d).forEach(function(x){p[x.type]=x.value});return p.month+'-'+p.day+' '+(p.hour==='24'?'00':p.hour)+':00'}
+var els=document.querySelectorAll('[data-bbh]');if(!els.length)return;
+fetch('/data/launchpad/bb-hourly.json?t='+Math.floor(Date.now()/6e5)).then(function(r){return r.json()}).then(function(J){els.forEach(function(el){draw(el,J)})}).catch(function(){});
+function draw(el,J){var P=J.p[el.dataset.bbh];if(!P)return;var step=+el.dataset.step||4,M=el.dataset.m||'v';
+ var rows=P.h,B=[];for(var i=0;i<rows.length;i+=step){var g=rows.slice(i,i+step),v=0,t=0,b=0,u=0,hv=0,hb=0,px=null;g.forEach(function(r){if(r[2]!=null){v+=r[2];hv=1}if(r[3]!=null){b+=r[3];hb=1;if(r[1])u+=r[3]*r[1]}if(r[1])px=r[1]});B.push({k:g[0][0],v:hv?v:null,b:hb?b:null,u:hb?u:null,p:px})}
+ var cur=B.length-1;var fullIdx=B.length-1; // 最后一档可能不满，标注
+ var key=M==='v'?'v':M==='u'?'u':'b',F=key==='b'?fn:f$;var mx=Math.max.apply(null,B.map(function(x){return x[key]||0}))||1;
+ var W=720,H=150,L=4,R=54,T=10,Bm=20,n=B.length,bw=(W-L-R)/n;var s='<svg viewBox="0 0 '+W+' '+H+'" class="bbh-svg" role="img">';
+ [0,.5,1].forEach(function(f){var y=T+(H-T-Bm)*(1-f);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="var(--chart-grid)"/><text x="'+(W-R+4)+'" y="'+(y+3)+'" class="ax" font-size="10" fill="var(--text-muted)">'+F(mx*f)+'</text>'});
+ B.forEach(function(x,i){var v=x[key];var h=v==null?0:(H-T-Bm)*v/mx;var X=L+i*bw;
+  s+='<rect x="'+(X+1)+'" y="'+(H-Bm-h)+'" width="'+Math.max(1,bw-2)+'" height="'+Math.max(h,v===0?0:0)+'" fill="var(--chart-'+(key==='v'?1:key==='u'?2:3)+')" opacity="'+(i===B.length-1&&B.length>1?.55:1)+'"><title>'+lab(x.k)+(ZH?' 起 ':' from ')+(step)+'h · '+F(v)+'</title></rect>';
+  if(i%Math.ceil(n/7)===0){s+='<text x="'+X+'" y="'+(H-6)+'" font-size="10" fill="var(--text-muted)">'+lab(x.k)+'</text>'}});
+ s+='</svg>';el.querySelector('.bbh-c').innerHTML=s;
+ var tb='<table><thead><tr><th class="l">'+(ZH?'时段（起）':'From')+'</th><th>'+(ZH?'成交量':'Volume')+'</th><th>'+(ZH?'回购销毁额':'Burn $')+'</th><th>'+(ZH?'销毁枚数':'Burned')+'</th><th>'+(ZH?'收盘价':'Close')+'</th></tr></thead><tbody>';
+ B.slice(-12).reverse().forEach(function(x){tb+='<tr><td class="l">'+lab(x.k)+'</td><td>'+f$(x.v)+'</td><td>'+f$(x.u)+'</td><td>'+fn(x.b)+'</td><td>'+(x.p?'$'+(x.p<1?x.p.toPrecision(3):x.p.toFixed(2)):'—')+'</td></tr>'});
+ el.querySelector('.bbh-t').innerHTML=tb+'</tbody></table>';
+ el.querySelector('.bbh-s').textContent=(ZH?'更新于 ':'Updated ')+J.t+' UTC'+(P.ok?'':(ZH?' · 销毁还在回补，缺口显示「—」':' · burn backfill in progress; gaps show —'));
+ el.querySelectorAll('[data-m]').forEach(function(b){b.classList.toggle('on',b.dataset.m===M)});el.querySelectorAll('[data-step]').forEach(function(b){b.classList.toggle('on',+b.dataset.step===step)})}
+els.forEach(function(el){el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.m)el.dataset.m=b.dataset.m;if(b.dataset.step)el.dataset.step=b.dataset.step;fetch('/data/launchpad/bb-hourly.json').then(function(r){return r.json()}).then(function(J){draw(el,J)})})})})();</script>"""
+
+
+def _bb_days(r, today, slug=None):
+    """逐日：收盘 / 成交量（日线，去掉当天未收盘）、销毁枚数 / 销毁额（只取销毁已追平的完整日）。"""
+    dl = {d: v for d, v in (r.get("日线") or {}).items() if d < today}
+    hrs = r.get("小时") or {}
+    bt, bu = {}, {}
+    cov = (r.get("已追到") or "")[:10]
+    first = min((k[:10] for k in (r.get("销毁") or {})), default=None)
+    for k, v in (r.get("销毁") or {}).items():
+        d = k[:10]
+        bt[d] = bt.get(d, 0) + v
+        px = (hrs.get(k) or {}).get("价") or (dl.get(d) or [0, 0, 0, 0])[3]
+        bu[d] = bu.get(d, 0) + v * (px or 0)
+    ok = {d for d in dl if first and cov and d > first and d < cov}     # 回补首日和追到那天都是不完整的
+    out_t, out_u = {d: bt.get(d, 0) for d in ok}, {d: bu.get(d, 0) for d in ok}
+    if slug == "pons-v2":        # PONS 有读销毁.py 的日界口径逐日销毁，优先用它（小时切片只补当天）
+        for d, v in (G.get("BURNDAY") or {}).items():
+            if d in dl and v:
+                out_t[d], out_u[d] = v, v * dl[d][3]
+    return dl, out_t, out_u
+
+
+def bb_summary(slug):
+    """近 7 个完整日回购额 / 枚数（链上实测）。返回 None = 没数。"""
+    r = ((G.get("BBH") or {}).get("平台") or {}).get(slug)
+    if not r:
+        return None
+    dl, bt, bu = _bb_days(r, G["今天"], slug)
+    ds = sorted(bt)[-7:]
+    if len(ds) < 3:
+        return {"天数": len(ds)}
+    return {"天数": len(ds), "额": sum(bu[d] for d in ds), "枚": sum(bt[d] for d in ds), "均价": (sum(bu[d] for d in ds) / sum(bt[d] for d in ds)) if sum(bt[d] for d in ds) else None,
+            "24h额": bu[ds[-1]], "24h枚": bt[ds[-1]], "日": ds[-1]}
+
+
+def bb_compare_html(cur):
+    """回购对比（大叔 12-04）：核心列；范围 = 趋势图前 N 名里自家币的平台 + 有链上回购采集的平台，最多 10 个。"""
+    lpd = G.get("LPD") or {}
+    matrix = G.get("MATRIX") or {}
+    top = lp_top8(matrix, matrix.get("历史") or {})
+    slugs = [s for s in top if ((lpd.get("代币") or {}).get(s) or {}).get("kind") == "own"]
+    for s in ((G.get("BBH") or {}).get("平台") or {}):
+        if s not in slugs:
+            slugs.append(s)
+    rows, seen = [], set()
+    for s in slugs:
+        tk = (lpd.get("代币") or {}).get(s) or {}
+        if tk.get("符号") in seen or not tk.get("符号"):
+            continue
+        sm = bb_summary(s)
+        pl = (lpd.get("平台") or {}).get(s) or {}
+        h = pl.get("持币人收入") or {}
+        if sm and sm.get("额") is not None:
+            amt, qty, src = sm["额"], sm["枚"], T("链上销毁实测", "on-chain burns")
+            days = sm["天数"]
+        else:
+            ds = sorted(h)[-7:]
+            amt, qty, days, src = (sum(h[d] for d in ds), None, len(ds), T("DefiLlama 给持币人", "DefiLlama to-holders")) if ds else (None, None, 0, "")
+        if amt is None:
+            continue
+        seen.add(tk["符号"])
+        mc, px = tk.get("市值"), tk.get("现价")
+        ann = (amt / days * 365 / mc) if (mc and days) else None
+        rows.append((amt, s, tk, qty, ann, src, days))
+    rows.sort(key=lambda x: -x[0])
+    rows = rows[:10]
+    if len(rows) < 2:
+        return ""
+    body = "".join(
+        f'<tr class="{"hl" if s == cur else ""}"><td class="l"><a href="/launchpad/platforms/{s}/">{esc(tk["符号"])}</a></td><td>{f_px(tk.get("现价"))}</td><td>{f_usd(tk.get("市值")) if tk.get("市值") else "—"}</td>'
+        f'<td><b>{f_usd(a)}</b>{" ⚠" if d < 7 else ""}</td><td>{(f"{q / 1e6:.2f}M" if q and q >= 1e6 else f"{q:,.0f}") if q else "—"}</td><td>{fmt_pct(an)}</td><td class="l muted">{src}</td></tr>'
+        for a, s, tk, q, an, src, d in rows)
+    return (f'<h3>{T("回购对比", "Buyback comparison")} <span class="sub">{T("近 7 个完整日 · 趋势图前几名里有自家币的平台", "last 7 full days · launchpads with own tokens from the trend chart")}</span></h3>'
+            f'<div class="tw"><table><thead><tr><th class="l">{T("平台币", "Token")}</th><th>{T("现价", "Price")}</th><th>{T("市值", "Mkt cap")}</th><th>{T("7 日回购额", "7d buyback")}</th><th>{T("7 日回购枚数", "7d tokens")}</th>'
+            f'<th>{T("年化回购收益率", "Annualized buyback yield")}</th><th class="l">{T("口径", "Basis")}</th></tr></thead><tbody>{body}</tbody></table></div>'
+            f'<p class="tnote">{T("回购额口径不同：链上销毁实测 = 销毁枚数 × 当时价；DefiLlama 给持币人 = 平台自报的回购 / 分红，枚数拿不到标「—」。收益率 = 近 7 日日均 × 365 ÷ 市值，只是读数，不代表之后还会这样回购。⚠ = 不足 7 天。", "Bases differ: on-chain = burned tokens × price at the time; DefiLlama = self-reported buyback / dividends, token counts n/a. Yield = 7-day average × 365 ÷ market cap; a reading, not a forecast. ⚠ = under 7 days.")}</p>')
+
+
+def buyback_html(slug, p):
+    r = ((G.get("BBH") or {}).get("平台") or {}).get(slug)
+    if not r or not r.get("日线"):
+        return ""
+    lpd = G.get("LPD") or {}
+    tk = (lpd.get("代币") or {}).get(slug) or {}
+    dl, bt, bu = _bb_days(r, G["今天"], slug)
+    cds = sorted(dl)
+    if len(cds) < 10:
+        return ""
+    cl = {d: dl[d][3] for d in cds}
+    px = tk.get("现价") or cl[cds[-1]]
+    mc = tk.get("市值")
+    circ = (mc / px) if (mc and px) else (r.get("供应"))
+    tpl = lambda k, v, s_="": f'<div class="glass hero"><div class="k">{k}</div><div class="v" style="font-size:21px">{v}</div><div class="s">{s_}</div></div>'  # noqa: E731
+    low30 = min(cl[d] for d in cds[-30:])
+    hi90 = max(cl[d] for d in cds[-30:])
+    down = (low30 / px - 1) if px else None          # 负数：跌回 30 日低
+    up = (hi90 / px - 1) if px else None
+    rr = (up / -down) if (down is not None and down < -0.005 and up is not None and up > 0) else None
+    sm = bb_summary(slug) or {}
+    anchors = [(T("近 30 日收盘最高", "30d closing high"), hi90), (T("近 30 日收盘最低", "30d closing low"), low30)]
+    if sm.get("均价"):
+        anchors.append((T("近 7 日回购均价（回购成本）", "7d avg buyback price"), sm["均价"]))
+    wv = (((G.get("LPA") or {}).get("波次") or {}).get(slug) or [])
+    if wv:
+        d0 = wv[-1]["起量日"]
+        pre = [d for d in cds if d < d0]
+        if pre and d0 >= cds[max(-90, -len(cds))]:
+            anchors.append((T(f"起量前一日收盘（{pre[-1][5:]}）", f"close before ramp ({pre[-1][5:]})"), cl[pre[-1]]))
+    anchors.append((T("现价", "Current"), px))
+    anchors.sort(key=lambda a: -a[1])
+    arow = "".join(
+        f'<tr class="{"hl" if lb in (T("现价", "Current"),) else ""}"><td class="l">{lb}</td><td>{f_px(v)}</td><td>{f_ret(v / px - 1, False) if lb != T("现价", "Current") else "—"}</td>'
+        f'<td>{f_usd(v * circ) if circ else "—"}</td></tr>' for lb, v in anchors)
+    rrtxt = f"{rr:.2f} : 1" if rr is not None else (T("现价已在近 30 日低点下方", "below the 30d low") if (down is not None and down >= -0.005) else "—")
+    tiles = (tpl(T("盈亏比（日线）", "Reward / risk (daily)"), f'<b>{rrtxt}</b>', T("上行到 30 日高 ÷ 下行到 30 日低", "to 30d high ÷ to 30d low"))
+             + tpl(T("下行到 30 日低", "To 30d low"), f_ret(down, False), f_px(low30))
+             + tpl(T("上行到 30 日高", "To 30d high"), f_ret(up, False), f_px(hi90))
+             + tpl(T("最近完整日回购销毁", "Burn, last full day"), f_usd(sm.get("24h额")) if sm.get("24h额") is not None else T("待采集", "pending"),
+                   (f'{sm["24h枚"] / 1e6:.2f}M ' + T("枚", "tokens") + f' · {sm["日"][5:]}') if sm.get("24h枚") is not None else T("链上销毁补齐后出", "after on-chain backfill"))
+             + tpl(T("近 7 日回购销毁", "Burn, 7 full days"), f_usd(sm.get("额")) if sm.get("额") is not None else "—",
+                   (f'{sm["枚"] / 1e6:.2f}M ' + T("枚", "tokens") + (f' · {fmt_pct(sm["额"] / (circ * px))} ' + T("流通市值", "of float") if circ else "")) if sm.get("枚") is not None else ""))
+    src_ = write_data(f'launchpad/bb-{slug}.json', cds, {"c": cl, "v": {d: dl[d][4] for d in cds}, "bu": bu, "bt": bt})
+    ch = (f'<div class="card" style="padding:14px 18px;margin-top:12px"><h3 style="margin-top:0">{esc(r["符号"])} {T("日线收盘价", "daily close")}</h3>'
+          + chart_div({"src": src_, "fmt": "usdp", "ranges": ["1M", "3M", "ALL"], "range": "ALL", "series": [{"k": "c", "n": T("收盘价", "Close"), "c": "s4", "area": True}]}) + "</div>"
+          f'<div class="card" style="padding:14px 18px;margin-top:12px"><h3 style="margin-top:0">{T("日成交量 · 日回购销毁额", "Daily volume · daily burn")}</h3>'
+          + chart_div({"src": src_, "fmt": "usd", "ranges": ["1M", "3M", "ALL"], "range": "ALL",
+                       "series": [{"k": "v", "n": T("池子成交量", "Pool volume"), "c": "s1"}] + ([{"k": "bu", "n": T("回购销毁额", "Burn $"), "c": "s2"}] if bu else [])}) + "</div>")
+    if bt:
+        ch += (f'<div class="card" style="padding:14px 18px;margin-top:12px"><h3 style="margin-top:0">{T("日回购销毁枚数", "Daily tokens burned")}</h3>'
+               + chart_div({"src": src_, "fmt": "int", "ranges": ["1M", "3M", "ALL"], "range": "ALL", "series": [{"k": "bt", "n": T("销毁枚数", "Burned"), "c": "s3"}]}) + "</div>")
+    hourly = (f'<div class="card bbh" data-bbh="{slug}" data-step="4" data-m="v" style="padding:14px 18px;margin-top:12px"><h3 style="margin-top:0">{T("小时档（每 4 小时更新）", "Hourly (updated every 4h)")}</h3>'
+              f'<div class="uc-bar"><span class="pill on" data-step="4">4h</span><span class="pill" data-step="1">1h</span> '
+              f'<button type="button" class="pill on" data-m="v">{T("成交量", "Volume")}</button><button type="button" class="pill" data-m="u">{T("回购销毁额", "Burn $")}</button><button type="button" class="pill" data-m="b">{T("销毁枚数", "Burned")}</button></div>'
+              f'<div class="bbh-c muted">{T("读取中…", "Loading…")}</div><div class="bbh-s tnote"></div><div class="tw bbh-t"></div>'
+              f'<p class="tnote">{T("协议手续费 DefiLlama 只有日度，小时级手续费待接入；这里只有池子成交量和链上销毁。时间 = 时段开始，最后一档未满。", "Protocol fees are daily-only on DefiLlama, so hourly fees are n/a; only pool volume and on-chain burns here. Time = start of bucket; the latest bucket is partial.")}</p></div>')
+    return (f'<h2 id="entry">{T("买入位置与回购", "Entry levels & buyback")} · {esc(r["符号"])}</h2>'
+            f'<div class="grid g5">{tiles}</div>'
+            f'<div class="tw" style="margin-top:12px"><table><thead><tr><th class="l">{T("价位", "Level")}</th><th>{T("价格", "Price")}</th><th>{T("距现价", "vs now")}</th><th>{T("对应市值", "Mkt cap")}</th></tr></thead><tbody>{arow}</tbody></table></div>'
+            f'<p class="tnote">{T("全部按 UTC 日线收盘自动算，只描述位置，不是买卖建议；价位是历史收盘，不是会守住的支撑。回购销毁枚数 × 价来自链上 Transfer → 0x…dEaD / 0x0。", "All from UTC daily closes — a description of position, not advice; levels are past closes, not guaranteed support. Burns are on-chain Transfers to 0x…dEaD / 0x0.")}</p>'
+            f'{ch}{hourly}{bb_compare_html(slug)}{BB_JS}')
+
+
 def build_platform_pages(matrix, sd=None):
     """平台二级页（份额进过 0.1% 的、有 AI 介绍的、原深度追踪 5 家）：日更维度 + 平台币估值 + 起量记录 + 量的质量 + 产品与基本面。"""
     if not matrix:
         return
     slugs = platform_page_slugs(matrix) | set(VAL_SYM) | {"flap-sh"}
+    if (G.get("BBH") or {}).get("平台"):
+        import 拉回购小时 as BBH          # noqa: E402
+        BBH.export_site(G["BBH"], os.path.join(SITE, "data", "launchpad", "bb-hourly.json"))
+        slugs |= set(G["BBH"]["平台"])
     P = matrix["协议"]
     for p in P:
         if p["slug"] not in slugs:
@@ -4102,6 +4272,7 @@ def build_platform_pages(matrix, sd=None):
 <div class="stamp">{T("数据截至", "Data as of")} <b>{esc(p.get("数据日") or matrix.get("日期") or "")}</b>{T("（UTC 完整日）", " (UTC)")}</div></div>
 {platform_links_html(p, info)}
 {top}
+{buyback_html(slug, p)}
 {rest}{cb}
 {platform_quality_html(slug)}
 {platform_profile_html(p)}"""
@@ -7592,6 +7763,8 @@ def main():
     G["MATRIX"] = matrix
     G["LPA"] = load(os.path.join(DATA, "发射台预警.json"))       # 起量预警（发射台预警.py）
     G["LPD"] = load(os.path.join(DATA, "平台深度.json"))         # 平台收入序列 + 平台币（拉平台深度.py）
+    G["BURNDAY"] = load(os.path.join(DATA, "销毁逐日.json"), {}) or {}
+    G["BBH"] = load(os.path.join(DATA, "onchain", "回购小时.json"), {}) or {}   # 回购小时档（拉回购小时.py，每 4 小时）
     fixes = load(os.path.join(DATA, "销毁修正记录.json"), []) or []
     G["今天"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     G["L2"] = load(os.path.join(DATA, "l2", "l2_latest.json"))

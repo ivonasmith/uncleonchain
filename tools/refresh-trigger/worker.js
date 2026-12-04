@@ -5,10 +5,12 @@ const REPO = "ivonasmith/uncleonchain";
 const WORKFLOW = "refresh.yml";
 // cron（UTC）→ 档位。和 wrangler.toml 的 crons、config/site.json 的「时间」保持一致。
 const SLOTS = { "5 0 * * *": "am", "30 8 * * *": "pm", "50 9 * * *": "retry" };
+// 回购小时档（2026-12-04）：每 4 小时 :07，调 hourly.yml（无 inputs）
+const HOURLY = "7 */4 * * *";
 
-async function dispatch(env, slot) {
-  const url = `https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`;
-  const body = JSON.stringify({ ref: "main", inputs: { slot } });
+async function dispatch(env, slot, workflow = WORKFLOW) {
+  const url = `https://api.github.com/repos/${REPO}/actions/workflows/${workflow}/dispatches`;
+  const body = JSON.stringify(workflow === WORKFLOW ? { ref: "main", inputs: { slot } } : { ref: "main" });
   let last = "";
   for (let i = 0; i < 3; i++) {
     const r = await fetch(url, {
@@ -31,11 +33,15 @@ async function dispatch(env, slot) {
 
 export default {
   async scheduled(event, env, ctx) {
+    if (event.cron === HOURLY) {
+      ctx.waitUntil(dispatch(env, "hourly", "hourly.yml").then(console.log));
+      return;
+    }
     const slot = SLOTS[event.cron] || "auto";
     ctx.waitUntil(dispatch(env, slot).then(console.log));
   },
   // 浏览器打开 Worker 网址只显示说明，不触发（避免被人随便点）
   async fetch() {
-    return new Response("uncleonchain refresh trigger: " + JSON.stringify(SLOTS), { headers: { "content-type": "text/plain; charset=utf-8" } });
+    return new Response("uncleonchain refresh trigger: " + JSON.stringify({ ...SLOTS, [HOURLY]: "hourly" }), { headers: { "content-type": "text/plain; charset=utf-8" } });
   },
 };
