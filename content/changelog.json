@@ -8,13 +8,23 @@
   "items": [
    {
     "type": "new",
-    "zh": "平台币板块新增「买入位置」：日线盈亏比（到 30 日高 ÷ 到 30 日低）、关键价位对应市值、日成交量与日回购销毁额 / 枚数。原有手续费趋势、估值、起量记录都在。",
-    "en": "The token section adds Entry levels: daily reward/risk, key levels with market cap, daily volume and buyback value / token counts. Fee trends, valuation and ramp history are unchanged."
+    "zh": "平台币板块新增「买入位置」：日线盈亏比（到 30 日高 ÷ 到 30 日低）、关键价位对应市值、日成交量与日回购销毁额 / 枚数。",
+    "en": "The token section adds Entry levels: daily reward/risk, key levels with market cap, daily volume and buyback value / token counts."
+   },
+   {
+    "type": "improve",
+    "zh": "「每日手续费」「协议收入 · 给持币人」改成按天看；新增小时走势（价格 + 池子成交量，打开页面时实时读取，不存历史）。",
+    "en": "Daily fees and revenue / to-holders charts now show day-by-day values; a live hourly price and pool-volume chart is added (read on load, nothing stored)."
+   },
+   {
+    "type": "improve",
+    "zh": "估值只看回购销毁市盈率（市值 ÷ 年化回购销毁额，近 30 日和近 7 日两个窗口）和回购收益率，去掉和币无关的收入市盈率。",
+    "en": "Valuation now shows only buyback P/E (30-day and 7-day windows) and buyback yield; the revenue P/E is removed."
    },
    {
     "type": "new",
-    "zh": "回购对比：趋势图前几名里有自家币的平台，每日手续费、每日回购额两张图并排，加近 7 日回购额 / 枚数 / 年化回购收益率表；链上实测和 DefiLlama「给持币人」口径分开标。",
-    "en": "Buyback comparison: own-token launchpads from the trend chart, daily fees and daily buyback charts side by side, plus a 7-day buyback / token count / annualized yield table; on-chain and DefiLlama bases are labelled."
+    "zh": "回购对比：趋势图前几名里有自家币的平台，每日手续费、每日回购额两张图并排，加近 7 日回购额 / 枚数 / 年化回购收益率表。",
+    "en": "Buyback comparison: own-token launchpads side by side with daily fee and buyback charts and a 7-day table."
    }
   ]
  },
