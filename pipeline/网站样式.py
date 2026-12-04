@@ -1336,9 +1336,11 @@ Chart.prototype.draw=function(){
   svg.appendChild(mk('rect',{x:X(a),y:TP,width:X(b)-X(a),height:ph,style:'fill:var(--ink2);opacity:.07'}));
   if(sh.label&&X(b)-X(a)>90){const tx=mk('text',{x:X(a)+6,y:TP+12,class:'shl'});tx.textContent=sh.label;svg.appendChild(tx)}});
  // 状态背景色
- if(c.states&&c.stk&&j.s[c.stk]){const a=j.s[c.stk];let s0=0;
+ if(c.states&&c.stk&&j.s[c.stk]){const a=j.s[c.stk];let s0=0,prv=null;
   for(let n=1;n<=idx.length;n++){if(n===idx.length||a[idx[n]]!==a[idx[s0]]){const st=c.states[a[idx[s0]]];
-   if(st){const xa=X(T0(D[idx[s0]])),xb=n<idx.length?X(T0(D[idx[n]])):L+pw;svg.appendChild(mk('rect',{x:xa,y:TP,width:Math.max(0,xb-xa),height:ph,style:`fill:var(--${st.c});opacity:.14`}));
+   if(st){let xa=X(T0(D[idx[s0]]));const xb=n<idx.length?X(T0(D[idx[n]])):L+pw;
+    if(n===idx.length&&prv&&xb-xa<12){xa=xb-12;prv.setAttribute('width',Math.max(0,xa-+prv.getAttribute('x')))}/* 最新一天刚换状态：至少留 12px，当天就看得见 */
+    const rc=mk('rect',{x:xa,y:TP,width:Math.max(0,xb-xa),height:ph,style:`fill:var(--${st.c});opacity:.14`});svg.appendChild(rc);prv=rc;
     if(c.stateLabels){const tw=s=>[...s].reduce((a,ch)=>a+(ch.charCodeAt(0)>255?10.5:6),0)+8;const lab=(xb-xa)>=tw(st.n)?st.n:(st.s&&(xb-xa)>=tw(st.s)?st.s:null);
      if(lab){const tx=mk('text',{x:xa+4,y:TP+13,class:'stl',style:`fill:var(--${st.c})`});tx.textContent=lab;svg.appendChild(tx)}}}s0=n}}}
  yt.forEach(v=>{svg.appendChild(mk('line',{x1:L,x2:L+pw,y1:Y(v),y2:Y(v),class:'gl'}));
