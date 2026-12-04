@@ -470,6 +470,7 @@ ASSET_SRC = {"site.css": ST.SITE_CSS, "ui.js": ST.UI_JS, "share.js": ST.SHARE_JS
              "leg.css": open(os.path.join(LEG_WEB, "leg.css"), encoding="utf-8").read(),
              "core.js": open(os.path.join(ROOT, "core", "web", "core.js"), encoding="utf-8").read(),
              "core.css": open(os.path.join(ROOT, "core", "web", "core.css"), encoding="utf-8").read(),
+             "leaders.js": open(os.path.join(ROOT, "core", "web", "leaders.js"), encoding="utf-8").read(),
              "alpha.js": open(os.path.join(ROOT, "alpha", "web", "alpha.js"), encoding="utf-8").read(),
              "alpha.css": open(os.path.join(ROOT, "alpha", "web", "alpha.css"), encoding="utf-8").read()}
 ASSET_URL = {k: f"/assets/{k}?v={hashlib.md5(v.encode('utf-8')).hexdigest()[:10]}" for k, v in ASSET_SRC.items()}
@@ -4540,6 +4541,18 @@ def write_core_data():
         shutil.copyfile(os.path.join(src, "series", fn), os.path.join(out, "series", fn))
 
 
+def write_leaders_data():
+    """data/leaders/current（core/leaders/leaders_daily.py 产出）→ site/data/leaders。总表与详情同一 snapshot_id，整目录复制。"""
+    src = os.path.join(DATA, "leaders", "current")
+    d = load(os.path.join(src, "radar_summary.json"))
+    G["LEADERS"] = d
+    if not d:
+        return
+    out = os.path.join(SITE, "data", "leaders")
+    shutil.rmtree(out, ignore_errors=True)
+    shutil.copytree(src, out)
+
+
 def core_home_card():
     d = G.get("CORE")
     if not d:
@@ -4625,10 +4638,15 @@ def build_core():
     cr = crumbs([(T("龙头选币", "Leader Picks"), None)])
     # 缓存版本号用生成时间（同一数据日重跑也会换新地址）；11-14 用数据日当版本号，CDN 把旧 JSON 又缓存了一小时，篮子来源字段读不到
     v = re.sub(r"[^0-9]", "", (G.get("CORE") or {}).get("generated") or "")
+    lv = (G.get("LEADERS") or {}).get("snapshot_id") or ""
+    built = ",".join(i["symbol"] for i in (G.get("LEADERS") or {}).get("items", []))
     body = f"""{cr}
 <div class="ph"><div><div class="eyebrow">Leader Picks</div><h1>{T("龙头选币", "Leader picks")}</h1></div></div>
-<p class="lede">{T("按《选币规则 v1》每天从币安成交额前 100 里把币分成五类（共识储备 / 主流公链 / 现金流有用 / 博弈控盘 / 注意力情绪），每类取流动性龙头；再按 5 条可核实的事实打「条件分」，前 10 作为默认观测。条件分是条件齐备度，不是涨跌预测；只做数据和过程记录，不是买卖建议。", "Each day, the top-100 Binance names are sorted into five classes by what really drives price, and the liquidity leaders of each are kept; five verifiable facts give a condition score and the top 10 are the default watch. The score measures how complete the conditions are, not a forecast; data and process only, not trade advice.")}</p>
-<div class="core" id="core" data-src="/data/core/core_latest.json?v={v}" data-series="/data/core/series/" data-hist="/data/core/core_history.json" data-rot="/data/core/rotation.json" data-bt="/data/core/score_backtest.json" data-univ="/data/core/universe.json" data-mech="/data/core/mech.json" data-bb="/data/core/buyback.json"></div>
+<nav class="ltabs" id="ld-tabs"><a href="#leaders" data-t="leaders">{T("核心标的", "Core assets")}</a><a href="#home" data-t="board">{T("海选排行榜", "Screening board")}</a></nav>
+<p class="lede" id="ld-lede-leaders">{T("白名单内的高确定性标的（最多 10 个），每个标的一张决策台：价格水位、三档参考台阶、修正盈亏比、3 个独立信号桶。状态词只描述现在处在哪个区间，权重是参考上限，不是买卖建议。", "A short whitelist (up to 10) of high-conviction assets, one desk each: price ladder, three reference steps, adjusted odds and three independent signal buckets. State labels describe where price sits; weights are caps in a reference frame, not trade advice.")}</p>
+<div id="leaders" data-summary="/data/leaders/radar_summary.json" data-coins="/data/leaders/coins/" data-v="{lv}"></div>
+<p class="lede" id="ld-lede-board" hidden>{T("按《选币规则 v1》每天从币安成交额前 100 里把币分成五类（共识储备 / 主流公链 / 现金流有用 / 博弈控盘 / 注意力情绪），每类取流动性龙头；再按 5 条可核实的事实打「条件分」，前 10 作为默认观测。条件分是条件齐备度，不是涨跌预测；只做数据和过程记录，不是买卖建议。", "Each day, the top-100 Binance names are sorted into five classes by what really drives price, and the liquidity leaders of each are kept; five verifiable facts give a condition score and the top 10 are the default watch. The score measures how complete the conditions are, not a forecast; data and process only, not trade advice.")}</p>
+<div class="core" id="core" data-lazy="1" hidden data-built="{built}" data-src="/data/core/core_latest.json?v={v}" data-series="/data/core/series/" data-hist="/data/core/core_history.json" data-rot="/data/core/rotation.json" data-bt="/data/core/score_backtest.json" data-univ="/data/core/universe.json" data-mech="/data/core/mech.json" data-bb="/data/core/buyback.json"></div>
 <template id="core-research">{core_md(open(os.path.join(ROOT, "core", "research", "评分研究立项.md"), encoding="utf-8").read())}</template>
 <template id="core-res-m1m2">{core_md(open(os.path.join(ROOT, "core", "research", "评分研究_M1M2结果.md"), encoding="utf-8").read())}</template>
 <template id="core-res-m3">{core_md(open(os.path.join(ROOT, "core", "research", "评分研究_M3结果.md"), encoding="utf-8").read())}</template>
@@ -4636,7 +4654,7 @@ def build_core():
 <template id="core-rules">{core_md(open(os.path.join(ROOT, "core", "research", "选币规则_v1.md"), encoding="utf-8").read())}</template>
 <noscript><p class="muted">{T("这一页需要开启 JavaScript。", "This page needs JavaScript.")}</p></noscript>"""
     emit("core/index.html", T(f"龙头选币 · {BRAND}", f"Leader Picks · {BRAND_EN}"), body, active="core",
-         extra_head=f'<link rel="stylesheet" href="{ASSET_URL["core.css"]}">', scripts=f'<script src="{ASSET_URL["core.js"]}" defer></script>',
+         extra_head=f'<link rel="stylesheet" href="{ASSET_URL["core.css"]}">', scripts=f'<script src="{ASSET_URL["core.js"]}" defer></script><script src="{ASSET_URL["leaders.js"]}" defer></script>',
          desc=T("核心标的的基本面、资金面、技术面每日观测：协议收入趋势、估值、解锁、成交额榜、均线与回撤，加建仓条件检查和风险提示。",
                 "Daily fundamentals, flows and technicals for core assets: revenue trend, valuation, unlocks, volume board, MAs and drawdowns, with an entry checklist and risk alerts."))
 
@@ -7896,6 +7914,7 @@ def main():
         with open(os.path.join(SITE, "data", "leg_latest.json"), "w", encoding="utf-8") as f:
             json.dump(dict(G["LEG"], site_scale=leg_scale()), f, ensure_ascii=False, indent=1)
     write_core_data()
+    write_leaders_data()
     write_alpha_data()
     write_aiagent_data()
     write_rwa_data()
