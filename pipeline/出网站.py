@@ -6232,7 +6232,7 @@ COIL_CSS = """<style>
 .coil{position:relative;background:var(--bg-surface);border:1px solid var(--border-subtle);border-top:2px solid var(--border-default);border-radius:10px;padding:12px 12px 10px;box-shadow:var(--shadow-inset-top);display:flex;flex-direction:column}
 .coil .co-ft{margin-top:auto}.coil .co-grid{margin-bottom:10px}
 .uc-dlg .l2lag{background:none;border:0;padding:0;margin:0;color:inherit}
-.coil.rail-warn{background:var(--status-warn-bg);border-color:var(--status-warn-border)}.coil.rail-alert{background:var(--status-alert-bg);border-color:var(--status-alert-border)}
+
 .co-row{margin-top:12px}@media (min-width:900px){.co-row{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;padding:0 14px}}
 .co-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .co-t{margin:0;font:650 14.5px/1.4 var(--sans);display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}.co-t em{font-style:normal;font-weight:400;font-size:12px;color:var(--text-muted)}
@@ -6399,7 +6399,7 @@ def coil_card():
     sc, bx, l3 = c["score"], c.get("box") or {}, c.get("l3") or {}
     t = sc.get("tier")
     zh, en, cls = _coil_tier(t)
-    rail = " rail-warn" if t == 2 else " rail-alert" if t == 3 else ""
+    rail = ""
     lz, le = COIL_LAMP.get(l3.get("lamp"), COIL_LAMP[None])
     return (f'<div class="co-cell"><section class="coil{rail}" id="coil" aria-labelledby="coil-t">'
             f'<div class="co-hd"><div><h3 class="co-t" id="coil-t">{T("变盘预警", "Volatility coil")}{_info(coil_tip_main(c), T("口径与历史对账", "Method and track record"))}</h3>'
