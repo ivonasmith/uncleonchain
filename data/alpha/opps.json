@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-03T10:36:51+00:00",
- "asof": "2026-12-02",
+ "generated": "2026-12-04T02:15:39+00:00",
+ "asof": "2026-12-03",
  "framework": "v1",
  "rules": "v2（2026-11-15）",
  "counts": {
-  "invest": 25,
-  "watch": 36,
+  "invest": 27,
+  "watch": 38,
   "reject": 0
  },
  "opps": [
@@ -257,9 +257,9 @@
     "chains": [
      "Robinhood Chain"
     ],
-    "rev30": 637204,
-    "chg30": -67.2,
-    "rev_all": 37236889,
+    "rev30": 621984,
+    "chg30": -66.4,
+    "rev_all": 37252696,
     "llama": "parent#pons",
     "fees7": null,
     "fees30": null,
@@ -282,7 +282,7 @@
     "rev_hist": [],
     "age": {
      "since": "2026-07-13",
-     "days": 143,
+     "days": 144,
      "basis": "协议收入数据首日"
     },
     "tok": {
@@ -292,7 +292,7 @@
      "chain": "robinhood",
      "first": "2026-07-15",
      "first_src": "DefiLlama 价格",
-     "days": 141,
+     "days": 142,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -318,27 +318,28 @@
       "url": "https://dexscreener.com/robinhood/0x10cc6bd38112cac182db90b6a71d8bb5939526ba"
      },
      "snap": {
-      "mcap": 65695458,
-      "fdv": 65695458,
-      "vol24": 12429864.28,
-      "liq": 1178855.8,
-      "chg24": -17.84,
+      "mcap": 71844933,
+      "fdv": 71844933,
+      "vol24": 12700875.87,
+      "liq": 1226730.21,
+      "chg24": -13.92,
       "pairs": 30,
       "dex": "uniswap",
       "chain": "robinhood",
-      "at": "2026-12-03T10:37+00:00",
+      "at": "2026-12-04T02:15+00:00",
       "src": "DexScreener"
      }
     },
     "lpq": {
-     "数据日": "2026-12-01",
+     "数据日": "2026-12-02",
      "发币": {
-      "1d": 413,
-      "7d": 3475,
+      "1d": 403,
+      "7d": 3488,
       "估算": false,
       "工厂": [
        "robinhood:0xe33e9e479df8802cb0866d5d05258bec4cf62948",
-       "robinhood:0x7ed598bcef8bd9edd8c97a195c6d13f40801ec7e"
+       "robinhood:0x7ed598bcef8bd9edd8c97a195c6d13f40801ec7e",
+       "robinhood:0x134216de473810945cd63d6c874e7a5c42e64ced"
       ],
       "口径": "工厂合约当天新铸整数供应量的币（拉链上新台.py），下限",
       "来源": "链上"
@@ -349,15 +350,15 @@
       "口径": "查过交易的不同发币地址；每天单独数，取 7 天里最多的一天（没记 7 天去重），下限"
      },
      "存活": {
-      "批次": "2026-11-23",
-      "发出": 579,
+      "批次": "2026-11-24",
+      "发出": 682,
       "样本": 20,
       "7天后仍有交易": 1,
       "市值过10万美元": 0,
       "口径": "批次那天发的币里抽 20 个，发出后 7～8 天逐个用 GeckoTerminal 查它的全部池子（含发射台曲线池）：近 24 小时有买卖的个数、市值（没有就用 FDV）≥ 10 万美元的个数；GeckoTerminal 没收录的池子看不到，算没交易，下限",
       "来源": "GeckoTerminal（链上样本 + 第三方行情）",
       "收录": 20,
-      "查询日": "2026-12-02"
+      "查询日": "2026-12-03"
      },
      "交易者": {
       "1d": null,
@@ -370,33 +371,32 @@
     },
     "money": {
      "vol": {
-      "total24h": 869127,
-      "total7d": 12280920,
-      "total30d": 71159260
+      "total24h": 549294,
+      "total7d": 9976298,
+      "total30d": 68033116
      },
      "fees": {
-      "total24h": 98310,
-      "total7d": 937671,
-      "total30d": 4404079
+      "total24h": 109660,
+      "total7d": 843586,
+      "total30d": 4311406
      },
      "rev": {
-      "total24h": 12648,
-      "total7d": 118922,
-      "total30d": 637204
+      "total24h": 15807,
+      "total7d": 112225,
+      "total30d": 621984
      },
      "hold": {
-      "total24h": 10841,
-      "total7d": 78942,
-      "total30d": 472591
+      "total24h": 9963,
+      "total7d": 77464,
+      "total30d": 446011
      },
-     "take": 0.00895,
-     "share7": 0.173,
+     "take": 0.00914,
+     "share7": 0.147,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    31027,
     43201,
     45899,
     33148,
@@ -425,7 +425,8 @@
     13149,
     20539,
     16163,
-    12648
+    12648,
+    15807
    ]
   },
   {
@@ -719,7 +720,7 @@
      {
       "board": "launchpad",
       "rule": "lp_new",
-      "why": "进发射台矩阵 21 天，近 7 天手续费 3,111,272 美元",
+      "why": "进发射台矩阵 22 天，近 7 天手续费 3,071,350 美元",
       "since": "2026-11-10"
      }
     ],
@@ -737,7 +738,7 @@
     "rev_hist": [],
     "age": {
      "since": "2026-11-05",
-     "days": 28,
+     "days": 29,
      "basis": "协议收入数据首日"
     },
     "tok": {
@@ -768,15 +769,15 @@
       "url": "https://dexscreener.com/elysium/0x3e373dfe40db272433dca58527abac38dbd7acb0b6c92090c202a1eac7272a1d"
      },
      "snap": {
-      "mcap": 13021850,
-      "fdv": 13021850,
-      "vol24": 4773283.78,
-      "liq": 815533.17,
-      "chg24": -40.13,
-      "pairs": 29,
+      "mcap": 16073302,
+      "fdv": 16073302,
+      "vol24": 2851394.0300000003,
+      "liq": 986165.5,
+      "chg24": 5.3,
+      "pairs": 25,
       "dex": "uniswap",
       "chain": "elysium",
-      "at": "2026-12-03T10:37+00:00",
+      "at": "2026-12-04T02:15+00:00",
       "src": "DexScreener"
      }
     },
@@ -819,29 +820,29 @@
     },
     "money": {
      "vol": {
-      "total24h": 45265222,
-      "total7d": 160780592,
+      "total24h": null,
+      "total7d": 148429356,
       "total30d": 264983271
      },
      "fees": {
-      "total24h": 767958,
-      "total7d": 3071350,
+      "total24h": null,
+      "total7d": 2884272,
       "total30d": 4716578
      },
      "rev": {
-      "total24h": 171063,
-      "total7d": 656327,
+      "total24h": null,
+      "total7d": 606660,
       "total30d": 1072997
      },
      "hold": {
-      "total24h": 119745,
-      "total7d": 459429,
+      "total24h": null,
+      "total7d": 424663,
       "total30d": 591002
      },
      "take": 0.00405,
-     "share7": 0.607,
+     "share7": 0.56,
      "src": "DefiLlama",
-     "short_history": 28
+     "short_history": 29
     }
    },
    "spark": [
@@ -1056,8 +1057,8 @@
      "Base",
      "Arc"
     ],
-    "rev30": 1466870,
-    "chg30": 283.5,
+    "rev30": 1465964,
+    "chg30": 269.3,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -1154,29 +1155,33 @@
      [
       "2026-12-03",
       1466870
+     ],
+     [
+      "2026-12-04",
+      1465964
      ]
     ],
     "age": {
      "since": "2026-10-15",
-     "days": 49,
+     "days": 50,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 49832,
-      "total7d": 953571,
-      "total30d": 14667649
+      "total24h": 135148,
+      "total7d": 953139,
+      "total30d": 14658586
      },
      "fees": {
-      "total24h": 4984,
-      "total7d": 95486,
-      "total30d": 1466870
+      "total24h": 13516,
+      "total7d": 95444,
+      "total30d": 1465964
      },
      "rev": {
-      "total24h": 4984,
-      "total7d": 95486,
-      "total30d": 1466870
+      "total24h": 13516,
+      "total7d": 95444,
+      "total30d": 1465964
      },
      "hold": null,
      "take": 0.10001,
@@ -1186,7 +1191,6 @@
     }
    },
    "spark": [
-    14422,
     12068,
     138261,
     173966,
@@ -1215,7 +1219,324 @@
     15547,
     13911,
     14613,
-    4984
+    4984,
+    13516
+   ]
+  },
+  {
+   "fresh": false,
+   "reviewer": "codex",
+   "id": "9427",
+   "key": "s:9427",
+   "name": "Volta",
+   "kind": "surge",
+   "why_here": "young+accel",
+   "manual": null,
+   "discovered": "2026-11-15",
+   "baseline": false,
+   "status": "研究观察",
+   "status_src": "alpha/review/codex_2026-11-15_checks.json",
+   "bucket": "invest",
+   "entry": [
+    "buy",
+    "use"
+   ],
+   "entry_why": "官网提供 VOLTA 交易入口和 Launch a token 入口，但交易成本、滑点、合约权限和退出深度未独立核验。",
+   "classes": {
+    "business": {
+     "v": "trading",
+     "src": "auto",
+     "why": "DefiLlama 类目「Launchpad」→ 映射表"
+    },
+    "right": {
+     "v": "governance",
+     "src": "auto",
+     "why": "已有代币，权利待补证"
+    },
+    "opportunity": {
+     "v": "rerate",
+     "src": "auto",
+     "why": "已有代币 → 产品与资产重估"
+    },
+    "attribute": {
+     "v": "product",
+     "src": "auto",
+     "why": "协议级对象，默认产品型"
+    }
+   },
+   "scores": {
+    "M": {
+     "v": 3,
+     "src": "research",
+     "why": "官方文档称其直接接入 Elysium 上的 Uniswap v4 PoolManager 和 UniversalRouter，以 hook 方式实现发射台，而不是运行独立 fork。（来源 https://www.volta.family/docs）"
+    },
+    "A": {
+     "v": "U",
+     "src": "research",
+     "why": "普通用户的完整成本与失败路径未核验。（来源 U）"
+    },
+    "F": {
+     "v": "U",
+     "src": "research",
+     "why": "普通参与者能否取得有效份额未核验。（来源 U）"
+    },
+    "E": {
+     "v": "U",
+     "src": "research",
+     "why": "独立团队持续使用情况未核验。（来源 U）"
+    },
+    "V": {
+     "v": "U",
+     "src": "research",
+     "why": "费用归属和回购销毁执行情况未完成链上核对。（来源 U）"
+    },
+    "G": {
+     "v": "U",
+     "src": "research",
+     "why": "去补贴后的增长与留存未核验。（来源 U）"
+    },
+    "P": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "D": {
+     "v": "U",
+     "src": "research",
+     "why": "外部付款与补贴占比未核验。（来源 U）"
+    },
+    "L": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "T": {
+     "v": "U",
+     "src": "research",
+     "why": "当前窗口优势未核验。（来源 U）"
+    },
+    "TM": {
+     "v": "U",
+     "src": "research",
+     "why": "团队交付记录未核验。（来源 U）"
+    },
+    "TE": {
+     "v": 1,
+     "src": "research",
+     "why": "官网公开代币和产品入口，但流通与未来抛压未核验。（来源 https://www.volta.family/）"
+    }
+   },
+   "gates": {
+    "safety": {
+     "v": "待核验",
+     "src": "auto",
+     "why": "没有完成控制权审计一律待核验"
+    },
+    "data": {
+     "v": "通过",
+     "src": "research",
+     "why": "身份经研究核对"
+    },
+    "exec": {
+     "v": "U",
+     "src": null,
+     "why": "个人执行，不公开"
+    }
+   },
+   "comp": {
+    "lo": 32.0,
+    "hi": 77.0,
+    "cov": 0.52,
+    "gated": false,
+    "parts": {
+     "M": {
+      "v": 28,
+      "src": "研究"
+     },
+     "R": null,
+     "G": {
+      "v": 12,
+      "src": "系统"
+     },
+     "TM": null,
+     "D": null,
+     "AF": null,
+     "TE": {
+      "v": -8,
+      "src": "研究"
+     }
+    }
+   },
+   "one_liner": "Elysium 上的 Uniswap v4 发射台，靠发币和交易手续费分成赚钱。",
+   "research": {
+    "token_stance": "官方表态会发",
+    "token_stance_src": "https://www.volta.family/",
+    "token_stance_date": "2026-11-15",
+    "revenue_who": "官网称协议费用用于回购并销毁 VOLTA，具体分配比例和执行地址需继续核对。",
+    "revenue_method": "官网展示交易量、代币数量和交易者数量；收入及费用口径未在本次核对中独立重放。",
+    "wash_or_subsidy": "U",
+    "user_role": "可作为发币者创建代币，也可作为交易者参与已上线代币交易。",
+    "counter": "Elysium 发射台竞争激烈，协议费用、代币捕获和交易需求可能高度依赖新币发行与补贴。",
+    "verdict_reason": "对象、产品和参与入口均有官方资料，存在可证伪的手续费和代币捕获假设；安全权限、成本、去补贴需求和费用执行仍需补证。",
+    "missing": [
+     "合约地址及权限控制",
+     "费用分配和回购销毁的链上执行证据",
+     "普通用户买入卖出全成本",
+     "去补贴后的用户留存与外部需求",
+     "流通量和解锁日历"
+    ],
+    "checked_utc": "2026-11-15T12:27:58Z",
+    "events": [],
+    "flow": null,
+    "next_review": null,
+    "capture": null,
+    "quality": null
+   },
+   "evidence": [
+    {
+     "url": "https://www.volta.family/",
+     "fields": [
+      "产品定位",
+      "交易入口",
+      "VOLTA费用表述"
+     ]
+    },
+    {
+     "url": "https://www.volta.family/docs",
+     "fields": [
+      "Uniswap v4集成方式",
+      "发币机制",
+      "供应与初始池规则"
+     ]
+    }
+   ],
+   "data": {
+    "category": "Launchpad",
+    "chains": [
+     "Elysium"
+    ],
+    "rev30": 197978,
+    "chg30": 3626.3,
+    "rev_all": 203291,
+    "llama": null,
+    "fees7": null,
+    "fees30": null,
+    "sources": [
+     "llama_surge",
+     "site_launchpad"
+    ],
+    "boards": null,
+    "tvl": null,
+    "listed": null,
+    "slug": "volta",
+    "url": null,
+    "logo": "https://icons.llamao.fi/icons/protocols/volta",
+    "twitter": "VoltaFamily",
+    "children": [
+     "Volta"
+    ],
+    "token": true,
+    "token_seen": null,
+    "rev_hist": [],
+    "age": {
+     "since": "2026-11-03",
+     "days": 31,
+     "basis": "协议收入数据首日"
+    },
+    "tok": {
+     "gecko": null,
+     "sym": "VOLTA",
+     "address": "0x0f79931689Af199e7CF868ed1107bBA2C83c68f7",
+     "chain": "elysium",
+     "first": null,
+     "first_src": null,
+     "days": null,
+     "parent": false,
+     "parent_name": null,
+     "links": [
+      {
+       "k": "dexscreener",
+       "name": "DexScreener",
+       "url": "https://dexscreener.com/search?q=0x0f79931689Af199e7CF868ed1107bBA2C83c68f7"
+      },
+      {
+       "k": "defillama",
+       "name": "DefiLlama",
+       "url": "https://defillama.com/protocol/volta"
+      }
+     ],
+     "chart": {
+      "name": "DexScreener",
+      "name_en": "DexScreener",
+      "url": "https://dexscreener.com/elysium/0x7b182abb748bae25e2c73abd8b4cf3157d8d35a47e4b36d1ee5565ade94c3c27"
+     },
+     "snap": {
+      "mcap": 354698,
+      "fdv": 354698,
+      "vol24": 55658.03,
+      "liq": 62753.3,
+      "chg24": -21.75,
+      "pairs": 9,
+      "dex": "uniswap",
+      "chain": "elysium",
+      "at": "2026-12-04T02:15+00:00",
+      "src": "DexScreener"
+     }
+    },
+    "money": {
+     "vol": null,
+     "fees": {
+      "total24h": 4316,
+      "total7d": 30943,
+      "total30d": 300273
+     },
+     "rev": {
+      "total24h": 2010,
+      "total7d": 17068,
+      "total30d": 197978
+     },
+     "hold": {
+      "total24h": 1750,
+      "total7d": 15217,
+      "total30d": 179972
+     },
+     "take": null,
+     "share7": 0.103,
+     "src": "DefiLlama",
+     "short_history": null
+    }
+   },
+   "spark": [
+    2431,
+    1490,
+    1684,
+    7599,
+    44488,
+    48976,
+    23914,
+    21865,
+    7183,
+    4043,
+    1186,
+    2050,
+    1568,
+    1803,
+    721,
+    2065,
+    359,
+    259,
+    1961,
+    1062,
+    364,
+    1050,
+    2789,
+    3561,
+    2537,
+    1319,
+    1965,
+    3612,
+    2064,
+    2010
    ]
   },
   {
@@ -1431,7 +1752,7 @@
      "chain": "base",
      "first": "2024-12-10",
      "first_src": "DefiLlama 价格",
-     "days": 723,
+     "days": 724,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -1457,37 +1778,37 @@
       "url": "https://dexscreener.com/base/0xaec085e5a5ce8d96a7bdd3eb3a62445d4f6ce703"
      },
      "snap": {
-      "mcap": 18323881,
-      "fdv": 18323881,
-      "vol24": 164377.13,
-      "liq": 1149016.68,
-      "chg24": -11.74,
-      "pairs": 24,
+      "mcap": 18305078,
+      "fdv": 18305078,
+      "vol24": 262164.47,
+      "liq": 1173732.35,
+      "chg24": -9.92,
+      "pairs": 22,
       "dex": "uniswap",
       "chain": "base",
-      "at": "2026-12-03T10:37+00:00",
+      "at": "2026-12-04T02:15+00:00",
       "src": "DexScreener"
      }
     },
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 894,
-      "total7d": 18185,
-      "total30d": 174481
+      "total24h": 2851,
+      "total7d": 20673,
+      "total30d": 175623
      },
      "rev": {
-      "total24h": 870,
-      "total7d": 7524,
-      "total30d": 85418
+      "total24h": 2839,
+      "total7d": 9635,
+      "total30d": 87428
      },
      "hold": {
       "total24h": 0,
-      "total7d": 20721,
-      "total30d": 177807
+      "total7d": 21169,
+      "total30d": 129375
      },
      "take": null,
-     "share7": 0.104,
+     "share7": 0.118,
      "src": "DefiLlama",
      "short_history": null
     }
@@ -1698,31 +2019,31 @@
     "rev_hist": [],
     "age": {
      "since": "2026-11-12",
-     "days": 21,
+     "days": 22,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 8061,
-      "total7d": 587867,
-      "total30d": 2127129
+      "total24h": 7509,
+      "total7d": 390525,
+      "total30d": 2134638
      },
      "fees": {
       "total24h": 144,
-      "total7d": 7343.98,
-      "total30d": 181662.92
+      "total7d": 4091.98,
+      "total30d": 172378.92
      },
      "rev": {
-      "total24h": 43.12,
-      "total7d": 2202.5499999999997,
-      "total30d": 54494.03999999999
+      "total24h": 43.19,
+      "total7d": 1226.74,
+      "total30d": 51709.229999999996
      },
      "hold": null,
-     "take": 0.02562,
-     "share7": 0.276,
+     "take": 0.02422,
+     "share7": 0.183,
      "src": "DefiLlama",
-     "short_history": 21
+     "short_history": 22
     }
    },
    "spark": []
@@ -1734,7 +2055,7 @@
    "key": "x:launchpad:chain-elysium",
    "name": "Elysium 生态（新发射台聚集）",
    "kind": "site",
-   "why_here": "30 天内 Elysium 上新进矩阵的发射台有 10 个：Montra、Ascend Launchpad、Volta、ElysPump V2、Boxa V1、Kleos Launchpad；合计近 7 天手续费 3,401,210 美元",
+   "why_here": "30 天内 Elysium 上新进矩阵的发射台有 10 个：Montra、Ascend Launchpad、Volta、ElysPump V2、Boxa V1、Kleos Launchpad；合计近 7 天手续费 3,450,839 美元",
    "manual": null,
    "discovered": "2026-11-15",
    "baseline": false,
@@ -1951,7 +2272,7 @@
     "chg30": null,
     "rev_all": null,
     "llama": null,
-    "fees7": 3401210,
+    "fees7": 3450839,
     "fees30": null,
     "sources": [
      "site_launchpad"
@@ -1960,7 +2281,7 @@
      {
       "board": "launchpad",
       "rule": "lp_chain",
-      "why": "30 天内 Elysium 上新进矩阵的发射台有 10 个：Montra、Ascend Launchpad、Volta、ElysPump V2、Boxa V1、Kleos Launchpad；合计近 7 天手续费 3,401,210 美元",
+      "why": "30 天内 Elysium 上新进矩阵的发射台有 10 个：Montra、Ascend Launchpad、Volta、ElysPump V2、Boxa V1、Kleos Launchpad；合计近 7 天手续费 3,450,839 美元",
       "since": null
      }
     ],
@@ -1977,319 +2298,6 @@
     "tok": null
    },
    "spark": []
-  },
-  {
-   "fresh": false,
-   "reviewer": "codex",
-   "id": "9427",
-   "key": "s:9427",
-   "name": "Volta",
-   "kind": "surge",
-   "why_here": "young+accel",
-   "manual": null,
-   "discovered": "2026-11-15",
-   "baseline": false,
-   "status": "研究观察",
-   "status_src": "alpha/review/codex_2026-11-15_checks.json",
-   "bucket": "invest",
-   "entry": [
-    "buy",
-    "use"
-   ],
-   "entry_why": "官网提供 VOLTA 交易入口和 Launch a token 入口，但交易成本、滑点、合约权限和退出深度未独立核验。",
-   "classes": {
-    "business": {
-     "v": "trading",
-     "src": "auto",
-     "why": "DefiLlama 类目「Launchpad」→ 映射表"
-    },
-    "right": {
-     "v": "governance",
-     "src": "auto",
-     "why": "已有代币，权利待补证"
-    },
-    "opportunity": {
-     "v": "rerate",
-     "src": "auto",
-     "why": "已有代币 → 产品与资产重估"
-    },
-    "attribute": {
-     "v": "product",
-     "src": "auto",
-     "why": "协议级对象，默认产品型"
-    }
-   },
-   "scores": {
-    "M": {
-     "v": 3,
-     "src": "research",
-     "why": "官方文档称其直接接入 Elysium 上的 Uniswap v4 PoolManager 和 UniversalRouter，以 hook 方式实现发射台，而不是运行独立 fork。（来源 https://www.volta.family/docs）"
-    },
-    "A": {
-     "v": "U",
-     "src": "research",
-     "why": "普通用户的完整成本与失败路径未核验。（来源 U）"
-    },
-    "F": {
-     "v": "U",
-     "src": "research",
-     "why": "普通参与者能否取得有效份额未核验。（来源 U）"
-    },
-    "E": {
-     "v": "U",
-     "src": "research",
-     "why": "独立团队持续使用情况未核验。（来源 U）"
-    },
-    "V": {
-     "v": "U",
-     "src": "research",
-     "why": "费用归属和回购销毁执行情况未完成链上核对。（来源 U）"
-    },
-    "G": {
-     "v": "U",
-     "src": "research",
-     "why": "去补贴后的增长与留存未核验。（来源 U）"
-    },
-    "P": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "D": {
-     "v": "U",
-     "src": "research",
-     "why": "外部付款与补贴占比未核验。（来源 U）"
-    },
-    "L": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "T": {
-     "v": "U",
-     "src": "research",
-     "why": "当前窗口优势未核验。（来源 U）"
-    },
-    "TM": {
-     "v": "U",
-     "src": "research",
-     "why": "团队交付记录未核验。（来源 U）"
-    },
-    "TE": {
-     "v": 1,
-     "src": "research",
-     "why": "官网公开代币和产品入口，但流通与未来抛压未核验。（来源 https://www.volta.family/）"
-    }
-   },
-   "gates": {
-    "safety": {
-     "v": "待核验",
-     "src": "auto",
-     "why": "没有完成控制权审计一律待核验"
-    },
-    "data": {
-     "v": "通过",
-     "src": "research",
-     "why": "身份经研究核对"
-    },
-    "exec": {
-     "v": "U",
-     "src": null,
-     "why": "个人执行，不公开"
-    }
-   },
-   "comp": {
-    "lo": 20.0,
-    "hi": 80.0,
-    "cov": 0.41,
-    "gated": false,
-    "parts": {
-     "M": {
-      "v": 28,
-      "src": "研究"
-     },
-     "R": null,
-     "G": null,
-     "TM": null,
-     "D": null,
-     "AF": null,
-     "TE": {
-      "v": -8,
-      "src": "研究"
-     }
-    }
-   },
-   "one_liner": "Elysium 上的 Uniswap v4 发射台，靠发币和交易手续费分成赚钱。",
-   "research": {
-    "token_stance": "官方表态会发",
-    "token_stance_src": "https://www.volta.family/",
-    "token_stance_date": "2026-11-15",
-    "revenue_who": "官网称协议费用用于回购并销毁 VOLTA，具体分配比例和执行地址需继续核对。",
-    "revenue_method": "官网展示交易量、代币数量和交易者数量；收入及费用口径未在本次核对中独立重放。",
-    "wash_or_subsidy": "U",
-    "user_role": "可作为发币者创建代币，也可作为交易者参与已上线代币交易。",
-    "counter": "Elysium 发射台竞争激烈，协议费用、代币捕获和交易需求可能高度依赖新币发行与补贴。",
-    "verdict_reason": "对象、产品和参与入口均有官方资料，存在可证伪的手续费和代币捕获假设；安全权限、成本、去补贴需求和费用执行仍需补证。",
-    "missing": [
-     "合约地址及权限控制",
-     "费用分配和回购销毁的链上执行证据",
-     "普通用户买入卖出全成本",
-     "去补贴后的用户留存与外部需求",
-     "流通量和解锁日历"
-    ],
-    "checked_utc": "2026-11-15T12:27:58Z",
-    "events": [],
-    "flow": null,
-    "next_review": null,
-    "capture": null,
-    "quality": null
-   },
-   "evidence": [
-    {
-     "url": "https://www.volta.family/",
-     "fields": [
-      "产品定位",
-      "交易入口",
-      "VOLTA费用表述"
-     ]
-    },
-    {
-     "url": "https://www.volta.family/docs",
-     "fields": [
-      "Uniswap v4集成方式",
-      "发币机制",
-      "供应与初始池规则"
-     ]
-    }
-   ],
-   "data": {
-    "category": "Launchpad",
-    "chains": [
-     "Elysium"
-    ],
-    "rev30": 201281,
-    "chg30": null,
-    "rev_all": 201281,
-    "llama": null,
-    "fees7": null,
-    "fees30": null,
-    "sources": [
-     "llama_surge",
-     "site_launchpad"
-    ],
-    "boards": null,
-    "tvl": null,
-    "listed": null,
-    "slug": "volta",
-    "url": null,
-    "logo": "https://icons.llamao.fi/icons/protocols/volta",
-    "twitter": "VoltaFamily",
-    "children": [
-     "Volta"
-    ],
-    "token": true,
-    "token_seen": null,
-    "rev_hist": [],
-    "age": {
-     "since": "2026-11-03",
-     "days": 30,
-     "basis": "协议收入数据首日"
-    },
-    "tok": {
-     "gecko": null,
-     "sym": "VOLTA",
-     "address": "0x0f79931689Af199e7CF868ed1107bBA2C83c68f7",
-     "chain": "elysium",
-     "first": null,
-     "first_src": null,
-     "days": null,
-     "parent": false,
-     "parent_name": null,
-     "links": [
-      {
-       "k": "dexscreener",
-       "name": "DexScreener",
-       "url": "https://dexscreener.com/search?q=0x0f79931689Af199e7CF868ed1107bBA2C83c68f7"
-      },
-      {
-       "k": "defillama",
-       "name": "DefiLlama",
-       "url": "https://defillama.com/protocol/volta"
-      }
-     ],
-     "chart": {
-      "name": "DexScreener",
-      "name_en": "DexScreener",
-      "url": "https://dexscreener.com/elysium/0x7b182abb748bae25e2c73abd8b4cf3157d8d35a47e4b36d1ee5565ade94c3c27"
-     },
-     "snap": {
-      "mcap": 348138,
-      "fdv": 348138,
-      "vol24": 57607.57,
-      "liq": 60096.71,
-      "chg24": -27.2,
-      "pairs": 6,
-      "dex": "uniswap",
-      "chain": "elysium",
-      "at": "2026-12-03T10:37+00:00",
-      "src": "DexScreener"
-     }
-    },
-    "money": {
-     "vol": null,
-     "fees": {
-      "total24h": 2158,
-      "total7d": 31086,
-      "total30d": 302138
-     },
-     "rev": {
-      "total24h": 1241,
-      "total7d": 17847,
-      "total30d": 201281
-     },
-     "hold": {
-      "total24h": 1111,
-      "total7d": 15987,
-      "total30d": 183163
-     },
-     "take": null,
-     "share7": 0.103,
-     "src": "DefiLlama",
-     "short_history": null
-    }
-   },
-   "spark": [
-    5313,
-    2431,
-    1490,
-    1684,
-    7599,
-    44488,
-    48976,
-    23914,
-    21865,
-    7183,
-    4043,
-    1186,
-    2050,
-    1568,
-    1803,
-    721,
-    2065,
-    359,
-    259,
-    1961,
-    1062,
-    364,
-    1050,
-    2789,
-    3561,
-    2537,
-    1319,
-    1965,
-    3612,
-    2064
-   ]
   },
   {
    "fresh": false,
@@ -2471,7 +2479,7 @@
     "chains": [
      "Elysium"
     ],
-    "rev30": 349866,
+    "rev30": 365063,
     "chg30": null,
     "rev_all": null,
     "llama": null,
@@ -2485,7 +2493,7 @@
      {
       "board": "launchpad",
       "rule": "lp_new",
-      "why": "进发射台矩阵 21 天，近 7 天手续费 238,298 美元",
+      "why": "进发射台矩阵 22 天，近 7 天手续费 326,536 美元",
       "since": "2026-11-10"
      }
     ],
@@ -2576,11 +2584,15 @@
      [
       "2026-12-03",
       349866
+     ],
+     [
+      "2026-12-04",
+      365063
      ]
     ],
     "age": {
      "since": "2026-11-05",
-     "days": 28,
+     "days": 29,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -2625,29 +2637,29 @@
     },
     "money": {
      "vol": {
-      "total24h": 5563554,
-      "total7d": 21547374,
-      "total30d": 64538485
+      "total24h": 2911026,
+      "total7d": 23709862,
+      "total30d": 67449511
      },
      "fees": {
-      "total24h": 101554,
-      "total7d": 326536,
-      "total30d": 977953
+      "total24h": 59607,
+      "total7d": 376358,
+      "total30d": 1037560
      },
      "rev": {
-      "total24h": 29932,
-      "total7d": 99346,
-      "total30d": 349866
+      "total24h": 15197,
+      "total7d": 110860,
+      "total30d": 365063
      },
      "hold": {
-      "total24h": 8149,
-      "total7d": 27026,
-      "total30d": 95531.48
+      "total24h": 4008,
+      "total7d": 30027,
+      "total30d": 99539.48
      },
-     "take": 0.00542,
-     "share7": 0.334,
+     "take": 0.00541,
+     "share7": 0.352,
      "src": "DefiLlama",
-     "short_history": 28
+     "short_history": 29
     }
    },
    "spark": [
@@ -2678,7 +2690,8 @@
     27179,
     15610,
     15246,
-    28680
+    28680,
+    15197
    ]
   },
   {
@@ -2760,7 +2773,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 2,123,331 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 2,194,483 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -2898,8 +2911,8 @@
     "chains": [
      "Off Chain"
     ],
-    "rev30": 2123331,
-    "chg30": 113.5,
+    "rev30": 2194483,
+    "chg30": 115.4,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -2995,35 +3008,38 @@
      [
       "2026-12-03",
       2123331
+     ],
+     [
+      "2026-12-04",
+      2194483
      ]
     ],
     "age": {
      "since": "2025-11-20",
-     "days": 378,
+     "days": 379,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 118016,
-      "total7d": 900400,
-      "total30d": 5308320
+      "total24h": 265521,
+      "total7d": 1058892,
+      "total30d": 5486201
      },
      "rev": {
-      "total24h": 47206,
-      "total7d": 360160,
-      "total30d": 2123331
+      "total24h": 106208,
+      "total7d": 423556,
+      "total30d": 2194483
      },
      "hold": null,
      "take": null,
-     "share7": 0.17,
+     "share7": 0.193,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    35056,
     70220,
     150635,
     87760,
@@ -3052,7 +3068,8 @@
     29509,
     77375,
     70574,
-    47206
+    47206,
+    106208
    ]
   },
   {
@@ -3134,7 +3151,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 21,982,331 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 21,675,057 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -3279,8 +3296,8 @@
     "chains": [
      "Polygon"
     ],
-    "rev30": 21982331,
-    "chg30": 30.2,
+    "rev30": 21675057,
+    "chg30": 24.4,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -3377,39 +3394,42 @@
      [
       "2026-12-03",
       21982331
+     ],
+     [
+      "2026-12-04",
+      21675057
      ]
     ],
     "age": {
      "since": "2021-10-26",
-     "days": 1864,
+     "days": 1865,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 173772726,
-      "total7d": 1473104780,
-      "total30d": 5896186984
+      "total24h": 155501711,
+      "total7d": 1429374348,
+      "total30d": 5825668865
      },
      "fees": {
-      "total24h": 3991471,
-      "total7d": 35088911,
-      "total30d": 137867773
+      "total24h": 1115166,
+      "total7d": 31111576,
+      "total30d": 134211243
      },
      "rev": {
-      "total24h": 873718,
-      "total7d": 6017215,
-      "total30d": 21982331
+      "total24h": 751103,
+      "total7d": 5932058,
+      "total30d": 21675057
      },
      "hold": null,
-     "take": 0.00373,
-     "share7": 0.25,
+     "take": 0.00372,
+     "share7": 0.245,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    1058377,
     691758,
     542345,
     439477,
@@ -3438,7 +3458,8 @@
     1083012,
     849704,
     548165,
-    873718
+    873718,
+    751103
    ]
   },
   {
@@ -3520,7 +3541,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 4,191,326 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 4,338,914 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -3638,8 +3659,8 @@
     "chains": [
      "Hyperliquid L1"
     ],
-    "rev30": 4191326,
-    "chg30": 62.7,
+    "rev30": 4338914,
+    "chg30": 62.5,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -3735,35 +3756,38 @@
      [
       "2026-12-03",
       4191326
+     ],
+     [
+      "2026-12-04",
+      4338914
      ]
     ],
     "age": {
      "since": "2025-11-01",
-     "days": 397,
+     "days": 398,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 383701,
-      "total7d": 2257107,
-      "total30d": 12964294
+      "total24h": 730980,
+      "total7d": 2763351,
+      "total30d": 13354922
      },
      "rev": {
-      "total24h": 119295,
-      "total7d": 738090,
-      "total30d": 4191326
+      "total24h": 258234,
+      "total7d": 917711,
+      "total30d": 4338914
      },
      "hold": null,
      "take": null,
-     "share7": 0.174,
+     "share7": 0.207,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    110646,
     211129,
     280083,
     162431,
@@ -3792,7 +3816,8 @@
     52600,
     163699,
     160252,
-    119295
+    119295,
+    258234
    ]
   },
   {
@@ -3874,7 +3899,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 3,434,639 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 3,370,123 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -3997,8 +4022,8 @@
     "chains": [
      "Off Chain"
     ],
-    "rev30": 3434639,
-    "chg30": 44.7,
+    "rev30": 3370123,
+    "chg30": 41.3,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -4095,39 +4120,42 @@
      [
       "2026-12-03",
       3434639
+     ],
+     [
+      "2026-12-04",
+      3370123
      ]
     ],
     "age": {
      "since": "2025-12-31",
-     "days": 337,
+     "days": 338,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 21,
-      "total7d": 1645.2,
-      "total30d": 473956.2
+      "total24h": 1238,
+      "total7d": 2844.2,
+      "total30d": 474066.2
      },
      "fees": {
-      "total24h": 40987,
-      "total7d": 268619.66000000003,
-      "total30d": 3592911.7899999996
+      "total24h": 60043.66,
+      "total7d": 292425.31,
+      "total30d": 3529665.4099999997
      },
      "rev": {
-      "total24h": 39025,
-      "total7d": 253148.25,
-      "total30d": 3434638.7600000002
+      "total24h": 51036.25,
+      "total7d": 269521.5,
+      "total30d": 3370122.97
      },
      "hold": null,
-     "take": 7.24674,
-     "share7": 0.003,
+     "take": 7.10897,
+     "share7": 0.006,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    115552,
     127083,
     137510,
     128791,
@@ -4156,7 +4184,8 @@
     30040,
     36811,
     38873,
-    39025
+    39025,
+    51036
    ]
   },
   {
@@ -4238,7 +4267,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 1,784,493 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 1,819,076 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -4357,8 +4386,8 @@
     "chains": [
      "Tron"
     ],
-    "rev30": 1784493,
-    "chg30": 88.2,
+    "rev30": 1819076,
+    "chg30": 84.6,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -4454,35 +4483,38 @@
      [
       "2026-12-03",
       1784493
+     ],
+     [
+      "2026-12-04",
+      1819076
      ]
     ],
     "age": {
      "since": "2023-07-24",
-     "days": 1228,
+     "days": 1229,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 80511,
-      "total7d": 416253,
-      "total30d": 1784493
+      "total24h": 110201,
+      "total7d": 503954,
+      "total30d": 1819076
      },
      "rev": {
-      "total24h": 80511,
-      "total7d": 416253,
-      "total30d": 1784493
+      "total24h": 110201,
+      "total7d": 503954,
+      "total30d": 1819076
      },
      "hold": null,
      "take": null,
-     "share7": 0.233,
+     "share7": 0.277,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    75618,
     56031,
     64812,
     64159,
@@ -4511,7 +4543,8 @@
     16980,
     39206,
     257836,
-    29518
+    29518,
+    110201
    ]
   },
   {
@@ -4593,7 +4626,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 1,489,289 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 1,436,793 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -4731,8 +4764,8 @@
     "chains": [
      "Off Chain"
     ],
-    "rev30": 1489289,
-    "chg30": 75.9,
+    "rev30": 1436793,
+    "chg30": 65.6,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -4828,11 +4861,15 @@
      [
       "2026-12-03",
       1489289
+     ],
+     [
+      "2026-12-04",
+      1436793
      ]
     ],
     "age": {
      "since": "2025-12-11",
-     "days": 357,
+     "days": 358,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -4840,17 +4877,17 @@
      "vol": null,
      "fees": {
       "total24h": 32927,
-      "total7d": 216258,
-      "total30d": 2909800
+      "total7d": 187578,
+      "total30d": 2809207
      },
      "rev": {
       "total24h": 17073,
-      "total7d": 113068,
-      "total30d": 1489289
+      "total7d": 98311,
+      "total30d": 1436793
      },
      "hold": null,
      "take": null,
-     "share7": 0.074,
+     "share7": 0.067,
      "src": "DefiLlama",
      "short_history": null
     }
@@ -4967,7 +5004,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 911,310 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 977,657 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -5109,8 +5146,8 @@
      "Ethereum",
      "BSC"
     ],
-    "rev30": 911310,
-    "chg30": 34.3,
+    "rev30": 977657,
+    "chg30": 39.7,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -5207,35 +5244,38 @@
      [
       "2026-12-03",
       911310
+     ],
+     [
+      "2026-12-04",
+      977657
      ]
     ],
     "age": {
      "since": "2024-10-21",
-     "days": 773,
+     "days": 774,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 18073,
-      "total7d": 150921,
-      "total30d": 911310
+      "total24h": 96431,
+      "total7d": 228041,
+      "total30d": 977657
      },
      "rev": {
-      "total24h": 18073,
-      "total7d": 150921,
-      "total30d": 911310
+      "total24h": 96431,
+      "total7d": 228041,
+      "total30d": 977657
      },
      "hold": null,
      "take": null,
-     "share7": 0.166,
+     "share7": 0.233,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    30084,
     45651,
     34970,
     21159,
@@ -5264,7 +5304,8 @@
     24365,
     22947,
     25789,
-    18073
+    18073,
+    96431
    ]
   },
   {
@@ -5346,7 +5387,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 137,858 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 135,000 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -5412,8 +5453,8 @@
     "chains": [
      "Hyperliquid L1"
     ],
-    "rev30": 137858,
-    "chg30": 378.2,
+    "rev30": 135000,
+    "chg30": 339.0,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -5494,39 +5535,42 @@
      [
       "2026-12-03",
       137858
+     ],
+     [
+      "2026-12-04",
+      135000
      ]
     ],
     "age": {
      "since": "2026-05-02",
-     "days": 215,
+     "days": 216,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 2036,
-      "total7d": 61191,
-      "total30d": 239655
+      "total24h": 41587,
+      "total7d": 101562,
+      "total30d": 280651
      },
      "fees": {
-      "total24h": 1875.93,
-      "total7d": 6125.44,
-      "total30d": 137857.65000000002
+      "total24h": 41,
+      "total7d": 5646.280000000001,
+      "total30d": 135000.06
      },
      "rev": {
-      "total24h": 1875.93,
-      "total7d": 6125.44,
-      "total30d": 137857.65000000002
+      "total24h": 41,
+      "total7d": 5646.280000000001,
+      "total30d": 135000.06
      },
      "hold": null,
-     "take": 0.57523,
-     "share7": 0.255,
+     "take": 0.48102,
+     "share7": 0.362,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    2899,
     2161,
     1053,
     585,
@@ -5555,7 +5599,8 @@
     283,
     405,
     1411,
-    1876
+    1876,
+    41
    ]
   },
   {
@@ -5637,7 +5682,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 107,761 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 108,281 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -5703,8 +5748,8 @@
     "chains": [
      "Solana"
     ],
-    "rev30": 107761,
-    "chg30": 158.5,
+    "rev30": 108281,
+    "chg30": 163.6,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -5748,35 +5793,38 @@
      [
       "2026-12-03",
       107761
+     ],
+     [
+      "2026-12-04",
+      108281
      ]
     ],
     "age": {
      "since": "2025-02-03",
-     "days": 668,
+     "days": 669,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 1079,
-      "total7d": 16940,
-      "total30d": 117061
+      "total24h": 1134,
+      "total7d": 8896,
+      "total30d": 117767
      },
      "rev": {
-      "total24h": 892,
-      "total7d": 12502,
-      "total30d": 107761
+      "total24h": 947,
+      "total7d": 7083,
+      "total30d": 108281
      },
      "hold": null,
      "take": null,
-     "share7": 0.145,
+     "share7": 0.076,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    427,
     847,
     489,
     1818,
@@ -5805,7 +5853,8 @@
     358,
     691,
     3353,
-    892
+    892,
+    947
    ]
   },
   {
@@ -5887,7 +5936,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 1,967,181 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 1,901,779 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -5955,8 +6004,8 @@
      "Bitcoin",
      "Litecoin"
     ],
-    "rev30": 1967181,
-    "chg30": 301.1,
+    "rev30": 1901779,
+    "chg30": 246.7,
     "rev_all": 11703771,
     "llama": null,
     "fees7": null,
@@ -5979,7 +6028,7 @@
     "rev_hist": [],
     "age": {
      "since": "2021-04-11",
-     "days": 2062,
+     "days": 2063,
      "basis": "协议收入数据首日"
     },
     "tok": {
@@ -5989,7 +6038,7 @@
      "chain": "thorchain",
      "first": "2019-07-20",
      "first_src": "DefiLlama 价格",
-     "days": 2693,
+     "days": 2694,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -6018,39 +6067,39 @@
      "snap": {
       "mcap": null,
       "fdv": null,
-      "vol24": 87501613.41,
-      "liq": 9776888.5,
-      "chg24": -7.78,
+      "vol24": 141395993.22,
+      "liq": 10533303.57,
+      "chg24": -3.95,
       "pairs": 30,
       "dex": "uniswap",
       "chain": "ethereum",
-      "at": "2026-12-03T10:37+00:00",
+      "at": "2026-12-04T02:15+00:00",
       "src": "DexScreener"
      }
     },
     "money": {
      "vol": {
-      "total24h": 285974003,
-      "total7d": 1534509491,
-      "total30d": 5812893942
+      "total24h": 315768477,
+      "total7d": 1610968933,
+      "total30d": 6044147827
      },
      "fees": {
       "total24h": 290591,
-      "total7d": 1624142,
-      "total30d": 6719493
+      "total7d": 1368937,
+      "total30d": 6579107
      },
      "rev": {
       "total24h": 90084,
-      "total7d": 496602,
-      "total30d": 1967181
+      "total7d": 419969,
+      "total30d": 1901779
      },
      "hold": {
       "total24h": 2905,
-      "total7d": 15780,
-      "total30d": 61075
+      "total7d": 13324,
+      "total30d": 60002
      },
-     "take": 0.00034,
-     "share7": 0.264,
+     "take": 0.00031,
+     "share7": 0.267,
      "src": "DefiLlama",
      "short_history": null
     }
@@ -6087,6 +6136,504 @@
     78818,
     90084
    ]
+  },
+  {
+   "fresh": true,
+   "reviewer": null,
+   "id": "4108",
+   "key": "s:4108",
+   "name": "Veranta",
+   "kind": "surge",
+   "why_here": "accel",
+   "manual": null,
+   "discovered": "2026-12-01",
+   "baseline": false,
+   "status": "原始线索",
+   "status_src": "auto",
+   "bucket": "invest",
+   "entry": [
+    "buy"
+   ],
+   "entry_why": "已有代币，可二级买入",
+   "classes": {
+    "business": {
+     "v": "trading",
+     "src": "auto",
+     "why": "DefiLlama 类目「Derivatives」→ 映射表"
+    },
+    "right": {
+     "v": "governance",
+     "src": "auto",
+     "why": "已有代币，权利待补证"
+    },
+    "opportunity": {
+     "v": "rerate",
+     "src": "auto",
+     "why": "已有代币 → 产品与资产重估"
+    },
+    "attribute": {
+     "v": "product",
+     "src": "auto",
+     "why": "协议级对象，默认产品型"
+    }
+   },
+   "scores": {
+    "M": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "A": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "F": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "E": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "V": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "G": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "P": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "D": {
+     "v": "U",
+     "src": "auto",
+     "why": "事实：近 30 天协议收入 796,728 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+    },
+    "L": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "T": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TM": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TE": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    }
+   },
+   "gates": {
+    "safety": {
+     "v": "待核验",
+     "src": "auto",
+     "why": "没有完成控制权审计一律待核验"
+    },
+    "data": {
+     "v": "待核验",
+     "src": "auto",
+     "why": "身份未经研究核对"
+    },
+    "exec": {
+     "v": "U",
+     "src": null,
+     "why": "个人执行，不公开"
+    }
+   },
+   "comp": {
+    "lo": 6.0,
+    "hi": 91.0,
+    "cov": 0.11,
+    "gated": true,
+    "parts": {
+     "M": null,
+     "R": null,
+     "G": {
+      "v": 6.0,
+      "src": "系统"
+     },
+     "TM": null,
+     "D": null,
+     "AF": null,
+     "TE": null
+    }
+   },
+   "one_liner": null,
+   "research": null,
+   "evidence": [],
+   "data": {
+    "category": "Derivatives",
+    "chains": [
+     "Base"
+    ],
+    "rev30": 796728,
+    "chg30": 204.0,
+    "rev_all": 9940162,
+    "llama": null,
+    "fees7": null,
+    "fees30": null,
+    "sources": [
+     "llama_surge"
+    ],
+    "boards": null,
+    "tvl": null,
+    "listed": null,
+    "slug": "veranta",
+    "url": "https://www.veranta.xyz",
+    "logo": "https://icons.llamao.fi/icons/protocols/veranta",
+    "twitter": "verantaxyz",
+    "children": [
+     "Veranta"
+    ],
+    "token": true,
+    "token_seen": null,
+    "rev_hist": [],
+    "age": {
+     "since": "2024-01-27",
+     "days": 1042,
+     "basis": "协议收入数据首日"
+    },
+    "tok": {
+     "gecko": "avantis",
+     "sym": "AVNT",
+     "address": "0x696f9436b67233384889472cd7cd58a6fb5df4f1",
+     "chain": "base",
+     "first": "2025-09-09",
+     "first_src": "DefiLlama 价格",
+     "days": 451,
+     "parent": false,
+     "parent_name": null,
+     "links": [
+      {
+       "k": "coingecko",
+       "name": "CoinGecko",
+       "url": "https://www.coingecko.com/en/coins/avantis"
+      },
+      {
+       "k": "dexscreener",
+       "name": "DexScreener",
+       "url": "https://dexscreener.com/search?q=0x696f9436b67233384889472cd7cd58a6fb5df4f1"
+      },
+      {
+       "k": "defillama",
+       "name": "DefiLlama",
+       "url": "https://defillama.com/protocol/veranta"
+      }
+     ],
+     "chart": {
+      "name": "币安",
+      "name_en": "Binance",
+      "url": "https://www.binance.com/zh-CN/trade/AVNT_USDT?type=spot",
+      "url_en": "https://www.binance.com/en/trade/AVNT_USDT?type=spot"
+     },
+     "snap": {
+      "mcap": 20472459,
+      "fdv": 57091120,
+      "vol24": 759758.25,
+      "liq": 474491.21,
+      "chg24": -4.18,
+      "pairs": 18,
+      "dex": "aero",
+      "chain": "base",
+      "at": "2026-12-04T02:15+00:00",
+      "src": "DexScreener"
+     }
+    },
+    "money": {
+     "vol": null,
+     "fees": {
+      "total24h": 56426,
+      "total7d": 129109,
+      "total30d": 1632189
+     },
+     "rev": {
+      "total24h": 23952,
+      "total7d": 54282,
+      "total30d": 796728
+     },
+     "hold": {
+      "total24h": 9882,
+      "total7d": 21905,
+      "total30d": 295281
+     },
+     "take": null,
+     "share7": 0.079,
+     "src": "DefiLlama",
+     "short_history": null
+    }
+   },
+   "spark": [
+    5470,
+    12970,
+    6047,
+    1666,
+    5754,
+    7017,
+    9760,
+    16585,
+    11476,
+    59746,
+    72436,
+    210743,
+    82373,
+    47336,
+    20885,
+    15443,
+    28111,
+    68509,
+    2048,
+    5275,
+    10380,
+    39227,
+    3189,
+    4210,
+    1408,
+    11653,
+    7813,
+    3078,
+    2168,
+    23952
+   ]
+  },
+  {
+   "fresh": true,
+   "reviewer": null,
+   "id": "venus-finance",
+   "key": "s:parent#venus-finance",
+   "name": "Venus Finance",
+   "kind": "surge",
+   "why_here": "accel",
+   "manual": null,
+   "discovered": "2026-12-04",
+   "baseline": false,
+   "status": "原始线索",
+   "status_src": "auto",
+   "bucket": "invest",
+   "entry": [
+    "buy"
+   ],
+   "entry_why": "已有代币，可二级买入",
+   "classes": {
+    "business": {
+     "v": "trading",
+     "src": "auto",
+     "why": "DefiLlama 类目「Lending」→ 映射表"
+    },
+    "right": {
+     "v": "governance",
+     "src": "auto",
+     "why": "已有代币，权利待补证"
+    },
+    "opportunity": {
+     "v": "rerate",
+     "src": "auto",
+     "why": "已有代币 → 产品与资产重估"
+    },
+    "attribute": {
+     "v": "product",
+     "src": "auto",
+     "why": "协议级对象，默认产品型"
+    }
+   },
+   "scores": {
+    "M": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "A": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "F": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "E": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "V": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "G": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "P": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "D": {
+     "v": "U",
+     "src": "auto",
+     "why": "事实：近 30 天协议收入 499,670 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+    },
+    "L": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "T": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TM": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TE": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    }
+   },
+   "gates": {
+    "safety": {
+     "v": "待核验",
+     "src": "auto",
+     "why": "没有完成控制权审计一律待核验"
+    },
+    "data": {
+     "v": "待核验",
+     "src": "auto",
+     "why": "身份未经研究核对"
+    },
+    "exec": {
+     "v": "U",
+     "src": null,
+     "why": "个人执行，不公开"
+    }
+   },
+   "comp": {
+    "lo": 6.0,
+    "hi": 91.0,
+    "cov": 0.11,
+    "gated": true,
+    "parts": {
+     "M": null,
+     "R": null,
+     "G": {
+      "v": 6.0,
+      "src": "系统"
+     },
+     "TM": null,
+     "D": null,
+     "AF": null,
+     "TE": null
+    }
+   },
+   "one_liner": null,
+   "research": null,
+   "evidence": [],
+   "data": {
+    "category": "Lending",
+    "chains": [
+     "BSC",
+     "Ethereum",
+     "opBNB"
+    ],
+    "rev30": 499670,
+    "chg30": 252.4,
+    "rev_all": 31639306,
+    "llama": null,
+    "fees7": null,
+    "fees30": null,
+    "sources": [
+     "llama_surge"
+    ],
+    "boards": null,
+    "tvl": null,
+    "listed": null,
+    "slug": "venus-core-pool",
+    "url": "https://app.venus.io",
+    "logo": "https://icons.llamao.fi/icons/protocols/venus-core-pool",
+    "twitter": "VenusProtocol",
+    "children": [
+     "Venus Core Pool",
+     "Venus Flux"
+    ],
+    "token": true,
+    "token_seen": null,
+    "rev_hist": [],
+    "age": {
+     "since": "2023-07-18",
+     "days": 1235,
+     "basis": "DefiLlama 收录"
+    },
+    "tok": {
+     "gecko": "venus",
+     "sym": "XVS",
+     "address": "0xcf6bb5389c92bdda8a3747ddb454cb7a64626c63",
+     "chain": "bsc",
+     "first": "2020-10-06",
+     "first_src": "DefiLlama 价格",
+     "days": 2250,
+     "parent": true,
+     "parent_name": "Venus",
+     "links": [
+      {
+       "k": "coingecko",
+       "name": "CoinGecko",
+       "url": "https://www.coingecko.com/en/coins/venus"
+      },
+      {
+       "k": "dexscreener",
+       "name": "DexScreener",
+       "url": "https://dexscreener.com/search?q=0xcf6bb5389c92bdda8a3747ddb454cb7a64626c63"
+      },
+      {
+       "k": "defillama",
+       "name": "DefiLlama",
+       "url": "https://defillama.com/protocol/venus-core-pool"
+      }
+     ],
+     "chart": {
+      "name": "币安",
+      "name_en": "Binance",
+      "url": "https://www.binance.com/zh-CN/trade/XVS_USDT?type=spot",
+      "url_en": "https://www.binance.com/en/trade/XVS_USDT?type=spot"
+     },
+     "snap": {
+      "mcap": 68384547,
+      "fdv": 68384547,
+      "vol24": 152914.30000000002,
+      "liq": 165233.94,
+      "chg24": -2.9,
+      "pairs": 30,
+      "dex": "pancakeswap",
+      "chain": "bsc",
+      "at": "2026-12-04T02:15+00:00",
+      "src": "DexScreener"
+     }
+    }
+   },
+   "spark": []
   },
   {
    "fresh": false,
@@ -6167,7 +6714,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 339,804 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 339,805 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -6235,7 +6782,7 @@
      "Arbitrum",
      "Sonic"
     ],
-    "rev30": 339804,
+    "rev30": 339805,
     "chg30": 1964.8,
     "rev_all": 2376705,
     "llama": null,
@@ -6259,7 +6806,7 @@
     "rev_hist": [],
     "age": {
      "since": "2024-01-25",
-     "days": 1043,
+     "days": 1044,
      "basis": "DefiLlama 收录"
     },
     "tok": {
@@ -6269,7 +6816,7 @@
      "chain": "ethereum",
      "first": "2023-12-17",
      "first_src": "DefiLlama 价格",
-     "days": 1082,
+     "days": 1083,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -6295,29 +6842,29 @@
       "url": "https://dexscreener.com/ethereum/0xae750560b09ad1f5246f3b279b3767afd1d79160"
      },
      "snap": {
-      "mcap": 4281978,
-      "fdv": 4281978,
-      "vol24": 5777.03,
-      "liq": 628471.9,
-      "chg24": 1.9,
-      "pairs": 21,
+      "mcap": 4054158,
+      "fdv": 4054158,
+      "vol24": 13174.49,
+      "liq": 609401.03,
+      "chg24": -5.46,
+      "pairs": 19,
       "dex": "uniswap",
       "chain": "ethereum",
-      "at": "2026-12-03T10:37+00:00",
+      "at": "2026-12-04T02:15+00:00",
       "src": "DexScreener"
      }
     },
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 0.55,
-      "total7d": 18.11,
-      "total30d": 339804.5
+      "total24h": 0.22,
+      "total7d": 4.699999999999999,
+      "total30d": 339804.70999999996
      },
      "rev": {
-      "total24h": 0.55,
-      "total7d": 18.11,
-      "total30d": 339804.5
+      "total24h": 0.22,
+      "total7d": 4.699999999999999,
+      "total30d": 339804.70999999996
      },
      "hold": {
       "total24h": 0,
@@ -6331,7 +6878,6 @@
     }
    },
    "spark": [
-    0,
     0,
     19,
     1,
@@ -6360,284 +6906,8 @@
     0,
     0,
     2,
+    0,
     0
-   ]
-  },
-  {
-   "fresh": false,
-   "reviewer": null,
-   "id": "8481",
-   "key": "s:8481",
-   "name": "Fables",
-   "kind": "surge",
-   "why_here": "young",
-   "manual": null,
-   "discovered": "2026-11-15",
-   "baseline": false,
-   "status": "原始线索",
-   "status_src": "auto",
-   "bucket": "invest",
-   "entry": [
-    "buy"
-   ],
-   "entry_why": "已有代币，可二级买入",
-   "classes": {
-    "business": {
-     "v": "trading",
-     "src": "auto",
-     "why": "DefiLlama 类目「Dexs」→ 映射表"
-    },
-    "right": {
-     "v": "governance",
-     "src": "auto",
-     "why": "已有代币，权利待补证"
-    },
-    "opportunity": {
-     "v": "rerate",
-     "src": "auto",
-     "why": "已有代币 → 产品与资产重估"
-    },
-    "attribute": {
-     "v": "product",
-     "src": "auto",
-     "why": "协议级对象，默认产品型"
-    }
-   },
-   "scores": {
-    "M": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "A": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "F": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "E": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "V": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "G": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "P": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "D": {
-     "v": "U",
-     "src": "auto",
-     "why": "事实：近 30 天协议收入 339,695 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
-    },
-    "L": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "T": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "TM": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "TE": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    }
-   },
-   "gates": {
-    "safety": {
-     "v": "待核验",
-     "src": "auto",
-     "why": "没有完成控制权审计一律待核验"
-    },
-    "data": {
-     "v": "待核验",
-     "src": "auto",
-     "why": "身份未经研究核对"
-    },
-    "exec": {
-     "v": "U",
-     "src": null,
-     "why": "个人执行，不公开"
-    }
-   },
-   "comp": {
-    "lo": 6.0,
-    "hi": 91.0,
-    "cov": 0.11,
-    "gated": true,
-    "parts": {
-     "M": null,
-     "R": null,
-     "G": {
-      "v": 6.0,
-      "src": "系统"
-     },
-     "TM": null,
-     "D": null,
-     "AF": null,
-     "TE": null
-    }
-   },
-   "one_liner": null,
-   "research": null,
-   "evidence": [],
-   "data": {
-    "category": "Dexs",
-    "chains": [
-     "Robinhood Chain"
-    ],
-    "rev30": 339695,
-    "chg30": 4.7,
-    "rev_all": 663992,
-    "llama": null,
-    "fees7": null,
-    "fees30": null,
-    "sources": [
-     "llama_surge"
-    ],
-    "boards": null,
-    "tvl": null,
-    "listed": null,
-    "slug": "fables",
-    "url": "https://www.fables.fi",
-    "logo": "https://icons.llamao.fi/icons/protocols/fables",
-    "twitter": "fablesfi",
-    "children": [
-     "Fables"
-    ],
-    "token": true,
-    "token_seen": null,
-    "rev_hist": [],
-    "age": {
-     "since": "2026-08-26",
-     "days": 99,
-     "basis": "DefiLlama 收录"
-    },
-    "tok": {
-     "gecko": "fables",
-     "sym": "FABLES",
-     "address": "0xb63d07CEf74bE747231d601bb2FAa6B252c68106",
-     "chain": "robinhood",
-     "first": "2026-10-24",
-     "first_src": "DefiLlama 价格",
-     "days": 40,
-     "parent": false,
-     "parent_name": null,
-     "links": [
-      {
-       "k": "coingecko",
-       "name": "CoinGecko",
-       "url": "https://www.coingecko.com/en/coins/fables"
-      },
-      {
-       "k": "dexscreener",
-       "name": "DexScreener",
-       "url": "https://dexscreener.com/search?q=0xb63d07CEf74bE747231d601bb2FAa6B252c68106"
-      },
-      {
-       "k": "defillama",
-       "name": "DefiLlama",
-       "url": "https://defillama.com/protocol/fables"
-      }
-     ],
-     "chart": {
-      "name": "DexScreener",
-      "name_en": "DexScreener",
-      "url": "https://dexscreener.com/robinhood/0xcce8dcf7c4dcfee6b6588db724240d9d6a22ee456f9387bb831c8fcea970869e"
-     },
-     "snap": {
-      "mcap": 621794,
-      "fdv": 2078278,
-      "vol24": 31879.67,
-      "liq": 176367.54,
-      "chg24": -14.33,
-      "pairs": 5,
-      "dex": "uniswap",
-      "chain": "robinhood",
-      "at": "2026-12-03T10:38+00:00",
-      "src": "DexScreener"
-     }
-    },
-    "money": {
-     "vol": {
-      "total24h": 4449631,
-      "total7d": 36522653,
-      "total30d": 317396761
-     },
-     "fees": {
-      "total24h": 9007,
-      "total7d": 62158,
-      "total30d": 660994
-     },
-     "rev": {
-      "total24h": 4315,
-      "total7d": 25507,
-      "total30d": 339695
-     },
-     "hold": {
-      "total24h": 4315,
-      "total7d": 28739,
-      "total30d": 389807
-     },
-     "take": 0.00107,
-     "share7": 0.115,
-     "src": "DefiLlama",
-     "short_history": null
-    }
-   },
-   "spark": [
-    17897,
-    32422,
-    37320,
-    23959,
-    11381,
-    17638,
-    19826,
-    16920,
-    21507,
-    13099,
-    17041,
-    9729,
-    7425,
-    6546,
-    9186,
-    5454,
-    8265,
-    9320,
-    6280,
-    3505,
-    6499,
-    5765,
-    7204,
-    3195,
-    6626,
-    2384,
-    2007,
-    3681,
-    4470,
-    3144
    ]
   },
   {
@@ -6719,7 +6989,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 276,737 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 277,977 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -6785,9 +7055,9 @@
     "chains": [
      "Ethereum"
     ],
-    "rev30": 276737,
-    "chg30": 802.4,
-    "rev_all": 1804616,
+    "rev30": 277977,
+    "chg30": 771.6,
+    "rev_all": 1807081,
     "llama": null,
     "fees7": null,
     "fees30": null,
@@ -6809,7 +7079,7 @@
     "rev_hist": [],
     "age": {
      "since": "2023-11-14",
-     "days": 1115,
+     "days": 1116,
      "basis": "DefiLlama 收录"
     },
     "tok": {
@@ -6819,7 +7089,7 @@
      "chain": "ethereum",
      "first": "2026-09-30",
      "first_src": "DefiLlama 价格",
-     "days": 64,
+     "days": 65,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -6849,14 +7119,14 @@
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 330,
-      "total7d": 237778,
-      "total30d": 297224
+      "total24h": 4267,
+      "total7d": 241827,
+      "total30d": 299863
      },
      "rev": {
-      "total24h": 93.97,
-      "total7d": 234342,
-      "total30d": 276737
+      "total24h": 2465,
+      "total7d": 236807,
+      "total30d": 277977
      },
      "hold": {
       "total24h": 0,
@@ -6864,13 +7134,12 @@
       "total30d": 0
      },
      "take": null,
-     "share7": 0.8,
+     "share7": 0.806,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    1225,
     2471,
     1224,
     0,
@@ -6899,7 +7168,8 @@
     185,
     6890,
     178,
-    1699
+    1699,
+    2465
    ]
   },
   {
@@ -6981,7 +7251,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 163,001 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 181,003 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -7047,9 +7317,9 @@
     "chains": [
      "Ethereum"
     ],
-    "rev30": 163001,
-    "chg30": 240.0,
-    "rev_all": 3027101,
+    "rev30": 181003,
+    "chg30": 279.0,
+    "rev_all": 3045103,
     "llama": null,
     "fees7": null,
     "fees30": null,
@@ -7072,7 +7342,7 @@
     "rev_hist": [],
     "age": {
      "since": "2023-02-14",
-     "days": 1388,
+     "days": 1389,
      "basis": "DefiLlama 收录"
     },
     "tok": {
@@ -7082,7 +7352,7 @@
      "chain": "ethereum",
      "first": "2022-01-03",
      "first_src": "DefiLlama 价格",
-     "days": 1795,
+     "days": 1796,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -7109,29 +7379,29 @@
       "url_en": "https://www.binance.com/en/trade/T_USDT?type=spot"
      },
      "snap": {
-      "mcap": 40245615,
-      "fdv": 40245615,
-      "vol24": 10487.91,
-      "liq": 319494.04,
-      "chg24": -5.73,
-      "pairs": 2,
+      "mcap": 40154871,
+      "fdv": 40154871,
+      "vol24": 33561.61,
+      "liq": 323867.95,
+      "chg24": -3.59,
+      "pairs": 3,
       "dex": "curve",
       "chain": "ethereum",
-      "at": "2026-12-03T10:38+00:00",
+      "at": "2026-12-04T02:15+00:00",
       "src": "DexScreener"
      }
     },
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 224,
-      "total7d": 18378,
-      "total30d": 163001
+      "total24h": 18002,
+      "total7d": 32758,
+      "total30d": 181003
      },
      "rev": {
-      "total24h": 224,
-      "total7d": 18378,
-      "total30d": 163001
+      "total24h": 18002,
+      "total7d": 32758,
+      "total30d": 181003
      },
      "hold": {
       "total24h": 0,
@@ -7139,13 +7409,12 @@
       "total30d": 0
      },
      "take": null,
-     "share7": 0.113,
+     "share7": 0.181,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    0,
     0,
     0,
     0,
@@ -7174,7 +7443,8 @@
     2135,
     4263,
     5608,
-    224
+    224,
+    18002
    ]
   },
   {
@@ -7256,7 +7526,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 129,320 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 154,483 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -7324,9 +7594,9 @@
      "Arbitrum",
      "Gnosis"
     ],
-    "rev30": 129320,
-    "chg30": 252.0,
-    "rev_all": 3761137,
+    "rev30": 154483,
+    "chg30": 320.5,
+    "rev_all": 3786300,
     "llama": null,
     "fees7": null,
     "fees30": null,
@@ -7348,7 +7618,7 @@
     "rev_hist": [],
     "age": {
      "since": "2023-08-01",
-     "days": 1220,
+     "days": 1221,
      "basis": "DefiLlama 收录"
     },
     "tok": {
@@ -7358,7 +7628,7 @@
      "chain": "ethereum",
      "first": "2024-04-23",
      "first_src": "DefiLlama 价格",
-     "days": 954,
+     "days": 955,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -7384,29 +7654,29 @@
       "url": "https://dexscreener.com/ethereum/0x000ba527862e5b82cff0f7c66b646af023274aa1"
      },
      "snap": {
-      "mcap": 75085997,
-      "fdv": 75085997,
-      "vol24": 47739.05,
-      "liq": 94371.14,
-      "chg24": -7.6,
+      "mcap": 76433424,
+      "fdv": 76433424,
+      "vol24": 67868.5,
+      "liq": 97715.89,
+      "chg24": -11.5,
       "pairs": 3,
       "dex": "uniswap",
       "chain": "ethereum",
-      "at": "2026-12-03T10:38+00:00",
+      "at": "2026-12-04T02:15+00:00",
       "src": "DexScreener"
      }
     },
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 6098,
-      "total7d": 41556,
-      "total30d": 129320
+      "total24h": 25163,
+      "total7d": 31261,
+      "total30d": 154483
      },
      "rev": {
-      "total24h": 6098,
-      "total7d": 41556,
-      "total30d": 129320
+      "total24h": 25163,
+      "total7d": 31261,
+      "total30d": 154483
      },
      "hold": {
       "total24h": 0,
@@ -7414,13 +7684,12 @@
       "total30d": 0
      },
      "take": null,
-     "share7": 0.321,
+     "share7": 0.202,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    0,
     0,
     22193,
     0,
@@ -7449,403 +7718,8 @@
     0,
     0,
     0,
-    6098
-   ]
-  },
-  {
-   "fresh": false,
-   "reviewer": "codex",
-   "id": "phantom",
-   "key": "g:parent#phantom",
-   "name": "Phantom",
-   "kind": "tokenless",
-   "why_here": null,
-   "manual": null,
-   "discovered": "2026-11-14",
-   "baseline": true,
-   "status": "研究观察",
-   "status_src": "alpha/review/tokenless_checks.json",
-   "bucket": "watch",
-   "entry": [
-    "none"
-   ],
-   "entry_why": "还没查到资金参与方式",
-   "classes": {
-    "business": {
-     "v": "trading",
-     "src": "auto",
-     "why": "DefiLlama 类目「Wallets」→ 映射表"
-    },
-    "right": {
-     "v": "none",
-     "src": "auto",
-     "why": "本协议和母协议都没登记代币"
-    },
-    "opportunity": {
-     "v": "genesis",
-     "src": "auto",
-     "why": "无币 → 初始参与（早期使用 / 积分）"
-    },
-    "attribute": {
-     "v": "product",
-     "src": "auto",
-     "why": "协议级对象，默认产品型"
-    }
-   },
-   "scores": {
-    "M": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "A": {
-     "v": 2,
-     "src": "research",
-     "why": "普通人可以「钱包兑换/桥接用户及前端产品用户。」参与，全成本未验 → 2"
-    },
-    "F": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "E": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "V": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "G": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "P": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "D": {
-     "v": "U",
-     "src": "auto",
-     "why": "事实：近 30 天协议收入 5,681,856 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
-    },
-    "L": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "T": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "TM": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "TE": {
-     "v": "NA",
-     "src": "auto",
-     "why": "还没有代币，代币经济不适用"
-    }
-   },
-   "gates": {
-    "safety": {
-     "v": "待核验",
-     "src": "auto",
-     "why": "没有完成控制权审计一律待核验"
-    },
-    "data": {
-     "v": "通过",
-     "src": "research",
-     "why": "身份经研究核对"
-    },
-    "exec": {
-     "v": "U",
-     "src": null,
-     "why": "个人执行，不公开"
-    }
-   },
-   "comp": {
-    "lo": 4.5,
-    "hi": 84.5,
-    "cov": 0.17,
-    "gated": true,
-    "parts": {
-     "M": null,
-     "R": null,
-     "G": {
-      "v": 2.0,
-      "src": "系统"
-     },
-     "TM": null,
-     "D": null,
-     "AF": {
-      "v": 2.5,
-      "src": "研究（只查清一项）"
-     },
-     "TE": "NA"
-    }
-   },
-   "one_liner": null,
-   "research": {
-    "token_stance": "U",
-    "token_stance_src": "U",
-    "token_stance_date": "U",
-    "revenue_who": "Phantom 钱包/前端运营方；不是 SOL 或任意钱包所展示代币的持有人。",
-    "revenue_method": "Wallet 收兑换/桥接费用；Perps 的收入为 Hyperliquid 前端 builder 费用；Spot/Outcome 各自 builder 费用均归前端。",
-    "wash_or_subsidy": "返佣/积分及净补贴规模 U，不能从钱包展示代币或第三方空投推断自身发行。",
-    "user_role": "钱包兑换/桥接用户及前端产品用户。",
-    "counter": "产品费用归公司而代币承诺不明，钱包使用规模并不产生可归属普通用户的资产权益。",
-    "verdict_reason": "四个子项的收费归属可核；仅保留正规钱包产品观察，不推导空投资格。",
-    "missing": [
-     "独立关联地址/自成交及去补贴留存审计未完成。",
-     "未独立重放全部费用与支付，适配器方法可能更新。",
-     "当前官方自身 token/积分/空投立场及适用日期 U。",
-     "官方原始表态日期 U，不用页面读取日期代替。"
-    ],
-    "checked_utc": "2026-11-14T13:58:39.525318+00:00",
-    "events": [],
-    "flow": null,
-    "next_review": null,
-    "capture": null,
-    "quality": null
-   },
-   "evidence": [
-    {
-     "url": "https://api.llama.fi/summary/fees/phantom-wallet?dataType=dailyRevenue",
-     "fields": [
-      "revenue_who",
-      "revenue_method",
-      "wash_or_subsidy",
-      "user_role",
-      "counter",
-      "verdict_reason"
-     ]
-    },
-    {
-     "url": "https://api.llama.fi/protocol/phantom-wallet",
-     "fields": [
-      "name",
-      "defillama_reference",
-      "metadata_symbol"
-     ]
-    },
-    {
-     "url": "https://api.llama.fi/summary/fees/phantom-perps?dataType=dailyRevenue",
-     "fields": [
-      "revenue_who",
-      "revenue_method",
-      "wash_or_subsidy",
-      "user_role",
-      "counter",
-      "verdict_reason"
-     ]
-    },
-    {
-     "url": "https://api.llama.fi/summary/fees/phantom-spot?dataType=dailyRevenue",
-     "fields": [
-      "revenue_who",
-      "revenue_method",
-      "wash_or_subsidy",
-      "user_role",
-      "counter",
-      "verdict_reason"
-     ]
-    },
-    {
-     "url": "https://api.llama.fi/summary/fees/phantom-outcome?dataType=dailyRevenue",
-     "fields": [
-      "revenue_who",
-      "revenue_method",
-      "wash_or_subsidy",
-      "user_role",
-      "counter",
-      "verdict_reason"
-     ]
-    },
-    {
-     "url": "https://phantom.com/",
-     "fields": [
-      "user_role",
-      "official_identity"
-     ]
-    }
-   ],
-   "data": {
-    "category": "Wallets",
-    "chains": [
-     "Solana",
-     "Ethereum",
-     "Base"
-    ],
-    "rev30": 5681856,
-    "chg30": -5.3,
-    "rev_all": null,
-    "llama": null,
-    "fees7": null,
-    "fees30": null,
-    "sources": [
-     "llama_tokenless"
-    ],
-    "boards": null,
-    "tvl": null,
-    "listed": null,
-    "slug": "phantom-wallet",
-    "url": "https://phantom.com",
-    "logo": "https://icons.llamao.fi/icons/protocols/phantom-wallet",
-    "twitter": "phantom",
-    "children": [
-     "Phantom Wallet",
-     "Phantom Perps",
-     "Phantom Spot",
-     "Phantom Outcome"
-    ],
-    "token": false,
-    "token_seen": null,
-    "rev_hist": [
-     [
-      "2026-11-14",
-      5813094
-     ],
-     [
-      "2026-11-15",
-      5792529
-     ],
-     [
-      "2026-11-16",
-      5710488
-     ],
-     [
-      "2026-11-17",
-      5748695
-     ],
-     [
-      "2026-11-18",
-      5802751
-     ],
-     [
-      "2026-11-19",
-      5852515
-     ],
-     [
-      "2026-11-20",
-      5892710
-     ],
-     [
-      "2026-11-21",
-      5933538
-     ],
-     [
-      "2026-11-22",
-      5922130
-     ],
-     [
-      "2026-11-23",
-      5893256
-     ],
-     [
-      "2026-11-24",
-      5907805
-     ],
-     [
-      "2026-11-25",
-      5916936
-     ],
-     [
-      "2026-11-26",
-      5955034
-     ],
-     [
-      "2026-11-27",
-      5958704
-     ],
-     [
-      "2026-11-29",
-      5784065
-     ],
-     [
-      "2026-11-30",
-      5672304
-     ],
-     [
-      "2026-12-01",
-      5690485
-     ],
-     [
-      "2026-12-02",
-      5707738
-     ],
-     [
-      "2026-12-03",
-      5681856
-     ]
-    ],
-    "age": {
-     "since": "2024-03-28",
-     "days": 980,
-     "basis": "协议收入数据首日"
-    },
-    "tok": null,
-    "money": {
-     "vol": {
-      "total24h": 0,
-      "total7d": 0,
-      "total30d": 0
-     },
-     "fees": {
-      "total24h": 168072,
-      "total7d": 1045219,
-      "total30d": 5681856
-     },
-     "rev": {
-      "total24h": 168072,
-      "total7d": 1045219,
-      "total30d": 5681856
-     },
-     "hold": null,
-     "take": null,
-     "share7": null,
-     "src": "DefiLlama",
-     "short_history": null
-    }
-   },
-   "spark": [
-    189479,
-    255860,
-    239186,
-    192160,
-    159533,
-    156093,
-    183217,
-    202364,
-    225806,
-    210576,
-    253471,
-    243461,
-    194915,
-    182838,
-    213011,
-    218583,
-    222400,
-    244533,
-    176046,
-    134666,
-    190219,
-    153373,
-    194847,
-    142538,
-    158500,
-    114766,
-    144433,
-    153575,
-    163335,
-    168072
+    6098,
+    25163
    ]
   },
   {
@@ -7927,7 +7801,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 3,290,092 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 3,479,672 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -8088,8 +7962,8 @@
      "Polygon",
      "BSC"
     ],
-    "rev30": 3290092,
-    "chg30": -9.0,
+    "rev30": 3479672,
+    "chg30": -5.7,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -8187,39 +8061,42 @@
      [
       "2026-12-03",
       3385513
+     ],
+     [
+      "2026-12-04",
+      3577082
      ]
     ],
     "age": {
      "since": "2023-01-01",
-     "days": 1432,
+     "days": 1433,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 81197,
-      "total7d": 572599,
-      "total30d": 2443934
+      "total24h": 68832,
+      "total7d": 531584,
+      "total30d": 2357073
      },
      "fees": {
-      "total24h": 94169,
-      "total7d": 623653,
-      "total30d": 3409922
+      "total24h": 350726,
+      "total7d": 903343,
+      "total30d": 3600684
      },
      "rev": {
-      "total24h": 93360,
-      "total7d": 617957,
-      "total30d": 3385513
+      "total24h": 349976,
+      "total7d": 897990,
+      "total30d": 3577082
      },
      "hold": null,
-     "take": 1.38527,
-     "share7": 0.234,
+     "take": 1.51759,
+     "share7": 0.226,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    158407,
     237053,
     133912,
     115118,
@@ -8248,7 +8125,8 @@
     63202,
     121348,
     126726,
-    93360
+    93360,
+    349976
    ]
   },
   {
@@ -8330,7 +8208,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 1,903,855 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 1,930,109 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -8468,8 +8346,8 @@
     "chains": [
      "Polygon"
     ],
-    "rev30": 1903855,
-    "chg30": -12.4,
+    "rev30": 1930109,
+    "chg30": -11.0,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -8565,39 +8443,42 @@
      [
       "2026-12-03",
       1903855
+     ],
+     [
+      "2026-12-04",
+      1930109
      ]
     ],
     "age": {
      "since": "2023-11-29",
-     "days": 1100,
+     "days": 1101,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 1608018,
-      "total7d": 9225569,
-      "total30d": 41643251
+      "total24h": 1599179,
+      "total7d": 9380262,
+      "total30d": 41613493
      },
      "fees": {
-      "total24h": 86457,
-      "total7d": 472885,
-      "total30d": 1903855
+      "total24h": 89828,
+      "total7d": 489221,
+      "total30d": 1930109
      },
      "rev": {
-      "total24h": 86457,
-      "total7d": 472885,
-      "total30d": 1903855
+      "total24h": 89828,
+      "total7d": 489221,
+      "total30d": 1930109
      },
      "hold": null,
-     "take": 0.04572,
-     "share7": 0.222,
+     "take": 0.04638,
+     "share7": 0.225,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    63574,
     61073,
     56358,
     67592,
@@ -8626,7 +8507,8 @@
     49305,
     49528,
     74917,
-    77982
+    77982,
+    89828
    ]
   },
   {
@@ -8708,7 +8590,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 1,784,286 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 1,791,907 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -8827,8 +8709,8 @@
     "chains": [
      "TxFlow"
     ],
-    "rev30": 1784286,
-    "chg30": 16.8,
+    "rev30": 1791907,
+    "chg30": 16.0,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -8924,35 +8806,38 @@
      [
       "2026-12-03",
       1784286
+     ],
+     [
+      "2026-12-04",
+      1791907
      ]
     ],
     "age": {
      "since": "2026-03-26",
-     "days": 252,
+     "days": 253,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 27067,
-      "total7d": 189003,
-      "total30d": 1784286
+      "total24h": 58520,
+      "total7d": 227037,
+      "total30d": 1791907
      },
      "rev": {
-      "total24h": 27067,
-      "total7d": 189003,
-      "total30d": 1784286
+      "total24h": 58520,
+      "total7d": 227037,
+      "total30d": 1791907
      },
      "hold": null,
      "take": null,
-     "share7": 0.106,
+     "share7": 0.127,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    50899,
     83539,
     76811,
     56007,
@@ -8981,7 +8866,379 @@
     24535,
     26409,
     37240,
-    27067
+    27067,
+    58520
+   ]
+  },
+  {
+   "fresh": false,
+   "reviewer": "codex",
+   "id": "arcus",
+   "key": "g:parent#arcus",
+   "name": "Arcus Perps",
+   "kind": "tokenless",
+   "why_here": null,
+   "manual": null,
+   "discovered": "2026-11-14",
+   "baseline": true,
+   "status": "研究观察",
+   "status_src": "alpha/review/tokenless_checks.json",
+   "bucket": "invest",
+   "entry": [
+    "use"
+   ],
+   "entry_why": "官方有积分计划（研究补证）；积分不等于代币，兑现规则未公布",
+   "classes": {
+    "business": {
+     "v": "trading",
+     "src": "auto",
+     "why": "DefiLlama 类目「Derivatives」→ 映射表"
+    },
+    "right": {
+     "v": "none",
+     "src": "auto",
+     "why": "本协议和母协议都没登记代币"
+    },
+    "opportunity": {
+     "v": "genesis",
+     "src": "auto",
+     "why": "无币 → 初始参与（早期使用 / 积分）"
+    },
+    "attribute": {
+     "v": "product",
+     "src": "auto",
+     "why": "协议级对象，默认产品型"
+    }
+   },
+   "scores": {
+    "M": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "A": {
+     "v": 2,
+     "src": "research",
+     "why": "普通人可以「交易产品用户、按规则积累积分的用户；并非已取得治理币。」参与，全成本未验 → 2"
+    },
+    "F": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "E": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "V": {
+     "v": 1,
+     "src": "research",
+     "why": "有积分 / 空投计划 → 1（仅排放或升值预期）"
+    },
+    "G": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "P": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "D": {
+     "v": "U",
+     "src": "auto",
+     "why": "事实：近 30 天协议收入 1,443,476 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+    },
+    "L": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "T": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TM": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TE": {
+     "v": "NA",
+     "src": "auto",
+     "why": "还没有代币，代币经济不适用"
+    }
+   },
+   "gates": {
+    "safety": {
+     "v": "待核验",
+     "src": "auto",
+     "why": "没有完成控制权审计一律待核验"
+    },
+    "data": {
+     "v": "通过",
+     "src": "research",
+     "why": "身份经研究核对"
+    },
+    "exec": {
+     "v": "U",
+     "src": null,
+     "why": "个人执行，不公开"
+    }
+   },
+   "comp": {
+    "lo": 4.5,
+    "hi": 84.5,
+    "cov": 0.17,
+    "gated": true,
+    "parts": {
+     "M": null,
+     "R": null,
+     "G": {
+      "v": 2.0,
+      "src": "系统"
+     },
+     "TM": null,
+     "D": null,
+     "AF": {
+      "v": 2.5,
+      "src": "研究（只查清一项）"
+     },
+     "TE": "NA"
+    }
+   },
+   "one_liner": null,
+   "research": {
+    "token_stance": "有积分/空投计划",
+    "token_stance_src": "https://arcus.xyz/blog/introducing-arcus-points",
+    "token_stance_date": "2026-10-01",
+    "revenue_who": "Arcus 财库；maker 和推荐合作方有分成。",
+    "revenue_method": "总 taker/maker/清算费扣 maker 返还与推荐款后归财库；方法里的 no token distribution 仅说明该费用分配现状。",
+    "wash_or_subsidy": "官方 2026-10-01 公告 Season0/Season1 积分，按周分配；有奖励激励，实际刷量 U。",
+    "user_role": "交易产品用户、按规则积累积分的用户；并非已取得治理币。",
+    "counter": "积分周期内的交易增长可能是补贴需求，no token distribution 不能解释成永不发币。",
+    "verdict_reason": "官方积分与净费方法可核，但未证明积分可兑换币及独立需求。",
+    "missing": [
+     "独立关联地址/自成交及去补贴留存审计未完成。",
+     "未独立重放全部费用与支付，适配器方法可能更新。",
+     "官方计划不等于代币已发行或用户已获得权益；当前链上代币状态/分配需另核。"
+    ],
+    "checked_utc": "2026-11-14T13:58:39.525318+00:00",
+    "events": [],
+    "flow": null,
+    "next_review": null,
+    "capture": null,
+    "quality": null
+   },
+   "evidence": [
+    {
+     "url": "https://api.llama.fi/summary/fees/arcus-perps?dataType=dailyRevenue",
+     "fields": [
+      "revenue_who",
+      "revenue_method",
+      "wash_or_subsidy",
+      "user_role",
+      "counter",
+      "verdict_reason"
+     ]
+    },
+    {
+     "url": "https://api.llama.fi/protocol/arcus-perps",
+     "fields": [
+      "name",
+      "defillama_reference",
+      "metadata_symbol"
+     ]
+    },
+    {
+     "url": "https://arcus.xyz/",
+     "fields": [
+      "user_role",
+      "official_identity"
+     ]
+    },
+    {
+     "url": "https://arcus.xyz/blog/introducing-arcus-points",
+     "fields": [
+      "token_stance",
+      "wash_or_subsidy",
+      "user_role",
+      "counter",
+      "verdict_reason"
+     ]
+    }
+   ],
+   "data": {
+    "category": "Derivatives",
+    "chains": [
+     "Robinhood Chain"
+    ],
+    "rev30": 1443476,
+    "chg30": -17.1,
+    "rev_all": null,
+    "llama": null,
+    "fees7": null,
+    "fees30": null,
+    "sources": [
+     "llama_tokenless"
+    ],
+    "boards": null,
+    "tvl": null,
+    "listed": null,
+    "slug": "arcus-perps",
+    "url": "https://arcus.xyz",
+    "logo": "https://icons.llamao.fi/icons/protocols/arcus-perps",
+    "twitter": "arcus_xyz",
+    "children": [
+     "Arcus Perps"
+    ],
+    "token": false,
+    "token_seen": null,
+    "rev_hist": [
+     [
+      "2026-11-14",
+      1648177
+     ],
+     [
+      "2026-11-15",
+      1622333
+     ],
+     [
+      "2026-11-16",
+      1600905
+     ],
+     [
+      "2026-11-17",
+      1617271
+     ],
+     [
+      "2026-11-18",
+      1630394
+     ],
+     [
+      "2026-11-19",
+      1621811
+     ],
+     [
+      "2026-11-20",
+      1615100
+     ],
+     [
+      "2026-11-21",
+      1631484
+     ],
+     [
+      "2026-11-22",
+      1619818
+     ],
+     [
+      "2026-11-23",
+      1578723
+     ],
+     [
+      "2026-11-24",
+      1598842
+     ],
+     [
+      "2026-11-25",
+      1605563
+     ],
+     [
+      "2026-11-26",
+      1588714
+     ],
+     [
+      "2026-11-27",
+      1561012
+     ],
+     [
+      "2026-11-29",
+      1461105
+     ],
+     [
+      "2026-11-30",
+      1404321
+     ],
+     [
+      "2026-12-01",
+      1407643
+     ],
+     [
+      "2026-12-02",
+      1408185
+     ],
+     [
+      "2026-12-03",
+      1388712
+     ],
+     [
+      "2026-12-04",
+      1443476
+     ]
+    ],
+    "age": {
+     "since": "2026-07-01",
+     "days": 156,
+     "basis": "协议收入数据首日"
+    },
+    "tok": null,
+    "money": {
+     "vol": {
+      "total24h": 1678196,
+      "total7d": 12873949,
+      "total30d": 66509764
+     },
+     "fees": {
+      "total24h": 112538,
+      "total7d": 330767,
+      "total30d": 1704094
+     },
+     "rev": {
+      "total24h": 95380,
+      "total7d": 268145,
+      "total30d": 1443476
+     },
+     "hold": null,
+     "take": 0.0217,
+     "share7": 0.194,
+     "src": "DefiLlama",
+     "short_history": null
+    }
+   },
+   "spark": [
+    80884,
+    102226,
+    48033,
+    21504,
+    37965,
+    48076,
+    58402,
+    52890,
+    59844,
+    66006,
+    61163,
+    37309,
+    46635,
+    45632,
+    39878,
+    43152,
+    74272,
+    54211,
+    23027,
+    66108,
+    38272,
+    44141,
+    25701,
+    41084,
+    14457,
+    26814,
+    35915,
+    26981,
+    27514,
+    95380
    ]
   },
   {
@@ -9063,7 +9320,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 686,868 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 687,231 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -9183,8 +9440,8 @@
      "Ethereum",
      "Solana"
     ],
-    "rev30": 686868,
-    "chg30": -7.2,
+    "rev30": 687231,
+    "chg30": -6.8,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -9280,25 +9537,29 @@
      [
       "2026-12-03",
       686868
+     ],
+     [
+      "2026-12-04",
+      687231
      ]
     ],
     "age": {
      "since": "2025-09-28",
-     "days": 431,
+     "days": 432,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 181235,
-      "total7d": 1262912,
-      "total30d": 5705980
+      "total24h": 183391,
+      "total7d": 1262846,
+      "total30d": 5701552
      },
      "rev": {
-      "total24h": 21595,
-      "total7d": 154203,
-      "total30d": 686868
+      "total24h": 22107,
+      "total7d": 154272,
+      "total30d": 687231
      },
      "hold": null,
      "take": null,
@@ -9308,7 +9569,6 @@
     }
    },
    "spark": [
-    21744,
     23103,
     23266,
     23958,
@@ -9337,7 +9597,8 @@
     23241,
     23055,
     22060,
-    21595
+    21595,
+    22107
    ]
   },
   {
@@ -9419,7 +9680,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 621,157 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 645,781 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -9550,8 +9811,8 @@
      "XRPL",
      "Eclipse"
     ],
-    "rev30": 621157,
-    "chg30": -19.1,
+    "rev30": 645781,
+    "chg30": -14.6,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -9647,35 +9908,38 @@
      [
       "2026-12-03",
       621157
+     ],
+     [
+      "2026-12-04",
+      645781
      ]
     ],
     "age": {
      "since": "2026-04-24",
-     "days": 223,
+     "days": 224,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 322630,
-      "total7d": 1586262,
-      "total30d": 8722459
+      "total24h": 485547,
+      "total7d": 1866893,
+      "total30d": 8911060
      },
      "rev": {
-      "total24h": 26766,
-      "total7d": 129254,
-      "total30d": 621157
+      "total24h": 43884,
+      "total7d": 157118,
+      "total30d": 645781
      },
      "hold": null,
      "take": null,
-     "share7": 0.182,
+     "share7": 0.21,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    19260,
     29099,
     31670,
     17691,
@@ -9704,7 +9968,8 @@
     13522,
     23311,
     26997,
-    19993
+    19993,
+    43884
    ]
   },
   {
@@ -9786,7 +10051,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 616,314 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 618,486 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -9916,8 +10181,8 @@
      "Ethereum",
      "Arbitrum"
     ],
-    "rev30": 616314,
-    "chg30": 8.4,
+    "rev30": 618486,
+    "chg30": 8.5,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -10013,35 +10278,38 @@
      [
       "2026-12-03",
       616314
+     ],
+     [
+      "2026-12-04",
+      618486
      ]
     ],
     "age": {
      "since": "2024-08-13",
-     "days": 842,
+     "days": 843,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 269681,
-      "total7d": 1956244,
-      "total30d": 7936573
+      "total24h": 280274,
+      "total7d": 2010501,
+      "total30d": 7960945
      },
      "rev": {
-      "total24h": 21544,
-      "total7d": 149757,
-      "total30d": 616314
+      "total24h": 21718,
+      "total7d": 150134,
+      "total30d": 618486
      },
      "hold": null,
      "take": null,
-     "share7": 0.246,
+     "share7": 0.253,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    19546,
     19598,
     19823,
     19828,
@@ -10070,381 +10338,8 @@
     21338,
     21437,
     21413,
-    21564
-   ]
-  },
-  {
-   "fresh": false,
-   "reviewer": "codex",
-   "id": "8144",
-   "key": "g:8144",
-   "name": "Catapult Trade",
-   "kind": "tokenless",
-   "why_here": null,
-   "manual": null,
-   "discovered": "2026-11-14",
-   "baseline": true,
-   "status": "待核验",
-   "status_src": "alpha/review/tokenless_checks.json",
-   "bucket": "invest",
-   "entry": [
-    "use"
-   ],
-   "entry_why": "官方有积分计划（研究补证）；积分不等于代币，兑现规则未公布",
-   "classes": {
-    "business": {
-     "v": "trading",
-     "src": "auto",
-     "why": "DefiLlama 类目「Derivatives」→ 映射表"
-    },
-    "right": {
-     "v": "none",
-     "src": "auto",
-     "why": "本协议和母协议都没登记代币"
-    },
-    "opportunity": {
-     "v": "genesis",
-     "src": "auto",
-     "why": "无币 → 初始参与（早期使用 / 积分）"
-    },
-    "attribute": {
-     "v": "product",
-     "src": "auto",
-     "why": "协议级对象，默认产品型"
-    }
-   },
-   "scores": {
-    "M": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "A": {
-     "v": 2,
-     "src": "research",
-     "why": "普通人可以「产品或免费 Demo 用户；合成交易/奖励用户，无需由此推导可转让 token。」参与，全成本未验 → 2"
-    },
-    "F": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "E": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "V": {
-     "v": 1,
-     "src": "research",
-     "why": "有积分 / 空投计划 → 1（仅排放或升值预期）"
-    },
-    "G": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "P": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "D": {
-     "v": "U",
-     "src": "auto",
-     "why": "事实：近 30 天协议收入 597,437 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
-    },
-    "L": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "T": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "TM": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "TE": {
-     "v": "NA",
-     "src": "auto",
-     "why": "还没有代币，代币经济不适用"
-    }
-   },
-   "gates": {
-    "safety": {
-     "v": "待核验",
-     "src": "auto",
-     "why": "没有完成控制权审计一律待核验"
-    },
-    "data": {
-     "v": "待核验",
-     "src": "research",
-     "why": "身份未经研究核对"
-    },
-    "exec": {
-     "v": "U",
-     "src": null,
-     "why": "个人执行，不公开"
-    }
-   },
-   "comp": {
-    "lo": 4.5,
-    "hi": 84.5,
-    "cov": 0.17,
-    "gated": true,
-    "parts": {
-     "M": null,
-     "R": null,
-     "G": {
-      "v": 2.0,
-      "src": "系统"
-     },
-     "TM": null,
-     "D": null,
-     "AF": {
-      "v": 2.5,
-      "src": "研究（只查清一项）"
-     },
-     "TE": "NA"
-    }
-   },
-   "one_liner": null,
-   "research": {
-    "token_stance": "有积分/空投计划",
-    "token_stance_src": "https://docs.catapult.trade/pult/earn",
-    "token_stance_date": "2026-11-04",
-    "revenue_who": "Catapult 运营方留交易费；不把模板 holders/LP 字段当作已执行分红。",
-    "revenue_method": "自报公共 metrics API 的合成交易开/平/盈利费用计收入；成交额是 synthetic notional volume，不是独立真实资产成交量。",
-    "wash_or_subsidy": "官方交易/推荐积分及 Demo 奖励存在；PULT 暂为应用内余额，官方称待 TGE 可提，兑换公式未公布，实际补贴与刷量 U。",
-    "user_role": "产品或免费 Demo 用户；合成交易/奖励用户，无需由此推导可转让 token。",
-    "counter": "极端杠杆与合成市场的游戏化收费、内部 PULT 余额可能都不具备链上代币可兑现性。",
-    "verdict_reason": "官方有积分转 PULT/TGE 计划；已发可转让币、机制独立性和是否符合正规项目范围需继续核验。",
-    "missing": [
-     "独立关联地址/自成交及去补贴留存审计未完成。",
-     "未独立重放全部费用与支付，适配器方法可能更新。",
-     "官方计划不等于代币已发行或用户已获得权益；当前链上代币状态/分配需另核。",
-     "官方有积分转 PULT/TGE 计划；已发可转让币、机制独立性和是否符合正规项目范围需继续核验。"
-    ],
-    "checked_utc": "2026-11-14T13:58:39.525318+00:00",
-    "events": [],
-    "flow": null,
-    "next_review": null,
-    "capture": null,
-    "quality": null
-   },
-   "evidence": [
-    {
-     "url": "https://api.llama.fi/summary/fees/catapult-trade?dataType=dailyRevenue",
-     "fields": [
-      "revenue_who",
-      "revenue_method",
-      "wash_or_subsidy",
-      "user_role",
-      "counter",
-      "verdict_reason"
-     ]
-    },
-    {
-     "url": "https://api.llama.fi/protocol/catapult-trade",
-     "fields": [
-      "name",
-      "defillama_reference",
-      "metadata_symbol"
-     ]
-    },
-    {
-     "url": "https://catapult.trade",
-     "fields": [
-      "user_role",
-      "official_identity"
-     ]
-    },
-    {
-     "url": "https://docs.catapult.trade/rewards/points",
-     "fields": [
-      "token_stance",
-      "wash_or_subsidy",
-      "user_role",
-      "counter",
-      "verdict_reason"
-     ]
-    },
-    {
-     "url": "https://docs.catapult.trade/pult/earn",
-     "fields": [
-      "token_stance",
-      "wash_or_subsidy",
-      "user_role",
-      "counter",
-      "verdict_reason"
-     ]
-    }
-   ],
-   "data": {
-    "category": "Derivatives",
-    "chains": [
-     "Off Chain"
-    ],
-    "rev30": 597437,
-    "chg30": 12.2,
-    "rev_all": null,
-    "llama": null,
-    "fees7": null,
-    "fees30": null,
-    "sources": [
-     "llama_tokenless"
-    ],
-    "boards": null,
-    "tvl": null,
-    "listed": null,
-    "slug": "catapult-trade",
-    "url": "https://catapult.trade",
-    "logo": "https://icons.llamao.fi/icons/protocols/catapult-trade",
-    "twitter": "letsCatapult",
-    "children": [
-     "Catapult Trade"
-    ],
-    "token": false,
-    "token_seen": null,
-    "rev_hist": [
-     [
-      "2026-11-14",
-      604327
-     ],
-     [
-      "2026-11-15",
-      609531
-     ],
-     [
-      "2026-11-16",
-      613903
-     ],
-     [
-      "2026-11-17",
-      620608
-     ],
-     [
-      "2026-11-18",
-      618623
-     ],
-     [
-      "2026-11-19",
-      616525
-     ],
-     [
-      "2026-11-20",
-      623506
-     ],
-     [
-      "2026-11-21",
-      630371
-     ],
-     [
-      "2026-11-22",
-      629971
-     ],
-     [
-      "2026-11-23",
-      629462
-     ],
-     [
-      "2026-11-24",
-      632832
-     ],
-     [
-      "2026-11-25",
-      636465
-     ],
-     [
-      "2026-11-26",
-      637916
-     ],
-     [
-      "2026-11-27",
-      636347
-     ],
-     [
-      "2026-11-29",
-      626831
-     ],
-     [
-      "2026-11-30",
-      621773
-     ],
-     [
-      "2026-12-01",
-      616874
-     ],
-     [
-      "2026-12-02",
-      615017
-     ],
-     [
-      "2026-12-03",
-      597437
-     ]
-    ],
-    "age": {
-     "since": "2025-08-29",
-     "days": 461,
-     "basis": "协议收入数据首日"
-    },
-    "tok": null,
-    "money": {
-     "vol": null,
-     "fees": {
-      "total24h": 15347,
-      "total7d": 103484,
-      "total30d": 597437
-     },
-     "rev": {
-      "total24h": 15347,
-      "total7d": 103484,
-      "total30d": 597437
-     },
-     "hold": null,
-     "take": null,
-     "share7": 0.173,
-     "src": "DefiLlama",
-     "short_history": null
-    }
-   },
-   "spark": [
-    17580,
-    28447,
-    28857,
-    23102,
-    23575,
-    23254,
-    23751,
-    23672,
-    24173,
-    18671,
-    18332,
-    19599,
-    19536,
-    21790,
-    21352,
-    17065,
-    16909,
-    22631,
-    22625,
-    19040,
-    19024,
-    19948,
-    20184,
-    18416,
-    18401,
-    21676,
-    17462,
-    15216,
-    15382,
-    15347
+    21564,
+    21718
    ]
   },
   {
@@ -10526,7 +10421,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 587,820 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 589,624 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -10666,8 +10561,8 @@
     "chains": [
      "Hyperliquid L1"
     ],
-    "rev30": 587820,
-    "chg30": -11.9,
+    "rev30": 589624,
+    "chg30": -15.3,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -10765,39 +10660,42 @@
      [
       "2026-12-03",
       587820
+     ],
+     [
+      "2026-12-04",
+      589624
      ]
     ],
     "age": {
      "since": "2025-05-12",
-     "days": 570,
+     "days": 571,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 892037,
-      "total7d": 1593800,
-      "total30d": 5717773
+      "total24h": 1845800,
+      "total7d": 3336484,
+      "total30d": 7547341
      },
      "fees": {
-      "total24h": 10017,
-      "total7d": 59899.37,
-      "total30d": 587819.7000000001
+      "total24h": 31821,
+      "total7d": 85777.37,
+      "total30d": 589624.26
      },
      "rev": {
-      "total24h": 10017,
-      "total7d": 59899.37,
-      "total30d": 587819.7000000001
+      "total24h": 31821,
+      "total7d": 85777.37,
+      "total30d": 589624.26
      },
      "hold": null,
-     "take": 0.10281,
-     "share7": 0.279,
+     "take": 0.07812,
+     "share7": 0.442,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    30016,
     27763,
     26081,
     37976,
@@ -10826,7 +10724,386 @@
     3828,
     11873,
     8407,
-    10017
+    10017,
+    31821
+   ]
+  },
+  {
+   "fresh": false,
+   "reviewer": "codex",
+   "id": "8144",
+   "key": "g:8144",
+   "name": "Catapult Trade",
+   "kind": "tokenless",
+   "why_here": null,
+   "manual": null,
+   "discovered": "2026-11-14",
+   "baseline": true,
+   "status": "待核验",
+   "status_src": "alpha/review/tokenless_checks.json",
+   "bucket": "invest",
+   "entry": [
+    "use"
+   ],
+   "entry_why": "官方有积分计划（研究补证）；积分不等于代币，兑现规则未公布",
+   "classes": {
+    "business": {
+     "v": "trading",
+     "src": "auto",
+     "why": "DefiLlama 类目「Derivatives」→ 映射表"
+    },
+    "right": {
+     "v": "none",
+     "src": "auto",
+     "why": "本协议和母协议都没登记代币"
+    },
+    "opportunity": {
+     "v": "genesis",
+     "src": "auto",
+     "why": "无币 → 初始参与（早期使用 / 积分）"
+    },
+    "attribute": {
+     "v": "product",
+     "src": "auto",
+     "why": "协议级对象，默认产品型"
+    }
+   },
+   "scores": {
+    "M": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "A": {
+     "v": 2,
+     "src": "research",
+     "why": "普通人可以「产品或免费 Demo 用户；合成交易/奖励用户，无需由此推导可转让 token。」参与，全成本未验 → 2"
+    },
+    "F": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "E": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "V": {
+     "v": 1,
+     "src": "research",
+     "why": "有积分 / 空投计划 → 1（仅排放或升值预期）"
+    },
+    "G": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "P": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "D": {
+     "v": "U",
+     "src": "auto",
+     "why": "事实：近 30 天协议收入 584,617 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+    },
+    "L": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "T": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TM": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TE": {
+     "v": "NA",
+     "src": "auto",
+     "why": "还没有代币，代币经济不适用"
+    }
+   },
+   "gates": {
+    "safety": {
+     "v": "待核验",
+     "src": "auto",
+     "why": "没有完成控制权审计一律待核验"
+    },
+    "data": {
+     "v": "待核验",
+     "src": "research",
+     "why": "身份未经研究核对"
+    },
+    "exec": {
+     "v": "U",
+     "src": null,
+     "why": "个人执行，不公开"
+    }
+   },
+   "comp": {
+    "lo": 4.5,
+    "hi": 84.5,
+    "cov": 0.17,
+    "gated": true,
+    "parts": {
+     "M": null,
+     "R": null,
+     "G": {
+      "v": 2.0,
+      "src": "系统"
+     },
+     "TM": null,
+     "D": null,
+     "AF": {
+      "v": 2.5,
+      "src": "研究（只查清一项）"
+     },
+     "TE": "NA"
+    }
+   },
+   "one_liner": null,
+   "research": {
+    "token_stance": "有积分/空投计划",
+    "token_stance_src": "https://docs.catapult.trade/pult/earn",
+    "token_stance_date": "2026-11-04",
+    "revenue_who": "Catapult 运营方留交易费；不把模板 holders/LP 字段当作已执行分红。",
+    "revenue_method": "自报公共 metrics API 的合成交易开/平/盈利费用计收入；成交额是 synthetic notional volume，不是独立真实资产成交量。",
+    "wash_or_subsidy": "官方交易/推荐积分及 Demo 奖励存在；PULT 暂为应用内余额，官方称待 TGE 可提，兑换公式未公布，实际补贴与刷量 U。",
+    "user_role": "产品或免费 Demo 用户；合成交易/奖励用户，无需由此推导可转让 token。",
+    "counter": "极端杠杆与合成市场的游戏化收费、内部 PULT 余额可能都不具备链上代币可兑现性。",
+    "verdict_reason": "官方有积分转 PULT/TGE 计划；已发可转让币、机制独立性和是否符合正规项目范围需继续核验。",
+    "missing": [
+     "独立关联地址/自成交及去补贴留存审计未完成。",
+     "未独立重放全部费用与支付，适配器方法可能更新。",
+     "官方计划不等于代币已发行或用户已获得权益；当前链上代币状态/分配需另核。",
+     "官方有积分转 PULT/TGE 计划；已发可转让币、机制独立性和是否符合正规项目范围需继续核验。"
+    ],
+    "checked_utc": "2026-11-14T13:58:39.525318+00:00",
+    "events": [],
+    "flow": null,
+    "next_review": null,
+    "capture": null,
+    "quality": null
+   },
+   "evidence": [
+    {
+     "url": "https://api.llama.fi/summary/fees/catapult-trade?dataType=dailyRevenue",
+     "fields": [
+      "revenue_who",
+      "revenue_method",
+      "wash_or_subsidy",
+      "user_role",
+      "counter",
+      "verdict_reason"
+     ]
+    },
+    {
+     "url": "https://api.llama.fi/protocol/catapult-trade",
+     "fields": [
+      "name",
+      "defillama_reference",
+      "metadata_symbol"
+     ]
+    },
+    {
+     "url": "https://catapult.trade",
+     "fields": [
+      "user_role",
+      "official_identity"
+     ]
+    },
+    {
+     "url": "https://docs.catapult.trade/rewards/points",
+     "fields": [
+      "token_stance",
+      "wash_or_subsidy",
+      "user_role",
+      "counter",
+      "verdict_reason"
+     ]
+    },
+    {
+     "url": "https://docs.catapult.trade/pult/earn",
+     "fields": [
+      "token_stance",
+      "wash_or_subsidy",
+      "user_role",
+      "counter",
+      "verdict_reason"
+     ]
+    }
+   ],
+   "data": {
+    "category": "Derivatives",
+    "chains": [
+     "Off Chain"
+    ],
+    "rev30": 584617,
+    "chg30": 7.5,
+    "rev_all": null,
+    "llama": null,
+    "fees7": null,
+    "fees30": null,
+    "sources": [
+     "llama_tokenless"
+    ],
+    "boards": null,
+    "tvl": null,
+    "listed": null,
+    "slug": "catapult-trade",
+    "url": "https://catapult.trade",
+    "logo": "https://icons.llamao.fi/icons/protocols/catapult-trade",
+    "twitter": "letsCatapult",
+    "children": [
+     "Catapult Trade"
+    ],
+    "token": false,
+    "token_seen": null,
+    "rev_hist": [
+     [
+      "2026-11-14",
+      604327
+     ],
+     [
+      "2026-11-15",
+      609531
+     ],
+     [
+      "2026-11-16",
+      613903
+     ],
+     [
+      "2026-11-17",
+      620608
+     ],
+     [
+      "2026-11-18",
+      618623
+     ],
+     [
+      "2026-11-19",
+      616525
+     ],
+     [
+      "2026-11-20",
+      623506
+     ],
+     [
+      "2026-11-21",
+      630371
+     ],
+     [
+      "2026-11-22",
+      629971
+     ],
+     [
+      "2026-11-23",
+      629462
+     ],
+     [
+      "2026-11-24",
+      632832
+     ],
+     [
+      "2026-11-25",
+      636465
+     ],
+     [
+      "2026-11-26",
+      637916
+     ],
+     [
+      "2026-11-27",
+      636347
+     ],
+     [
+      "2026-11-29",
+      626831
+     ],
+     [
+      "2026-11-30",
+      621773
+     ],
+     [
+      "2026-12-01",
+      616874
+     ],
+     [
+      "2026-12-02",
+      615017
+     ],
+     [
+      "2026-12-03",
+      597437
+     ],
+     [
+      "2026-12-04",
+      584617
+     ]
+    ],
+    "age": {
+     "since": "2025-08-29",
+     "days": 462,
+     "basis": "协议收入数据首日"
+    },
+    "tok": null,
+    "money": {
+     "vol": null,
+     "fees": {
+      "total24h": 15627,
+      "total7d": 100710,
+      "total30d": 584617
+     },
+     "rev": {
+      "total24h": 15627,
+      "total7d": 100710,
+      "total30d": 584617
+     },
+     "hold": null,
+     "take": null,
+     "share7": 0.172,
+     "src": "DefiLlama",
+     "short_history": null
+    }
+   },
+   "spark": [
+    28447,
+    28857,
+    23102,
+    23575,
+    23254,
+    23751,
+    23672,
+    24173,
+    18671,
+    18332,
+    19599,
+    19536,
+    21790,
+    21352,
+    17065,
+    16909,
+    22631,
+    22625,
+    19040,
+    19024,
+    19948,
+    20184,
+    18416,
+    18401,
+    21676,
+    17462,
+    15216,
+    15382,
+    15347,
+    15627
    ]
   },
   {
@@ -10908,7 +11185,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 505,558 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 481,243 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -11042,8 +11319,8 @@
      "BSC",
      "Solana"
     ],
-    "rev30": 505558,
-    "chg30": -10.0,
+    "rev30": 481243,
+    "chg30": -17.9,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -11139,11 +11416,15 @@
      [
       "2026-12-03",
       505558
+     ],
+     [
+      "2026-12-04",
+      481243
      ]
     ],
     "age": {
      "since": "2026-10-01",
-     "days": 63,
+     "days": 64,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -11151,17 +11432,17 @@
      "vol": null,
      "fees": {
       "total24h": 32928,
-      "total7d": 105976,
-      "total30d": 505558
+      "total7d": 92042,
+      "total30d": 481243
      },
      "rev": {
       "total24h": 32928,
-      "total7d": 105976,
-      "total30d": 505558
+      "total7d": 92042,
+      "total30d": 481243
      },
      "hold": null,
      "take": null,
-     "share7": 0.21,
+     "share7": 0.191,
      "src": "DefiLlama",
      "short_history": null
     }
@@ -11278,7 +11559,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 210,094 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 211,174 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -11344,8 +11625,8 @@
     "chains": [
      "Katana"
     ],
-    "rev30": 210094,
-    "chg30": 25.6,
+    "rev30": 211174,
+    "chg30": 21.0,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -11377,35 +11658,38 @@
      [
       "2026-12-03",
       210094
+     ],
+     [
+      "2026-12-04",
+      211174
      ]
     ],
     "age": {
      "since": "2026-01-15",
-     "days": 322,
+     "days": 323,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 8556,
-      "total7d": 46375,
-      "total30d": 253223
+      "total24h": 12651,
+      "total7d": 52210,
+      "total30d": 254796
      },
      "rev": {
-      "total24h": 7028,
-      "total7d": 37925,
-      "total30d": 210094
+      "total24h": 10319,
+      "total7d": 42879,
+      "total30d": 211174
      },
      "hold": null,
      "take": null,
-     "share7": 0.183,
+     "share7": 0.205,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    9239,
     15840,
     14171,
     8242,
@@ -11434,7 +11718,8 @@
     4279,
     6367,
     6720,
-    5924
+    5924,
+    10319
    ]
   },
   {
@@ -11516,7 +11801,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 124,133 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 127,791 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -11582,8 +11867,8 @@
     "chains": [
      "Hyperliquid L1"
     ],
-    "rev30": 124133,
-    "chg30": 99.5,
+    "rev30": 127791,
+    "chg30": 99.9,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -11639,35 +11924,38 @@
      [
       "2026-12-03",
       124133
+     ],
+     [
+      "2026-12-04",
+      127791
      ]
     ],
     "age": {
      "since": "2026-08-19",
-     "days": 106,
+     "days": 107,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 9723,
-      "total7d": 56909,
-      "total30d": 328560
+      "total24h": 15307,
+      "total7d": 66246,
+      "total30d": 336186
      },
      "rev": {
-      "total24h": 3862,
-      "total7d": 20955,
-      "total30d": 124133
+      "total24h": 6183,
+      "total7d": 24781,
+      "total30d": 127791
      },
      "hold": null,
      "take": null,
-     "share7": 0.173,
+     "share7": 0.197,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    2525,
     4192,
     4045,
     3931,
@@ -11696,7 +11984,8 @@
     2117,
     3652,
     3682,
-    3862
+    3862,
+    6183
    ]
   },
   {
@@ -11778,7 +12067,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 8,010,102 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 7,862,736 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -11931,8 +12220,8 @@
      "Monad",
      "BSC"
     ],
-    "rev30": 8010102,
-    "chg30": -34.5,
+    "rev30": 7862736,
+    "chg30": -32.9,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -12031,39 +12320,42 @@
      [
       "2026-12-03",
       8010102
+     ],
+     [
+      "2026-12-04",
+      7862736
      ]
     ],
     "age": {
      "since": "2025-01-31",
-     "days": 671,
+     "days": 672,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 23318751,
-      "total7d": 149469873,
-      "total30d": 1018807679
+      "total24h": 48153589,
+      "total7d": 175998182,
+      "total30d": 1025043271
      },
      "fees": {
-      "total24h": 145590,
-      "total7d": 1446054.05,
-      "total30d": 8091373.09
+      "total24h": 0,
+      "total7d": 1418547.05,
+      "total30d": 7945021.09
      },
      "rev": {
-      "total24h": 145590,
-      "total7d": 1430745.05,
-      "total30d": 8010102.09
+      "total24h": 0,
+      "total7d": 1402670.05,
+      "total30d": 7862736.09
      },
      "hold": null,
-     "take": 0.00786,
-     "share7": 0.147,
+     "take": 0.00767,
+     "share7": 0.172,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    292890,
     369525,
     308572,
     270335,
@@ -12087,12 +12379,13 @@
     202630,
     223040,
     173599,
-    194258,
+    194242,
     134566,
     223303,
     255422,
-    304007,
-    145590
+    303979,
+    291158,
+    0
    ]
   },
   {
@@ -12174,7 +12467,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 6,387,984 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 6,272,007 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -12315,8 +12608,8 @@
      "Solana",
      "BSC"
     ],
-    "rev30": 6387984,
-    "chg30": -45.5,
+    "rev30": 6272007,
+    "chg30": -45.2,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -12413,43 +12706,46 @@
      [
       "2026-12-03",
       6387984
+     ],
+     [
+      "2026-12-04",
+      6272007
      ]
     ],
     "age": {
      "since": "2025-01-20",
-     "days": 682,
+     "days": 683,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 32720386,
-      "total7d": 145342748,
-      "total30d": 920133197
+      "total24h": 30579119,
+      "total7d": 152271664,
+      "total30d": 907933701
      },
      "fees": {
-      "total24h": 483030,
-      "total7d": 2117876,
-      "total30d": 13499011
+      "total24h": 361611,
+      "total7d": 2139414,
+      "total30d": 13256704
      },
      "rev": {
-      "total24h": 212662,
-      "total7d": 961264,
-      "total30d": 6304777
+      "total24h": 169551,
+      "total7d": 962624,
+      "total30d": 6189578
      },
      "hold": null,
-     "take": 0.00685,
-     "share7": 0.158,
+     "take": 0.00682,
+     "share7": 0.168,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    261585,
-    282244,
-    373182,
-    245684,
-    261706,
+    284891,
+    373222,
+    244079,
+    260765,
     227444,
     232075,
     232824,
@@ -12474,7 +12770,408 @@
     140661,
     138762,
     160951,
-    212662
+    212662,
+    169551
+   ]
+  },
+  {
+   "fresh": false,
+   "reviewer": "codex",
+   "id": "phantom",
+   "key": "g:parent#phantom",
+   "name": "Phantom",
+   "kind": "tokenless",
+   "why_here": null,
+   "manual": null,
+   "discovered": "2026-11-14",
+   "baseline": true,
+   "status": "研究观察",
+   "status_src": "alpha/review/tokenless_checks.json",
+   "bucket": "watch",
+   "entry": [
+    "none"
+   ],
+   "entry_why": "还没查到资金参与方式",
+   "classes": {
+    "business": {
+     "v": "trading",
+     "src": "auto",
+     "why": "DefiLlama 类目「Wallets」→ 映射表"
+    },
+    "right": {
+     "v": "none",
+     "src": "auto",
+     "why": "本协议和母协议都没登记代币"
+    },
+    "opportunity": {
+     "v": "genesis",
+     "src": "auto",
+     "why": "无币 → 初始参与（早期使用 / 积分）"
+    },
+    "attribute": {
+     "v": "product",
+     "src": "auto",
+     "why": "协议级对象，默认产品型"
+    }
+   },
+   "scores": {
+    "M": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "A": {
+     "v": 2,
+     "src": "research",
+     "why": "普通人可以「钱包兑换/桥接用户及前端产品用户。」参与，全成本未验 → 2"
+    },
+    "F": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "E": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "V": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "G": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "P": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "D": {
+     "v": "U",
+     "src": "auto",
+     "why": "事实：近 30 天协议收入 5,697,574 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+    },
+    "L": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "T": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TM": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TE": {
+     "v": "NA",
+     "src": "auto",
+     "why": "还没有代币，代币经济不适用"
+    }
+   },
+   "gates": {
+    "safety": {
+     "v": "待核验",
+     "src": "auto",
+     "why": "没有完成控制权审计一律待核验"
+    },
+    "data": {
+     "v": "通过",
+     "src": "research",
+     "why": "身份经研究核对"
+    },
+    "exec": {
+     "v": "U",
+     "src": null,
+     "why": "个人执行，不公开"
+    }
+   },
+   "comp": {
+    "lo": 2.5,
+    "hi": 82.5,
+    "cov": 0.17,
+    "gated": true,
+    "parts": {
+     "M": null,
+     "R": null,
+     "G": {
+      "v": 0.0,
+      "src": "系统"
+     },
+     "TM": null,
+     "D": null,
+     "AF": {
+      "v": 2.5,
+      "src": "研究（只查清一项）"
+     },
+     "TE": "NA"
+    }
+   },
+   "one_liner": null,
+   "research": {
+    "token_stance": "U",
+    "token_stance_src": "U",
+    "token_stance_date": "U",
+    "revenue_who": "Phantom 钱包/前端运营方；不是 SOL 或任意钱包所展示代币的持有人。",
+    "revenue_method": "Wallet 收兑换/桥接费用；Perps 的收入为 Hyperliquid 前端 builder 费用；Spot/Outcome 各自 builder 费用均归前端。",
+    "wash_or_subsidy": "返佣/积分及净补贴规模 U，不能从钱包展示代币或第三方空投推断自身发行。",
+    "user_role": "钱包兑换/桥接用户及前端产品用户。",
+    "counter": "产品费用归公司而代币承诺不明，钱包使用规模并不产生可归属普通用户的资产权益。",
+    "verdict_reason": "四个子项的收费归属可核；仅保留正规钱包产品观察，不推导空投资格。",
+    "missing": [
+     "独立关联地址/自成交及去补贴留存审计未完成。",
+     "未独立重放全部费用与支付，适配器方法可能更新。",
+     "当前官方自身 token/积分/空投立场及适用日期 U。",
+     "官方原始表态日期 U，不用页面读取日期代替。"
+    ],
+    "checked_utc": "2026-11-14T13:58:39.525318+00:00",
+    "events": [],
+    "flow": null,
+    "next_review": null,
+    "capture": null,
+    "quality": null
+   },
+   "evidence": [
+    {
+     "url": "https://api.llama.fi/summary/fees/phantom-wallet?dataType=dailyRevenue",
+     "fields": [
+      "revenue_who",
+      "revenue_method",
+      "wash_or_subsidy",
+      "user_role",
+      "counter",
+      "verdict_reason"
+     ]
+    },
+    {
+     "url": "https://api.llama.fi/protocol/phantom-wallet",
+     "fields": [
+      "name",
+      "defillama_reference",
+      "metadata_symbol"
+     ]
+    },
+    {
+     "url": "https://api.llama.fi/summary/fees/phantom-perps?dataType=dailyRevenue",
+     "fields": [
+      "revenue_who",
+      "revenue_method",
+      "wash_or_subsidy",
+      "user_role",
+      "counter",
+      "verdict_reason"
+     ]
+    },
+    {
+     "url": "https://api.llama.fi/summary/fees/phantom-spot?dataType=dailyRevenue",
+     "fields": [
+      "revenue_who",
+      "revenue_method",
+      "wash_or_subsidy",
+      "user_role",
+      "counter",
+      "verdict_reason"
+     ]
+    },
+    {
+     "url": "https://api.llama.fi/summary/fees/phantom-outcome?dataType=dailyRevenue",
+     "fields": [
+      "revenue_who",
+      "revenue_method",
+      "wash_or_subsidy",
+      "user_role",
+      "counter",
+      "verdict_reason"
+     ]
+    },
+    {
+     "url": "https://phantom.com/",
+     "fields": [
+      "user_role",
+      "official_identity"
+     ]
+    }
+   ],
+   "data": {
+    "category": "Wallets",
+    "chains": [
+     "Solana",
+     "Ethereum",
+     "Base"
+    ],
+    "rev30": 5697574,
+    "chg30": -4.1,
+    "rev_all": null,
+    "llama": null,
+    "fees7": null,
+    "fees30": null,
+    "sources": [
+     "llama_tokenless"
+    ],
+    "boards": null,
+    "tvl": null,
+    "listed": null,
+    "slug": "phantom-wallet",
+    "url": "https://phantom.com",
+    "logo": "https://icons.llamao.fi/icons/protocols/phantom-wallet",
+    "twitter": "phantom",
+    "children": [
+     "Phantom Wallet",
+     "Phantom Perps",
+     "Phantom Spot",
+     "Phantom Outcome"
+    ],
+    "token": false,
+    "token_seen": null,
+    "rev_hist": [
+     [
+      "2026-11-14",
+      5813094
+     ],
+     [
+      "2026-11-15",
+      5792529
+     ],
+     [
+      "2026-11-16",
+      5710488
+     ],
+     [
+      "2026-11-17",
+      5748695
+     ],
+     [
+      "2026-11-18",
+      5802751
+     ],
+     [
+      "2026-11-19",
+      5852515
+     ],
+     [
+      "2026-11-20",
+      5892710
+     ],
+     [
+      "2026-11-21",
+      5933538
+     ],
+     [
+      "2026-11-22",
+      5922130
+     ],
+     [
+      "2026-11-23",
+      5893256
+     ],
+     [
+      "2026-11-24",
+      5907805
+     ],
+     [
+      "2026-11-25",
+      5916936
+     ],
+     [
+      "2026-11-26",
+      5955034
+     ],
+     [
+      "2026-11-27",
+      5958704
+     ],
+     [
+      "2026-11-29",
+      5784065
+     ],
+     [
+      "2026-11-30",
+      5672304
+     ],
+     [
+      "2026-12-01",
+      5690485
+     ],
+     [
+      "2026-12-02",
+      5707738
+     ],
+     [
+      "2026-12-03",
+      5681856
+     ],
+     [
+      "2026-12-04",
+      5697574
+     ]
+    ],
+    "age": {
+     "since": "2024-03-28",
+     "days": 981,
+     "basis": "协议收入数据首日"
+    },
+    "tok": null,
+    "money": {
+     "vol": {
+      "total24h": 0,
+      "total7d": 0,
+      "total30d": 0
+     },
+     "fees": {
+      "total24h": 205197,
+      "total7d": 1107878,
+      "total30d": 5697574
+     },
+     "rev": {
+      "total24h": 205197,
+      "total7d": 1107878,
+      "total30d": 5697574
+     },
+     "hold": null,
+     "take": null,
+     "share7": null,
+     "src": "DefiLlama",
+     "short_history": null
+    }
+   },
+   "spark": [
+    255860,
+    239186,
+    192160,
+    159533,
+    156093,
+    183217,
+    202364,
+    225806,
+    210576,
+    253471,
+    243461,
+    194915,
+    182838,
+    213011,
+    218583,
+    222400,
+    244533,
+    176046,
+    134666,
+    190219,
+    153373,
+    194847,
+    142538,
+    158500,
+    114766,
+    144433,
+    153575,
+    163335,
+    168072,
+    205197
    ]
   },
   {
@@ -12556,7 +13253,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 4,769,873 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 4,769,411 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -12686,8 +13383,8 @@
      "Solana",
      "Base"
     ],
-    "rev30": 4769873,
-    "chg30": -43.6,
+    "rev30": 4769411,
+    "chg30": -39.9,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -12783,39 +13480,42 @@
      [
       "2026-12-03",
       4769873
+     ],
+     [
+      "2026-12-04",
+      4769411
      ]
     ],
     "age": {
      "since": "2023-12-31",
-     "days": 1068,
+     "days": 1069,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 22016414,
-      "total7d": 113619939,
-      "total30d": 520135516
+      "total24h": 20728814,
+      "total7d": 116211129,
+      "total30d": 518501207
      },
      "fees": {
-      "total24h": 239048,
-      "total7d": 1597502,
-      "total30d": 6142187
+      "total24h": 189925,
+      "total7d": 1573644,
+      "total30d": 6131488
      },
      "rev": {
-      "total24h": 192646,
-      "total7d": 1270458,
-      "total30d": 4769873
+      "total24h": 157923,
+      "total7d": 1265102,
+      "total30d": 4769411
      },
      "hold": null,
-     "take": 0.00917,
-     "share7": 0.218,
+     "take": 0.0092,
+     "share7": 0.224,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    158385,
     150084,
     173678,
     162335,
@@ -12844,7 +13544,8 @@
     179286,
     204801,
     190437,
-    192646
+    192646,
+    157923
    ]
   },
   {
@@ -12926,7 +13627,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 3,835,226 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 3,852,256 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -13049,8 +13750,8 @@
      "X Layer",
      "Monad"
     ],
-    "rev30": 3835226,
-    "chg30": -34.1,
+    "rev30": 3852256,
+    "chg30": -30.4,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -13146,19 +13847,23 @@
      [
       "2026-12-03",
       3835226
+     ],
+     [
+      "2026-12-04",
+      3852256
      ]
     ],
     "age": {
      "since": "2024-07-01",
-     "days": 885,
+     "days": 886,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "lpq": {
-     "数据日": "2026-12-01",
+     "数据日": "2026-12-02",
      "发币": {
-      "1d": 0,
-      "7d": 31493,
+      "1d": 9098,
+      "7d": 35230,
       "估算": false,
       "工厂": [
        "bsc:0xe2ce6ab80874fa9fa2aae65d277dd6b8e65c9de0"
@@ -13167,9 +13872,9 @@
       "来源": "链上"
      },
      "发币人": {
-      "7d": 4230,
-      "1d": 1064,
-      "数据日": "2026-12-01",
+      "7d": 4290,
+      "1d": 936,
+      "数据日": "2026-12-02",
       "来源": "链上（BSC 公共节点）",
       "口径": "BSC Portal 0xe2cE…9De0 的内盘买卖和 TokenCreated；Flap 另一个 BSC 工厂和 Robinhood 链没扫。创建事件里不同的发币钱包（合约发起的换成交易发起钱包）；7d = 最近 7 天去重，攒满 7 天才出（现在 7 天）"
      },
@@ -13186,11 +13891,11 @@
       "说明": "GeckoTerminal 没收录这家任何一个样本币的池子（曲线池不收），存活查不了；要换数据源或自己扫链上交易"
      },
      "交易者": {
-      "1d": 14573,
-      "7d": 46222,
+      "1d": 14672,
+      "7d": 47383,
       "前10地址成交占比": null,
-      "前10地址笔数占比": 0.107,
-      "数据日": "2026-12-01",
+      "前10地址笔数占比": 0.1145,
+      "数据日": "2026-12-02",
       "覆盖天数": 7,
       "口径": "BSC Portal 0xe2cE…9De0 的内盘买卖和 TokenCreated；Flap 另一个 BSC 工厂和 Robinhood 链没扫。当天内盘买卖的不同钱包（经机器人 / 路由合约下单的换成交易发起钱包），毕业后 DEX 成交不算，下限；7d = 最近 7 天去重，攒满 7 天才出（现在 7 天）；前10 按笔数算，成交额口径要统一计价币，待接入",
       "来源": "链上（BSC 公共节点）"
@@ -13199,29 +13904,28 @@
     },
     "money": {
      "vol": {
-      "total24h": 9372310,
-      "total7d": 84098592,
-      "total30d": 238256844
+      "total24h": 8185947,
+      "total7d": 79136610,
+      "total30d": 239887142
      },
      "fees": {
-      "total24h": 638954,
-      "total7d": 4176528,
-      "total30d": 14279536
+      "total24h": 509464,
+      "total7d": 4146094,
+      "total30d": 14260150
      },
      "rev": {
-      "total24h": 163230,
-      "total7d": 1225645,
-      "total30d": 3835226
+      "total24h": 132000,
+      "total7d": 1179613,
+      "total30d": 3852256
      },
      "hold": null,
-     "take": 0.0161,
-     "share7": 0.353,
+     "take": 0.01606,
+     "share7": 0.33,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    114970,
     106021,
     102083,
     116599,
@@ -13250,7 +13954,8 @@
     169357,
     185545,
     155260,
-    158983
+    158983,
+    132000
    ]
   },
   {
@@ -13332,7 +14037,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 3,246,998 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 3,263,885 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -13467,8 +14172,8 @@
     "chains": [
      "Off Chain"
     ],
-    "rev30": 3246998,
-    "chg30": -2.8,
+    "rev30": 3263885,
+    "chg30": -4.0,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -13564,39 +14269,42 @@
      [
       "2026-12-03",
       3246998
+     ],
+     [
+      "2026-12-04",
+      3263885
      ]
     ],
     "age": {
      "since": "2025-06-09",
-     "days": 542,
+     "days": 543,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 53467,
-      "total7d": 364574,
-      "total30d": 1599341
+      "total24h": 63008,
+      "total7d": 376254,
+      "total30d": 1611027
      },
      "fees": {
-      "total24h": 87685,
-      "total7d": 411025,
-      "total30d": 3265408
+      "total24h": 137488,
+      "total7d": 477292,
+      "total30d": 3283531
      },
      "rev": {
-      "total24h": 87304,
-      "total7d": 408886,
-      "total30d": 3246998
+      "total24h": 135697,
+      "total7d": 473712,
+      "total30d": 3263885
      },
      "hold": null,
-     "take": 2.03021,
-     "share7": 0.228,
+     "take": 2.02597,
+     "share7": 0.234,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    118810,
     144400,
     161869,
     141726,
@@ -13625,7 +14333,8 @@
     24097,
     63075,
     92299,
-    87304
+    87304,
+    135697
    ]
   },
   {
@@ -13707,7 +14416,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 2,254,599 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 2,221,158 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -13827,8 +14536,8 @@
      "Ethereum",
      "Base"
     ],
-    "rev30": 2254599,
-    "chg30": -30.2,
+    "rev30": 2221158,
+    "chg30": -29.5,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -13924,35 +14633,38 @@
      [
       "2026-12-03",
       2254599
+     ],
+     [
+      "2026-12-04",
+      2221158
      ]
     ],
     "age": {
      "since": "2024-04-13",
-     "days": 964,
+     "days": 965,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 87227,
-      "total7d": 537380,
-      "total30d": 2254599
+      "total24h": 61186,
+      "total7d": 527035,
+      "total30d": 2221158
      },
      "rev": {
-      "total24h": 87227,
-      "total7d": 537380,
-      "total30d": 2254599
+      "total24h": 61186,
+      "total7d": 527035,
+      "total30d": 2221158
      },
      "hold": null,
      "take": null,
-     "share7": 0.238,
+     "share7": 0.237,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    94627,
     103354,
     72865,
     69888,
@@ -13981,7 +14693,8 @@
     71677,
     81871,
     77857,
-    96054
+    96054,
+    61186
    ]
   },
   {
@@ -14063,7 +14776,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 2,060,725 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 2,088,235 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -14191,7 +14904,7 @@
     "chains": [
      "BSC"
     ],
-    "rev30": 2060725,
+    "rev30": 2088235,
     "chg30": -0.9,
     "rev_all": null,
     "llama": null,
@@ -14288,39 +15001,42 @@
      [
       "2026-12-03",
       2060725
+     ],
+     [
+      "2026-12-04",
+      2088235
      ]
     ],
     "age": {
      "since": "2024-09-10",
-     "days": 814,
+     "days": 815,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 21052894,
-      "total7d": 124155506,
-      "total30d": 407284807
+      "total24h": 21136966,
+      "total7d": 129297676,
+      "total30d": 416342118
      },
      "fees": {
-      "total24h": 206421,
-      "total7d": 1244192,
-      "total30d": 5831912
+      "total24h": 214827,
+      "total7d": 1295653,
+      "total30d": 5796654
      },
      "rev": {
-      "total24h": 99818,
-      "total7d": 602631,
-      "total30d": 2060725
+      "total24h": 98522,
+      "total7d": 622775,
+      "total30d": 2088235
      },
      "hold": null,
-     "take": 0.00506,
-     "share7": 0.305,
+     "take": 0.00502,
+     "share7": 0.311,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    71012,
     66150,
     67021,
     53692,
@@ -14349,374 +15065,8 @@
     93951,
     86022,
     79938,
-    89850
-   ]
-  },
-  {
-   "fresh": false,
-   "reviewer": "codex",
-   "id": "arcus",
-   "key": "g:parent#arcus",
-   "name": "Arcus Perps",
-   "kind": "tokenless",
-   "why_here": null,
-   "manual": null,
-   "discovered": "2026-11-14",
-   "baseline": true,
-   "status": "研究观察",
-   "status_src": "alpha/review/tokenless_checks.json",
-   "bucket": "invest",
-   "entry": [
-    "use"
-   ],
-   "entry_why": "官方有积分计划（研究补证）；积分不等于代币，兑现规则未公布",
-   "classes": {
-    "business": {
-     "v": "trading",
-     "src": "auto",
-     "why": "DefiLlama 类目「Derivatives」→ 映射表"
-    },
-    "right": {
-     "v": "none",
-     "src": "auto",
-     "why": "本协议和母协议都没登记代币"
-    },
-    "opportunity": {
-     "v": "genesis",
-     "src": "auto",
-     "why": "无币 → 初始参与（早期使用 / 积分）"
-    },
-    "attribute": {
-     "v": "product",
-     "src": "auto",
-     "why": "协议级对象，默认产品型"
-    }
-   },
-   "scores": {
-    "M": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "A": {
-     "v": 2,
-     "src": "research",
-     "why": "普通人可以「交易产品用户、按规则积累积分的用户；并非已取得治理币。」参与，全成本未验 → 2"
-    },
-    "F": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "E": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "V": {
-     "v": 1,
-     "src": "research",
-     "why": "有积分 / 空投计划 → 1（仅排放或升值预期）"
-    },
-    "G": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "P": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "D": {
-     "v": "U",
-     "src": "auto",
-     "why": "事实：近 30 天协议收入 1,388,712 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
-    },
-    "L": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "T": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "TM": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "TE": {
-     "v": "NA",
-     "src": "auto",
-     "why": "还没有代币，代币经济不适用"
-    }
-   },
-   "gates": {
-    "safety": {
-     "v": "待核验",
-     "src": "auto",
-     "why": "没有完成控制权审计一律待核验"
-    },
-    "data": {
-     "v": "通过",
-     "src": "research",
-     "why": "身份经研究核对"
-    },
-    "exec": {
-     "v": "U",
-     "src": null,
-     "why": "个人执行，不公开"
-    }
-   },
-   "comp": {
-    "lo": 2.5,
-    "hi": 82.5,
-    "cov": 0.17,
-    "gated": true,
-    "parts": {
-     "M": null,
-     "R": null,
-     "G": {
-      "v": 0.0,
-      "src": "系统"
-     },
-     "TM": null,
-     "D": null,
-     "AF": {
-      "v": 2.5,
-      "src": "研究（只查清一项）"
-     },
-     "TE": "NA"
-    }
-   },
-   "one_liner": null,
-   "research": {
-    "token_stance": "有积分/空投计划",
-    "token_stance_src": "https://arcus.xyz/blog/introducing-arcus-points",
-    "token_stance_date": "2026-10-01",
-    "revenue_who": "Arcus 财库；maker 和推荐合作方有分成。",
-    "revenue_method": "总 taker/maker/清算费扣 maker 返还与推荐款后归财库；方法里的 no token distribution 仅说明该费用分配现状。",
-    "wash_or_subsidy": "官方 2026-10-01 公告 Season0/Season1 积分，按周分配；有奖励激励，实际刷量 U。",
-    "user_role": "交易产品用户、按规则积累积分的用户；并非已取得治理币。",
-    "counter": "积分周期内的交易增长可能是补贴需求，no token distribution 不能解释成永不发币。",
-    "verdict_reason": "官方积分与净费方法可核，但未证明积分可兑换币及独立需求。",
-    "missing": [
-     "独立关联地址/自成交及去补贴留存审计未完成。",
-     "未独立重放全部费用与支付，适配器方法可能更新。",
-     "官方计划不等于代币已发行或用户已获得权益；当前链上代币状态/分配需另核。"
-    ],
-    "checked_utc": "2026-11-14T13:58:39.525318+00:00",
-    "events": [],
-    "flow": null,
-    "next_review": null,
-    "capture": null,
-    "quality": null
-   },
-   "evidence": [
-    {
-     "url": "https://api.llama.fi/summary/fees/arcus-perps?dataType=dailyRevenue",
-     "fields": [
-      "revenue_who",
-      "revenue_method",
-      "wash_or_subsidy",
-      "user_role",
-      "counter",
-      "verdict_reason"
-     ]
-    },
-    {
-     "url": "https://api.llama.fi/protocol/arcus-perps",
-     "fields": [
-      "name",
-      "defillama_reference",
-      "metadata_symbol"
-     ]
-    },
-    {
-     "url": "https://arcus.xyz/",
-     "fields": [
-      "user_role",
-      "official_identity"
-     ]
-    },
-    {
-     "url": "https://arcus.xyz/blog/introducing-arcus-points",
-     "fields": [
-      "token_stance",
-      "wash_or_subsidy",
-      "user_role",
-      "counter",
-      "verdict_reason"
-     ]
-    }
-   ],
-   "data": {
-    "category": "Derivatives",
-    "chains": [
-     "Robinhood Chain"
-    ],
-    "rev30": 1388712,
-    "chg30": -20.4,
-    "rev_all": null,
-    "llama": null,
-    "fees7": null,
-    "fees30": null,
-    "sources": [
-     "llama_tokenless"
-    ],
-    "boards": null,
-    "tvl": null,
-    "listed": null,
-    "slug": "arcus-perps",
-    "url": "https://arcus.xyz",
-    "logo": "https://icons.llamao.fi/icons/protocols/arcus-perps",
-    "twitter": "arcus_xyz",
-    "children": [
-     "Arcus Perps"
-    ],
-    "token": false,
-    "token_seen": null,
-    "rev_hist": [
-     [
-      "2026-11-14",
-      1648177
-     ],
-     [
-      "2026-11-15",
-      1622333
-     ],
-     [
-      "2026-11-16",
-      1600905
-     ],
-     [
-      "2026-11-17",
-      1617271
-     ],
-     [
-      "2026-11-18",
-      1630394
-     ],
-     [
-      "2026-11-19",
-      1621811
-     ],
-     [
-      "2026-11-20",
-      1615100
-     ],
-     [
-      "2026-11-21",
-      1631484
-     ],
-     [
-      "2026-11-22",
-      1619818
-     ],
-     [
-      "2026-11-23",
-      1578723
-     ],
-     [
-      "2026-11-24",
-      1598842
-     ],
-     [
-      "2026-11-25",
-      1605563
-     ],
-     [
-      "2026-11-26",
-      1588714
-     ],
-     [
-      "2026-11-27",
-      1561012
-     ],
-     [
-      "2026-11-29",
-      1461105
-     ],
-     [
-      "2026-11-30",
-      1404321
-     ],
-     [
-      "2026-12-01",
-      1407643
-     ],
-     [
-      "2026-12-02",
-      1408185
-     ],
-     [
-      "2026-12-03",
-      1388712
-     ]
-    ],
-    "age": {
-     "since": "2026-07-01",
-     "days": 155,
-     "basis": "协议收入数据首日"
-    },
-    "tok": null,
-    "money": {
-     "vol": {
-      "total24h": 1762839,
-      "total7d": 12982808,
-      "total30d": 67995738
-     },
-     "fees": {
-      "total24h": 36134,
-      "total7d": 250568,
-      "total30d": 1639158
-     },
-     "rev": {
-      "total24h": 27514,
-      "total7d": 198466,
-      "total30d": 1388712
-     },
-     "hold": null,
-     "take": 0.02042,
-     "share7": 0.191,
-     "src": "DefiLlama",
-     "short_history": null
-    }
-   },
-   "spark": [
-    40616,
-    80884,
-    102226,
-    48033,
-    21504,
-    37965,
-    48076,
-    58402,
-    52890,
-    59844,
-    66006,
-    61163,
-    37309,
-    46635,
-    45632,
-    39878,
-    43152,
-    74272,
-    54211,
-    23027,
-    66108,
-    38272,
-    44141,
-    25701,
-    41084,
-    14457,
-    26814,
-    35915,
-    26981,
-    27514
+    89850,
+    98522
    ]
   },
   {
@@ -14798,7 +15148,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 1,064,202 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 1,069,047 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -14929,8 +15279,8 @@
      "Ethereum",
      "Sonic"
     ],
-    "rev30": 1064202,
-    "chg30": -1.5,
+    "rev30": 1069047,
+    "chg30": -0.7,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -15026,35 +15376,38 @@
      [
       "2026-12-03",
       1064202
+     ],
+     [
+      "2026-12-04",
+      1069047
      ]
     ],
     "age": {
      "since": "2025-01-31",
-     "days": 671,
+     "days": 672,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 145784,
-      "total7d": 1067635,
-      "total30d": 4809220
+      "total24h": 158417,
+      "total7d": 1074562,
+      "total30d": 4803473
      },
      "rev": {
-      "total24h": 34686,
-      "total7d": 245213,
-      "total30d": 1064202
+      "total24h": 38695,
+      "total7d": 248184,
+      "total30d": 1069047
      },
      "hold": null,
      "take": null,
-     "share7": 0.222,
+     "share7": 0.224,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    33850,
     38387,
     35639,
     37880,
@@ -15083,7 +15436,8 @@
     31437,
     44432,
     36110,
-    35135
+    35135,
+    38695
    ]
   },
   {
@@ -15165,7 +15519,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 795,313 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 774,627 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -15284,7 +15638,7 @@
     "chains": [
      "Robinhood Chain"
     ],
-    "rev30": 795313,
+    "rev30": 774627,
     "chg30": -78.5,
     "rev_all": null,
     "llama": null,
@@ -15381,39 +15735,42 @@
      [
       "2026-12-03",
       795313
+     ],
+     [
+      "2026-12-04",
+      774627
      ]
     ],
     "age": {
      "since": "2026-09-15",
-     "days": 79,
+     "days": 80,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 17870,
-      "total7d": 77881,
-      "total30d": 831537
+      "total24h": 51059,
+      "total7d": 115106,
+      "total30d": 802144
      },
      "rev": {
-      "total24h": 17517,
-      "total7d": 75941,
-      "total30d": 795313
+      "total24h": 50070,
+      "total7d": 112510,
+      "total30d": 774627
      },
      "hold": {
-      "total24h": 11859,
-      "total7d": 61082,
-      "total30d": 583220
+      "total24h": 30403,
+      "total7d": 79328,
+      "total30d": 582541
      },
      "take": null,
-     "share7": 0.094,
+     "share7": 0.143,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    70756,
     76750,
     54110,
     44619,
@@ -15442,7 +15799,8 @@
     7102,
     5533,
     10876,
-    20983
+    20983,
+    50070
    ]
   },
   {
@@ -15524,7 +15882,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 656,711 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 682,143 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -15663,8 +16021,8 @@
     "chains": [
      "Ink"
     ],
-    "rev30": 656711,
-    "chg30": -24.2,
+    "rev30": 682143,
+    "chg30": -22.2,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -15761,39 +16119,42 @@
      [
       "2026-12-03",
       656711
+     ],
+     [
+      "2026-12-04",
+      682143
      ]
     ],
     "age": {
      "since": "2025-11-20",
-     "days": 378,
+     "days": 379,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 336826,
-      "total7d": 2049387,
-      "total30d": 14698697
+      "total24h": 2034892,
+      "total7d": 3955756,
+      "total30d": 15814393
      },
      "fees": {
-      "total24h": 38031,
-      "total7d": 296506,
-      "total30d": 1815619
+      "total24h": 150660,
+      "total7d": 418188,
+      "total30d": 1911697
      },
      "rev": {
-      "total24h": 11380,
-      "total7d": 91650,
-      "total30d": 656711
+      "total24h": 51247,
+      "total7d": 136000,
+      "total30d": 682143
      },
      "hold": null,
-     "take": 0.04468,
-     "share7": 0.139,
+     "take": 0.04313,
+     "share7": 0.25,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    25815,
     41701,
     37540,
     25818,
@@ -15822,7 +16183,8 @@
     26295,
     13944,
     15624,
-    11380
+    11380,
+    51247
    ]
   },
   {
@@ -15904,7 +16266,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 1,443,379 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 1,478,949 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -16022,7 +16384,7 @@
      "Blast",
      "Sonic"
     ],
-    "rev30": 1443379,
+    "rev30": 1478949,
     "chg30": null,
     "rev_all": null,
     "llama": null,
@@ -16119,35 +16481,38 @@
      [
       "2026-12-03",
       1443379
+     ],
+     [
+      "2026-12-04",
+      1478949
      ]
     ],
     "age": {
      "since": "2026-11-05",
-     "days": 28,
+     "days": 29,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 29572,
-      "total7d": 272165,
-      "total30d": 1782579
+      "total24h": 42932,
+      "total7d": 267031,
+      "total30d": 1788592
      },
      "rev": {
-      "total24h": 24647,
-      "total7d": 229453,
-      "total30d": 1443379
+      "total24h": 35570,
+      "total7d": 227016,
+      "total30d": 1478949
      },
      "hold": null,
      "take": null,
-     "share7": 0.153,
+     "share7": 0.149,
      "src": "DefiLlama",
-     "short_history": 28
+     "short_history": 29
     }
    },
    "spark": [
-    0,
     0,
     28737,
     56648,
@@ -16176,7 +16541,8 @@
     28190,
     48406,
     26822,
-    24647
+    24647,
+    35570
    ]
   },
   {
@@ -16258,7 +16624,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 379,949 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 408,317 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -16324,8 +16690,8 @@
     "chains": [
      "Hyperliquid L1"
     ],
-    "rev30": 379949,
-    "chg30": 8.3,
+    "rev30": 408317,
+    "chg30": 17.1,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -16377,35 +16743,38 @@
      [
       "2026-12-03",
       379949
+     ],
+     [
+      "2026-12-04",
+      408317
      ]
     ],
     "age": {
      "since": "2026-07-31",
-     "days": 125,
+     "days": 126,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 9878,
-      "total7d": 59595,
-      "total30d": 379949
+      "total24h": 34959,
+      "total7d": 88654,
+      "total30d": 408317
      },
      "rev": {
-      "total24h": 9878,
-      "total7d": 59595,
-      "total30d": 379949
+      "total24h": 34959,
+      "total7d": 88654,
+      "total30d": 408317
      },
      "hold": null,
      "take": null,
-     "share7": 0.157,
+     "share7": 0.217,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    6591,
     20925,
     19101,
     8383,
@@ -16434,7 +16803,8 @@
     9746,
     10752,
     9065,
-    9878
+    9878,
+    34959
    ]
   },
   {
@@ -16516,7 +16886,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 119,299 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 119,100 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -16584,8 +16954,8 @@
      "Plasma",
      "Arc"
     ],
-    "rev30": 119299,
-    "chg30": -5.5,
+    "rev30": 119100,
+    "chg30": -5.9,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -16617,25 +16987,29 @@
      [
       "2026-12-03",
       119299
+     ],
+     [
+      "2026-12-04",
+      119100
      ]
     ],
     "age": {
      "since": "2023-05-15",
-     "days": 1298,
+     "days": 1299,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 12924,
-      "total7d": 24763,
-      "total30d": 119299.03
+      "total24h": 1271,
+      "total7d": 24488,
+      "total30d": 119100.03
      },
      "rev": {
-      "total24h": 12924,
-      "total7d": 24763,
-      "total30d": 119299.03
+      "total24h": 1271,
+      "total7d": 24488,
+      "total30d": 119100.03
      },
      "hold": {
       "total24h": 0,
@@ -16643,13 +17017,12 @@
       "total30d": 0
      },
      "take": null,
-     "share7": 0.208,
+     "share7": 0.206,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    1470,
     14486,
     1413,
     284,
@@ -16678,7 +17051,8 @@
     804,
     5827,
     1740,
-    13905
+    13905,
+    1271
    ]
   },
   {
@@ -16760,7 +17134,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 178,757 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 184,103 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -16828,8 +17202,8 @@
      "Ethereum",
      "Base"
     ],
-    "rev30": 178757,
-    "chg30": -62.2,
+    "rev30": 184103,
+    "chg30": -61.0,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -16884,39 +17258,42 @@
      [
       "2026-12-03",
       178757
+     ],
+     [
+      "2026-12-04",
+      184103
      ]
     ],
     "age": {
      "since": "2024-04-12",
-     "days": 965,
+     "days": 966,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 38666,
-      "total7d": 592909,
-      "total30d": 5217725
+      "total24h": 1078030,
+      "total7d": 1538915,
+      "total30d": 6199716
      },
      "fees": {
-      "total24h": 5091.13,
-      "total7d": 25061.07,
-      "total30d": 178757.02000000002
+      "total24h": 11752,
+      "total7d": 33096.33,
+      "total30d": 184103.07
      },
      "rev": {
-      "total24h": 5091.13,
-      "total7d": 25061.07,
-      "total30d": 178757.02000000002
+      "total24h": 11752,
+      "total7d": 33096.33,
+      "total30d": 184103.07
      },
      "hold": null,
-     "take": 0.03426,
-     "share7": 0.114,
+     "take": 0.0297,
+     "share7": 0.248,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    6406,
     10111,
     11123,
     4504,
@@ -16945,7 +17322,268 @@
     1528,
     3150,
     6919,
-    5091
+    5091,
+    11752
+   ]
+  },
+  {
+   "fresh": false,
+   "reviewer": null,
+   "id": "5806",
+   "key": "g:5806",
+   "name": "Bloom Trading Bot",
+   "kind": "tokenless",
+   "why_here": null,
+   "manual": null,
+   "discovered": "2026-11-27",
+   "baseline": false,
+   "status": "原始线索",
+   "status_src": "auto",
+   "bucket": "watch",
+   "entry": [
+    "none"
+   ],
+   "entry_why": "还没查到资金参与方式",
+   "classes": {
+    "business": {
+     "v": "trading",
+     "src": "auto",
+     "why": "DefiLlama 类目「Telegram Bot」→ 映射表"
+    },
+    "right": {
+     "v": "none",
+     "src": "auto",
+     "why": "本协议和母协议都没登记代币"
+    },
+    "opportunity": {
+     "v": "genesis",
+     "src": "auto",
+     "why": "无币 → 初始参与（早期使用 / 积分）"
+    },
+    "attribute": {
+     "v": "product",
+     "src": "auto",
+     "why": "协议级对象，默认产品型"
+    }
+   },
+   "scores": {
+    "M": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "A": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "F": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "E": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "V": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "G": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "P": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "D": {
+     "v": "U",
+     "src": "auto",
+     "why": "事实：近 30 天协议收入 105,684 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+    },
+    "L": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "T": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TM": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TE": {
+     "v": "NA",
+     "src": "auto",
+     "why": "还没有代币，代币经济不适用"
+    }
+   },
+   "gates": {
+    "safety": {
+     "v": "待核验",
+     "src": "auto",
+     "why": "没有完成控制权审计一律待核验"
+    },
+    "data": {
+     "v": "待核验",
+     "src": "auto",
+     "why": "身份未经研究核对"
+    },
+    "exec": {
+     "v": "U",
+     "src": null,
+     "why": "个人执行，不公开"
+    }
+   },
+   "comp": {
+    "lo": 0.0,
+    "hi": 85.0,
+    "cov": 0.12,
+    "gated": true,
+    "parts": {
+     "M": null,
+     "R": null,
+     "G": {
+      "v": 0.0,
+      "src": "系统"
+     },
+     "TM": null,
+     "D": null,
+     "AF": null,
+     "TE": "NA"
+    }
+   },
+   "one_liner": null,
+   "research": null,
+   "evidence": [],
+   "data": {
+    "category": "Telegram Bot",
+    "chains": [
+     "Solana",
+     "BSC",
+     "Base"
+    ],
+    "rev30": 105684,
+    "chg30": -66.9,
+    "rev_all": null,
+    "llama": null,
+    "fees7": null,
+    "fees30": null,
+    "sources": [
+     "llama_tokenless"
+    ],
+    "boards": null,
+    "tvl": null,
+    "listed": null,
+    "slug": "bloom-trading-bot",
+    "url": "https://www.bloombot.app",
+    "logo": "https://icons.llamao.fi/icons/protocols/bloom-trading-bot",
+    "twitter": "BloomTrading",
+    "children": [
+     "Bloom Trading Bot"
+    ],
+    "token": false,
+    "token_seen": null,
+    "rev_hist": [
+     [
+      "2026-11-27",
+      115896
+     ],
+     [
+      "2026-11-29",
+      105827
+     ],
+     [
+      "2026-11-30",
+      101885
+     ],
+     [
+      "2026-12-01",
+      99178
+     ],
+     [
+      "2026-12-02",
+      96907
+     ],
+     [
+      "2026-12-03",
+      91961
+     ],
+     [
+      "2026-12-04",
+      105684
+     ]
+    ],
+    "age": {
+     "since": "2024-10-18",
+     "days": 777,
+     "basis": "协议收入数据首日"
+    },
+    "tok": null,
+    "money": {
+     "vol": {
+      "total24h": 210354,
+      "total7d": 1099090,
+      "total30d": 7207110
+     },
+     "fees": {
+      "total24h": 21449,
+      "total7d": 35154,
+      "total30d": 152998
+     },
+     "rev": {
+      "total24h": 20003,
+      "total7d": 26874,
+      "total30d": 105684
+     },
+     "hold": null,
+     "take": 0.01466,
+     "share7": 0.153,
+     "src": "DefiLlama",
+     "short_history": null
+    }
+   },
+   "spark": [
+    6280,
+    6311,
+    5471,
+    2851,
+    4212,
+    3169,
+    2166,
+    3799,
+    4223,
+    2273,
+    3992,
+    1440,
+    1210,
+    3330,
+    6207,
+    5737,
+    3875,
+    2344,
+    1854,
+    2453,
+    4019,
+    1467,
+    3471,
+    2936,
+    1542,
+    1862,
+    1903,
+    437,
+    1127,
+    20003
    ]
   },
   {
@@ -17027,7 +17665,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 10,739,639 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 11,040,075 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -17093,9 +17731,9 @@
     "chains": [
      "Off Chain"
     ],
-    "rev30": 10739639,
-    "chg30": -84.4,
-    "rev_all": 79713371,
+    "rev30": 11040075,
+    "chg30": -84.0,
+    "rev_all": 80128709,
     "llama": null,
     "fees7": null,
     "fees30": null,
@@ -17117,7 +17755,7 @@
     "rev_hist": [],
     "age": {
      "since": "2026-10-09",
-     "days": 55,
+     "days": 56,
      "basis": "DefiLlama 收录"
     },
     "tok": {
@@ -17153,28 +17791,27 @@
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 427711,
-      "total7d": 1426032,
-      "total30d": 10739639
+      "total24h": 415338,
+      "total7d": 1762709,
+      "total30d": 11040075
      },
      "rev": {
-      "total24h": 427711,
-      "total7d": 1426032,
-      "total30d": 10739639
+      "total24h": 415338,
+      "total7d": 1762709,
+      "total30d": 11040075
      },
      "hold": {
-      "total24h": 407435,
-      "total7d": 1348447,
-      "total30d": 10035655
+      "total24h": 356457,
+      "total7d": 1636627,
+      "total30d": 10306078
      },
      "take": null,
-     "share7": 0.133,
+     "share7": 0.16,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    114902,
     568856,
     732195,
     534732,
@@ -17203,7 +17840,8 @@
     101619,
     361430,
     157204,
-    243134
+    243134,
+    415338
    ]
   },
   {
@@ -17285,7 +17923,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 682,335 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 675,111 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -17353,9 +17991,9 @@
      "Ethereum",
      "BSC"
     ],
-    "rev30": 682335,
-    "chg30": -34.0,
-    "rev_all": 2157452,
+    "rev30": 675111,
+    "chg30": -34.2,
+    "rev_all": 2181903,
     "llama": null,
     "fees7": null,
     "fees30": null,
@@ -17377,7 +18015,7 @@
     "rev_hist": [],
     "age": {
      "since": "2026-09-23",
-     "days": 71,
+     "days": 72,
      "basis": "协议收入数据首日"
     },
     "tok": {
@@ -17387,7 +18025,7 @@
      "chain": "solana",
      "first": "2026-09-29",
      "first_src": "DefiLlama 价格",
-     "days": 65,
+     "days": 66,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -17413,29 +18051,29 @@
       "url": "https://dexscreener.com/solana/4gwh5sakgzoukhhj4rh3p5fmpu6ypuaexv6fah5jqyfm"
      },
      "snap": {
-      "mcap": 6909953,
-      "fdv": 12344529,
-      "vol24": 1036358.14,
-      "liq": 393992.01,
-      "chg24": -12.45,
-      "pairs": 18,
+      "mcap": 8599278,
+      "fdv": 15365200,
+      "vol24": 935829.5700000001,
+      "liq": 504214.6,
+      "chg24": -5.15,
+      "pairs": 21,
       "dex": "raydium",
       "chain": "solana",
-      "at": "2026-12-03T10:38+00:00",
+      "at": "2026-12-04T02:15+00:00",
       "src": "DexScreener"
      }
     },
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 25760,
-      "total7d": 89447,
-      "total30d": 682335
+      "total24h": 24451,
+      "total7d": 100080,
+      "total30d": 675111
      },
      "rev": {
-      "total24h": 25760,
-      "total7d": 89447,
-      "total30d": 682335
+      "total24h": 24451,
+      "total7d": 100080,
+      "total30d": 675111
      },
      "hold": {
       "total24h": 0,
@@ -17443,13 +18081,12 @@
       "total30d": 0
      },
      "take": null,
-     "share7": 0.131,
+     "share7": 0.148,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    31675,
     29792,
     33829,
     26897,
@@ -17478,7 +18115,285 @@
     2088,
     18324,
     16937,
-    16374
+    16374,
+    24451
+   ]
+  },
+  {
+   "fresh": false,
+   "reviewer": null,
+   "id": "8481",
+   "key": "s:8481",
+   "name": "Fables",
+   "kind": "surge",
+   "why_here": "young",
+   "manual": null,
+   "discovered": "2026-11-15",
+   "baseline": false,
+   "status": "原始线索",
+   "status_src": "auto",
+   "bucket": "invest",
+   "entry": [
+    "buy"
+   ],
+   "entry_why": "已有代币，可二级买入",
+   "classes": {
+    "business": {
+     "v": "trading",
+     "src": "auto",
+     "why": "DefiLlama 类目「Dexs」→ 映射表"
+    },
+    "right": {
+     "v": "governance",
+     "src": "auto",
+     "why": "已有代币，权利待补证"
+    },
+    "opportunity": {
+     "v": "rerate",
+     "src": "auto",
+     "why": "已有代币 → 产品与资产重估"
+    },
+    "attribute": {
+     "v": "product",
+     "src": "auto",
+     "why": "协议级对象，默认产品型"
+    }
+   },
+   "scores": {
+    "M": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "A": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "F": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "E": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "V": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "G": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "P": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "D": {
+     "v": "U",
+     "src": "auto",
+     "why": "事实：近 30 天协议收入 329,333 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+    },
+    "L": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "T": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TM": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TE": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    }
+   },
+   "gates": {
+    "safety": {
+     "v": "待核验",
+     "src": "auto",
+     "why": "没有完成控制权审计一律待核验"
+    },
+    "data": {
+     "v": "待核验",
+     "src": "auto",
+     "why": "身份未经研究核对"
+    },
+    "exec": {
+     "v": "U",
+     "src": null,
+     "why": "个人执行，不公开"
+    }
+   },
+   "comp": {
+    "lo": 0.0,
+    "hi": 85.0,
+    "cov": 0.11,
+    "gated": true,
+    "parts": {
+     "M": null,
+     "R": null,
+     "G": {
+      "v": 0.0,
+      "src": "系统"
+     },
+     "TM": null,
+     "D": null,
+     "AF": null,
+     "TE": null
+    }
+   },
+   "one_liner": null,
+   "research": null,
+   "evidence": [],
+   "data": {
+    "category": "Dexs",
+    "chains": [
+     "Robinhood Chain"
+    ],
+    "rev30": 329333,
+    "chg30": -3.8,
+    "rev_all": 671527,
+    "llama": null,
+    "fees7": null,
+    "fees30": null,
+    "sources": [
+     "llama_surge"
+    ],
+    "boards": null,
+    "tvl": null,
+    "listed": null,
+    "slug": "fables",
+    "url": "https://www.fables.fi",
+    "logo": "https://icons.llamao.fi/icons/protocols/fables",
+    "twitter": "fablesfi",
+    "children": [
+     "Fables"
+    ],
+    "token": true,
+    "token_seen": null,
+    "rev_hist": [],
+    "age": {
+     "since": "2026-08-26",
+     "days": 100,
+     "basis": "DefiLlama 收录"
+    },
+    "tok": {
+     "gecko": "fables",
+     "sym": "FABLES",
+     "address": "0xb63d07CEf74bE747231d601bb2FAa6B252c68106",
+     "chain": "robinhood",
+     "first": "2026-10-24",
+     "first_src": "DefiLlama 价格",
+     "days": 41,
+     "parent": false,
+     "parent_name": null,
+     "links": [
+      {
+       "k": "coingecko",
+       "name": "CoinGecko",
+       "url": "https://www.coingecko.com/en/coins/fables"
+      },
+      {
+       "k": "dexscreener",
+       "name": "DexScreener",
+       "url": "https://dexscreener.com/search?q=0xb63d07CEf74bE747231d601bb2FAa6B252c68106"
+      },
+      {
+       "k": "defillama",
+       "name": "DefiLlama",
+       "url": "https://defillama.com/protocol/fables"
+      }
+     ],
+     "chart": {
+      "name": "DexScreener",
+      "name_en": "DexScreener",
+      "url": "https://dexscreener.com/robinhood/0xcce8dcf7c4dcfee6b6588db724240d9d6a22ee456f9387bb831c8fcea970869e"
+     },
+     "snap": {
+      "mcap": 629189,
+      "fdv": 2107418,
+      "vol24": 61463.65,
+      "liq": 177812.12,
+      "chg24": -8.98,
+      "pairs": 8,
+      "dex": "uniswap",
+      "chain": "robinhood",
+      "at": "2026-12-04T02:15+00:00",
+      "src": "DexScreener"
+     }
+    },
+    "money": {
+     "vol": {
+      "total24h": 5887274,
+      "total7d": 36751937,
+      "total30d": 308255216
+     },
+     "fees": {
+      "total24h": 19094,
+      "total7d": 73099,
+      "total30d": 654559
+     },
+     "rev": {
+      "total24h": 7535,
+      "total7d": 29847,
+      "total30d": 329333
+     },
+     "hold": {
+      "total24h": 7535,
+      "total7d": 33080,
+      "total30d": 363162
+     },
+     "take": 0.00107,
+     "share7": 0.119,
+     "src": "DefiLlama",
+     "short_history": null
+    }
+   },
+   "spark": [
+    32422,
+    37320,
+    23959,
+    11381,
+    17638,
+    19826,
+    16920,
+    21507,
+    13099,
+    17041,
+    9729,
+    7425,
+    6546,
+    9186,
+    5454,
+    8265,
+    9320,
+    6280,
+    3505,
+    6499,
+    5765,
+    7204,
+    3195,
+    6626,
+    2384,
+    2007,
+    3681,
+    4470,
+    3144,
+    7535
    ]
   },
   {
@@ -17560,7 +18475,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 319,673 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 325,005 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -17627,9 +18542,9 @@
      "Hyperliquid L1",
      "Off Chain"
     ],
-    "rev30": 319673,
-    "chg30": -90.4,
-    "rev_all": 3651963,
+    "rev30": 325005,
+    "chg30": -90.3,
+    "rev_all": 3660718,
     "llama": null,
     "fees7": null,
     "fees30": null,
@@ -17652,7 +18567,7 @@
     "rev_hist": [],
     "age": {
      "since": "2026-10-07",
-     "days": 57,
+     "days": 58,
      "basis": "协议收入数据首日"
     },
     "tok": {
@@ -17683,43 +18598,42 @@
       "url": "https://dexscreener.com/hyperevm/0xf01e7b40b9da303a0a097b69cd81c06c2c06b658"
      },
      "snap": {
-      "mcap": 2077672,
-      "fdv": 2077672,
-      "vol24": 15990.86,
-      "liq": 385935.5,
-      "chg24": -10.33,
-      "pairs": 2,
+      "mcap": 1765548,
+      "fdv": 1765548,
+      "vol24": 76240.2,
+      "liq": 371246.08,
+      "chg24": -20.43,
+      "pairs": 3,
       "dex": "hyperswap",
       "chain": "hyperevm",
-      "at": "2026-12-03T10:38+00:00",
+      "at": "2026-12-04T02:15+00:00",
       "src": "DexScreener"
      }
     },
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 8523,
-      "total7d": 50146,
-      "total30d": 319673.36
+      "total24h": 8755,
+      "total7d": 43109,
+      "total30d": 325005.21
      },
      "rev": {
-      "total24h": 8523,
-      "total7d": 50146,
-      "total30d": 319673.36
+      "total24h": 8755,
+      "total7d": 43109,
+      "total30d": 325005.21
      },
      "hold": {
-      "total24h": 6606,
-      "total7d": 33641,
+      "total24h": 0,
+      "total7d": 21186,
       "total30d": 180432
      },
      "take": null,
-     "share7": 0.157,
+     "share7": 0.133,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    3423,
     15676,
     4163,
     944,
@@ -17748,7 +18662,8 @@
     2222,
     17061,
     1141,
-    8523
+    8523,
+    8755
    ]
   },
   {
@@ -17903,7 +18818,7 @@
      "llama_listing"
     ],
     "boards": null,
-    "tvl": 43019569,
+    "tvl": 41404281,
     "listed": "2026-11-30",
     "slug": "lista-launchpool-staking",
     "url": "https://lista.org",
@@ -17915,7 +18830,7 @@
     "rev_hist": [],
     "age": {
      "since": "2022-08-30",
-     "days": 1556,
+     "days": 1557,
      "basis": "DefiLlama 收录"
     },
     "tok": {
@@ -17925,7 +18840,7 @@
      "chain": "bsc",
      "first": "2024-06-20",
      "first_src": "DefiLlama 价格",
-     "days": 896,
+     "days": 897,
      "parent": true,
      "parent_name": "Lista DAO",
      "links": [
@@ -17952,15 +18867,15 @@
       "url_en": "https://www.binance.com/en/trade/LISTA_USDT?type=spot"
      },
      "snap": {
-      "mcap": 38662354,
-      "fdv": 64921830,
-      "vol24": 101922.56,
-      "liq": 84057.46,
-      "chg24": -7.75,
+      "mcap": 37382332,
+      "fdv": 62772417,
+      "vol24": 94743.45,
+      "liq": 82077.33,
+      "chg24": -5.62,
       "pairs": 14,
       "dex": "uniswap",
       "chain": "bsc",
-      "at": "2026-12-03T10:38+00:00",
+      "at": "2026-12-04T02:15+00:00",
       "src": "DexScreener"
      }
     }
@@ -18164,33 +19079,37 @@
      [
       "2026-12-03",
       314785
+     ],
+     [
+      "2026-12-04",
+      314785
      ]
     ],
     "age": {
      "since": "2025-11-05",
-     "days": 393,
+     "days": 394,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 1399179,
-      "total7d": 11654751,
-      "total30d": 48104378
+      "total24h": 2101327,
+      "total7d": 12585309,
+      "total30d": 48426546
      },
      "fees": {
       "total24h": 22954,
-      "total7d": 188682,
+      "total7d": 170731,
       "total30d": 314785
      },
      "rev": {
       "total24h": 22954,
-      "total7d": 188682,
+      "total7d": 170731,
       "total30d": 314785
      },
      "hold": null,
-     "take": 0.00654,
-     "share7": 0.242,
+     "take": 0.0065,
+     "share7": 0.26,
      "src": "DefiLlama",
      "short_history": null
     }
@@ -18291,7 +19210,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 301,028 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 289,935 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -18354,7 +19273,7 @@
     "chains": [
      "Ethereum"
     ],
-    "rev30": 301028,
+    "rev30": 289935,
     "chg30": null,
     "rev_all": null,
     "llama": null,
@@ -18435,11 +19354,15 @@
      [
       "2026-12-03",
       301028
+     ],
+     [
+      "2026-12-04",
+      289935
      ]
     ],
     "age": {
      "since": "2026-04-07",
-     "days": 240,
+     "days": 241,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -18447,17 +19370,17 @@
      "vol": null,
      "fees": {
       "total24h": 41536,
-      "total7d": 406078,
-      "total30d": 1322533
+      "total7d": 321649,
+      "total30d": 1296065
      },
      "rev": {
       "total24h": 7523,
-      "total7d": 204637,
-      "total30d": 301028
+      "total7d": 154501,
+      "total30d": 289935
      },
      "hold": null,
      "take": null,
-     "share7": 0.307,
+     "share7": 0.248,
      "src": "DefiLlama",
      "short_history": null
     }
@@ -18574,7 +19497,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 190,300 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 250,189 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -18637,7 +19560,7 @@
     "chains": [
      "RISE"
     ],
-    "rev30": 190300,
+    "rev30": 250189,
     "chg30": null,
     "rev_all": null,
     "llama": null,
@@ -18670,11 +19593,15 @@
      [
       "2026-12-03",
       190300
+     ],
+     [
+      "2026-12-04",
+      250189
      ]
     ],
     "age": {
      "since": "2026-05-06",
-     "days": 211,
+     "days": 212,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
@@ -18682,13 +19609,13 @@
      "vol": null,
      "fees": {
       "total24h": 62943,
-      "total7d": 219480,
-      "total30d": 219480
+      "total7d": 282423,
+      "total30d": 282423
      },
      "rev": {
       "total24h": 59889,
-      "total7d": 190300,
-      "total30d": 190300
+      "total7d": 250189,
+      "total30d": 250189
      },
      "hold": null,
      "take": null,
@@ -18703,7 +19630,8 @@
     21924,
     18445,
     45821,
-    39576
+    39576,
+    59889
    ]
   },
   {
@@ -18937,35 +19865,39 @@
      [
       "2026-12-03",
       146296
+     ],
+     [
+      "2026-12-04",
+      146296
      ]
     ],
     "age": {
      "since": "2026-11-05",
-     "days": 28,
+     "days": 29,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 350,
-      "total7d": 11441,
-      "total30d": 177989
+      "total24h": 2.2,
+      "total7d": 9510.2,
+      "total30d": 177991.2
      },
      "rev": {
-      "total24h": 303,
-      "total7d": 9048,
+      "total24h": 0,
+      "total7d": 7508,
       "total30d": 146296
      },
      "hold": {
-      "total24h": 270,
-      "total7d": 8073,
+      "total24h": 0,
+      "total7d": 6695,
       "total30d": 127362
      },
      "take": null,
-     "share7": 0.064,
+     "share7": 0.053,
      "src": "DefiLlama",
-     "short_history": 28
+     "short_history": 29
     }
    },
    "spark": [
@@ -18996,7 +19928,8 @@
     1291,
     1275,
     1315,
-    797
+    797,
+    0
    ]
   },
   {
@@ -19078,7 +20011,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 139,133 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 145,224 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -19141,9 +20074,9 @@
     "chains": [
      "Elysium"
     ],
-    "rev30": 139133,
+    "rev30": 145224,
     "chg30": null,
-    "rev_all": 139133,
+    "rev_all": 145224,
     "llama": null,
     "fees7": null,
     "fees30": null,
@@ -19165,7 +20098,7 @@
     "rev_hist": [],
     "age": {
      "since": "2026-11-12",
-     "days": 21,
+     "days": 22,
      "basis": "协议收入数据首日"
     },
     "tok": {
@@ -19196,39 +20129,39 @@
       "url": "https://dexscreener.com/elysium/0xb3c79816269106bbbe02c68692a36790ca11f03391f64e4a10e08afd4dfc36b5"
      },
      "snap": {
-      "mcap": 385279,
-      "fdv": 385060,
-      "vol24": 108722.06999999999,
-      "liq": 90866.55,
-      "chg24": -64.86,
+      "mcap": 599865,
+      "fdv": 598107,
+      "vol24": 134403.29,
+      "liq": 118708.5,
+      "chg24": -34.14,
       "pairs": 6,
       "dex": "uniswap",
       "chain": "elysium",
-      "at": "2026-12-03T10:38+00:00",
+      "at": "2026-12-04T02:15+00:00",
       "src": "DexScreener"
      }
     },
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 10439,
-      "total7d": 91253,
-      "total30d": 145732
+      "total24h": 6380,
+      "total7d": 93276,
+      "total30d": 152112
      },
      "rev": {
-      "total24h": 9966,
-      "total7d": 87121,
-      "total30d": 139133
+      "total24h": 6091,
+      "total7d": 89048,
+      "total30d": 145224
      },
      "hold": {
-      "total24h": 5533,
-      "total7d": 53692,
-      "total30d": 92028
+      "total24h": 3266,
+      "total7d": 53884,
+      "total30d": 95294
      },
      "take": null,
-     "share7": 0.626,
+     "share7": 0.613,
      "src": "DefiLlama",
-     "short_history": 21
+     "short_history": 22
     }
    },
    "spark": [
@@ -19252,7 +20185,8 @@
     13344,
     13772,
     14429,
-    11621
+    11621,
+    6091
    ]
   },
   {
@@ -19430,11 +20364,15 @@
      [
       "2026-12-03",
       110957
+     ],
+     [
+      "2026-12-04",
+      110957
      ]
     ],
     "age": {
      "since": "2019-03-05",
-     "days": 2830,
+     "days": 2831,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -19442,23 +20380,22 @@
      "vol": null,
      "fees": {
       "total24h": 0,
-      "total7d": 33546,
+      "total7d": 14141,
       "total30d": 110957.06
      },
      "rev": {
       "total24h": 0,
-      "total7d": 33546,
+      "total7d": 14141,
       "total30d": 110957.06
      },
      "hold": null,
      "take": null,
-     "share7": 0.302,
+     "share7": 0.127,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    0,
     0,
     0,
     0,
@@ -19487,7 +20424,220 @@
     0,
     14141,
     0,
+    0,
     0
+   ]
+  },
+  {
+   "fresh": true,
+   "reviewer": null,
+   "id": "metric",
+   "key": "g:parent#metric",
+   "name": "Metric V1",
+   "kind": "tokenless",
+   "why_here": null,
+   "manual": null,
+   "discovered": "2026-12-04",
+   "baseline": false,
+   "status": "原始线索",
+   "status_src": "auto",
+   "bucket": "watch",
+   "entry": [
+    "none"
+   ],
+   "entry_why": "还没查到资金参与方式",
+   "classes": {
+    "business": {
+     "v": "trading",
+     "src": "auto",
+     "why": "DefiLlama 类目「Dexs」→ 映射表"
+    },
+    "right": {
+     "v": "none",
+     "src": "auto",
+     "why": "本协议和母协议都没登记代币"
+    },
+    "opportunity": {
+     "v": "genesis",
+     "src": "auto",
+     "why": "无币 → 初始参与（早期使用 / 积分）"
+    },
+    "attribute": {
+     "v": "product",
+     "src": "auto",
+     "why": "协议级对象，默认产品型"
+    }
+   },
+   "scores": {
+    "M": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "A": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "F": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "E": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "V": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "G": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "P": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "D": {
+     "v": "U",
+     "src": "auto",
+     "why": "事实：近 30 天协议收入 110,874 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+    },
+    "L": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "T": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TM": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TE": {
+     "v": "NA",
+     "src": "auto",
+     "why": "还没有代币，代币经济不适用"
+    }
+   },
+   "gates": {
+    "safety": {
+     "v": "待核验",
+     "src": "auto",
+     "why": "没有完成控制权审计一律待核验"
+    },
+    "data": {
+     "v": "待核验",
+     "src": "auto",
+     "why": "身份未经研究核对"
+    },
+    "exec": {
+     "v": "U",
+     "src": null,
+     "why": "个人执行，不公开"
+    }
+   },
+   "comp": {
+    "lo": 0.0,
+    "hi": 100.0,
+    "cov": 0.0,
+    "gated": true,
+    "parts": {
+     "M": null,
+     "R": null,
+     "G": null,
+     "TM": null,
+     "D": null,
+     "AF": null,
+     "TE": "NA"
+    }
+   },
+   "one_liner": null,
+   "research": null,
+   "evidence": [],
+   "data": {
+    "category": "Dexs",
+    "chains": [
+     "MegaETH",
+     "Monad",
+     "Hyperliquid L1"
+    ],
+    "rev30": 110874,
+    "chg30": null,
+    "rev_all": null,
+    "llama": null,
+    "fees7": null,
+    "fees30": null,
+    "sources": [
+     "llama_tokenless"
+    ],
+    "boards": null,
+    "tvl": null,
+    "listed": null,
+    "slug": "metric-v1",
+    "url": "https://www.metric.xyz",
+    "logo": "https://icons.llamao.fi/icons/protocols/metric-v1",
+    "twitter": "Metricxyz",
+    "children": [
+     "Metric V1"
+    ],
+    "token": false,
+    "token_seen": null,
+    "rev_hist": [
+     [
+      "2026-12-04",
+      110874
+     ]
+    ],
+    "age": {
+     "since": "2026-06-11",
+     "days": 176,
+     "basis": "DefiLlama 收录"
+    },
+    "tok": null,
+    "money": {
+     "vol": {
+      "total24h": 497705728,
+      "total7d": 2463776555,
+      "total30d": 10275909560
+     },
+     "fees": {
+      "total24h": 663243,
+      "total7d": 1152654,
+      "total30d": 1290759
+     },
+     "rev": {
+      "total24h": 21317,
+      "total7d": 90967,
+      "total30d": 110874
+     },
+     "hold": null,
+     "take": 1e-05,
+     "share7": 0.24,
+     "src": "DefiLlama",
+     "short_history": null
+    }
+   },
+   "spark": [
+    10720,
+    9187,
+    13586,
+    7984,
+    9002,
+    14779,
+    13641,
+    10658,
+    21317
    ]
   },
   {
@@ -19698,7 +20848,7 @@
     "rev_hist": [],
     "age": {
      "since": "2026-08-21",
-     "days": 104,
+     "days": 105,
      "basis": "官方上线日（手动登记）"
     },
     "tok": {
@@ -19708,7 +20858,7 @@
      "chain": "bsc",
      "first": "2026-10-02",
      "first_src": "DefiLlama 价格",
-     "days": 62,
+     "days": 63,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -19729,15 +20879,15 @@
       "url": "https://dexscreener.com/bsc/0x3098d7a051045000d68ec0360753a40c8cabea31"
      },
      "snap": {
-      "mcap": 4493442,
-      "fdv": 4493442,
-      "vol24": 242444.71,
-      "liq": 118359.24,
-      "chg24": -13.86,
-      "pairs": 17,
+      "mcap": 4807925,
+      "fdv": 4807925,
+      "vol24": 361188.81,
+      "liq": 122738.57,
+      "chg24": -14.09,
+      "pairs": 25,
       "dex": "pancakeswap",
       "chain": "bsc",
-      "at": "2026-12-03T10:38+00:00",
+      "at": "2026-12-04T02:15+00:00",
       "src": "DexScreener"
      }
     }
@@ -19745,5 +20895,5 @@
    "spark": []
   }
  ],
- "queue_n": 42
+ "queue_n": 46
 }

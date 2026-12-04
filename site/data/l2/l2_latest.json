@@ -1,35 +1,35 @@
 {
- "updated_utc": "2026-12-03 10:37",
- "data_date": "2026-12-02",
+ "updated_utc": "2026-12-04 02:13",
+ "data_date": "2026-12-03",
  "state": {
-  "code": "RECOVERY",
-  "name_zh": "熊末→牛初（底部已确认）",
-  "desc_zh": "满足底部确认条件，到收复上一轮新高之前都在这个阶段",
-  "since": "2026-08-27",
-  "days": 98,
-  "previous": null,
-  "next_zh": "底部已确认，熊末→牛初。历史上之后一年中位 +152%、92% 为正，但期间出现 20~60% 回撤很常见。收盘跌破本轮最低点则退回熊市。",
-  "next_en": "Bottom confirmed. Historically +152% median 1y forward; 20–60% drawdowns along the way are common."
+  "code": "BEAR_ZONE",
+  "name_zh": "熊底区",
+  "desc_zh": "熊市里出现至少两条“底部区”信号",
+  "since": "2026-12-03",
+  "days": 1,
+  "previous": "熊末→牛初（底部已确认）",
+  "next_zh": "熊底区：历史上之后一年中位 +68%、91% 为正，但区间内仍可能再跌 30% 以上。等待底部确认：离最低点 +40% 且最低点已过 90 天，或价格连续 7 天站上四条短期成本线。",
+  "next_en": "Bottom zone. Historically +68% median 1y forward, but further drawdowns are common."
  },
- "summary_zh": "L2 周期状态：熊末→牛初（底部已确认）（自 2026-08-27 起，第 98 天）\n价格 58,913，距历史高点 -52.8%，距本轮最低收盘 +0.7%（最低点已过 155 天），距上次减半 956 天。\n底部区信号 4/6：盈利供应占比 < 50%、一年已实现利润 < 已实现亏损、价格 < 200 周均线、价格 ≤ 1.3 × CVDD。底部确认信号：6-12 月成本跌破 12-18 月成本（本轮出现过即计入）、6-12 月成本跌破 1-2 年成本（本轮出现过即计入）。\n上方关键价位：3-6 月持币成本 66,919（+13.6%）；200 周均线 68,405（+16.1%）；短期持有者成本 71,252（+20.9%）\n下方关键价位：本轮最低收盘 58,525（-0.7%）；全网平均成本（已实现价格） 52,799（-10.4%）；CVDD 价格下限 49,310（-16.3%）\n接下来：底部已确认，熊末→牛初。历史上之后一年中位 +152%、92% 为正，但期间出现 20~60% 回撤很常见。收盘跌破本轮最低点则退回熊市。",
- "price": 58913.25,
+ "summary_zh": "L2 周期状态：熊底区（自 2026-12-03 起，第 1 天）\n价格 52,985，距历史高点 -57.6%，距本轮最低收盘 +0.0%（最低点已过 0 天），距上次减半 957 天。\n底部区信号 4/6：盈利供应占比 < 50%、一年已实现利润 < 已实现亏损、价格 < 200 周均线、价格 ≤ 1.3 × CVDD。底部确认信号：6-12 月成本跌破 12-18 月成本（本轮出现过即计入）、6-12 月成本跌破 1-2 年成本（本轮出现过即计入）。\n上方关键价位：本轮最低收盘 52,985（+0.0%）；3-6 月持币成本 67,544（+27.5%）；200 周均线 68,426（+29.1%）\n下方关键价位：全网平均成本（已实现价格） 52,799（-0.3%）；CVDD 价格下限 49,435（-6.7%）；长期持有者成本 47,926（-9.5%）\n今日状态变化：熊末→牛初（底部已确认） → 熊底区。\n接下来：熊底区：历史上之后一年中位 +68%、91% 为正，但区间内仍可能再跌 30% 以上。等待底部确认：离最低点 +40% 且最低点已过 90 天，或价格连续 7 天站上四条短期成本线。",
+ "price": 52984.74,
  "cycle": {
   "ath": 124824.45,
-  "drawdown_pct": -52.8,
-  "days_since_ath": 422,
-  "cycle_low": 58525.08,
-  "rebound_pct": 0.7,
-  "days_since_low": 155,
-  "days_since_halving": 956,
+  "drawdown_pct": -57.6,
+  "days_since_ath": 423,
+  "cycle_low": 52984.74,
+  "rebound_pct": 0.0,
+  "days_since_low": 0,
+  "days_since_halving": 957,
   "next_halving_est": "2028-04-10"
  },
  "valuation": {
-  "mvrv": 1.116,
-  "price_to_200w": 0.861,
-  "psip_pct": 43.6,
-  "realized_pl_ratio_1y": 0.666,
-  "lth_share_ex7y_pct": 72.4,
-  "green_black": 0.965
+  "mvrv": 1.004,
+  "price_to_200w": 0.774,
+  "psip_pct": 42.2,
+  "realized_pl_ratio_1y": 0.644,
+  "lth_share_ex7y_pct": 71.8,
+  "green_black": 0.969
  },
  "counts": {
   "bottom_zone": 4,
@@ -46,11 +46,11 @@
    "note": "一半以上的币处在浮亏，历轮熊底都出现过",
    "on": true,
    "changed_today": false,
-   "reading_zh": "当前 43.6%",
-   "reading_en": "now 43.6%",
+   "reading_zh": "当前 42.2%",
+   "reading_en": "now 42.2%",
    "metric": "psip",
    "rule": "mem30",
-   "last_true": "2026-12-02",
+   "last_true": "2026-12-03",
    "now_true": true
   },
   {
@@ -63,11 +63,11 @@
    "note": "过去一年市场卖币时亏的比赚的多，属于投降式卖出",
    "on": true,
    "changed_today": false,
-   "reading_zh": "当前 0.666",
-   "reading_en": "now 0.666",
+   "reading_zh": "当前 0.644",
+   "reading_en": "now 0.644",
    "metric": "rpl365",
    "rule": "mem30",
-   "last_true": "2026-12-02",
+   "last_true": "2026-12-03",
    "now_true": true
   },
   {
@@ -80,8 +80,8 @@
    "note": "价格低于全网平均成本",
    "on": false,
    "changed_today": false,
-   "reading_zh": "当前 1.116",
-   "reading_en": "now 1.116",
+   "reading_zh": "当前 1.004",
+   "reading_en": "now 1.004",
    "metric": "mvrv",
    "rule": "mem30",
    "last_true": "2023-01-12",
@@ -97,11 +97,11 @@
    "note": "历史上之后一年几乎都上涨",
    "on": true,
    "changed_today": false,
-   "reading_zh": "当前 价/200 周均 0.861",
-   "reading_en": "now price/200WMA 0.861",
+   "reading_zh": "当前 价/200 周均 0.774",
+   "reading_en": "now price/200WMA 0.774",
    "metric": "price_200wma",
    "rule": "mem30",
-   "last_true": "2026-12-02",
+   "last_true": "2026-12-03",
    "now_true": true
   },
   {
@@ -114,8 +114,8 @@
    "note": "筹码集中到长期持有者手里，4 轮里 3 轮在熊底前后出现",
    "on": false,
    "changed_today": false,
-   "reading_zh": "当前 72.4%",
-   "reading_en": "now 72.4%",
+   "reading_zh": "当前 71.8%",
+   "reading_en": "now 71.8%",
    "metric": "lth_share",
    "rule": "mem30",
    "last_true": "2026-10-27",
@@ -131,11 +131,11 @@
    "note": "接近历史上从未跌破的价格下限",
    "on": true,
    "changed_today": false,
-   "reading_zh": "当前 价 / CVDD 1.19",
-   "reading_en": "now price/CVDD 1.19",
+   "reading_zh": "当前 价 / CVDD 1.07",
+   "reading_en": "now price/CVDD 1.07",
    "metric": null,
    "rule": "mem30",
-   "last_true": "2026-12-02",
+   "last_true": "2026-12-03",
    "now_true": true
   },
   {
@@ -148,8 +148,8 @@
    "note": "历史上唯一一次假信号在 2014 年",
    "on": false,
    "changed_today": false,
-   "reading_zh": "当前 +0.7%，最低点已过 155 天",
-   "reading_en": "now +0.7%, low 155 days ago",
+   "reading_zh": "当前 +0.0%，最低点已过 0 天",
+   "reading_en": "now +0.0%, low 0 days ago",
    "metric": null
   },
   {
@@ -176,8 +176,8 @@
    "note": "历轮都在真实底后 −1~+31 天出现",
    "on": true,
    "changed_today": false,
-   "reading_zh": "当前 6-12 月 ÷ 12-18 月成本 0.779",
-   "reading_en": "now 6-12M ÷ 12-18M cost 0.779",
+   "reading_zh": "当前 6-12 月 ÷ 12-18 月成本 0.778",
+   "reading_en": "now 6-12M ÷ 12-18M cost 0.778",
    "metric": null,
    "rule": "cycle",
    "cycle_first": "2026-07-15"
@@ -192,8 +192,8 @@
    "note": "三叉筑底的第三叉，出现在真实底前后 85 天内",
    "on": true,
    "changed_today": false,
-   "reading_zh": "当前 6-12 月 ÷ 1-2 年成本 0.791",
-   "reading_en": "now 6-12M ÷ 1-2Y cost 0.791",
+   "reading_zh": "当前 6-12 月 ÷ 1-2 年成本 0.789",
+   "reading_en": "now 6-12M ÷ 1-2Y cost 0.789",
    "metric": null,
    "rule": "cycle",
    "cycle_first": "2026-08-11"
@@ -208,8 +208,8 @@
    "note": "熊市够深时才会出现",
    "on": false,
    "changed_today": false,
-   "reading_zh": "当前 0.965",
-   "reading_en": "now 0.965",
+   "reading_zh": "当前 0.969",
+   "reading_en": "now 0.969",
    "metric": "green_black",
    "rule": "cycle",
    "cycle_first": null
@@ -224,8 +224,8 @@
    "note": "熊市够深时才会出现",
    "on": false,
    "changed_today": false,
-   "reading_zh": "当前 STH ÷ LTH 成本 1.48",
-   "reading_en": "now STH ÷ LTH cost 1.48",
+   "reading_zh": "当前 STH ÷ LTH 成本 1.46",
+   "reading_en": "now STH ÷ LTH cost 1.46",
    "metric": null,
    "rule": "cycle",
    "cycle_first": null
@@ -240,8 +240,8 @@
    "note": "后三轮都在减半后 525~546 天见顶",
    "on": false,
    "changed_today": false,
-   "reading_zh": "当前 减半后第 956 天",
-   "reading_en": "now day 956 after the halving",
+   "reading_zh": "当前 减半后第 957 天",
+   "reading_en": "now day 957 after the halving",
    "metric": null
   },
   {
@@ -254,8 +254,8 @@
    "note": "2018 年后，之后一年中位收益为负",
    "on": false,
    "changed_today": false,
-   "reading_zh": "当前 MVRV 1.116 · 价/200 周均 0.861",
-   "reading_en": "now MVRV 1.116 · price/200WMA 0.861",
+   "reading_zh": "当前 MVRV 1.004 · 价/200 周均 0.774",
+   "reading_en": "now MVRV 1.004 · price/200WMA 0.774",
    "metric": "mvrv",
    "rule": "mem30",
    "last_true": "2025-10-28",
@@ -268,137 +268,137 @@
    "name_zh": "历史最高收盘",
    "name_en": "ATH",
    "value": 124824.45,
-   "pct_from_price": 111.9
+   "pct_from_price": 135.6
   },
   {
    "key": "rp_1_2y",
    "name_zh": "1-2 年持币成本",
    "name_en": "1-2Y cost",
-   "value": 101091.11,
-   "pct_from_price": 71.6
+   "value": 101061.1,
+   "pct_from_price": 90.7
   },
   {
    "key": "rp_6_12m",
    "name_zh": "6-12 月持币成本",
    "name_en": "6-12M cost",
-   "value": 79964.95,
-   "pct_from_price": 35.7
+   "value": 79769.36,
+   "pct_from_price": 50.6
   },
   {
    "key": "tmmp",
    "name_zh": "真实市场均价 TMMP",
    "name_en": "True Market Mean",
-   "value": 75628.32,
-   "pct_from_price": 28.4
+   "value": 74973.76,
+   "pct_from_price": 41.5
   },
   {
    "key": "sth_rp",
    "name_zh": "短期持有者成本",
    "name_en": "STH cost",
-   "value": 71252.05,
-   "pct_from_price": 20.9
+   "value": 69741.66,
+   "pct_from_price": 31.6
   },
   {
    "key": "rp_3_6m",
    "name_zh": "3-6 月持币成本",
    "name_en": "3-6M cost",
-   "value": 66918.76,
-   "pct_from_price": 13.6
+   "value": 67543.54,
+   "pct_from_price": 27.5
   },
   {
    "key": "ma200d",
    "name_zh": "200 日均线",
    "name_en": "200D MA",
-   "value": 71297.15,
-   "pct_from_price": 21.0
+   "value": 71174.59,
+   "pct_from_price": 34.3
   },
   {
    "key": "ma200w",
    "name_zh": "200 周均线",
    "name_en": "200W MA",
-   "value": 68404.52,
-   "pct_from_price": 16.1
+   "value": 68425.57,
+   "pct_from_price": 29.1
   },
   {
    "key": "cyc_low",
    "name_zh": "本轮最低收盘",
    "name_en": "Cycle low",
-   "value": 58525.08,
-   "pct_from_price": -0.7
+   "value": 52984.74,
+   "pct_from_price": 0.0
   },
   {
    "key": "rp",
    "name_zh": "全网平均成本（已实现价格）",
    "name_en": "Realized price",
    "value": 52799.39,
-   "pct_from_price": -10.4
+   "pct_from_price": -0.3
   },
   {
    "key": "lth_rp",
    "name_zh": "长期持有者成本",
    "name_en": "LTH cost",
-   "value": 48103.5,
-   "pct_from_price": -18.3
+   "value": 47926.43,
+   "pct_from_price": -9.5
   },
   {
    "key": "cvdd",
    "name_zh": "CVDD 价格下限",
    "name_en": "CVDD",
-   "value": 49310.29,
-   "pct_from_price": -16.3
+   "value": 49434.87,
+   "pct_from_price": -6.7
   },
   {
    "key": "balanced",
    "name_zh": "均衡价格（近似）",
    "name_en": "Balanced price (approx.)",
-   "value": 38094.77,
-   "pct_from_price": -35.3
+   "value": 38057.62,
+   "pct_from_price": -28.2
   }
  ],
  "levels_above": [
   {
+   "key": "cyc_low",
+   "name_zh": "本轮最低收盘",
+   "name_en": "Cycle low",
+   "value": 52984.74,
+   "pct_from_price": 0.0
+  },
+  {
    "key": "rp_3_6m",
    "name_zh": "3-6 月持币成本",
    "name_en": "3-6M cost",
-   "value": 66918.76,
-   "pct_from_price": 13.6
+   "value": 67543.54,
+   "pct_from_price": 27.5
   },
   {
    "key": "ma200w",
    "name_zh": "200 周均线",
    "name_en": "200W MA",
-   "value": 68404.52,
-   "pct_from_price": 16.1
-  },
-  {
-   "key": "sth_rp",
-   "name_zh": "短期持有者成本",
-   "name_en": "STH cost",
-   "value": 71252.05,
-   "pct_from_price": 20.9
+   "value": 68425.57,
+   "pct_from_price": 29.1
   }
  ],
  "levels_below": [
-  {
-   "key": "cyc_low",
-   "name_zh": "本轮最低收盘",
-   "name_en": "Cycle low",
-   "value": 58525.08,
-   "pct_from_price": -0.7
-  },
   {
    "key": "rp",
    "name_zh": "全网平均成本（已实现价格）",
    "name_en": "Realized price",
    "value": 52799.39,
-   "pct_from_price": -10.4
+   "pct_from_price": -0.3
   },
   {
    "key": "cvdd",
    "name_zh": "CVDD 价格下限",
    "name_en": "CVDD",
-   "value": 49310.29,
-   "pct_from_price": -16.3
+   "value": 49434.87,
+   "pct_from_price": -6.7
+  },
+  {
+   "key": "lth_rp",
+   "name_zh": "长期持有者成本",
+   "name_en": "LTH cost",
+   "value": 47926.43,
+   "pct_from_price": -9.5
   }
  ],
  "data_status": {
