@@ -2,7 +2,7 @@
   "_说明": "龙头选币·核心标的决策台配置（V1.2 站长定稿方案；12-05 起站长自用实盘看盘，文案直接用仓位 / 分批 / 止盈等操作词）。赛道差异全部下沉到这里，前端只渲染统一结构。标【初值】的阈值方案没给，Claude 先定，可改，未回测。",
   "schema_version": "1.2.0",
   "price_stale_hours": 2,
-  "macro_stale_hours": 48,
+  "macro_stale_hours": 336,
   "anchor_stale_days": 120,
   "valid_hours": 2,
   "hysteresis": 0.05,
@@ -130,9 +130,9 @@
         {
           "rule_id": "R3",
           "name": "代币供给与解锁",
-          "status": "PENDING",
+          "status": "NA",
           "is_known_structural": false,
-          "reading": "待接入：解锁日历无免费可靠源，季度复核时人工登记"
+          "reading": "SOL 是连续通胀（年增发率按既定曲线递减），没有集中解锁事件，此灯不适用；其他代币上线时再接解锁日历"
         },
         {
           "rule_id": "R4",
@@ -201,7 +201,6 @@
       "review_days": 90
     }
   ],
-  "macro_fallback_regime": "HEADWIND_ALERT",
   "macro_alert_keyword": "警戒",
-  "_macro说明": "档位取最新解读日志的 L1 结论：含「警戒」或逆风 → 0.5x；中性 / 中性偏谨慎 → 0.8x；顺风 → 1.0x。L1 读不到（数据不足）时按 macro_fallback_regime 保守档继续出信号并提醒；日志本身超 48 小时才转 ⚪。"
+  "_macro说明": "档位取最新「L1 有读数」的解读日志：含「警戒」或逆风 → 0.5x；中性 / 中性偏谨慎 → 0.8x；顺风 → 1.0x。L1 当天读不到（数据不足）就沿用最近一次有读数的日志，页面和待办里提醒「沿用 N 天前」；超过 14 天（macro_stale_hours）才转 ⚪。"
 }

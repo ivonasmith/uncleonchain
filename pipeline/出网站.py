@@ -189,6 +189,7 @@ ICON = {
     "journal": '<path d="M3.5 1.8h9v12.4h-9z"/><path d="M6 5h4M6 8h4M6 11h2.5"/>',
     "methodology": '<path d="M2 12.5 12.5 2l1.5 1.5L3.5 14H2z"/><path d="M9.5 5l1.5 1.5M7.5 7l1 1M5.5 9l1.5 1.5"/>',
     "corrections": '<path d="M2.5 8.5l3.5 3.5 7.5-8"/>',
+    "status": '<path d="M1.5 8h3l1.8-4.5 3 9L11.2 8h3.3"/>',
     "about": '<circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/>',
 }
 NAV_MAIN = [("home", "/", "终端总览", "Overview"), ("macro", "/macro/", "宏观仪表盘", "Macro"), ("launchpad", "/launchpad/", "发射台矩阵", "Launchpads"),
@@ -198,7 +199,7 @@ NAV_SUB = {"alpha": [("smart", "/smart-money/", "聪明钱", "Smart Money"), ("a
                      ("rwa", "/rwa/", "RWA", "RWA")]}   # 11-29 大叔定：Alpha 雷达的选币来源，不占一级；事件日历并进终端总览（首页卡片点进）
 NAV_PARENT = {"calendar": "home", "smart": "alpha", "aiagent": "alpha", "rwa": "alpha"}
 NAV_MORE = [("methodology", "/methodology/", "口径与规则", "Methodology"),
-            ("corrections", "/corrections/", "更正记录", "Corrections"), ("about", "/about/", "关于", "About")]
+            ("status", "/status/", "数据状态", "Data status"), ("corrections", "/corrections/", "更正记录", "Corrections"), ("about", "/about/", "关于", "About")]
 
 G = {"更新": None, "url": "/"}      # 侧边栏「数据更新」时间；当前页面路径（语言切换用）
 
@@ -7670,6 +7671,84 @@ def build_corrections(sd, fixes):
     emit("corrections/index.html", T(f"更正记录 · {BRAND}", f"Corrections · {BRAND_EN}"), body, active="corrections")
 
 
+def status_rows():
+    """数据状态：每行 = (分类, 名称, 级别 ok/warn/bad, 最新数据日, 原因, 去哪查)。读本次构建里已有的各板块状态，不另取数。"""
+    rows, today = [], G["今天"]
+    # 1 总调度各模块（refresh_status.json）
+    rs_ = load(os.path.join(DATA, "refresh_status.json"), {}) or {}
+    exp = rs_.get("expected_data_date")
+    for k, m in (rs_.get("modules") or {}).items():
+        late = m.get("fresh") is False
+        rows.append(("总调度", m.get("name", k), "bad" if late else "ok", m.get("data_date") or "—",
+                     f"数据日 {m.get('data_date') or '无'}，应到 {exp}" if late else "已到",
+                     f"Actions 运行记录 {rs_.get('run_url') or ''}" if late else ""))
+    # 2 宏观外部源（拉宏观.py 的源状态）
+    led = load(os.path.join(DATA, "宏观台账.json"), {}) or {}
+    for k, v in (led.get("源状态") or {}).items():
+        bad = not v.get("ok")
+        rows.append(("宏观数据源", k, "bad" if bad else "ok", v.get("最新日期") or "—", (v.get("错误") or "读取失败") if bad else "正常", "pipeline/拉宏观.py，Actions 日志" if bad else ""))
+    # 3 宏观指标：读数过期（超过各自允许滞后）。L1 数据不足的原因就在这里
+    ind_by = {i["key"]: i for i in R.INDICATORS}
+    for x in G.get("RS") or []:
+        ind = ind_by.get(x["key"]) or {}
+        if x["过期"]:
+            raw = ind.get("raw")
+            ser = (G["S"].get(raw) or {}) if raw else {}
+            last = max(ser) if ser else None
+            lag = (dt.date.fromisoformat(today) - dt.date.fromisoformat(x["截至"])).days
+            why = f"读数截至 {x['截至']}，已滞后 {lag} 天（允许 {ind.get('滞后')} 天）"
+            if last:
+                why += f"；源序列「{raw}」最新点 {last}" + ("，源头没更新" if last <= x["截至"] else "，源头有新数但换算没跟上")
+            rows.append((f"宏观 L{x['层']}", x["名称"], "bad" if x["级别"] == "核心" else "warn", x["截至"], why, ind.get("来源", "")))
+    vs1 = (G.get("VS") or {}).get(1) or {}
+    if vs1.get("结论") == "数据不足":
+        rows.insert(0, ("宏观 L1", "L1 层结论", "bad", today, "「数据不足」：实际利率四态缺失，或乐观度 z 与 BAA 同时过期。决策台暂沿用最近一次有读数的档位", "看下面「宏观 L1」红色行"))
+    # 4 核心选币日更
+    core = G.get("CORE") or {}
+    for e in core.get("errors") or []:
+        rows.append(("龙头选币", "core_daily 取数", "warn", core.get("last_complete_day") or "—", str(e)[:160], "core/core_daily.py"))
+    # 5 核心标的决策台
+    lead = G.get("LEADERS") or {}
+    if lead:
+        age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.strptime(lead["generated_at_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)).total_seconds() / 3600
+        rows.append(("核心标的决策台", "快照", "ok" if age <= 3 else "bad", lead["generated_at_utc"][:16].replace("T", " ") + " UTC",
+                     f"{age:.1f} 小时前生成" + ("" if age <= 3 else "：每小时任务没跑 / 推送失败，现价已超 2h 有效期"), "" if age <= 3 else ".github/workflows/leaders-hourly.yml 运行记录"))
+        for e in lead.get("errors") or []:
+            rows.append(("核心标的决策台", "数据源", "bad", "—", str(e)[:200], "core/leaders/leaders_sources.py"))
+        for f in glob.glob(os.path.join(DATA, "leaders", "current", "coins", "*.json")):
+            c = load(f, {}) or {}
+            for r in c.get("reminders") or []:
+                rows.append(("核心标的决策台", f"{c.get('symbol')} 提醒", "bad" if r["level"] == "high" else "warn" if r["level"] == "mid" else "ok", "—", r["text"], "/core/#leaders/" + str(c.get("symbol"))))
+    # 6 全站待办 / 检查报告
+    cr = load(os.path.join(DATA, "check_report.json"), {}) or {}
+    n_err = sum(1 for i in cr.get("issues") or [] if i.get("level") == "error")
+    if n_err:
+        rows.append(("补证检查", "check_report", "warn", (cr.get("generated") or "")[:10], f"{n_err} 条 error", "data/check_report.json"))
+    return rows
+
+
+def build_status():
+    rows = status_rows()
+    bad = [r for r in rows if r[2] == "bad"]
+    warn = [r for r in rows if r[2] == "warn"]
+    tag = {"bad": ("●", "var(--status-alert)", "出问题"), "warn": ("●", "var(--status-warn)", "留意"), "ok": ("●", "var(--status-info)", "正常")}
+    def tr(r):
+        t = tag[r[2]]
+        return f"<tr><td class='l'>{esc(r[0])}</td><td class='l'>{esc(r[1])}</td><td class='l'><span style='color:{t[1]}'>{t[0]}</span> {t[2]}</td><td class='l num'>{esc(r[3])}</td><td class='l wrap'>{esc(r[4])}</td><td class='l wrap muted'>{esc(r[5])}</td></tr>"
+    head = "<thead><tr><th class='l'>板块</th><th class='l'>项目</th><th class='l'>状态</th><th class='l'>最新数据</th><th class='l'>原因</th><th class='l'>去哪查</th></tr></thead>"
+    todo = (f"<div class='card' style='overflow-x:auto'><table class='tbl'>{head}<tbody>{''.join(tr(r) for r in bad + warn)}</tbody></table></div>" if bad or warn else "<div class='card'>当前没有需要处理的数据问题。</div>")
+    ok = [r for r in rows if r[2] == "ok"]
+    body = f"""{crumbs([(T("数据状态", "Data status"), None)])}
+<div class="ph"><div><div class="eyebrow">Data status</div><h1>{T("数据状态", "Data status")}</h1></div></div>
+<p class="lede">{T(f"哪里的数据没有及时出、原因是什么、去哪排查。每次构建重算（总调度一天三档、决策台每小时）。出问题 {len(bad)} 项 · 留意 {len(warn)} 项 · 正常 {len(ok)} 项。", f"What is late, why, and where to look. Recomputed on every build. {len(bad)} failing · {len(warn)} to watch · {len(ok)} fine.")}</p>
+<h2>{T("需要处理", "Needs attention")}</h2>{todo}
+<details class="fold"><summary>{T(f"正常的 {len(ok)} 项", f"{len(ok)} healthy items")}</summary><div class="card" style="overflow-x:auto"><table class="tbl">{head}<tbody>{''.join(tr(r) for r in ok)}</tbody></table></div></details>
+<p class="muted small">{T("构建时间 ", "Built ")}{esc(G.get("更新") or "")} UTC · {T("宏观指标的「允许滞后」在 pipeline/宏观规则.py 的 INDICATORS 里。", "Allowed lag per indicator lives in INDICATORS in pipeline/宏观规则.py.")}</p>"""
+    zo = ZH_ONLY if LANG["v"] == "en" else ""
+    emit("status/index.html", T(f"数据状态 · {BRAND}", f"Data status · {BRAND_EN}"), zo + body, active="status", noindex=True,
+         desc=T("各板块数据是否及时、出问题的原因和排查入口。", "Data freshness per module, failure reasons and where to look."))
+
+
 def build_about():
     txt = T(f"""<p>链上大叔研究台是一个 web3 链上数据情报终端，做三件事：</p>
 <ul><li><b>用周期刻度感知价格位置</b>：宏观四层（流动性 / 周期 / 筹码 / 情绪）加涨跌腿、横盘压缩这些刻度，回答「现在处在什么阶段、这算高还是低」。</li>
@@ -7947,6 +8026,7 @@ def main():
         build_journal(S, logs, weeks, months, sd)
         build_methodology()
         build_corrections(sd, fixes)
+        build_status()
         build_about()
         build_changelog()
         build_404()

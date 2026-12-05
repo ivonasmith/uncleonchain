@@ -84,30 +84,32 @@ def tri(v, green, red, lower_is_green=False):
 
 
 def macro_ref(now):
-    """上游 BTC 宏观档位：读最新一份日志里 L1 层结论（和宏观页同一口径）。读不到 / 数据不足 → available False（P0）。"""
-    fs = sorted(glob.glob(os.path.join(DATA, "解读日志", "日", "*.json")))
-    if not fs:
-        return {"available": False, "btc_regime": None, "label": "宏观读数不可用", "multiplier": None, "observed_at_utc": None, "age_h": None, "stale": True}
-    lg = json.load(open(fs[-1], encoding="utf-8"))
-    obs = (lg.get("生成时间UTC") or "").replace(" ", "T") + ":00Z"
-    try:
-        age = (now - dt.datetime.strptime(obs, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)).total_seconds() / 3600
-    except ValueError:
-        age = None
-    l1 = next((x for x in lg.get("层", []) if x.get("层") == 1), {}).get("结论") or ""
-    if CFG["macro_alert_keyword"] in l1:
-        key = "HEADWIND_ALERT"
-    else:
-        key = next((CFG["macro_map"][k] for k in sorted(CFG["macro_map"], key=len, reverse=True) if l1.startswith(k)), None)
-    fallback = False
-    if not key and age is not None and age <= CFG["macro_stale_hours"]:
-        key, fallback = CFG["macro_fallback_regime"], True       # L1 数据不足（源读数过期）：按保守档继续出信号，并提醒
-    b = CFG["macro_budget"].get(key) if key else None
-    label = b["label"] if b else f"宏观读数不可用（L1：{l1 or '无'}）"
-    if fallback:
-        label += "（L1 数据不足，暂按保守档）"
-    return {"available": bool(b), "btc_regime": key, "label": label, "multiplier": b["multiplier"] if b else None, "observed_at_utc": obs, "age_h": age,
-            "stale": (not b) or age is None or age > CFG["macro_stale_hours"], "fallback": fallback, "l1_raw": l1}
+    """上游 BTC 宏观档位：从最新一份日志往回找第一份 L1 有读数的（和宏观页同一口径）。当天读不到就沿用旧的并提醒；超过 macro_stale_hours 才算不可用（P0）。"""
+    fs = sorted(glob.glob(os.path.join(DATA, "解读日志", "日", "*.json")), reverse=True)
+    miss = {"available": False, "btc_regime": None, "label": "宏观读数不可用", "multiplier": None, "observed_at_utc": None, "age_h": None, "stale": True, "using_old": False, "l1_raw": "", "l1_latest": ""}
+    latest_raw = None
+    for i, f in enumerate(fs[:30]):
+        lg = json.load(open(f, encoding="utf-8"))
+        l1 = next((x for x in lg.get("层", []) if x.get("层") == 1), {}).get("结论") or ""
+        if latest_raw is None:
+            latest_raw = l1
+        if CFG["macro_alert_keyword"] in l1:
+            key = "HEADWIND_ALERT"
+        else:
+            key = next((CFG["macro_map"][k] for k in sorted(CFG["macro_map"], key=len, reverse=True) if l1.startswith(k)), None)
+        if not key:
+            continue
+        obs = (lg.get("生成时间UTC") or "").replace(" ", "T") + ":00Z"
+        try:
+            age = (now - dt.datetime.strptime(obs, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)).total_seconds() / 3600
+        except ValueError:
+            continue
+        b = CFG["macro_budget"][key]
+        old = i > 0
+        label = b["label"] + (f"（沿用 {lg['日期']} 的 L1「{l1}」）" if old else "")
+        return {"available": age <= CFG["macro_stale_hours"], "btc_regime": key, "label": label, "multiplier": b["multiplier"], "observed_at_utc": obs, "age_h": age,
+                "stale": age > CFG["macro_stale_hours"], "using_old": old, "l1_raw": l1, "l1_latest": latest_raw, "l1_date": lg["日期"]}
+    return dict(miss, l1_latest=latest_raw or "")
 
 
 def build_r_layer(asset, now, rev, cl, block_age):
@@ -249,8 +251,8 @@ def build_asset(asset, now, mref, prev_state):
            "oi7": None if oi7 is None else oi7 >= 50,
            "stable7": None if (st7 is None or r7 is None) else (st7 >= 5 and r7 >= 25)}
     rl, anchor_age, fatal_auto, rem = build_r_layer(asset, now, rev, cli, bage)
-    if mref.get("fallback"):
-        rem.append({"id": "MACRO_FALLBACK", "level": "high", "text": f"宏观 L1 读数「{mref['l1_raw'] or '无'}」（BAA / 乐观度等源读数过期），决策台暂按保守档 {mref['multiplier']}x 出信号；L1 恢复后自动切回"})
+    if mref.get("using_old"):
+        rem.append({"id": "MACRO_OLD", "level": "high", "text": f"宏观 L1 当天读数「{mref['l1_latest'] or '无'}」，决策台沿用 {mref['l1_date']} 的「{mref['l1_raw']}」（{mref['multiplier']}x）；原因和排查入口见 /status/"})
     if not mn:
         rem.append({"id": "MNAV", "level": "low", "text": f"DAT mNAV 超过 {fl['mnav_stale_days']} 天没手录（config 的 mnav.entries），资金流桶暂只看 ETF"})
     if ERR:

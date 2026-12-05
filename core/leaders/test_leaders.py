@@ -99,7 +99,7 @@ check("扫描结果过期 → 不可用", card('{"scan_status":"OK","scanned_at_
 c = card('{"scan_status":"OK","scanned_at_utc":"2026-12-04T00:30:00Z","events":[{"event_title":"t","impact_type":"MACRO_BETA","triggered_at_utc":"2026-12-04T00:00:00Z","trigger_value":"24h 12%","source_urls":["https://x"]}]}')
 check("事件卡仅 4 个只读字段、无 red_team_hit", c["active"] and "red_team_hit" not in c and c["impact_label"] == "大盘 Beta 拖累")
 check("现价超 2h → P0 ⚪", E.evaluate(inp(60.0, price_age_h=2.5), CFG)["state"] == "INSUFFICIENT_DATA")
-check("宏观超 48h / 估值锚超 120 天 → P0", E.evaluate(inp(60.0, macro={"available": True, "multiplier": .8, "age_h": 50}), CFG)["state"] == "INSUFFICIENT_DATA" and E.evaluate(inp(60.0, anchor_age_d=121), CFG)["state"] == "INSUFFICIENT_DATA")
+check("宏观超 14 天 / 估值锚超 120 天 → P0", E.evaluate(inp(60.0, macro={"available": True, "multiplier": .8, "age_h": 400}), CFG)["state"] == "INSUFFICIENT_DATA" and E.evaluate(inp(60.0, anchor_age_d=121), CFG)["state"] == "INSUFFICIENT_DATA")
 check("宏观读数不可用 → P0（不假定档位）", E.evaluate(inp(60.0, macro={"available": False, "multiplier": 0, "age_h": None}), CFG)["state"] == "INSUFFICIENT_DATA")
 g = lambda **k: EV.gate(k.get("ledger", {}), "SOL", now, k.get("trigger", "anomaly"), 100, k.get("spent", 0))
 check("Grok 门控：每日合并 / 6h 冷却 / 单币日上限 3 / 月预算硬顶",
