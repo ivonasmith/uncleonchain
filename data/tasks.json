@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T02:27:03+00:00",
+ "generated": "2026-12-05T10:06:10+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -54,7 +54,7 @@
   {
    "board": "alpha",
    "id": "alpha:research",
-   "title": "机会卡补证（队列 46 个，从上往下补，M 新参与机制优先查）",
+   "title": "机会卡补证（队列 48 个，从上往下补，M 新参与机制优先查）",
    "who": "codex",
    "pri": 1,
    "deliver": "alpha/review/codex_2026-12-05_checks.json（JSON 数组，reviewer = codex）",
@@ -75,13 +75,6 @@
      "kind": "manual"
     },
     {
-     "key": "s:4108",
-     "name": "Veranta",
-     "status": "原始线索",
-     "fresh": true,
-     "kind": "surge"
-    },
-    {
      "key": "s:parent#venus-finance",
      "name": "Venus Finance",
      "status": "原始线索",
@@ -89,50 +82,22 @@
      "kind": "surge"
     },
     {
-     "key": "s:9511",
-     "name": "Eloscape",
+     "key": "s:parent#layerzero",
+     "name": "Layerzero",
      "status": "原始线索",
      "fresh": true,
      "kind": "surge"
     },
     {
-     "key": "p:9540",
-     "name": "Lista Launchpool Staking",
-     "status": "原始线索",
-     "fresh": true,
-     "kind": "listing"
-    },
-    {
-     "key": "g:7806",
-     "name": "RISEx",
-     "status": "原始线索",
-     "fresh": true,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:7614",
-     "name": "Katana Perps",
-     "status": "原始线索",
-     "fresh": true,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:2977",
-     "name": "Merkl",
-     "status": "原始线索",
-     "fresh": true,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:2",
-     "name": "WBTC",
-     "status": "原始线索",
-     "fresh": true,
-     "kind": "tokenless"
-    },
-    {
      "key": "g:parent#metric",
      "name": "Metric V1",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "tokenless"
+    },
+    {
+     "key": "g:8681",
+     "name": "Ascend",
      "status": "原始线索",
      "fresh": true,
      "kind": "tokenless"
@@ -152,6 +117,13 @@
      "kind": "surge"
     },
     {
+     "key": "s:4108",
+     "name": "Veranta",
+     "status": "原始线索",
+     "fresh": false,
+     "kind": "surge"
+    },
+    {
      "key": "s:8884",
      "name": "Nullmask",
      "status": "原始线索",
@@ -166,15 +138,15 @@
      "kind": "surge"
     },
     {
-     "key": "s:8481",
-     "name": "Fables",
+     "key": "s:parent#paperstrategy",
+     "name": "Paperstrategy",
      "status": "原始线索",
      "fresh": false,
      "kind": "surge"
     },
     {
-     "key": "s:parent#paperstrategy",
-     "name": "Paperstrategy",
+     "key": "s:8481",
+     "name": "Fables",
      "status": "原始线索",
      "fresh": false,
      "kind": "surge"
@@ -201,11 +173,25 @@
      "kind": "surge"
     },
     {
+     "key": "s:9511",
+     "name": "Eloscape",
+     "status": "原始线索",
+     "fresh": false,
+     "kind": "surge"
+    },
+    {
      "key": "g:8144",
      "name": "Catapult Trade",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
+    },
+    {
+     "key": "p:9540",
+     "name": "Lista Launchpool Staking",
+     "status": "原始线索",
+     "fresh": false,
+     "kind": "listing"
     },
     {
      "key": "g:9498",
@@ -229,8 +215,22 @@
      "kind": "tokenless"
     },
     {
+     "key": "g:7806",
+     "name": "RISEx",
+     "status": "原始线索",
+     "fresh": false,
+     "kind": "tokenless"
+    },
+    {
      "key": "g:parent#pocket-universe",
      "name": "Pocket Universe",
+     "status": "原始线索",
+     "fresh": false,
+     "kind": "tokenless"
+    },
+    {
+     "key": "g:7614",
+     "name": "Katana Perps",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -257,8 +257,22 @@
      "kind": "tokenless"
     },
     {
+     "key": "g:2",
+     "name": "WBTC",
+     "status": "原始线索",
+     "fresh": false,
+     "kind": "tokenless"
+    },
+    {
      "key": "g:parent#exponent",
      "name": "Exponent Yield Exchange",
+     "status": "原始线索",
+     "fresh": false,
+     "kind": "tokenless"
+    },
+    {
+     "key": "g:2977",
+     "name": "Merkl",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -322,20 +336,6 @@
     {
      "key": "g:parent#txflow",
      "name": "TxFlow Perps",
-     "status": "待核验",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:parent#okx-dex",
-     "name": "OKX Swap",
-     "status": "待核验",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:8415",
-     "name": "XOX Perps",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
@@ -507,8 +507,8 @@
   },
   {
    "board": "core",
-   "id": "core:leaders:SOL:MACRO_FALLBACK",
-   "title": "SOL 决策台：宏观 L1 读数「数据不足」（BAA / 乐观度等源读数过期），决策台暂按保守档 0.5x 出信号；L1 恢复后自动切回",
+   "id": "core:leaders:SOL:MACRO_OLD",
+   "title": "SOL 决策台：宏观 L1 当天读数「数据不足」，决策台沿用 2026-12-01 的「中性·警戒」（0.5x）；原因和排查入口见 /status/",
    "who": "大叔",
    "pri": 1,
    "deliver": null,
@@ -735,16 +735,16 @@
      "name": "Pons V2"
     },
     {
+     "slug": "stonkfun",
+     "name": "StonkFun"
+    },
+    {
      "slug": "launchlab",
      "name": "LaunchLab"
     },
     {
      "slug": "bonk.fun-launchpad",
      "name": "BONK.fun Launchpad"
-    },
-    {
-     "slug": "stonkfun",
-     "name": "StonkFun"
     },
     {
      "slug": "ascend-launchpad",
@@ -775,24 +775,24 @@
      "name": "NOXA Fun"
     },
     {
-     "slug": "four.meme",
-     "name": "four.meme"
-    },
-    {
      "slug": "stonkbrokers-safe-launch",
      "name": "StonkBrokers Safe Launch"
-    },
-    {
-     "slug": "stockereum",
-     "name": "Stockereum"
     },
     {
      "slug": "volta",
      "name": "Volta"
     },
     {
+     "slug": "four.meme",
+     "name": "four.meme"
+    },
+    {
      "slug": "o1-launchpad",
      "name": "o1 Launchpad"
+    },
+    {
+     "slug": "stockereum",
+     "name": "Stockereum"
     },
     {
      "slug": "metaplex",
@@ -917,10 +917,10 @@
    "deliver": "alpha/research/<同名>.en.md（Claude 接进网站）",
    "ref": null,
    "items": [
-    "Alpha标的筛选研究体系.md",
     "研究进度.md",
-    "案例库.md",
-    "交易所上币回报研究.md"
+    "Alpha标的筛选研究体系.md",
+    "交易所上币回报研究.md",
+    "案例库.md"
    ],
    "n": 4,
    "note": null
@@ -1031,6 +1031,7 @@
     {
      "字段": "发币人",
      "待接入平台": [
+      "ascend-launchpad",
       "clanker",
       "montra"
      ]
@@ -1111,31 +1112,6 @@
    "deliver": "alpha/review/codex_2026-12-05_checks.json"
   },
   {
-   "key": "alpha:s:4108",
-   "board": "alpha",
-   "priority": 1,
-   "task_type": "research",
-   "name": "Veranta",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "TE"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-05_checks.json"
-  },
-  {
    "key": "alpha:s:parent#venus-finance",
    "board": "alpha",
    "priority": 1,
@@ -1161,11 +1137,11 @@
    "deliver": "alpha/review/codex_2026-12-05_checks.json"
   },
   {
-   "key": "alpha:s:9511",
+   "key": "alpha:s:parent#layerzero",
    "board": "alpha",
    "priority": 1,
    "task_type": "research",
-   "name": "Eloscape",
+   "name": "Layerzero",
    "missing": [
     "M",
     "A",
@@ -1177,127 +1153,6 @@
     "T",
     "TM",
     "TE"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-05_checks.json"
-  },
-  {
-   "key": "alpha:p:9540",
-   "board": "alpha",
-   "priority": 1,
-   "task_type": "research",
-   "name": "Lista Launchpool Staking",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "TE"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-05_checks.json"
-  },
-  {
-   "key": "alpha:g:7806",
-   "board": "alpha",
-   "priority": 1,
-   "task_type": "research",
-   "name": "RISEx",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-05_checks.json"
-  },
-  {
-   "key": "alpha:g:7614",
-   "board": "alpha",
-   "priority": 1,
-   "task_type": "research",
-   "name": "Katana Perps",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-05_checks.json"
-  },
-  {
-   "key": "alpha:g:2977",
-   "board": "alpha",
-   "priority": 1,
-   "task_type": "research",
-   "name": "Merkl",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-05_checks.json"
-  },
-  {
-   "key": "alpha:g:2",
-   "board": "alpha",
-   "priority": 1,
-   "task_type": "research",
-   "name": "WBTC",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
    ],
    "source_refs": [
     "data/alpha/research_queue.json"
@@ -1309,7 +1164,7 @@
   {
    "key": "alpha:g:parent#metric",
    "board": "alpha",
-   "priority": 2,
+   "priority": 1,
    "task_type": "research",
    "name": "Metric V1",
    "missing": [
@@ -1331,9 +1186,33 @@
    "deliver": "alpha/review/codex_2026-12-05_checks.json"
   },
   {
+   "key": "alpha:g:8681",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "Ascend",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-05_checks.json"
+  },
+  {
    "key": "alpha:s:9065",
    "board": "alpha",
-   "priority": 2,
+   "priority": 1,
    "task_type": "research",
    "name": "Papertrade",
    "missing": [
@@ -1358,7 +1237,7 @@
   {
    "key": "alpha:s:412",
    "board": "alpha",
-   "priority": 2,
+   "priority": 1,
    "task_type": "research",
    "name": "THORChain DEX",
    "missing": [
@@ -1381,9 +1260,34 @@
    "deliver": "alpha/review/codex_2026-12-05_checks.json"
   },
   {
+   "key": "alpha:s:4108",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "Veranta",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "TE"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-05_checks.json"
+  },
+  {
    "key": "alpha:s:8884",
    "board": "alpha",
-   "priority": 2,
+   "priority": 1,
    "task_type": "research",
    "name": "Nullmask",
    "missing": [
@@ -1431,11 +1335,11 @@
    "deliver": "alpha/review/codex_2026-12-05_checks.json"
   },
   {
-   "key": "alpha:s:8481",
+   "key": "alpha:s:parent#paperstrategy",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Fables",
+   "name": "Paperstrategy",
    "missing": [
     "M",
     "A",
@@ -1456,11 +1360,11 @@
    "deliver": "alpha/review/codex_2026-12-05_checks.json"
   },
   {
-   "key": "alpha:s:parent#paperstrategy",
+   "key": "alpha:s:8481",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Paperstrategy",
+   "name": "Fables",
    "missing": [
     "M",
     "A",
@@ -1556,6 +1460,31 @@
    "deliver": "alpha/review/codex_2026-12-05_checks.json"
   },
   {
+   "key": "alpha:s:9511",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "research",
+   "name": "Eloscape",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "TE"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-05_checks.json"
+  },
+  {
    "key": "alpha:g:8144",
    "board": "alpha",
    "priority": 2,
@@ -1579,6 +1508,31 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
+   "deliver": "alpha/review/codex_2026-12-05_checks.json"
+  },
+  {
+   "key": "alpha:p:9540",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "research",
+   "name": "Lista Launchpool Staking",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "TE"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
    "deliver": "alpha/review/codex_2026-12-05_checks.json"
   },
   {
@@ -1654,11 +1608,59 @@
    "deliver": "alpha/review/codex_2026-12-05_checks.json"
   },
   {
+   "key": "alpha:g:7806",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "research",
+   "name": "RISEx",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-05_checks.json"
+  },
+  {
    "key": "alpha:g:parent#pocket-universe",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
    "name": "Pocket Universe",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-05_checks.json"
+  },
+  {
+   "key": "alpha:g:7614",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "research",
+   "name": "Katana Perps",
    "missing": [
     "M",
     "A",
@@ -1750,11 +1752,59 @@
    "deliver": "alpha/review/codex_2026-12-05_checks.json"
   },
   {
+   "key": "alpha:g:2",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "research",
+   "name": "WBTC",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-05_checks.json"
+  },
+  {
    "key": "alpha:g:parent#exponent",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
    "name": "Exponent Yield Exchange",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-05_checks.json"
+  },
+  {
+   "key": "alpha:g:2977",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "research",
+   "name": "Merkl",
    "missing": [
     "M",
     "A",

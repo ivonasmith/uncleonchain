@@ -2828,8 +2828,8 @@ def lpa_item(x, pslugs):
     logo = f'<img src="{esc(x["logo"])}" alt="" loading="lazy" referrerpolicy="no-referrer">' if x.get("logo") else ""
     ch = "".join(chain_badge(c) for c in (x.get("链") or [chain_name(k) for k in x.get("链key") or []])[:2])
     tier = f'<span class="lpc-tier">{T("规模", "size")} {T(LPA_TIER[x["规模"]][0], LPA_TIER[x["规模"]][1])}</span>' if x.get("规模") else ""
-    head = (f'<div class="lpc-h"><span class="pname">{logo}<a href="{href}">{esc(x.get("名称") or s or "")}</a></span>{ch}{tier}'
-            f'<span class="chip lpa-lv">{T(zh, en)} · {lpa_type(x)}</span></div>')
+    head = (f'<div class="lpc-h"><span class="pname">{logo}<a href="{href}">{esc(x.get("名称") or s or "")}</a></span>'
+            f'<span class="chip lpa-lv">{T(zh, en)} · {lpa_type(x)}</span>{ch}{tier}</div>')
     # ---- 左：平台起量
     sq = x.get("序列") or {}
     oc = x.get("来源") == "链上发币"
@@ -2930,12 +2930,15 @@ def lp_head(cur, lede_zh, lede_en, date_html=""):
     cards = [("", T("赛道大盘 · 温度", "Sector · temperature"), v1, s1, ""),
              ("radar/", T("新币挖掘 · 近 14 天起量", "Token discovery · ramps, 14d"), v2, s2, " lp-tc-hot" if n1 else "")]
     tabs = "".join(f'<a class="glass hero ktop lp-tc{" on" if p == cur else ""}{hot}" href="{U("/launchpad/" + p)}"{" aria-current=page" if p == cur else ""}>'
-                   f'<div class="k">{k}</div><div class="v">{v}</div><div class="s">{s_}</div></a>' for p, k, v, s_, hot in cards)
+                   f'<div class="k"><span>{k}</span><span class="lp-go">{T("当前页", "Current") if p == cur else T("切换 →", "Open →")}</span></div><div class="v">{v}</div><div class="s">{s_}</div></a>' for p, k, v, s_, hot in cards)
     name = T("新币挖掘", "Token discovery") if cur else None
     cr = crumbs([(T("发射台矩阵", "Launchpads"), "/launchpad/"), (name, None)]) if cur else ""
     return (f'{cr}<div class="ph"><div><div class="eyebrow">Launchpad</div><h1>{T("发射台矩阵", "Launchpad matrix")}</h1>'
             f'<p class="lede">{T(lede_zh, lede_en)}</p></div>{date_html}</div>'
             f'<nav class="grid g2 lp-tcs" aria-label="{T("发射台页签", "Launchpad tabs")}">{tabs}</nav>')
+
+
+LPA_F_JS = '''<script>(function(){var w=document.currentScript.closest('.lpa');if(!w)return;var bs=w.querySelectorAll('.lpa-f button'),it=w.querySelectorAll('.lpa-i');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('on',x===b)});it.forEach(function(i){i.hidden=!(b.dataset.f==='all'||i.classList.contains('lv-'+b.dataset.f))})})})})();</script>'''
 
 
 def lpa_card(full=True):
@@ -2951,12 +2954,17 @@ def lpa_card(full=True):
     recent = pa.get("recent", 14)
     summ = " · ".join(f'{T(v[1], v[2])} {cnt[k]}' for k, v in LPA_LV.items() if cnt[k])
     head = (f'<div class="lpa-h"><div><div class="eyebrow">{T("发射台起量预警", "Launchpad ramp alerts")} · {T("数据日", "data")} {esc(a.get("数据日") or "—")}</div>'
-            f'<h3>{T(f"近 {recent} 天", f"Last {recent} days")}{T("：", ": ")}{summ or T("没有平台起量", "no platform ramped")}</h3></div>'
+            f'<h3>{T(f"近 {recent} 天起量", f"Ramps in the last {recent} days")}{"" if cur else T("：没有平台起量", ": none")}</h3></div>'
             + (f'<a class="btn" href="{U("/launchpad/radar/#alerts")}">{T("全部预警与规则 →", "All alerts & rules →")}</a>' if not full else "") + '</div>')
     if not a:
         return ""
     items = cur if full else [x for x in cur if x.get("级别") != "观察"][:4]
     body = "".join(lpa_item(x, pslugs) for x in items) or f'<p class="tnote" style="margin:4px 0">{T("近 14 天没有平台手续费起量。", "No platform fee ramp in the last 14 days.")}</p>'
+    if full and items:
+        fb = [("all", T("全部", "All"), len(items))] + [({"重点": "warn", "提醒": "info", "观察": "neutral"}[k], T(v2[1], v2[2]), cnt[k]) for k, v2 in LPA_LV.items() if cnt[k]]
+        body = (f'<div class="tabs-bar lpa-f" role="tablist" aria-label="{T("按级别筛选", "Filter by level")}">'
+                + "".join(f'<button type="button" class="pill{" on" if k2 == "all" else ""}" data-f="{k2}">{lb} <b>{n}</b></button>' for k2, lb, n in fb) + '</div>' + body
+                + LPA_F_JS)
     if not full and len(cur) > len(items):
         body += f'<p class="tnote" style="margin:8px 0 0">{T(f"另有 {len(cur) - len(items)} 条，见发射台矩阵。", f"{len(cur) - len(items)} more on the launchpad page.")}</p>'
     foot = ""
@@ -3692,6 +3700,7 @@ def build_launchpad(sd, matrix):
                  f"Fees of {len(matrix['协议'])} protocols in DefiLlama's Launchpad category (UTC days).", stamp)}
 {cycle_hero()}
 {total_html}
+{bb_compare_section(matrix)}
 <h2 id="rank">{T("跨链排行 · 手续费市场份额", "Cross-chain ranking · fee market share")} <span class="sub">{T("按手续费排 · 链接会记住筛选", "By fees · the URL keeps your filters")}</span></h2>
 <div class="glass fbar">
 <div class="fg"><span class="fl">{T("生态", "Chain")}</span>{chain_pills}</div>
@@ -3872,29 +3881,30 @@ def platform_profile_html(p):
     if aic:
         def _ul(xs):
             return "<ul class=\"plain\">" + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>" if xs else T("无", "none")
-        arows = [(T("核心卖点", "Selling points"), _ul(aic.get(f"selling_points_{sfx}") or [])),
-                 (T("和其他发射台的区别", "How it differs"), esc(aic.get(f"differentiation_{sfx}") or "")),
-                 (T("手续费怎么分", "Fee split"), esc(aic.get(f"fee_split_{sfx}") or "")),
-                 (T("平台币", "Token"), esc(aic.get(f"token_{sfx}") or "")),
-                 (T("团队与背景", "Team & backing"), esc(aic.get(f"team_{sfx}") or "")),
-                 (T("风险与疑点", "Risks & open questions"), _ul(aic.get(f"risks_{sfx}") or [])),
-                 (T("资料里没有的", "Not in the sources"), _ul(aic.get(f"unknowns_{sfx}") or []))]
+        sec = [("sp", T("核心卖点", "Selling points"), _ul(aic.get(f"selling_points_{sfx}") or [])),
+               ("df", T("和其他发射台的区别", "How it differs"), esc(aic.get(f"differentiation_{sfx}") or "")),
+               ("fs", T("手续费怎么分", "Fee split"), esc(aic.get(f"fee_split_{sfx}") or "")),
+               ("tk", T("平台币", "Token"), esc(aic.get(f"token_{sfx}") or "")),
+               ("tm", T("团队与背景", "Team & backing"), esc(aic.get(f"team_{sfx}") or "")),
+               ("rk", T("风险与疑点", "Risks & open questions"), _ul(aic.get(f"risks_{sfx}") or [])),
+               ("uk", T("资料里没有的", "Not in the sources"), _ul(aic.get(f"unknowns_{sfx}") or []))]
         KIND = {"official": T("官方", "official"), "x": "X", "web": T("网页", "web")}
         srcs_ = [x for x in (aic.get("sources") or []) if isinstance(x, dict) and str(x.get("url", "")).startswith("http")]
-        if srcs_:
-            arows.append((T("来源", "Sources"), "<ul class=\"plain\">" + "".join(
-                f'<li><span class="lpc-tag">{esc(KIND.get(x.get("kind"), x.get("kind") or ""))}</span> <a href="{esc(x["url"])}" target="_blank" rel="noopener nofollow">{esc((x.get("note") or x["url"])[:80])}</a></li>'
-                for x in srcs_[:12]) + "</ul>"))
         def _host(u):
             return re.sub(r"^https?://(www\.)?", "", u).split("/")[0]
         read = "".join(f' <a href="{esc(u)}" target="_blank" rel="noopener">{esc(_host(u))}</a>' for u in (ai.get("官网已读") or [])[:3])
         manual = ai.get("方式") == "手动"
+        none_ = T("无", "none")
+        cards = "".join(f'<div class="ai-c ai-{k}"><div class="ai-t">{t_}</div><div class="ai-b">{v}</div></div>' for k, t_, v in sec if v and v != none_)
+        srcrow = ('<div class="ai-src"><span class="ai-t">' + T("来源", "Sources") + "</span>" + "".join(
+            f'<a href="{esc(x["url"])}" target="_blank" rel="noopener nofollow"><span class="lpc-tag">{esc(KIND.get(x.get("kind"), x.get("kind") or ""))}</span> {esc((x.get("note") or _host(x["url"]))[:60])}</a>'
+            for x in srcs_[:12]) + "</div>") if srcs_ else ""
         aiblock = (f'<h3 id="ai">{T("AI 研究摘要", "AI research summary")}</h3><p class="tnote" style="margin-top:-4px">'
                    + (T(f"Grok（网页版）用官网、DefiLlama、X 和网页搜索整理，搜来的说法都附链接；查不到写「资料未提及」。整理于 {esc(ai.get('日期') or '')}，未人工核实，不是推荐。",
-                        f"Compiled by Grok (web) from the site, DefiLlama, X and web search, with links for every claim; anything not found is marked. {esc(ai.get('日期') or '')}; not verified by us, not a recommendation.") if manual else '')
-                   + ("" if manual else T(f"Grok 以本站收集的资料为底（DefiLlama 协议详情与口径、本站手续费数据、官网和文档正文{('，读了' + read) if read else ''}），团队和近况另用 X / 网页搜索补，搜来的都附链接；查不到写「资料未提及」。生成于 {esc(ai.get('日期') or '')}，未人工核实，不是推荐。",
-                       f"Grok worked from the material we collected (DefiLlama details and methodology, our fee data, the site and docs{('; read' + read) if read else ''}), adding team and recent news from X / web search with links; anything not found is marked. Generated {esc(ai.get('日期') or '')}; not verified by us, not a recommendation."))
-                   + '</p><div class="card pm">' + "".join(f'<div class="pm-k">{k}</div><div class="pm-v">{v}</div>' for k, v in arows if v) + "</div>")
+                        f"Compiled by Grok (web) from the site, DefiLlama, X and web search, with links for every claim; anything not found is marked. {esc(ai.get('日期') or '')}; not verified by us, not a recommendation.") if manual else
+                      T(f"Grok 以本站收集的资料为底（DefiLlama 协议详情与口径、本站手续费数据、官网和文档正文{('，读了' + read) if read else ''}），团队和近况另用 X / 网页搜索补，查不到写「资料未提及」。整理于 {esc(ai.get('日期') or '')}，未人工核实，不是推荐。",
+                        f"Grok worked from the material we collected (DefiLlama details and methodology, our fee data, the site and docs{('; read' + read) if read else ''}), adding team and recent news from X / web search; anything not found is marked. {esc(ai.get('日期') or '')}; not verified by us, not a recommendation."))
+                   + f'</p><div class="ai-grid">{cards}</div>{srcrow}')
     hm = info.get("大事记") or []
     hblock = (f'<h3>{T("大事记", "Milestones")} <span class="sub">DefiLlama</span></h3><ul class="plain">'
               + "".join(f'<li>{esc(a or "")} · {esc(b)}</li>' for a, b in hm) + "</ul>") if hm else ""
@@ -3972,13 +3982,8 @@ def platform_deep_html(p, matrix, sd):
     hz = {d: h[d] for d in ds if d in h}
     r7 = _ma(rz, [d for d in ds if d in rz])
     h7 = _ma(hz, [d for d in ds if d in hz])
-    take7 = {d: round(r7[d] / f7[d] * 100, 2) for d in r7 if f7.get(d)}
-    share7 = {}
-    for i, d in enumerate(ds[-120:]):
-        w = ds[-120:][max(0, i - 6):i + 1]
-        tt = sum(tot[x] for x in w)
-        if tt:
-            share7[d] = round(sum(fz[x] for x in w) / tt * 100, 3)
+    take7 = {d: round(r[d] / fz[d] * 100, 2) for d in ds if d in r and fz.get(d)}          # 按天（大叔 12-04：不要 7 日平均）
+    share7 = {d: round(fz[d] / tot[d] * 100, 3) for d in ds[-120:] if tot.get(d)}
     src_ = write_data(f'launchpad/m-{slug}.json', ds, {"f": fz, "f7": f7, "r": rz, "h": hz, "r7": r7, "h7": h7, "tk": take7, "sh": share7})
     rng = "3M" if len(ds) > 90 else "ALL"
     ch = period_card(T("手续费 · 协议收入 · 给持币人", "Fees · revenue · to holders"),
@@ -3987,7 +3992,7 @@ def platform_deep_html(p, matrix, sd):
                                 + ([{"k": "r", "n": T("协议收入", "Revenue"), "c": "s2"}] if rz else [])
                                 + ([{"k": "h", "n": T("给持币人（回购 / 分红）", "To holders"), "c": "s3"}] if hz else [])
                                 + [{"k": "f7", "n": T("手续费 7 日均（参考）", "Fees 7d avg (ref.)"), "c": "s1"}]}), None, NO_HOUR()).replace("margin-top:12px", "margin-top:14px", 1)
-    ch += (f'<div class="card" style="padding:14px 18px;margin-top:12px"><h3 style="margin-top:0">{T("分账比率 · 矩阵份额（7 日）", "Take rate · matrix share (7d)")}</h3>'
+    ch += (f'<div class="card" style="padding:14px 18px;margin-top:12px"><h3 style="margin-top:0">{T("分账比率 · 矩阵份额（按天）", "Take rate · matrix share (daily)")}</h3>'
            + chart_div({"src": src_, "fmt": "pct1", "ranges": ["1M", "3M", "ALL"], "range": "3M",
                         "series": ([{"k": "tk", "n": T("分账比率 = 收入 ÷ 手续费", "Take rate = revenue ÷ fees"), "c": "s2"}] if take7 else [])
                         + [{"k": "sh", "n": T("占矩阵手续费合计", "Share of matrix fees"), "c": "s1"}],
@@ -4008,6 +4013,7 @@ def platform_deep_html(p, matrix, sd):
     anh = (f'<div class="card" style="padding:10px 14px;margin-top:12px;font-size:13px"><b>{T("今日异常", "Today’s flags")}</b>：'
            + ("；".join(esc(x) for x in an) if an else f'<span class="muted">{T("无异常", "none")}</span>') + "</div>")
     # 平台币 + 估值
+    core_html = ""
     tk = (lpd.get("代币") or {}).get(slug) or {}
     tokh = ""
     if tk.get("符号"):
@@ -4025,39 +4031,25 @@ def platform_deep_html(p, matrix, sd):
         # 估值（日更看板 §2.6 通用版）
         vrow = ""
         sym = VAL_SYM.get(slug)
-        bv = ((sd or {}).get("估值") or {}).get(sym) if sym else None
         if kind != "own":
             vrow = f'<p class="tnote">{T("这个币的价格和本平台收入不挂钩，不算市盈率。", "This token is not tied to this platform’s fees, so no P/E.")}</p>'
         else:
-            mc = (bv or {}).get("市值") or tk.get("市值")
-            bbs, bsrc = bb_amount_series(slug, h)           # 回购额逐日：链上销毁实测优先，否则 DefiLlama 给持币人
-            def ann(nd):
-                w = sorted(bbs)[-nd:]
-                return (sum(bbs[d] for d in w) * 365 / len(w), len(w)) if len(w) >= 3 else (None, len(w))
-            a30, n30 = ann(30)
-            a7, n7 = ann(7)
-            pe = lambda a: f"{mc / a:.1f}x" if (mc and a) else "—"  # noqa: E731
-            if not a30:
-                vrow = f'<h3>{T("回购销毁估值", "Buyback valuation")}</h3><p class="tnote">{T("还没有回购销毁数据（链上销毁采集中，或平台没有回购）。", "No buyback data yet (on-chain collection pending, or the platform has no buyback).")}</p>'
-            else:
-                cells = [(T("市值", "Market cap"), f_usd(mc) if mc else "—", T("burn-adjusted 流通（拉估值）", "burn-adjusted (valuation job)") if bv else T("DexScreener / CoinGecko，未做销毁调整", "DexScreener / CoinGecko, not burn-adjusted")),
-                         (T("年化回购销毁额", "Annualized buyback"), f_usd(a30), T(f"近 {n30} 天 × 365 / {n30}", f"last {n30}d × 365 / {n30}") + (" ⚠" if n30 < 30 else "") + " · " + bsrc),
-                         (T("回购销毁市盈率", "Buyback P/E"), f"<b>{pe(a30)}</b>", T("市值 ÷ 年化回购额（近 30 日）", "mcap ÷ annualized buyback (30d)")),
-                         (T("回购市盈率 · 近 7 日", "Buyback P/E · 7d"), pe(a7), T(f"按近 {n7} 天回购推算，行情快时更灵敏", f"from the last {n7}d; reacts faster")),
-                         (T("回购收益率", "Buyback yield"), fmt_pct(a30 / mc) if mc else "—", T("= 1 ÷ 回购市盈率，不是预测", "= 1 ÷ P/E, not a forecast"))]
-                vrow = (f'<h3>{T("回购销毁估值", "Buyback valuation")} <span class="sub">{T("只看和币挂钩的回购销毁；窗口不足 30 天标 ⚠", "only buyback tied to the token; ⚠ if under 30 days")}</span></h3>'
-                        f'<div class="grid g5">{"".join(tpl(a_, b_, c_) for a_, b_, c_ in cells)}</div>' + bb_pe_chart(slug, tk, bbs, mc))
+            core_m = bb_metrics(slug, tk, h)
+            core_html = bb_core_html(core_m)
+            vrow = bb_pe_chart(slug, tk, core_m["bbs"], core_m["mc"]) if core_m["a30"] else f'<p class="tnote">{T("还没有回购销毁数据（链上销毁采集中，或平台没有回购），不算回购销毁市盈率。", "No buyback data yet (on-chain collection pending, or the platform has no buyback); no buyback P/E.")}</p>'
+            vrow = bb_levels_html(slug, tk, core_m) + vrow
         pser = {d: v for d, v in px.items()}
         pch, entry_html = "", ""
         if len(pser) > 3:
             src_t = write_data(f'launchpad/t-{slug}.json', sorted(pser), {"p": pser})
-            vol_ch, entry_html = bb_entry_html(slug, tk)
+            vol_ch = bb_vol_chart(slug)
+            entry_html = bb_buyback_card(slug)
             pch = period_card(f'{esc(tk["符号"])} {T("价格与成交", "price & volume")}',
                               chart_div({"src": src_t, "fmt": "usdp", "ranges": ["1M", "3M", "ALL"], "range": "ALL", "series": [{"k": "p", "n": esc(tk["符号"]), "c": "s4", "area": True}]}) + (f'<div style="margin-top:10px">{vol_ch}</div>' if vol_ch else ""),
                               hourly_live_html(tk) or None, NO_HOUR())
         tokh = (f'<h2 id="token">{T("平台币", "Platform token")} · {esc(tk["符号"])} <span class="sub">{ktxt}</span>'
                 + (f' <a class="sub" href="{esc(url)}" target="_blank" rel="noopener">{T("看 K 线", "chart")} ↗</a>' if url else "") + '</h2>'
-                f'<div class="grid g4">{tiles}</div>{pch}{entry_html}{vrow}'
+                f'{pch}{entry_html}{vrow}'
                 f'<p class="tnote">{T("行情：DexScreener 取流动性最大的池子；逐日收盘：有 CoinGecko id 用 CoinGecko（含市值），否则 GeckoTerminal 同一池子日线。DEX 币的市值常常等于 FDV（全部供应量），不代表真实流通。只说明是什么，不是推荐。", "Quotes: the deepest DexScreener pool; daily closes from CoinGecko when listed, otherwise GeckoTerminal for the same pool. DEX tokens often show market cap = FDV (full supply). Describes what it is; not a recommendation.")}</p>')
     else:
         tokh = (f'<h2 id="token">{T("平台币", "Platform token")}</h2><p class="tnote">{T("DefiLlama 没登记这个平台的代币（可能还没发币）；自己核实过的可以登记在 config/launchpad_tokens.json。", "No token listed on DefiLlama (may not have one yet); verified tokens can be added in config/launchpad_tokens.json.")} '
@@ -4073,8 +4065,8 @@ def platform_deep_html(p, matrix, sd):
                          for w in reversed(wv[-12:])) + "</tbody></table></div>")
     al = next((x for x in (G.get("LPA") or {}).get("当前") or [] if x["slug"] == slug), None)
     alh = f'<div class="lpa-list" style="margin:14px 0">{lpa_item(al, {slug})}</div>' if al else ""
-    top = f'{alh}<div class="grid g5">{kp}</div>'
-    rest = f'{ch}{bb_compare_html(slug, matrix, hist)}{anh}<h3>{T("近 7 天逐日", "Last 7 days")}</h3>{t7}{tokh}{wvh}{PC_JS}{HL_JS if "data-hl=" in tokh else ""}'
+    top = f'{alh}{core_html}'
+    rest = f'{ch}{anh}{tokh}{wvh}{PC_JS}{HL_JS if "data-hl=" in tokh else ""}'
     return top, rest
 
 
@@ -4182,7 +4174,9 @@ def _bb_daily(slug):
         raw = {d: v for d, v in (G.get("BURNDAY") or {}).items() if d in dl and v}
     else:
         cov = r.get("已追到") or ""
-        raw = {d: v for d, v in (r.get("销毁") or {}).items() if d in dl and d < cov}
+        fresh = (dt.datetime.strptime(today, "%Y-%m-%d") - dt.datetime.strptime(cov, "%Y-%m-%d")).days <= 3 if cov else False
+        # 链上回填还没追平（已追到日落后超过 3 天）时不用，免得 7 日 / 30 日窗口拿旧数据；回落 DefiLlama 给持币人
+        raw = {d: v for d, v in (r.get("销毁") or {}).items() if fresh and d in dl and d < cov}
         if raw:       # 没有销毁的日子是真 0：从第一条销毁到追到日之间补 0
             lo = min(raw)
             raw = {d: raw.get(d, 0) for d in dl if lo <= d < cov}
@@ -4199,109 +4193,190 @@ def bb_summary(slug):
     return {"天数": len(ds), "额": a, "枚": q, "均价": a / q, "日额": bu[ds[-1]], "日枚": bt[ds[-1]], "日": ds[-1]}
 
 
-def bb_entry_html(slug, tk):
-    """平台币板块里的「买入位置」：盈亏比 + 价位表（日线收盘，只描述）。"""
-    dl, bt, bu = _bb_daily(slug)
-    cds = sorted(dl)
-    if len(cds) < 10:
-        return "", ""
-    cl = {d: dl[d][3] for d in cds}
-    px = tk.get("现价") or cl[cds[-1]]
-    mc = tk.get("市值")
+def _closes(slug, tk):
+    """逐日收盘（只取完整日）：优先 GeckoTerminal 日线（回购采集的币），否则平台币价格序列。"""
+    r = ((G.get("BBH") or {}).get("平台") or {}).get(slug) or {}
+    cl = {d: v[3] for d, v in (r.get("日线") or {}).items() if d < G["今天"]}
+    if len(cl) < 10:
+        cl = {d: v for d, v in (tk.get("价格") or {}).items() if d < G["今天"]}
+    return cl
+
+
+def _mc_now(slug, tk):
+    sym = VAL_SYM.get(slug)
+    ser = ((((G.get("VALS") or {}).get("代币") or {}).get(sym) or {}).get("序列")) if sym else None
+    return (ser[-1]["市值"] if ser else None) or tk.get("市值")
+
+
+def bb_metrics(slug, tk, h):
+    """核心判断指标（盈亏比 + 回购销毁市盈率），详情页顶部和一级页对比表共用。拿不到的字段为 None。"""
+    m = {"slug": slug, "tk": tk, "px": tk.get("现价"), "mc": _mc_now(slug, tk)}
+    bbs, src = bb_amount_series(slug, h)
+    m["bbs"], m["src"] = bbs, src
+
+    def ann(nd):
+        w = sorted(bbs)[-nd:]
+        return (sum(bbs[d] for d in w) * 365 / len(w), len(w)) if len(w) >= 3 else (None, len(w))
+    m["a30"], m["n30"] = ann(30)
+    m["a7"], m["n7"] = ann(7)
+    mc = m["mc"]
+    m["pe30"] = mc / m["a30"] if (mc and m["a30"]) else None
+    m["pe7"] = mc / m["a7"] if (mc and m["a7"]) else None
+    m["yld"] = m["a30"] / mc if (mc and m["a30"]) else None
+    w7 = sorted(bbs)[-7:]
+    m["b7"] = sum(bbs[d] for d in w7) if len(w7) >= 3 else None
+    m["b1"], m["b1d"] = (bbs[w7[-1]], w7[-1]) if w7 else (None, None)
+    cl = _closes(slug, tk)
+    cds = sorted(cl)
+    m["rr"] = m["down"] = m["up"] = m["low30"] = m["hi30"] = None
+    if len(cds) >= 10 and m["px"]:
+        m["low30"], m["hi30"] = min(cl[d] for d in cds[-30:]), max(cl[d] for d in cds[-30:])
+        m["down"], m["up"] = m["low30"] / m["px"] - 1, m["hi30"] / m["px"] - 1
+        m["rr"] = (m["up"] / -m["down"]) if (m["down"] < -0.005 and m["up"] > 0) else None
+    return m
+
+
+def bb_core_html(m, link=True):
+    """详情页顶部：帮助判断的核心读数只放这几个（大叔 12-04）：盈亏比、回购销毁市盈率（30 / 7 日）、回购收益率，附现价 / 市值。"""
+    if not m["tk"].get("符号") or (m["rr"] is None and m["pe30"] is None and m["down"] is None):
+        return ""
+    big = lambda k, v, s_, hero=False: (f'<div class="glass hero{" core-main" if hero else ""}"><div class="k">{k}</div><div class="v" style="font-size:{26 if hero else 21}px">{v}</div><div class="s">{s_}</div></div>')  # noqa: E731
+    if m["rr"] is not None:
+        rr_v = f'{m["rr"]:.2f} : 1'
+    elif m["down"] is not None and m["down"] >= -0.005:
+        rr_v = f'<span style="font-size:15px">{T("已在 30 日低点下方", "below 30d low")}</span>'
+    else:
+        rr_v = "—"
+    rr_s = (T(f'到 30 日高 <b class="t-up">{m["up"]:+.0%}</b> ÷ 到 30 日低 <b class="t-dn">{m["down"]:+.0%}</b>', f'to 30d high <b class="t-up">{m["up"]:+.0%}</b> ÷ to 30d low <b class="t-dn">{m["down"]:+.0%}</b>')
+            if m["up"] is not None else T("日线不足 10 天", "under 10 daily bars"))
+    pe = lambda v: f"{v:.1f}x" if v else "—"  # noqa: E731
+    warn = " ⚠" if (m["n30"] or 0) < 30 else ""
+    cells = (big(T("盈亏比（日线）", "Reward / risk (daily)"), f"<b>{rr_v}</b>", rr_s, True)
+             + big(T("回购销毁市盈率", "Buyback P/E"), f"<b>{pe(m['pe30'])}</b>", T(f"近 30 日年化{warn} · {m['src'] or '—'}", f"30d annualized{warn} · {m['src'] or '—'}"), True)
+             + big(T("回购市盈率 · 近 7 日", "Buyback P/E · 7d"), pe(m["pe7"]), T("行情快时更灵敏", "reacts faster"))
+             + big(T("回购收益率", "Buyback yield"), fmt_pct(m["yld"]) if m["yld"] else "—", T("= 1 ÷ 市盈率", "= 1 ÷ P/E"))
+             + big(T("现价 · 市值", "Price · mkt cap"), f_px(m["px"]), (f_usd(m["mc"]) if m["mc"] else "—")))
+    lk = f' · <a href="/launchpad/#buyback">{T("和其他平台对比 →", "compare with other platforms →")}</a>' if link else ""
+    return (f'<div class="core-strip" style="margin:14px 0 0"><div class="grid g5">{cells}</div>'
+            f'<p class="tnote" style="margin-top:6px">{T("只描述位置和估值，不是买卖建议。盈亏比用日线收盘算；市盈率 = 市值 ÷ 年化回购销毁额。", "A description of position and valuation, not advice. Reward/risk uses daily closes; P/E = market cap ÷ annualized buyback.")}{lk}</p></div>')
+
+
+def bb_levels_html(slug, tk, m):
+    """关键价位表（盈亏比的依据）：30 日高 / 低、近 7 日回购均价、起量前一日收盘。"""
+    if m["low30"] is None:
+        return ""
+    cl = _closes(slug, tk)
+    cds = sorted(cl)
+    px, mc = m["px"], m["mc"]
     circ = (mc / px) if (mc and px) else None
-    low30, hi30 = min(cl[d] for d in cds[-30:]), max(cl[d] for d in cds[-30:])
-    down, up = (low30 / px - 1), (hi30 / px - 1)
-    rr = (up / -down) if (down < -0.005 and up > 0) else None
-    sm = bb_summary(slug)
     NOW = T("现价", "Current")
-    anchors = [(T("近 30 日收盘最高", "30d closing high"), hi30), (T("近 30 日收盘最低", "30d closing low"), low30), (NOW, px)]
-    if sm.get("均价"):
-        anchors.append((T("近 7 日回购均价（回购成本）", "7d avg buyback price"), sm["均价"]))
+    anchors = [(T("近 30 日收盘最高", "30d closing high"), m["hi30"]), (T("近 30 日收盘最低", "30d closing low"), m["low30"]), (NOW, px)]
+    bt = _bb_daily(slug)[1]
+    bu = _bb_daily(slug)[2]
+    ds = sorted(bt)[-7:]
+    if len(ds) >= 3 and sum(bt[d] for d in ds):
+        anchors.append((T("近 7 日回购均价（回购成本）", "7d avg buyback price"), sum(bu[d] for d in ds) / sum(bt[d] for d in ds)))
     wv = (((G.get("LPA") or {}).get("波次") or {}).get(slug) or [])
     if wv:
         pre = [d for d in cds if d < wv[-1]["起量日"]]
         if pre and wv[-1]["起量日"] >= cds[max(-90, -len(cds))]:
             anchors.append((T(f"起量前一日收盘（{pre[-1][5:]}）", f"close before ramp ({pre[-1][5:]})"), cl[pre[-1]]))
     anchors.sort(key=lambda a: -a[1])
-    arow = "".join(f'<tr class="{"hl" if lb == NOW else ""}"><td class="l">{lb}</td><td>{f_px(v)}</td><td>{"—" if lb == NOW else f_ret(v / px - 1, False)}</td><td>{f_usd(v * circ) if circ else "—"}</td></tr>'
-                   for lb, v in anchors)
-    tpl = lambda k, v, s_="": f'<div class="glass hero"><div class="k">{k}</div><div class="v" style="font-size:21px">{v}</div><div class="s">{s_}</div></div>'  # noqa: E731
-    rrtxt = f"{rr:.2f} : 1" if rr is not None else (T("已在 30 日低点下方", "below 30d low") if down >= -0.005 else "—")
-    tiles = (tpl(T("盈亏比（日线）", "Reward / risk (daily)"), f"<b>{rrtxt}</b>", T("到 30 日高 ÷ 到 30 日低", "to 30d high ÷ to 30d low"))
-             + tpl(T("下行到 30 日低", "To 30d low"), f_ret(down, False), f_px(low30))
-             + tpl(T("上行到 30 日高", "To 30d high"), f_ret(up, False), f_px(hi30))
-             + tpl(T("最近完整日回购", "Buyback, last full day"), f_usd(sm["日额"]) if sm else T("待采集", "pending"),
-                   (f'{sm["日枚"] / 1e6:.2f}M ' + T("枚", "tokens") + f' · {sm["日"][5:]}') if sm else T("链上销毁回补中", "on-chain backfill pending"))
-             + tpl(T("近 7 日回购", "Buyback, 7 full days"), f_usd(sm["额"]) if sm else "—",
-                   (f'{sm["枚"] / 1e6:.2f}M ' + T("枚", "tokens") + (f' · {fmt_pct(sm["额"] / mc)} ' + T("市值", "of mkt cap") if mc else "")) if sm else ""))
-    src_ = write_data(f'launchpad/bb-{slug}.json', cds, {"v": {d: dl[d][4] for d in cds}, "bu": bu, "bt": bt})
-    vol = ""
-    if any(dl[d][4] for d in cds):
-        vol = chart_div({"src": src_, "fmt": "usd", "ranges": ["1M", "3M", "ALL"], "range": "ALL",
-                         "series": [{"k": "v", "n": T("池子成交量（日）", "Pool volume (daily)"), "c": "s1"}]})
-    ch = ""
-    if bu or bt:
-        ch = period_card(T("回购销毁（按天）", "Buyback (daily)"),
-                         chart_div({"src": src_, "fmt": "usd", "ranges": ["1M", "3M", "ALL"], "range": "ALL",
-                                    "series": [{"k": "bu", "n": T("回购销毁额", "Buyback $"), "c": "s2", "area": True}]})
-                         + (chart_div({"src": src_, "fmt": "int", "ranges": ["1M", "3M", "ALL"], "range": "ALL", "series": [{"k": "bt", "n": T("销毁枚数", "Burned"), "c": "s3"}]}) if bt else ""),
-                         None, NO_HOUR())
-    return vol, (f'<h3>{T("买入位置", "Entry levels")} <span class="sub">{T("日线收盘自动算，只描述位置", "from daily closes; a description, not advice")}</span></h3>'
-            f'<div class="grid g5">{tiles}</div>'
-            f'<div class="tw" style="margin-top:12px"><table><thead><tr><th class="l">{T("价位", "Level")}</th><th>{T("价格", "Price")}</th><th>{T("距现价", "vs now")}</th><th>{T("对应市值", "Mkt cap")}</th></tr></thead><tbody>{arow}</tbody></table></div>'
-            f'<p class="tnote">{T("价位是历史收盘，不是会守住的支撑。回购枚数 × 当日收盘价 = 回购额；销毁 = 转到 0x…dEaD / 0x0。", "Levels are past closes, not guaranteed support. Buyback $ = burned tokens × daily close; burns = transfers to 0x…dEaD / 0x0.")}</p>{ch}')
+    arow = "".join(f'<tr class="{"hl" if lb == NOW else ""}"><td class="l">{lb}</td><td>{f_px(v)}</td><td>{"—" if lb == NOW else f_ret(v / px - 1, False)}</td><td>{f_usd(v * circ) if circ else "—"}</td></tr>' for lb, v in anchors)
+    return (f'<h3>{T("关键价位", "Key levels")} <span class="sub">{T("盈亏比的依据 · 历史收盘，不是会守住的支撑", "basis of reward/risk · past closes, not guaranteed support")}</span></h3>'
+            f'<div class="tw"><table><thead><tr><th class="l">{T("价位", "Level")}</th><th>{T("价格", "Price")}</th><th>{T("距现价", "vs now")}</th><th>{T("对应市值", "Mkt cap")}</th></tr></thead><tbody>{arow}</tbody></table></div>')
 
 
-def bb_compare_html(cur, matrix, fees_hist):
-    """多平台并排（大叔 12-04，对应他本地 HTML 的一、二节）：范围 = 趋势图前 N 名里自家币的平台 + 有链上采集的，最多 10 个；
-    每日手续费、每日回购额两张图（同一时间轴）+ 核心列表格。回购额：链上实测优先，其余用 DefiLlama 给持币人。"""
+def bb_vol_chart(slug):
+    """日成交量（并进价格卡的「日」页）。"""
+    dl = _bb_daily(slug)[0]
+    cds = sorted(dl)
+    if len(cds) < 10 or not any(dl[d][4] for d in cds):
+        return ""
+    src_ = write_data(f"launchpad/bv-{slug}.json", cds, {"v": {d: dl[d][4] for d in cds}})
+    return chart_div({"src": src_, "fmt": "usd", "ranges": ["1M", "3M", "ALL"], "range": "ALL", "series": [{"k": "v", "n": T("池子成交量（日）", "Pool volume (daily)"), "c": "s1"}]})
+
+
+def bb_buyback_card(slug):
+    """回购销毁（按天）：额 + 枚数。"""
+    dl, bt, bu = _bb_daily(slug)
+    cds = sorted(dl)
+    if not (bu or bt) or len(cds) < 10:
+        return ""
+    src_ = write_data(f"launchpad/bb-{slug}.json", cds, {"bu": bu, "bt": bt})
+    return period_card(T("回购销毁（按天）", "Buyback (daily)"),
+                       chart_div({"src": src_, "fmt": "usd", "ranges": ["1M", "3M", "ALL"], "range": "ALL", "series": [{"k": "bu", "n": T("回购销毁额", "Buyback $"), "c": "s2", "area": True}]})
+                       + (chart_div({"src": src_, "fmt": "int", "ranges": ["1M", "3M", "ALL"], "range": "ALL", "series": [{"k": "bt", "n": T("销毁枚数", "Burned"), "c": "s3"}]}) if bt else ""),
+                       None, NO_HOUR())
+
+
+TAB_JS = """<script>(function(){document.querySelectorAll('[data-tabs]').forEach(function(w){var bs=w.querySelectorAll('.tabs-bar button'),ps=w.querySelectorAll('.tab-p');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('on',x===b)});ps.forEach(function(p){p.hidden=p.dataset.t!==b.dataset.t});window.dispatchEvent(new Event('resize'))})})})})();</script>"""
+
+
+def bb_compare_section(matrix):
+    """发射台一级页「回购对比」（大叔 12-04）：趋势图前 LP_TOP_N 名里自家币有回购的平台并排。四个维度放一张卡，标签切换：
+    日回购额 / 7 日均回购额 / 市值 / 回购收益率（年化）；下面一张表放核心读数。对比不在各平台详情页里放。"""
     lpd = G.get("LPD") or {}
-    top = lp_top8(matrix, fees_hist)
+    hist = matrix.get("历史") or {}
+    top = lp_top8(matrix, hist)
     slugs = [s for s in top if ((lpd.get("代币") or {}).get(s) or {}).get("kind") == "own"]
-    slugs += [s for s in ((G.get("BBH") or {}).get("平台") or {}) if s not in slugs]
     rows, seen = [], set()
     for s in slugs:
         tk = (lpd.get("代币") or {}).get(s) or {}
-        if not tk.get("符号") or tk["符号"] in seen:
+        if tk.get("符号") in seen:
             continue
-        _, bt, bu = _bb_daily(s)
         h = ((lpd.get("平台") or {}).get(s) or {}).get("持币人收入") or {}
-        if len(bu) >= 3:
-            usd, src = dict(bu), T("链上销毁", "on-chain")
-        elif h:
-            usd, bt, src = dict(h), {}, T("给持币人", "to-holders")
-        else:
+        m = bb_metrics(s, tk, h)
+        if not m["a30"] or not m["bbs"] or sum(m["bbs"][d] for d in sorted(m["bbs"])[-7:]) <= 0:
             continue
         seen.add(tk["符号"])
-        ds = sorted(usd)[-7:]
-        a7 = sum(usd[d] for d in ds)
-        rows.append({"s": s, "tk": tk, "usd": usd, "bt": bt, "src": src, "n": len(ds), "a7": a7, "q7": sum(bt.get(d, 0) for d in ds) if bt else None})
-    rows = [x for x in rows if x["a7"] > 0]        # 没有回购的（$0）不进对比
-    rows.sort(key=lambda x: -x["a7"])
-    rows = rows[:10]
+        rows.append(m)
+    rows.sort(key=lambda x: -(x["b7"] or 0))
     if len(rows) < 2:
         return ""
-    ds_all = sorted({d for d in fees_hist if d >= (max(fees_hist) and shift_day(max(fees_hist), -89))})
-    fe, bb = {}, {}
-    for i, x in enumerate(rows):
+    # 逐日序列：日回购额 / 7 日均 / 市值 / 年化收益率
+    ds_all = [d for d in sorted(hist) if d >= shift_day(max(hist), -89)]
+    D, A7, MC, Y = {}, {}, {}, {}
+    for i, m in enumerate(rows):
         k = f"p{i}"
-        fe[k] = {d: (fees_hist[d] or {}).get(x["s"]) for d in ds_all}
-        bb[k] = {d: x["usd"].get(d) for d in ds_all}
-    sf = write_data("launchpad/bb-cmp-fees.json", ds_all, fe)
-    sb = write_data("launchpad/bb-cmp-buyback.json", ds_all, bb)
-    ser = lambda: [{"k": f"p{i}", "n": x["tk"]["符号"] + (f" · {x['s']}" if sum(1 for y in rows if y["tk"]["符号"] == x["tk"]["符号"]) > 1 else ""), "c": lp_color(i)} for i, x in enumerate(rows)]  # noqa: E731
-    body = "".join(
-        f'<tr class="{"hl" if x["s"] == cur else ""}"><td class="l"><a href="/launchpad/platforms/{x["s"]}/">{esc(x["tk"]["符号"])}</a></td><td>{f_px(x["tk"].get("现价"))}</td><td>{f_usd(x["tk"].get("市值")) if x["tk"].get("市值") else "—"}</td>'
-        f'<td><b>{f_usd(x["a7"])}</b>{" ⚠" if x["n"] < 7 else ""}</td><td>{(f"{x["q7"] / 1e6:.2f}M" if x["q7"] >= 1e6 else f"{x["q7"]:,.0f}") if x["q7"] else "—"}</td>'
-        f'<td>{fmt_pct(x["a7"] / x["n"] * 365 / x["tk"]["市值"]) if x["tk"].get("市值") else "—"}</td><td class="l muted">{x["src"]}</td></tr>' for x in rows)
-    return (f'<h3 id="cmp">{T("回购对比", "Buyback comparison")} <span class="sub">{T("趋势图前几名里有自家币的平台 · UTC 完整日", "launchpads with own tokens from the trend chart · UTC full days")}</span></h3>'
-            f'<div class="tw"><table><thead><tr><th class="l">{T("平台币", "Token")}</th><th>{T("现价", "Price")}</th><th>{T("市值", "Mkt cap")}</th><th>{T("7 日回购额", "7d buyback")}</th><th>{T("7 日回购枚数", "7d tokens")}</th>'
-            f'<th>{T("年化回购收益率", "Annualized yield")}</th><th class="l">{T("口径", "Basis")}</th></tr></thead><tbody>{body}</tbody></table></div>'
-            f'<p class="tnote">{T("口径：链上销毁 = 销毁枚数 × 当日收盘价；给持币人 = DefiLlama 上平台自报的回购 / 分红，拿不到枚数标「—」。年化 = 近 7 日日均 × 365 ÷ 市值，是读数不是预测。⚠ = 不足 7 天。", "Basis: on-chain = burned tokens × daily close; to-holders = self-reported on DefiLlama, token counts n/a. Annualized = 7-day average × 365 ÷ market cap, a reading not a forecast. ⚠ = under 7 days.")}</p>'
-            f'<div class="card" style="padding:14px 18px;margin-top:12px"><h3 style="margin-top:0">{T("每日手续费 · 各平台并排", "Daily fees · side by side")}</h3>'
-            + chart_div({"src": sf, "fmt": "usd", "ranges": ["1M", "3M"], "range": "3M", "series": ser()}) + "</div>"
-            f'<div class="card" style="padding:14px 18px;margin-top:12px"><h3 style="margin-top:0">{T("每日回购额 · 各平台并排", "Daily buyback · side by side")}</h3>'
-            + chart_div({"src": sb, "fmt": "usd", "ranges": ["1M", "3M"], "range": "3M", "series": ser()}) + "</div>")
+        tk, s = m["tk"], m["slug"]
+        cl = _closes(s, tk)
+        circ = (m["mc"] / m["px"]) if (m["mc"] and m["px"]) else None
+        sym = VAL_SYM.get(s)
+        vs = {x["日期"]: x["市值"] for x in ((((G.get("VALS") or {}).get("代币") or {}).get(sym) or {}).get("序列") or [])} if sym else {}
+        bb = m["bbs"]
+        bd = sorted(bb)
+        D[k], A7[k], MC[k], Y[k] = {}, {}, {}, {}
+        for d in ds_all:
+            if d in bb:
+                D[k][d] = bb[d]
+            w = [x for x in bd if x <= d][-7:]
+            if len(w) >= 3 and d in bb:
+                A7[k][d] = sum(bb[x] for x in w) / len(w)
+            mc = vs.get(d) or ((cl[d] * circ) if (d in cl and circ) else None)
+            if mc:
+                MC[k][d] = mc
+                if d in A7[k]:
+                    Y[k][d] = A7[k][d] * 365 / mc * 100
+    ser = [{"k": f"p{i}", "n": m["tk"]["符号"], "c": lp_color(i)} for i, m in enumerate(rows)]
+    panes = [("d", T("日回购额", "Daily buyback"), "usd", D), ("a", T("7 日均回购额", "7d avg buyback"), "usd", A7), ("m", T("市值", "Market cap"), "usd", MC), ("y", T("回购收益率（年化）", "Buyback yield (annualized)"), "pct1", Y)]
+    bar = "".join(f'<button type="button" class="pill{" on" if i == 0 else ""}" data-t="{t}">{lb}</button>' for i, (t, lb, _, _) in enumerate(panes))
+    body = ""
+    for i, (t, lb, fmt, data) in enumerate(panes):
+        src = write_data(f"launchpad/bbc-{t}.json", ds_all, data)
+        body += f'<div class="tab-p" data-t="{t}"{"" if i == 0 else " hidden"}>' + chart_div({"src": src, "fmt": fmt, "ranges": ["1M", "3M"], "range": "3M", "series": ser}) + "</div>"
+    f1 = lambda v: f_usd(v) if v is not None else "—"  # noqa: E731
+    trs = "".join(
+        f'<tr><td class="l"><a href="/launchpad/platforms/{m["slug"]}/">{esc(m["tk"]["符号"])}</a></td><td>{f_px(m["px"])}</td><td>{f1(m["mc"])}</td>'
+        f'<td>{f1(m["b1"])}</td><td><b>{f1(m["b7"])}</b></td>'
+        f'<td>{fmt_pct(m["yld"]) if m["yld"] else "—"}</td><td><b>{f"{m['pe30']:.1f}x" if m["pe30"] else "—"}</b></td>'
+        f'<td><b>{f"{m['rr']:.2f} : 1" if m["rr"] is not None else "—"}</b></td><td class="l muted">{m["src"]}</td></tr>' for m in rows)
+    names = "、".join(m["tk"]["符号"] for m in rows)
+    return (f'<h2 id="buyback">{T("回购对比", "Buyback comparison")} <span class="sub">{T(f"趋势图前 {LP_TOP_N} 名里，自家币有回购的 {len(rows)} 个：{names}", f"of the top {LP_TOP_N} in the trend chart, {len(rows)} have own-token buybacks: {names}")}</span></h2>'
+            f'<div class="card" data-tabs style="padding:14px 18px"><div class="tabs-bar" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">{bar}</div>{body}</div>'
+            f'<div class="tw" style="margin-top:12px"><table><thead><tr><th class="l">{T("平台币", "Token")}</th><th>{T("现价", "Price")}</th><th>{T("市值", "Mkt cap")}</th><th>{T("最近完整日回购", "Latest-day buyback")}</th><th>{T("近 7 日回购", "7d buyback")}</th>'
+            f'<th>{T("回购收益率", "Yield")}</th><th>{T("回购市盈率", "Buyback P/E")}</th><th>{T("盈亏比", "Reward / risk")}</th><th class="l">{T("口径", "Basis")}</th></tr></thead><tbody>{trs}</tbody></table></div>'
+            f'<p class="tnote">{T("回购额口径不同：链上销毁 = 销毁枚数 × 当日收盘价；给持币人 = DefiLlama 上平台自报的回购 / 分红。收益率 = 近 7 日均 × 365 ÷ 市值（图）/ 近 30 日年化（表），市盈率 = 1 ÷ 收益率；盈亏比用日线 30 日高低。只是读数，不是买卖建议。", "Bases differ: on-chain = burned tokens × daily close; to-holders = self-reported on DefiLlama. Yield = 7d average × 365 ÷ mcap (chart) / 30d annualized (table); P/E = 1 ÷ yield; reward/risk uses 30d daily highs and lows. Readings, not advice.")}</p>{TAB_JS}')
 
 
 def build_platform_pages(matrix, sd=None):
@@ -6176,7 +6251,7 @@ COIL_CSS = """<style>
 .coil{position:relative;background:var(--bg-surface);border:1px solid var(--border-subtle);border-top:2px solid var(--border-default);border-radius:10px;padding:12px 12px 10px;box-shadow:var(--shadow-inset-top);display:flex;flex-direction:column}
 .coil .co-ft{margin-top:auto}.coil .co-grid{margin-bottom:10px}
 .uc-dlg .l2lag{background:none;border:0;padding:0;margin:0;color:inherit}
-.coil.rail-warn{box-shadow:inset 3px 0 0 var(--status-warn),var(--shadow-inset-top)}.coil.rail-alert{box-shadow:inset 3px 0 0 var(--status-alert),var(--shadow-inset-top)}
+
 .co-row{margin-top:12px}@media (min-width:900px){.co-row{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;padding:0 14px}}
 .co-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .co-t{margin:0;font:650 14.5px/1.4 var(--sans);display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}.co-t em{font-style:normal;font-weight:400;font-size:12px;color:var(--text-muted)}
@@ -6343,7 +6418,7 @@ def coil_card():
     sc, bx, l3 = c["score"], c.get("box") or {}, c.get("l3") or {}
     t = sc.get("tier")
     zh, en, cls = _coil_tier(t)
-    rail = " rail-warn" if t == 2 else " rail-alert" if t == 3 else ""
+    rail = ""
     lz, le = COIL_LAMP.get(l3.get("lamp"), COIL_LAMP[None])
     return (f'<div class="co-cell"><section class="coil{rail}" id="coil" aria-labelledby="coil-t">'
             f'<div class="co-hd"><div><h3 class="co-t" id="coil-t">{T("变盘预警", "Volatility coil")}{_info(coil_tip_main(c), T("口径与历史对账", "Method and track record"))}</h3>'
