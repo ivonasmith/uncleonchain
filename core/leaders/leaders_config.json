@@ -1,5 +1,5 @@
 {
-  "_说明": "龙头选币·核心标的决策台配置（V1.2 站长定稿方案）。赛道差异全部下沉到这里，前端只渲染统一结构。标【Claude 初值】的项方案未给定义，由 Claude 先定，站长可改。",
+  "_说明": "龙头选币·核心标的决策台配置（V1.2 站长定稿方案；12-05 起站长自用实盘看盘，文案直接用仓位 / 分批 / 止盈等操作词）。赛道差异全部下沉到这里，前端只渲染统一结构。标【初值】的阈值方案没给，Claude 先定，可改，未回测。",
   "schema_version": "1.2.0",
   "price_stale_hours": 2,
   "macro_stale_hours": 48,
@@ -7,11 +7,25 @@
   "valid_hours": 2,
   "hysteresis": 0.05,
   "macro_budget": {
-    "EXPANSION": {"label": "顺风·扩张", "multiplier": 1.0},
-    "NEUTRAL": {"label": "中性", "multiplier": 0.8},
-    "HEADWIND_ALERT": {"label": "逆风·警戒", "multiplier": 0.5}
+    "EXPANSION": {
+      "label": "顺风·扩张",
+      "multiplier": 1.0
+    },
+    "NEUTRAL": {
+      "label": "中性",
+      "multiplier": 0.8
+    },
+    "HEADWIND_ALERT": {
+      "label": "逆风·警戒",
+      "multiplier": 0.5
+    }
   },
-  "macro_map": {"顺风": "EXPANSION", "中性": "NEUTRAL", "中性偏谨慎": "NEUTRAL", "逆风": "HEADWIND_ALERT"},
+  "macro_map": {
+    "顺风": "EXPANSION",
+    "中性": "NEUTRAL",
+    "中性偏谨慎": "NEUTRAL",
+    "逆风": "HEADWIND_ALERT"
+  },
   "assets": [
     {
       "asset_id": "solana",
@@ -28,13 +42,43 @@
       "model_version": "sol-v2.2-2026-11-20",
       "last_reviewed_utc": "2026-11-20T00:00:00Z",
       "post_hoc_revised": false,
-      "anchors": {"stress_floor": 30.0, "bear_floor": 43.95, "weak_bull": 130.0, "base_bull": 300.0, "ev_target": 233.0, "take_profit_tiers": [260.0, 300.0, 340.0]},
+      "anchors": {
+        "stress_floor": 30.0,
+        "bear_floor": 43.95,
+        "weak_bull": 130.0,
+        "base_bull": 300.0,
+        "ev_target": 233.0,
+        "take_profit_tiers": [
+          260.0,
+          300.0,
+          340.0
+        ]
+      },
       "left_tiers": [
-        {"tier": 1, "name": "试探", "rr_adj": 3.0, "base_weight_pct": 30},
-        {"tier": 2, "name": "核心", "rr_adj": 5.0, "base_weight_pct": 30},
-        {"tier": 3, "name": "深值", "rr_adj": 8.0, "base_weight_pct": 40}
+        {
+          "tier": 1,
+          "name": "试探",
+          "rr_adj": 3.0,
+          "base_weight_pct": 30
+        },
+        {
+          "tier": 2,
+          "name": "核心",
+          "rr_adj": 5.0,
+          "base_weight_pct": 30
+        },
+        {
+          "tier": 3,
+          "name": "深值",
+          "rr_adj": 8.0,
+          "base_weight_pct": 40
+        }
       ],
-      "tier_trigger_prices": [65.46, 58.29, 50.0],
+      "tier_trigger_prices": [
+        65.46,
+        58.29,
+        50.0
+      ],
       "base_cap_pct": 100,
       "r_discount_per_red": 0.75,
       "ev_cap_multiple": 1.5,
@@ -44,26 +88,120 @@
         "total": 6,
         "_说明": "【Claude 初值】方案只写「过热信号 ≥ 4/6」未列六条；先按下面六条，拿不到数据的算「待接入」且不计入分子",
         "signals": [
-          {"id": "rsi", "name": "日线 RSI14 ≥ 75"},
-          {"id": "ma50", "name": "现价高于 50 日均线 ≥ 40%"},
-          {"id": "r7", "name": "7 日涨幅 ≥ 40%"},
-          {"id": "ratio30", "name": "SOL/BTC 30 日涨幅 ≥ 40%"},
-          {"id": "oi7", "name": "永续未平仓 7 日增幅 ≥ 50%"},
-          {"id": "stable7", "name": "链上稳定币 7 日增幅 ≥ 5% 且价格 7 日涨幅 ≥ 25%"}
+          {
+            "id": "rsi",
+            "name": "日线 RSI14 ≥ 75"
+          },
+          {
+            "id": "ma50",
+            "name": "现价高于 50 日均线 ≥ 40%"
+          },
+          {
+            "id": "r7",
+            "name": "7 日涨幅 ≥ 40%"
+          },
+          {
+            "id": "ratio30",
+            "name": "SOL/BTC 30 日涨幅 ≥ 40%"
+          },
+          {
+            "id": "oi7",
+            "name": "永续未平仓 7 日增幅 ≥ 50%"
+          },
+          {
+            "id": "stable7",
+            "name": "链上稳定币 7 日增幅 ≥ 5% 且价格 7 日涨幅 ≥ 25%"
+          }
         ]
       },
       "r_layer": [
-        {"rule_id": "R1", "name": "REV结构", "status": "YELLOW", "is_known_structural": false, "reading": "非Meme占比待观察", "_source": "站长方案 V1.2 示例"},
-        {"rule_id": "R2", "name": "出块与网络可用性", "status": "PENDING", "is_known_structural": false, "reading": "待接入（出块停滞需节点源）"},
-        {"rule_id": "R3", "name": "代币供给与解锁", "status": "PENDING", "is_known_structural": false, "reading": "待季度复核登记"},
-        {"rule_id": "R4", "name": "客户端多样性", "status": "RED", "is_known_structural": true, "reading": "Agave 81.28%（>70%，已计入仓位折减）", "_source": "站长方案 V1.2 示例，validators.app 季度复核"},
-        {"rule_id": "R5", "name": "估值锚复核时效", "status": "AUTO_ANCHOR_AGE", "is_known_structural": false}
+        {
+          "rule_id": "R1",
+          "name": "REV结构",
+          "auto": "rev_share",
+          "is_known_structural": false
+        },
+        {
+          "rule_id": "R2",
+          "name": "出块与网络可用性",
+          "auto": "block_age",
+          "is_known_structural": false
+        },
+        {
+          "rule_id": "R3",
+          "name": "代币供给与解锁",
+          "status": "PENDING",
+          "is_known_structural": false,
+          "reading": "待接入：解锁日历无免费可靠源，季度复核时人工登记"
+        },
+        {
+          "rule_id": "R4",
+          "name": "客户端多样性",
+          "auto": "clients",
+          "is_known_structural": true
+        },
+        {
+          "rule_id": "R5",
+          "name": "估值锚复核时效",
+          "auto": "anchor_age",
+          "is_known_structural": false
+        }
       ],
       "fatal_candidates": [],
-      "manual_signals": {
-        "flow": {"status": "NA", "summary": "ETF 净流 / DAT mNAV 待接入（SoSoValue 周更录入）", "asof": null}
+      "ledger": {
+        "show_rule_vs_executed": false
       },
-      "ledger": {"show_rule_vs_executed": false}
+      "leverage": {
+        "funding_green_ann_pct": 5,
+        "funding_red_ann_pct": 30,
+        "oi7_red_pct": 20,
+        "oi7_green_pct": -10,
+        "liq_release_pct_of_oi": 3,
+        "_说明": "【初值】资金费率年化 ≤5% 偏绿、≥30% 偏红；OI 7 日 ≥+20% 且费率为正（多头拥挤）偏红；24h 清算额 ≥ OI 的 3% 算杠杆已释放"
+      },
+      "flow": {
+        "etf5_green_musd": 10,
+        "etf5_red_musd": -10,
+        "mnav_stale_days": 14,
+        "_说明": "【初值】SOL 现货 ETF 近 5 个交易日合计净流入（百万美元）≥+10 偏绿、≤−10 偏红；DAT mNAV < 1 把偏绿压成中性"
+      },
+      "fundamental": {
+        "stable7_green_pct": 1,
+        "stable7_red_pct": -1,
+        "rev_chg_green_pct": 10,
+        "rev_chg_red_pct": -20,
+        "_说明": "【初值】链上稳定币 7 日 ±1%；非 Meme 协议收入 30 日环比 +10% / −20%"
+      },
+      "rev": {
+        "chain": "solana",
+        "meme_categories": [
+          "Launchpad",
+          "Telegram Bot",
+          "Trading App",
+          "Coins Tracker"
+        ],
+        "meme_names": [
+          "pump"
+        ],
+        "share_green_pct": 50,
+        "share_red_pct": 25,
+        "_说明": "【初值】Meme 相关 = 这些类别 + 名称含 pump 的协议；非 Meme 占比 ≥50% 绿 / <25% 红（R1 灯）"
+      },
+      "r4": {
+        "red_above_pct": 70,
+        "yellow_above_pct": 55,
+        "baseline_pct": 81.28,
+        "baseline_date": "2026-11-20",
+        "baseline_source": "validators.app 季度复核（站长方案 V1.2 示例）"
+      },
+      "mnav": {
+        "entries": [],
+        "_说明": "DAT（数字资产金库公司）mNAV 手录：[{\"name\":\"公司\",\"mnav\":0.9,\"asof\":\"2026-12-05\",\"source\":\"链接\"}]；超过 mnav_stale_days 天没更新会在决策台提醒"
+      },
+      "review_days": 90
     }
-  ]
+  ],
+  "macro_fallback_regime": "HEADWIND_ALERT",
+  "macro_alert_keyword": "警戒",
+  "_macro说明": "档位取最新解读日志的 L1 结论：含「警戒」或逆风 → 0.5x；中性 / 中性偏谨慎 → 0.8x；顺风 → 1.0x。L1 读不到（数据不足）时按 macro_fallback_regime 保守档继续出信号并提醒；日志本身超 48 小时才转 ⚪。"
 }

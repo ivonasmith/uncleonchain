@@ -1,19 +1,18 @@
 """龙头选币·核心标的决策台日更：取数 → 引擎 → 单币详情 JSON → 投影总表 → 校验 → 原子切换。
 单一权威计算：同一 snapshot_id 先产出全部 coins/<id>.json，再由它们投影 radar_summary.json；总表字段只来自详情，不另算。
 产出 data/leaders/current/{radar_summary.json, coins/<asset_id>.json}（目录整体换指针）。取不到的源标「待接入 / 过期」，不编数。"""
-import csv, datetime as dt, glob, io, json, os, shutil, sys, urllib.error, urllib.request, zipfile
+import datetime as dt, glob, json, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import leaders_engine as E          # noqa: E402
 import leaders_events as EV         # noqa: E402
+import leaders_sources as S         # noqa: E402
 
 DATA = os.environ.get("LP_DATA") or os.path.join(ROOT, "data")
 OUT = os.environ.get("LEADERS_OUT") or os.path.join(DATA, "leaders")
 SPOT = ["https://data-api.binance.vision", "https://api.binance.com"]
-ARCH = "https://data.binance.vision"
-UA = {"User-Agent": "uncleonchain-leaders/1.0"}
 CFG = json.load(open(os.path.join(HERE, "leaders_config.json"), encoding="utf-8"))
 ERR = []
 
@@ -26,27 +25,11 @@ def iso(t):
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def get(url, raw=False, tries=2, timeout=25):
-    err = None
-    for _ in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-                b = r.read()
-                return b if raw else json.loads(b)
-        except urllib.error.HTTPError as e:
-            err = e
-            if e.code in (400, 404):
-                return None
-        except Exception as e:  # noqa
-            err = e
-    raise RuntimeError(f"{url[:100]}: {err}")
-
-
 def spot(path):
     err = None
     for h in SPOT:
         try:
-            return get(h + path)
+            return S.http(h + path, tries=2)
         except Exception as e:  # noqa
             err = e
     raise RuntimeError(err)
@@ -68,7 +51,7 @@ def rsi(c, n=14):
 
 
 def closes(sym, limit=120):
-    """日线收盘（UTC 日），去掉未收盘的当天。返回 (dates, closes)。"""
+    """日线收盘（UTC 日），去掉未收盘的当天。"""
     k = spot(f"/api/v3/klines?symbol={sym}&interval=1d&limit={limit}")
     today = utcnow().strftime("%Y-%m-%d")
     rows = [(dt.datetime.fromtimestamp(x[0] / 1000, dt.timezone.utc).strftime("%Y-%m-%d"), float(x[4])) for x in k]
@@ -76,31 +59,28 @@ def closes(sym, limit=120):
     return [r[0] for r in rows], [r[1] for r in rows]
 
 
-def oi_series(sym, days=9):
-    """永续未平仓价值（data.binance.vision 日度 metrics，滞后约 1 天）。返回 [(date, oi_usd)]。"""
-    out, d = [], utcnow().date()
-    for i in range(1, days + 3):
-        day = (d - dt.timedelta(days=i)).strftime("%Y-%m-%d")
-        try:
-            b = get(f"{ARCH}/data/futures/um/daily/metrics/{sym}/{sym}-metrics-{day}.zip", raw=True)
-        except Exception:  # noqa
-            continue
-        if not b:
-            continue
-        try:
-            z = zipfile.ZipFile(io.BytesIO(b))
-            rows = list(csv.DictReader(io.TextIOWrapper(z.open(z.namelist()[0]))))
-            out.append((day, float(rows[-1]["sum_open_interest_value"])))
-        except Exception:  # noqa
-            continue
-        if len(out) >= days:
-            break
-    return sorted(out)
+def safe(name, fn, *a):
+    try:
+        return fn(*a)
+    except Exception as e:  # noqa
+        ERR.append(f"{name}：{e}")
+        return None
 
 
-def stable_series(chain):
-    r = get(f"https://stablecoins.llama.fi/stablecoincharts/{chain}", timeout=60)
-    return [(dt.datetime.fromtimestamp(int(x["date"]), dt.timezone.utc).strftime("%Y-%m-%d"), (x.get("totalCirculatingUSD") or {}).get("peggedUSD")) for x in (r or [])]
+def combine(sts):
+    """子信号合并：有红即红；全绿才绿；其余中性；全部缺失 = NA（待接入，不计票）。"""
+    sts = [s for s in sts if s and s != "NA"]
+    if not sts:
+        return "NA"
+    return "RED" if "RED" in sts else "GREEN" if all(s == "GREEN" for s in sts) else "YELLOW"
+
+
+def tri(v, green, red, lower_is_green=False):
+    if v is None:
+        return None
+    if lower_is_green:
+        return "GREEN" if v <= green else "RED" if v >= red else "YELLOW"
+    return "GREEN" if v >= green else "RED" if v <= red else "YELLOW"
 
 
 def macro_ref(now):
@@ -115,125 +95,211 @@ def macro_ref(now):
     except ValueError:
         age = None
     l1 = next((x for x in lg.get("层", []) if x.get("层") == 1), {}).get("结论") or ""
-    key = next((CFG["macro_map"][k] for k in sorted(CFG["macro_map"], key=len, reverse=True) if l1.startswith(k)), None)
+    if CFG["macro_alert_keyword"] in l1:
+        key = "HEADWIND_ALERT"
+    else:
+        key = next((CFG["macro_map"][k] for k in sorted(CFG["macro_map"], key=len, reverse=True) if l1.startswith(k)), None)
+    fallback = False
+    if not key and age is not None and age <= CFG["macro_stale_hours"]:
+        key, fallback = CFG["macro_fallback_regime"], True       # L1 数据不足（源读数过期）：按保守档继续出信号，并提醒
     b = CFG["macro_budget"].get(key) if key else None
-    return {"available": bool(b), "btc_regime": key, "label": b["label"] if b else f"宏观读数不可用（L1：{l1 or '无'}）",
-            "multiplier": b["multiplier"] if b else None, "observed_at_utc": obs, "age_h": age,
-            "stale": (not b) or age is None or age > CFG["macro_stale_hours"]}
+    label = b["label"] if b else f"宏观读数不可用（L1：{l1 or '无'}）"
+    if fallback:
+        label += "（L1 数据不足，暂按保守档）"
+    return {"available": bool(b), "btc_regime": key, "label": label, "multiplier": b["multiplier"] if b else None, "observed_at_utc": obs, "age_h": age,
+            "stale": (not b) or age is None or age > CFG["macro_stale_hours"], "fallback": fallback, "l1_raw": l1}
 
 
-def r_layer(asset, now):
-    out = []
-    age = (now - dt.datetime.strptime(asset["last_reviewed_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)).days
+def build_r_layer(asset, now, rev, cl, block_age):
+    """R1–R5：能自动读的自动读，读不到沿用人工基线并标「自动读取失败」。返回 (灯列表, 估值锚天数, 致命候选, 提醒)。"""
+    out, rem, fatal = [], [], []
+    anchor_age = (now - dt.datetime.strptime(asset["last_reviewed_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)).days
     for r in asset["r_layer"]:
-        r = {k: v for k, v in r.items() if not k.startswith("_")}
+        r = dict(r)
+        auto = r.pop("auto", None)
         r.setdefault("is_known_structural", False)
-        if r["status"] == "AUTO_ANCHOR_AGE":
-            r["status"] = "GREEN" if age <= 90 else "YELLOW" if age <= CFG["anchor_stale_days"] else "RED"
-            r["reading"] = f"估值锚距上次复核 {age} 天（超 {CFG['anchor_stale_days']} 天转数据过期）"
         r["is_veto"] = False
+        r["auto"] = bool(auto)
+        if auto == "rev_share":
+            cf = asset["rev"]
+            if rev:
+                sh = rev["nonmeme_share"]
+                r["status"] = "GREEN" if sh >= cf["share_green_pct"] else "RED" if sh < cf["share_red_pct"] else "YELLOW"
+                r["reading"] = f"非 Meme 收入占 {sh:.1f}%（30 日，DefiLlama）；非 Meme 30 日环比 {rev['nonmeme_chg30d']:+.1f}%"
+            else:
+                r.update(status="PENDING", reading="自动读取失败（DefiLlama 收入）")
+        elif auto == "block_age":
+            if block_age is None:
+                r.update(status="PENDING", reading="自动读取失败（Solana RPC）")
+            else:
+                r["status"] = "GREEN" if block_age < 120 else "YELLOW" if block_age < 900 else "RED"
+                r["reading"] = f"最新确认块 {block_age:.0f} 秒前"
+                if block_age > 3600:
+                    fatal.append({"id": "BLOCK_STALL", "label": "L1 出块停滞 > 60 分钟（自动）", "active": True})
+        elif auto == "clients":
+            c4 = asset["r4"]
+            if cl:
+                a = cl["agave_pct"]
+                r["status"] = "RED" if a > c4["red_above_pct"] else "YELLOW" if a > c4["yellow_above_pct"] else "GREEN"
+                r["reading"] = f"Agave 系 {a:.2f}%（质押加权，按版本号推断；Firedancer 系 {cl['firedancer_pct']:.2f}%）；基线 {c4['baseline_pct']}%（{c4['baseline_date']}）"
+                if r["is_known_structural"] and r["status"] != "RED":
+                    rem.append({"id": "R4_CLEARED", "level": "high", "text": f"R4 客户端多样性已降到 {a:.2f}%（红线 {c4['red_above_pct']}%）：结构红灯自动解除、仓位上限折减随之取消，请复核是否改成动态灯"})
+                elif not r["is_known_structural"] and r["status"] == "RED":
+                    rem.append({"id": "R4_RED", "level": "high", "text": f"R4 客户端多样性升到 {a:.2f}%，超红线 {c4['red_above_pct']}%"})
+                elif abs(a - c4["baseline_pct"]) >= 3:
+                    rem.append({"id": "R4_DRIFT", "level": "mid", "text": f"R4 Agave 占比 {a:.2f}%，较 {c4['baseline_date']} 基线 {c4['baseline_pct']}% 变了 {a - c4['baseline_pct']:+.1f}pp，下次季度复核时更新基线"})
+            else:
+                r.update(status="RED", reading=f"自动读取失败，沿用 {c4['baseline_date']} 人工值 Agave {c4['baseline_pct']}%")
+                rem.append({"id": "R4_STALE", "level": "mid", "text": "R4 客户端占比自动读取失败，当前沿用人工基线"})
+        elif auto == "anchor_age":
+            r["status"] = "GREEN" if anchor_age <= asset["review_days"] else "YELLOW" if anchor_age <= CFG["anchor_stale_days"] else "RED"
+            r["reading"] = f"估值锚距上次复核 {anchor_age} 天（超 {CFG['anchor_stale_days']} 天转数据过期）"
         out.append(r)
-    return out, age
+    due = asset["review_days"] - anchor_age
+    if due <= 14:
+        rem.append({"id": "ANCHOR_REVIEW", "level": "high" if due <= 0 else "mid", "text": f"估值锚季度复核{'已超期 %d 天' % -due if due < 0 else '还有 %d 天到期' % due}（上次 {asset['last_reviewed_utc'][:10]}，超 {CFG['anchor_stale_days']} 天整表转 ⚪）"})
+    return out, anchor_age, fatal, rem
 
 
 def build_asset(asset, now, mref, prev_state):
     sym = asset["symbol"]
     stale = []
     px, px_obs = None, None
-    try:
-        t = spot(f"/api/v3/ticker/price?symbol={asset['binance_spot']}")
+    t = safe(f"{sym} 现价", spot, f"/api/v3/ticker/price?symbol={asset['binance_spot']}")
+    if t:
         px, px_obs = float(t["price"]), utcnow()
-    except Exception as e:  # noqa
-        ERR.append(f"{sym} 现价：{e}")
+    else:
         stale.append("price")
-    dates, cl, rdates, rcl = [], [], [], []
-    try:
-        dates, cl = closes(asset["binance_spot"])
-        rdates, rcl = closes(asset["binance_ratio"])
-    except Exception as e:  # noqa
-        ERR.append(f"{sym} 日线：{e}")
+    dates, cl_, rcl = [], [], []
+    k = safe(f"{sym} 日线", lambda: (closes(asset["binance_spot"]), closes(asset["binance_ratio"])))
+    if k:
+        (dates, cl_), (_, rcl) = k
+    else:
         stale.append("klines")
-    ma50 = sma(cl, 50)
-    rma30 = sma(rcl, 30)
-    close = cl[-1] if cl else None
-    r7 = (cl[-1] / cl[-8] - 1) * 100 if len(cl) >= 8 else None
+    ma50, rma30 = sma(cl_, 50), sma(rcl, 30)
+    close = cl_[-1] if cl_ else None
+    r7 = (cl_[-1] / cl_[-8] - 1) * 100 if len(cl_) >= 8 else None
     ratio7 = (rcl[-1] / rcl[-8] - 1) * 100 if len(rcl) >= 8 else None
     ratio30 = (rcl[-1] / rcl[-31] - 1) * 100 if len(rcl) >= 31 else None
-    rsi14 = rsi(cl)
-    # --- 3 桶
-    oi = []
-    try:
-        oi = oi_series(asset["binance_perp"])
-    except Exception as e:  # noqa
-        ERR.append(f"{sym} OI：{e}")
+    rsi14 = rsi(cl_)
+
+    # ---- 数据源
+    lev = safe(f"{sym} OKX 杠杆", S.okx_leverage)
+    if not lev or "funding_ann_pct" not in lev:
+        hl = safe(f"{sym} Hyperliquid 资金费率", S.hl_funding, sym)
+        if hl:
+            lev = dict(lev or {}, **hl, funding_src="Hyperliquid")
+    lev = lev or {}
+    lev.setdefault("funding_src", "OKX")
+    oi = safe(f"{sym} OI", S.oi_series, asset["binance_perp"]) or []
     oi7 = (oi[-1][1] / oi[-8][1] - 1) * 100 if len(oi) >= 8 else None
-    if oi7 is None:
-        stale.append("oi")
-    stab = []
-    try:
-        stab = [x for x in stable_series(asset["llama_stable_chain"]) if x[1]]
-    except Exception as e:  # noqa
-        ERR.append(f"{sym} 稳定币：{e}")
+    stab = safe(f"{sym} 稳定币", S.stable_series, asset["llama_stable_chain"]) or []
     st7 = (stab[-1][1] / stab[-8][1] - 1) * 100 if len(stab) >= 8 else None
-    if st7 is None:
-        stale.append("stablecoin")
-    flow = asset["manual_signals"]["flow"]
-    buckets = [
-        {"bucket": "FLOW", "name": "资金流桶", "status": flow["status"], "summary": flow["summary"]},
-        {"bucket": "LEVERAGE", "name": "杠杆桶", "status": "NA" if oi7 is None else "GREEN" if oi7 <= -10 else "RED" if oi7 >= 20 else "YELLOW",
-         "summary": "永续未平仓 7 日变化待接入（资金费率、清算额源待接入）" if oi7 is None else f"永续未平仓 7 日 {oi7:+.1f}%（截至 {oi[-1][0]}）；资金费率、清算额待接入"},
-        {"bucket": "FUNDAMENTAL", "name": "基本面桶", "status": "NA" if st7 is None else "GREEN" if st7 >= 1 else "RED" if st7 <= -1 else "YELLOW",
-         "summary": "链上稳定币供给待接入" if st7 is None else f"链上稳定币供给 7 日 {st7:+.2f}%（截至 {stab[-1][0]}）；非 Meme REV 待接入"},
-    ]
+    etf = safe(f"{sym} ETF", S.etf_sol) or {}
+    rev = safe(f"{sym} 收入", S.rev, asset["rev"]["chain"], asset["rev"]["meme_categories"], asset["rev"]["meme_names"])
+    cli = safe(f"{sym} 客户端", S.clients)
+    bage = safe(f"{sym} 出块", S.block_age_s)
+    for name, v in (("oi", oi7), ("stablecoin", st7), ("etf", etf or None), ("funding", lev.get("funding_ann_pct")), ("rev", rev), ("clients", cli)):
+        if v is None:
+            stale.append(name)
+
+    # ---- 3 桶
+    lv, fl, fu, ft = asset["leverage"], asset["flow"], asset["fundamental"], asset["fundamental"]
+    fann = lev.get("funding_ann_pct")
+    s_f = tri(fann, lv["funding_green_ann_pct"], lv["funding_red_ann_pct"], True)
+    s_o = tri(oi7, lv["oi7_green_pct"], lv["oi7_red_pct"], True)
+    if s_o == "RED" and fann is not None and fann <= 0:
+        s_o = "YELLOW"                                        # 费率为负时 OI 上升是空头在堆，不算多头拥挤
+    s_l = "GREEN" if lev.get("liq_pct_oi") is not None and lev["liq_pct_oi"] >= lv["liq_release_pct_of_oi"] else None
+    lev_st = "NA" if s_f is None and s_o is None and s_l is None else ("RED" if "RED" in (s_f, s_o) else "GREEN" if (s_f == "GREEN" or s_l == "GREEN") else "YELLOW")
+    parts = []
+    if fann is not None:
+        parts.append(f"资金费率 {lev['funding_8h_pct']:+.4f}%/8h（年化 {fann:+.1f}%，{lev['funding_src']}）")
+    else:
+        parts.append("资金费率待接入")
+    if lev.get("liq_pct_oi") is not None:
+        parts.append(f"近 {lev['liq_window_h']:.0f}h 清算 ${(lev['liq_long_usd'] + lev['liq_short_usd']) / 1e6:.1f}M（多 ${lev['liq_long_usd'] / 1e6:.1f}M / 空 ${lev['liq_short_usd'] / 1e6:.1f}M，占 OI {lev['liq_pct_oi']:.1f}%）")
+    else:
+        parts.append("清算额待接入")
+    if oi7 is not None:
+        parts.append(f"OI 7 日 {oi7:+.1f}%")
+    # 资金流：SOL 现货 ETF + DAT mNAV（手录）
+    days = sorted(etf)[-5:]
+    etf5 = sum(etf[d] for d in days) if len(days) == 5 else None
+    s_e = tri(etf5, fl["etf5_green_musd"], fl["etf5_red_musd"])
+    mn = [e for e in asset["mnav"]["entries"] if e.get("asof") and (now.date() - dt.date.fromisoformat(e["asof"])).days <= fl["mnav_stale_days"]]
+    mnv = min((e["mnav"] for e in mn), default=None)
+    flow_st = s_e or "NA"
+    if flow_st == "GREEN" and mnv is not None and mnv < 1:
+        flow_st = "YELLOW"
+    fparts = [f"SOL 现货 ETF 近 5 个交易日净流入 {etf5:+.1f}M$（截至 {days[-1]}）" if etf5 is not None else "SOL ETF 净流待接入"]
+    fparts.append(f"DAT mNAV 最低 {mnv:.2f}" + ("（< 1.0）" if mnv < 1 else "") if mnv is not None else "DAT mNAV 待手录")
+    # 基本面：稳定币 + 非 Meme REV
+    s_s = tri(st7, fu["stable7_green_pct"], fu["stable7_red_pct"])
+    s_r = tri(rev["nonmeme_chg30d"] if rev else None, fu["rev_chg_green_pct"], fu["rev_chg_red_pct"])
+    uparts = [f"链上稳定币 7 日 {st7:+.2f}%（截至 {stab[-1][0]}）" if st7 is not None else "链上稳定币待接入",
+              f"非 Meme 收入 30 日环比 {rev['nonmeme_chg30d']:+.1f}%（占 {rev['nonmeme_share']:.0f}%）" if rev else "非 Meme 收入待接入"]
+    buckets = [{"bucket": "FLOW", "name": "资金流桶", "status": flow_st, "summary": "；".join(fparts)},
+               {"bucket": "LEVERAGE", "name": "杠杆桶", "status": lev_st, "summary": "；".join(parts)},
+               {"bucket": "FUNDAMENTAL", "name": "基本面桶", "status": combine([s_s, s_r]), "summary": "；".join(uparts)}]
     sig = {"rsi": None if rsi14 is None else rsi14 >= 75,
            "ma50": None if not (ma50 and close) else close / ma50 - 1 >= 0.40,
            "r7": None if r7 is None else r7 >= 40,
            "ratio30": None if ratio30 is None else ratio30 >= 40,
            "oi7": None if oi7 is None else oi7 >= 50,
            "stable7": None if (st7 is None or r7 is None) else (st7 >= 5 and r7 >= 25)}
-    rl, anchor_age = r_layer(asset, now)
+    rl, anchor_age, fatal_auto, rem = build_r_layer(asset, now, rev, cli, bage)
+    if mref.get("fallback"):
+        rem.append({"id": "MACRO_FALLBACK", "level": "high", "text": f"宏观 L1 读数「{mref['l1_raw'] or '无'}」（BAA / 乐观度等源读数过期），决策台暂按保守档 {mref['multiplier']}x 出信号；L1 恢复后自动切回"})
+    if not mn:
+        rem.append({"id": "MNAV", "level": "low", "text": f"DAT mNAV 超过 {fl['mnav_stale_days']} 天没手录（config 的 mnav.entries），资金流桶暂只看 ETF"})
+    if ERR:
+        rem.append({"id": "SOURCES", "level": "mid", "text": "数据源读取失败：" + "；".join(e.split("：")[0] for e in ERR)})
     known = sum(1 for r in rl if r["status"] == "RED" and r["is_known_structural"])
     dyn = sum(1 for r in rl if r["status"] == "RED" and not r["is_known_structural"])
-    cfg = dict(CFG, **{k: asset[k] for k in ("anchors", "tier_trigger_prices", "base_cap_pct", "r_discount_per_red", "ev_cap_multiple", "ratio_7d_max_drop_pct", "overheat")})
+    cfg = dict(CFG, **{k_: asset[k_] for k_ in ("anchors", "tier_trigger_prices", "base_cap_pct", "r_discount_per_red", "ev_cap_multiple", "ratio_7d_max_drop_pct", "overheat")})
     inp = {"price": px, "close": close, "price_age_h": 0 if px_obs else None,
            "macro": {"available": mref["available"], "multiplier": mref["multiplier"] or 0, "age_h": mref["age_h"]},
-           "anchor_age_d": anchor_age, "new_dynamic_reds": dyn, "known_structural_reds": known, "fatal": [f for f in asset["fatal_candidates"] if f.get("active")],
+           "anchor_age_d": anchor_age, "new_dynamic_reds": dyn, "known_structural_reds": known,
+           "fatal": [f for f in asset["fatal_candidates"] + fatal_auto if f.get("active")],
            "ratio7_pct": ratio7, "above_ma50": None if not (ma50 and close) else close > ma50,
            "ratio_above_ma30": None if not (rma30 and rcl) else rcl[-1] > rma30,
            "buckets": {b["bucket"]: b["status"] for b in buckets}, "overheat": sig}
     res = E.evaluate(inp, cfg, prev_state)
     return dict(asset=asset, cfg=cfg, res=res, px=px, px_obs=px_obs, close=close, close_date=dates[-1] if dates else None, buckets=buckets,
                 rl=rl, known=known, dyn=dyn, stale=stale, ratio7=ratio7, ma50=ma50, ratio_ma30=rma30, ratio_last=rcl[-1] if rcl else None,
-                r7=r7, rsi=rsi14, anchor_age=anchor_age, sig=sig, mref=mref)
-
-
-def pub(state):
-    ic, label, guide = E.PUBLIC[state]
-    return label, guide
+                r7=r7, rsi=rsi14, anchor_age=anchor_age, sig=sig, mref=mref, reminders=rem, fatal=inp["fatal"], lev=lev,
+                raw={"etf5_musd": etf5, "funding_ann_pct": fann, "liq_pct_oi": lev.get("liq_pct_oi"), "oi7_pct": oi7, "stable7_pct": st7,
+                     "nonmeme_chg30d": rev and rev["nonmeme_chg30d"], "nonmeme_share": rev and rev["nonmeme_share"], "agave_pct": cli and cli["agave_pct"], "block_age_s": bage})
 
 
 def one_liner(x, nxt_label, pct, mult):
     st, a = x["res"]["state"], x["cfg"]["anchors"]
     rc = x["res"]["reason_codes"]
     m = x["mref"]
-    mtxt = f"当前宏观{m['label']}" if m["available"] else "宏观读数不可用"
+    mtxt = f"宏观{m['label']}" if m["available"] else "宏观读数不可用"
     if st == "INSUFFICIENT_DATA":
         why = {"PRICE_MISSING": "现价缺失", "PRICE_STALE": "现价超 2 小时未更新", "MACRO_STALE": "宏观读数过期或不可用（BTC 宏观档位需 48 小时内有效）", "ANCHOR_STALE": "估值锚超 120 天未复核"}
         return "、".join(why.get(c, c) for c in rc) + "，暂不出信号"
     if st == "VETO_OR_BREACH":
-        return "现价跌破压力底 ($%.2f)，赔率不再计算，参考暂停新增并重审论点" % a["stress_floor"] if "STRESS_BREACHED" in rc else "致命候选事件或新增红灯 ≥ 2，待人工 48 小时内确认或解除"
+        if "STRESS_BREACHED" in rc:
+            return "现价跌破压力底 ($%.2f)：冻结加仓，重审论点和仓位" % a["stress_floor"]
+        if "FATAL_CANDIDATE" in rc:
+            return "命中致命候选事件：仓位压到上限 1/3 以内，48 小时内人工确认或解除（" + "、".join(f.get("label", f.get("id", "")) for f in x["fatal"]) + "）"
+        return "新变红的动态红灯 ≥ 2：冻结加仓，重审论点"
     if st == "TAKE_PROFIT_ZONE":
-        return "现价进入过热 / 兑现观察区，参考分档兑现节奏（${:.0f} / ${:.0f} / ${:.0f}）".format(*a["take_profit_tiers"])
+        return "现价进入过热 / 目标区：按档分批止盈（${:.0f} 卖 1/3 · ${:.0f} 再卖 1/3 · ${:.0f} 起余下一半）".format(*a["take_profit_tiers"])
     if st == "LEFT_VALUE_ZONE":
-        return f"已进入左侧参考区，修正盈亏比 {E.rr_display(x['rr']) or '—'}；{mtxt}，参考权重按 {mult}x 折算"
+        hit = [t for t in x["tiers"] if t["trigger_price"] >= x["res"]["price_for_state"]]
+        w = (f"，已触及第 1–{hit[-1]['tier']} 档，累计可加到 {sum(t['base_weight_pct'] for t in hit) * mult:g}%（基准 {sum(t['base_weight_pct'] for t in hit)}% × {mult}）" if hit and hit[-1]["tier"] > 1 else (f"，第 1 档可加 {hit[0]['base_weight_pct'] * mult:g}%" if hit and mult is not None else "")) if mult is not None else ""
+        return f"左侧深值区，修正盈亏比 {E.rr_display(x['rr']) or '—'}{w}；{mtxt}，分批按 {mult}x 打折"
     if st == "RIGHT_TREND_ZONE":
-        return f"宏观、均线与信号桶共振；{mtxt}，参考补足至框架上限"
-    tail = f"；{mtxt}，若触发参考按 {mult}x 预算折算" if m["available"] and mult is not None else ""
+        return f"趋势共振（宏观 / 均线 / 多桶）；{mtxt}，可补足到仓位上限"
+    tail = f"；{mtxt}，触发后按 {mult}x 预算折算" if m["available"] and mult is not None else ""
     if pct is not None and nxt_label:
         return f"距{nxt_label}还差 {pct:+.2f}%{tail}"
-    fl = x["fs"]
-    if fl == "FLOOR_BREACHED":
-        return f"现价已在熊底 (${a['bear_floor']}) 之下，暂停按熊底点亮左侧参考；按压力底 ($%.0f) 另列参考赔率" % a["stress_floor"]
+    if x["fs"] == "FLOOR_BREACHED":
+        return f"现价已破熊底 (${a['bear_floor']})：暂停按熊底点亮左侧，改按压力底 ($%.0f) 看参考赔率" % a["stress_floor"]
     return "条件未齐：" + "、".join({"RR_BELOW_3_0": "修正盈亏比 < 3:1", "DYNAMIC_REDS": "动态红灯过多", "SOLBTC_7D_DROP": "7 日相对 BTC 跌幅过大", "EV_CAP_EXCEEDED": "超出估值帽（EV/P < 1.5x）", "CONDITIONS_NOT_MET": "趋势共振条件未齐"}.get(c, c) for c in x["res"]["reason_codes"]) + tail
 
 
@@ -250,23 +316,22 @@ def project(x, snap, gen, valid, event):
     mult = x["mref"]["multiplier"]
     for t in tiers:
         t["effective_weight_pct"] = None if mult is None else round(t["base_weight_pct"] * mult, 2)
+    x["tiers"] = tiers
     st = x["res"]["state"]
     nl, nt = E.next_trigger(p, st, a, tiers) if p else (None, None)
     pct = E.pct_to(p, nt)
-    label, guide = pub(st)
-    ref_p = p
+    ic, label, guide = E.PUBLIC[st]
     ev_mult = a["ev_target"] / p if p else None
     pg = E.position_guidance(x["cfg"], x["known"], mult if mult is not None else 0)
     pg["effective_cap_pct"] = None if mult is None else pg["effective_cap_pct"]
     pg["macro_multiplier"] = mult
     hot = E.overheat_count(x["sig"])
-    cap = 10 if event.get("scan_status") == "OK" and event.get("active") else 0
     return {
         "schema_version": CFG["schema_version"], "snapshot_id": snap, "asset_id": asset["asset_id"], "symbol": asset["symbol"], "name": asset["name"],
         "protocol_id": asset["protocol_id"], "quote_currency": "USD", "sector_label": asset["sector_label"], "generated_at_utc": gen, "valid_until_utc": valid,
         "evaluation_status": "VALID" if st != "INSUFFICIENT_DATA" else "STALE",
         "macro_ref": {k: x["mref"][k] for k in ("btc_regime", "label", "multiplier", "observed_at_utc", "stale")} | {"budget_multiplier": mult},
-        "decision_switch": {"state": st, "state_icon": E.PUBLIC[st][0], "public_label": label, "one_liner": one_liner(x, nl, pct, mult), "guidance": guide,
+        "decision_switch": {"state": st, "state_icon": ic, "public_label": label, "one_liner": one_liner(x, nl, pct, mult), "guidance": guide,
                             "position_guidance": pg, "reason_codes": x["res"]["reason_codes"], "state_basis": "UTC 日收盘 %s + 5%% 迟滞（P0/P1 用即时价）" % x["close_date"]},
         "valuation": {"anchor_mode": asset["anchor_mode"], "last_reviewed_utc": asset["last_reviewed_utc"], "post_hoc_revised": asset["post_hoc_revised"],
                       "current_price": p, "close_price": x["close"], "close_date": x["close_date"], "price_observed_at_utc": iso(x["px_obs"]) if x["px_obs"] else None,
@@ -278,8 +343,10 @@ def project(x, snap, gen, valid, event):
         "s_layer_buckets": x["buckets"],
         "overheat": {"hit": hot[0], "known": hot[1], "total": x["cfg"]["overheat"]["total"], "need": x["cfg"]["overheat"]["need"],
                      "signals": [dict(s, state=x["sig"].get(s["id"])) for s in x["cfg"]["overheat"]["signals"]]},
-        "trend_gate": {"above_ma50": x["res"] and (None if not x["ma50"] or not x["close"] else x["close"] > x["ma50"]), "ma50": E.r2(x["ma50"]),
+        "trend_gate": {"above_ma50": None if not x["ma50"] or not x["close"] else x["close"] > x["ma50"], "ma50": E.r2(x["ma50"]),
                        "ratio_above_ma30": None if not x["ratio_ma30"] else x["ratio_last"] > x["ratio_ma30"], "ratio_7d_pct": E.r2(x["ratio7"]), "r7_pct": E.r2(x["r7"]), "rsi14": E.r2(x["rsi"], 1)},
+        "readings": {k: E.r2(v, 2) for k, v in x["raw"].items()},
+        "reminders": x["reminders"],
         "ai_event_card": event,
         "evidence_drawer": {"show_rule_vs_executed": asset["ledger"]["show_rule_vs_executed"], "model_version": asset["model_version"], "stale_fields": x["stale"]},
     }
@@ -293,7 +360,8 @@ def summary_item(c):
             "pct_to_next_trigger": v["computed"]["pct_to_next_trigger"], "next_trigger_label": v["computed"]["next_trigger_label"], "rr_adj": v["computed"]["rr_adj"],
             "rr_display": v["computed"]["rr_display"], "known_structural_reds": sum(1 for r in c["r_layer_thesis"] if r["status"] == "RED" and r["is_known_structural"]),
             "dynamic_reds": sum(1 for r in c["r_layer_thesis"] if r["status"] == "RED" and not r["is_known_structural"]), "red_total": n_red,
-            "has_active_event": bool(c["ai_event_card"].get("active")), "valid_until_utc": c["valid_until_utc"], "in_window": d["state"] in ("LEFT_VALUE_ZONE", "RIGHT_TREND_ZONE", "TAKE_PROFIT_ZONE") and c["evaluation_status"] == "VALID"}
+            "has_active_event": bool(c["ai_event_card"].get("active")), "reminders": len(c["reminders"]), "valid_until_utc": c["valid_until_utc"],
+            "in_window": d["state"] in ("LEFT_VALUE_ZONE", "RIGHT_TREND_ZONE", "TAKE_PROFIT_ZONE") and c["evaluation_status"] == "VALID"}
 
 
 def verify(summary, coins):

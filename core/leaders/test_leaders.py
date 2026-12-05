@@ -65,13 +65,27 @@ check("致命候选 → P1", E.evaluate(inp(60.0, fatal=[{"id": "x"}]), CFG)["st
 check("7 日 SOL/BTC 跌 >15% 不亮 P3", E.evaluate(inp(60.0, ratio7_pct=-16, buckets=W1), CFG)["state"] == "WAIT")
 check("5% 迟滞：已在 P3 时 $67（>65.46、<68.73）仍 P3；无历史则 WAIT", E.evaluate(inp(67.0, buckets=W1), CFG, "LEFT_VALUE_ZONE")["state"] == "LEFT_VALUE_ZONE" and E.evaluate(inp(67.0, buckets=W1), CFG)["state"] == "WAIT")
 check("P2 迟滞：已在 P2 时 $250 仍 P2", E.evaluate(inp(250.0), CFG, "TAKE_PROFIT_ZONE")["state"] == "TAKE_PROFIT_ZONE" and E.evaluate(inp(250.0, buckets=W1), CFG)["state"] == "WAIT")
-# 合规：公开文案无指令词（表达规范第三档）
-bad_words = re.compile(r"买入|卖出|建仓|抄底|逃顶|止损|止盈|追高|加仓|减仓|应该|建议")
-texts = [v for st in E.PUBLIC.values() for v in st[1:]]
-src = open(os.path.join(HERE, "leaders_daily.py"), encoding="utf-8").read() + open(os.path.join(HERE, "leaders_engine.py"), encoding="utf-8").read()
-check("公开文案（状态词 / 参考指导）无直接买卖指令词", not any(bad_words.search(t) for t in texts), [t for t in texts if bad_words.search(t)])
-lit = re.findall(r'"([^"\n]*[一-鿿][^"\n]*)"', src)
-check("一句话 / 文案字面量无指令词", not any(bad_words.search(t) for t in lit), [t for t in lit if bad_words.search(t)][:5])
+# 12-05 站长定：自用实盘看盘，直接用操作词；这里改验「文案和方案映射表一致 + 动作词到位」
+check("状态文案与方案映射表一致", [E.PUBLIC[k][1] for k in ("INSUFFICIENT_DATA", "VETO_OR_BREACH", "TAKE_PROFIT_ZONE", "LEFT_VALUE_ZONE", "RIGHT_TREND_ZONE", "WAIT")] == ["数据过期 / 资料不足", "风险熔断 / 逻辑重审", "过热 / 兑现观察区", "深值赔率区（左侧参考）", "趋势共振区（右侧参考）", "观察等待"])
+check("操作指导带动作（冻结加仓 / 分批止盈 / 补足仓位上限）", "冻结加仓" in E.PUBLIC["VETO_OR_BREACH"][2] and "分批止盈" in E.PUBLIC["TAKE_PROFIT_ZONE"][2] and "仓位上限" in E.PUBLIC["RIGHT_TREND_ZONE"][2])
+
+print("— 数据源解析（固定样本）")
+import leaders_sources as S, leaders_daily as D
+f = {"data": [{"fundingRate": "-0.0001"}]}; o = {"data": [{"oiUsd": "100000000"}]}
+now_ms = 1_800_000_000_000
+liq = {"data": [{"details": [{"ts": str(int(now_ms - 3600e3)), "posSide": "long", "sz": "1000", "bkPx": "50"}, {"ts": str(int(now_ms - 7200e3)), "posSide": "short", "sz": "2000", "bkPx": "50"}, {"ts": str(int(now_ms - 30 * 3600e3)), "posSide": "long", "sz": "9999", "bkPx": "50"}]}]}
+r = S.parse_okx_leverage(f, o, liq, 1.0, now_ms)
+check("OKX：费率年化 = 8h×3×365；24h 清算只算窗口内；占 OI 比例", abs(r["funding_ann_pct"] - (-0.01 * 3 * 365)) < 1e-9 and r["liq_long_usd"] == 50000 and r["liq_short_usd"] == 100000 and abs(r["liq_pct_oi"] - 0.15) < 1e-9, r)
+check("OKX：空响应不崩", S.parse_okx_leverage(None, None, None, 1.0, now_ms) == {})
+etf = S.parse_etf_csv("Date,A,B,Total\nSeed,1,2,3\n01 Dec 2026,1.5,0.0,1.5\n02 Dec 2026,,,\n03 Dec 2026,-2.0,0.0,-2.0\n")
+check("ETF CSV：跳过 Seed 与整行空（休市）", etf == {"2026-12-01": 1.5, "2026-12-03": -2.0}, etf)
+rev = S.parse_rev({"protocols": [{"name": "pump.fun", "category": "Launchpad", "total30d": 60, "total60dto30d": 100}, {"name": "Jupiter", "category": "Dexs", "total30d": 30, "total60dto30d": 40}, {"name": "X", "category": "Lending", "total30d": 10, "total60dto30d": 10}]}, {"Launchpad"}, ["pump"])
+check("非 Meme REV：占比 40%，环比 −20%", abs(rev["nonmeme_share"] - 40) < 1e-9 and abs(rev["nonmeme_chg30d"] - (-20)) < 1e-9, rev)
+cn = [{"pubkey": "a", "version": "4.4.2"}, {"pubkey": "b", "version": "26.11.1"}, {"pubkey": "c", "version": "0.1.1"}, {"pubkey": "d", "version": None}]
+va = {"current": [{"nodePubkey": k, "activatedStake": v} for k, v in (("a", 80), ("b", 15), ("c", 3), ("d", 2))]}
+cl = S.parse_clients(cn, va)
+check("客户端占比：4.x = Agave 系，26.x / 0.x = Firedancer 系，无版本单列", (round(cl["agave_pct"]), round(cl["firedancer_pct"]), round(cl["unknown_pct"])) == (80, 18, 2), cl)
+check("桶合并：有红即红 / 全绿才绿 / 全缺 NA", D.combine(["GREEN", "RED"]) == "RED" and D.combine(["GREEN", None]) == "GREEN" and D.combine(["GREEN", "YELLOW"]) == "YELLOW" and D.combine([None, "NA"]) == "NA")
 
 print("— 3 隔离与降级")
 now = dt.datetime(2026, 12, 4, 12, 0, tzinfo=dt.timezone.utc)

@@ -16,8 +16,8 @@ const ST={ // 内部枚举 → 图标 / 公开文案（与后端 PUBLIC 同源�
  INSUFFICIENT_DATA:['⚪',L('数据过期 / 资料不足','Stale / insufficient data'),'neutral'],
  VETO_OR_BREACH:['🔴',L('风险熔断 / 逻辑重审','Risk breaker / thesis review'),'alert'],
  TAKE_PROFIT_ZONE:['🟠',L('过热 / 兑现观察区','Overheated / profit-taking watch'),'warn'],
- LEFT_VALUE_ZONE:['🟢',L('深值赔率区（左侧参考）','Deep-value odds (left-side ref.)'),'info'],
- RIGHT_TREND_ZONE:['🟢',L('趋势共振区（右侧参考）','Trend confluence (right-side ref.)'),'info'],
+ LEFT_VALUE_ZONE:['🟢',L('深值赔率区（左侧参考）','Deep-value odds (left-side ref.)'),'inf'],
+ RIGHT_TREND_ZONE:['🟢',L('趋势共振区（右侧参考）','Trend confluence (right-side ref.)'),'inf'],
  WAIT:['🟡',L('观察等待','Watching'),'neutral']};
 const BK={GREEN:['●','ok',L('偏绿','Green')],YELLOW:['●','mid',L('中性','Neutral')],RED:['●','bad',L('偏红','Red')],NA:['○','na',L('待接入','Pending')],PENDING:['○','na',L('待复核','To review')]};
 let SUM=null, SEC='all', WIN=false; const CO={};
@@ -43,9 +43,9 @@ function list(){
   return `${macroBar(SUM.macro_ref)}
   <div class="ld-bar"><div class="ld-pills">${pills}</div><label class="ld-tg"><input type="checkbox" id="ld-win"${WIN?' checked':''}><span class="sw"></span>${L('仅看触发窗口','Trigger window only')}</label></div>
   <div class="scroll"><table class="ld-tbl"><thead><tr><th>${L('币种与赛道','Asset')}</th><th>${L('当前状态灯','State')}</th><th>${L('实时现价','Price')}</th><th>${L('距下一动作价','To next level')}</th><th>${L('修正盈亏比 / 下一参考动作','Adj. R:R / next level')}</th><th>${L('论点红灯数','Thesis reds')}</th></tr></thead><tbody>
-  ${rows.map(i=>{const e=eff(i);return `<tr data-go="${esc(i.symbol)}"><td><b>${esc(i.symbol)}</b> <span class="ld-sub">${esc(i.sector_label)}</span></td><td>${pill(e.state,e.stale)}</td><td class="num">${fpx(i.current_price)}</td><td class="num">${e.stale?'—':fpc(i.pct_to_next_trigger)}</td><td>${e.stale?'—':`<b class="num">${esc(i.rr_display||'—')}</b> <span class="ld-sub">${esc(i.next_trigger_label||'')}</span>`}</td><td>${dots(i)}</td></tr>`}).join('')||`<tr><td colspan="6" class="ld-empty">${WIN?L('当前没有处在触发窗口的标的（数据过期的不计入）','No asset is in a trigger window (stale data excluded)'):L('这个赛道暂无标的','No assets in this sector yet')}</td></tr>`}
+  ${rows.map(i=>{const e=eff(i);return `<tr data-go="${esc(i.symbol)}"><td><b>${esc(i.symbol)}</b> <span class="ld-sub">${esc(i.sector_label)}</span>${i.reminders?` <span class="ld-flagn" title="${L('有待办提醒','Reminders pending')}">⚑ ${i.reminders}</span>`:''}</td><td>${pill(e.state,e.stale)}</td><td class="num">${fpx(i.current_price)}</td><td class="num">${e.stale?'—':fpc(i.pct_to_next_trigger)}</td><td>${e.stale?'—':`<b class="num">${esc(i.rr_display||'—')}</b> <span class="ld-sub">${esc(i.next_trigger_label||'')}</span>`}</td><td>${dots(i)}</td></tr>`}).join('')||`<tr><td colspan="6" class="ld-empty">${WIN?L('当前没有处在触发窗口的标的（数据过期的不计入）','No asset is in a trigger window (stale data excluded)'):L('这个赛道暂无标的','No assets in this sector yet')}</td></tr>`}
   </tbody></table></div>
-  <p class="ld-foot">${L('快照 ','Snapshot ')}${tfmt(SUM.generated_at_utc)} · ${L('有效至 ','valid until ')}${tfmt(SUM.valid_until_utc)} · ${L('白名单封顶 10 个标的；评分模型未经回测检验，仅作条件框架参考，不是买卖建议。','Whitelist capped at 10; framework reference only, not trade advice.')}</p>`}
+  <p class="ld-foot">${L('快照 ','Snapshot ')}${tfmt(SUM.generated_at_utc)} · ${L('有效至 ','valid until ')}${tfmt(SUM.valid_until_utc)} · ${L('白名单封顶 10 个；信号阈值为初值，未回测。','Whitelist capped at 10; signal thresholds are first-pass, not backtested.')}</p>`}
 
 /* 价格水位尺：横向（宽屏）+ 竖向梯（窄屏）共用同一份点位 */
 function ruler(c){
@@ -67,12 +67,14 @@ function eventCard(ev){
   else inner=`<div><b>${esc(ev.event_title)}</b></div><div class="ld-sub">${L('定性','Type')}：${esc(ev.impact_label||ev.impact_type)} · ${L('触发','Triggered')} ${tfmt(ev.triggered_at_utc)} · ${esc(ev.trigger_value)}</div><div class="ld-sub">${(ev.source_urls||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${L('原文','Source')}</a>`).join(' · ')}</div>`;
   return `<details class="ld-fold"><summary>${L('AI 突发事件卡','AI event card')} <span class="ld-sub">${ev&&ev.active?L('有事件','1 event'):L('只读，不参与判灯','read-only, no say in the light')}</span></summary>${inner}</details>`}
 
+const LV={high:'bad',mid:'mid',low:'na'};
+const remind=r=>(r&&r.length)?`<ul class="ld-rem">${r.map(x=>`<li class="${LV[x.level]||'na'}"><b>${x.level==='high'?L('待办','To do'):x.level==='mid'?L('留意','Note'):L('提醒','Tip')}</b> ${esc(x.text)}</li>`).join('')}</ul>`:'';
 function detail(sym){
   const c=CO[sym]; if(!c)return `<div class="ld-empty">${L('加载中…','Loading…')}</div>`;
   const e=eff(c), d=c.decision_switch, v=c.valuation, cp=v.computed, pg=d.position_guidance, m=c.macro_ref, st=ST[e.state];
   const mult=m.budget_multiplier, stale=e.stale;
   const one=stale&&e.state==='INSUFFICIENT_DATA'&&d.state!=='INSUFFICIENT_DATA'?L('快照已超过有效期（现价超 2 小时未刷新），暂不出信号','Snapshot past its validity window (price older than 2h); no signal'):d.one_liner;
-  const cap=nz(pg.effective_cap_pct)?`${L('参考权重上限','Reference weight cap')} <b class="num">${pg.effective_cap_pct}%</b> <span class="ld-sub">= ${pg.base_cap_pct}% × ${L('结构红灯折减','structural-red discount')} ${pg.r_discount} × ${L('宏观','macro')} ${mult}x</span>`:`<span class="ld-sub">${L('宏观读数不可用，暂不折算','Macro unavailable; no weight cap computed')}</span>`;
+  const cap=nz(pg.effective_cap_pct)?`${L('仓位上限','Position cap')} <b class="num">${pg.effective_cap_pct}%</b> <span class="ld-sub">= ${pg.base_cap_pct}% × ${L('结构红灯折减','structural-red discount')} ${pg.r_discount} × ${L('宏观','macro')} ${mult}x</span>`:`<span class="ld-sub">${L('宏观读数不可用，暂不折算','Macro unavailable; no weight cap computed')}</span>`;
   const chips=SUM.items.map(i=>`<a class="ld-pill${i.symbol===sym?' on':''}" href="#leaders/${esc(i.symbol)}">${esc(i.symbol)}</a>`).join('');
   const rcls=x=>(BK[x]||BK.NA);
   const rl=c.r_layer_thesis.map(r=>`<span class="rl ${rcls(r.status)[1]}" tabindex="0" title="${esc(r.rule_id+' '+r.name+'：'+(r.reading||''))}"><i>${rcls(r.status)[0]}</i>${esc(r.rule_id)}</span>`).join('');
@@ -86,14 +88,15 @@ function detail(sym){
    <h4>${L('数据源','Sources')}</h4><div class="ld-sub">Binance ${L('现货 / 永续','spot / perp')} · DefiLlama ${L('稳定币','stablecoins')} · ${L('模型','model')} ${esc(c.evidence_drawer.model_version)} · ${L('过期 / 缺失','stale / missing')}：${esc((c.evidence_drawer.stale_fields||[]).join(', ')||L('无','none'))}</div></details>`;
   return `<div class="ld-back"><a href="#leaders">← ${L('核心标的','Core assets')}</a><span class="ld-chips">${chips}</span></div>
   ${macroBar(m)}
+  ${remind(c.reminders)}
   <section class="ld-hero ${st[2]}"><div class="ld-hl"><span class="ic">${st[0]}</span><div><div class="ld-h1">${esc(st[1])}</div><div class="ld-one">${esc(one)}</div></div></div>
    <div class="ld-cap">${cap}</div><div class="ld-rl"><span class="ld-sub">${L('论点灯','Thesis')}</span>${rl}</div></section>
   <section class="ld-card"><div class="ld-kpis"><div><div class="ld-sub">${L('修正后盈亏比','Adj. R:R')}</div><div class="ld-big num">${stale?'—':esc(cp.rr_display||(cp.floor_status==='TARGET_REACHED'?L('目标已达','target hit'):L('不计算','n/a')))}</div><div class="ld-sub">${esc({FLOOR_BREACHED:L('已破熊底，暂停按熊底计算','Below bear floor'),STRESS_BREACHED:L('已破压力底，赔率不再计算','Below stress floor'),TARGET_REACHED:L('弱牛目标已达','Weak-bull target reached')}[cp.floor_status]||'')}</div></div>
    <div><div class="ld-sub">${L('距下一触发价','To next level')}</div><div class="ld-big num">${stale?'—':fpc(cp.pct_to_next_trigger)}</div><div class="ld-sub">${esc(cp.next_trigger_label||'')}</div></div>
    <div><div class="ld-sub">${L('实时现价','Price')}</div><div class="ld-big num">${fpx(v.current_price)}</div><div class="ld-sub">${tfmt(v.price_observed_at_utc)}</div></div></div>
    <div class="ld-rulerwrap">${ruler(c)}</div>
-   <div class="scroll"><table class="ld-tbl"><thead><tr><th>${L('参考台阶','Step')}</th><th>${L('触发价（UTC 日收盘）','Trigger (UTC close)')}</th><th>${L('修正盈亏比','Adj. R:R')}</th><th>${L('基准参考权重','Base weight')}</th><th>${L('按当前宏观折算','Macro-adjusted')}${nz(mult)?` ×${mult}`:''}</th></tr></thead><tbody>${tiers}</tbody></table></div>
-   <p class="ld-foot">${L('权重为「上限」参考框架，不是下单指令；台阶触发价由修正赔率公式反推。','Weights are caps in a reference frame, not orders; trigger prices are solved from the adjusted-odds formula.')}</p></section>
+   <div class="scroll"><table class="ld-tbl"><thead><tr><th>${L('参考台阶','Step')}</th><th>${L('触发价（UTC 日收盘）','Trigger (UTC close)')}</th><th>${L('修正盈亏比','Adj. R:R')}</th><th>${L('基准权重','Base weight')}</th><th>${L('按当前宏观折算','Macro-adjusted')}${nz(mult)?` ×${mult}`:''}</th></tr></thead><tbody>${tiers}</tbody></table></div>
+   <p class="ld-foot">${L('权重是仓位上限的比例；台阶触发价由修正赔率公式反推（UTC 日收盘触发，5% 迟滞）。','Weights are shares of the position cap; trigger prices are solved from the adjusted-odds formula (UTC close, 5% hysteresis).')}</p></section>
   <section class="ld-two"><div class="ld-card"><h3>${L('高频信号 · 3 个独立桶','Signals · 3 independent buckets')}</h3><ul class="ld-bk">${c.s_layer_buckets.map(bucketHTML).join('')}</ul><div class="ld-sub">${L('相对 BTC 强弱作为右侧趋势门槛，不计入桶票数。','Relative strength vs BTC is a right-side gate, not a bucket vote.')}</div></div>
    <div class="ld-card"><h3>${L('突发事件','Events')}</h3>${eventCard(c.ai_event_card)}</div></section>
   ${dr}

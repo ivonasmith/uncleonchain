@@ -1,15 +1,15 @@
 """龙头选币·核心标的决策台：纯计算引擎（无网络、无文件读写，便于验收测试）。
 口径全部来自《uncleonchain.com 龙头选币决策台开发定稿方案 V1.2》：赔率公式、6 态状态机、仓位上限折算。
-公开文案只用观测 / 参考框架词（表达规范），不出买卖指令词。"""
+12-05 起站长自用实盘看盘，文案直接用仓位 / 分批 / 止盈等操作词（不再套表达规范的指令词禁用表）。"""
 import math
 
 PUBLIC = {   # 内部枚举 → (图标, 公开文案, 参考指导)
     "INSUFFICIENT_DATA": ("⚪", "数据过期 / 资料不足", "关键源超时，暂不出信号"),
-    "VETO_OR_BREACH": ("🔴", "风险熔断 / 逻辑重审", "致命事件或跌破压力底，参考暂停新增并重审论点"),
-    "TAKE_PROFIT_ZONE": ("🟠", "过热 / 兑现观察区", "进入目标或过热区，参考分档兑现节奏"),
-    "LEFT_VALUE_ZONE": ("🟢", "深值赔率区（左侧参考）", "赔率达标；宏观逆风时按预算系数打折参考，具体操盘自决"),
-    "RIGHT_TREND_ZONE": ("🟢", "趋势共振区（右侧参考）", "宏观、均线与多桶信号共振，可参考补足框架上限"),
-    "WAIT": ("🟡", "观察等待", "距下一触发价还差若干"),
+    "VETO_OR_BREACH": ("🔴", "风险熔断 / 逻辑重审", "致命事件：仓位压到上限 1/3 以内；跌破压力底：冻结加仓并重审论点和仓位"),
+    "TAKE_PROFIT_ZONE": ("🟠", "过热 / 兑现观察区", "进入目标或过热区，按档分批止盈"),
+    "LEFT_VALUE_ZONE": ("🟢", "深值赔率区（左侧参考）", "赔率达标；宏观逆风时按预算系数打折分批"),
+    "RIGHT_TREND_ZONE": ("🟢", "趋势共振区（右侧参考）", "宏观、均线与多桶信号共振，可补足到仓位上限"),
+    "WAIT": ("🟡", "观察等待", "距下一触发价还差若干，未触发不动"),
 }
 PRIORITY = {"INSUFFICIENT_DATA": 0, "VETO_OR_BREACH": 1, "TAKE_PROFIT_ZONE": 2, "LEFT_VALUE_ZONE": 3, "RIGHT_TREND_ZONE": 4, "WAIT": 5}
 RR_UI_CAP = 10.0
@@ -80,7 +80,7 @@ def next_trigger(p, state, a, tiers):
         return None, None
     if state == "TAKE_PROFIT_ZONE":
         up = [x for x in a["take_profit_tiers"] if x > p]
-        return (f"兑现观察第{len(a['take_profit_tiers']) - len(up) + 1}档 (${up[0]:.0f})", up[0]) if up else (None, None)
+        return (f"止盈第{len(a['take_profit_tiers']) - len(up) + 1}档 (${up[0]:.0f})", up[0]) if up else (None, None)
     below = [t for t in tiers if t["trigger_price"] < p]
     if below:
         t = max(below, key=lambda x: x["trigger_price"])
@@ -88,7 +88,7 @@ def next_trigger(p, state, a, tiers):
     if state == "LEFT_VALUE_ZONE":
         return None, None
     up = [x for x in a["take_profit_tiers"] if x > p]
-    return (f"兑现观察 (${up[0]:.0f})", up[0]) if up else (None, None)
+    return (f"止盈 (${up[0]:.0f})", up[0]) if up else (None, None)
 
 
 def evaluate(inp, cfg, prev_state=None):
