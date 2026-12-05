@@ -109,6 +109,26 @@ function evid(sym){
   <h4>${L('数据源','Data sources')}</h4><ul class="ld-sigs">${ds}</ul>
   <h4>${L('已知缺口','Known gaps')}</h4><ul class="ld-sub ld-sigs">${d.gaps.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>
   <h4>${L('Claude 算术复核','Arithmetic re-check')} ${bad?`<span class="no">${bad} ${L('项不符','mismatch')}</span>`:`<span class="ok">${L('全部吻合','all match')}</span>`}</h4><table><tr><th>${L('项目','Item')}</th><th>${L('算得','Got')}</th><th>${L('稿件','Doc')}</th><th></th></tr>${ck}</table></details>`}
+function plan(c,sym){
+  const v=c.valuation, a=v.anchors, P=v.current_price; if(!nz(P))return '';
+  const pc=x=>(x>=0?'+':'')+Math.round(x*100)/100+'%', up=x=>pc((x/P-1)*100);
+  const rr=p=>{const fl=p>a.bear_floor?a.bear_floor:(p>a.stress_floor?a.stress_floor:null);if(fl===null)return null;if(p>=a.weak_bull)return null;return (a.weak_bull-p)/Math.max(p-fl,0.2*p)};
+  const tr=v.left_tiers.map(t=>t.trigger_price);
+  const grid=[...new Set([a.stress_floor,35,40,a.bear_floor,50,...tr,70,80,100,a.weak_bull,P].map(x=>Math.round(x*100)/100))].sort((x,y)=>x-y);
+  const mark=p=>p===P?`<b>${L('现价','Now')}</b>`:p===a.stress_floor?L('压力底','Stress floor'):p===a.bear_floor?L('熊底','Bear floor'):p===a.weak_bull?L('弱牛目标','Weak-bull target'):tr.includes(p)?L('第 '+(tr.indexOf(p)+1)+' 档','Tier '+(tr.indexOf(p)+1)):'';
+  const rows=grid.map(p=>{const r=rr(p),dn=p>=a.bear_floor?(p-a.bear_floor)/p*100:null,ds=p>a.stress_floor?(p-a.stress_floor)/p*100:null;
+    const ok=r!==null&&r>=3;return `<tr class="${p===P?'hit':''}"><td class="num">${fpx(p)}</td><td>${mark(p)}</td><td class="num ${r===null?'':ok?'ok':'no'}">${r===null?'—':r>10?'>10 : 1':r.toFixed(1)+' : 1'}</td><td class="num">${dn===null?(p>a.stress_floor?L('已破熊底','below bear'):'—'):'-'+dn.toFixed(1)+'%'}</td><td class="num">${ds===null?'—':'-'+ds.toFixed(1)+'%'}</td><td class="num">${p<a.weak_bull?'+'+((a.weak_bull/p-1)*100).toFixed(0)+'%':'—'}</td></tr>`}).join('');
+  const e=EVD[sym], sc=(e&&e.doc&&e.doc.ev_scenarios)||[];
+  const wsum=sc.reduce((s,x)=>s+x.price*x.probability,0);
+  const scr=sc.map(x=>`<tr><td>${esc(x.name)}</td><td class="num">${fpx(x.price)}</td><td class="num ${x.price>=P?'ok':'no'}">${up(x.price)}</td><td class="num">${Math.round(x.probability*100)}%</td></tr>`).join('');
+  const tp=a.take_profit_tiers||[], cut=['1/3','1/3','1/2'], left=['2/3','1/3','1/6'];
+  const tpr=tp.map((p,i)=>`<tr><td><b>${L('止盈第 '+(i+1)+' 档','Take-profit '+(i+1))}</b></td><td class="num">${fpx(p)}</td><td class="num ok">${up(p)}</td><td>${L('减 ','Cut ')}${cut[i]||''}${L('，剩 ','; keep ')}${left[i]||''}</td></tr>`).join('');
+  return `<section class="ld-card ld-plan"><h4>${L('每个价位合不合适','Is each price worth it')} <span class="ld-sub">${L('修正盈亏比 = (弱牛目标−价) ÷ 到熊底的下行；下行不足 20% 按 20% 算','Adj. R:R = (weak-bull − price) ÷ downside to floor; downside floored at 20%')}</span></h4>
+  <div class="scroll"><table class="ld-tt"><thead><tr><th>${L('价位','Price')}</th><th></th><th>${L('盈亏比','R:R')}</th><th>${L('距熊底（安全边际）','To bear floor')}</th><th>${L('距压力底','To stress floor')}</th><th>${L('到弱牛涨幅','Gain to weak-bull')}</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <h4>${L('牛市回报预期与出货计划','Bull-case returns & exit plan')}</h4>
+  <div class="scroll"><table class="ld-tt"><thead><tr><th>${L('出货档','Exit tier')}</th><th>${L('价位','Price')}</th><th>${L('较现价涨幅','vs now')}</th><th>${L('动作','Action')}</th></tr></thead><tbody>${tpr}</tbody></table></div>
+  <div class="scroll"><table class="ld-tt"><thead><tr><th>${L('情景','Scenario')}</th><th>${L('价位','Price')}</th><th>${L('较现价涨幅','vs now')}</th><th>${L('概率','Prob.')}</th></tr></thead><tbody>${scr||`<tr><td colspan="4" class="ld-sub">${L('情景表加载中…','Loading scenarios…')}</td></tr>`}</tbody></table></div>
+  <div class="ld-sub">${L('概率加权期望价','Probability-weighted price')} <b class="num">${fpx(sc.length?wsum:a.ev_target)}</b> (${up(sc.length?wsum:a.ev_target)}) · ${L('情景与概率为人工先验，未回测','scenarios and probabilities are judgement, untested')} · ${L('出货比例为稿件初值，同样未回测','exit ratios are drafted values, untested')}</div></section>`}
 function detail(sym){
   const c=CO[sym]; if(!c)return `<div class="ld-empty">${L('加载中…','Loading…')}</div>`;
   const e=eff(c), d=c.decision_switch, v=c.valuation, cp=v.computed, pg=d.position_guidance, m=c.macro_ref, st=ST[e.state];
@@ -139,7 +159,7 @@ function detail(sym){
    <p class="ld-foot">${L('权重是仓位上限的比例；台阶触发价由修正赔率公式反推（UTC 日收盘触发，5% 迟滞）。','Weights are shares of the position cap; trigger prices are solved from the adjusted-odds formula (UTC close, 5% hysteresis).')}</p></section>
   <section class="ld-two"><div class="ld-card"><h3>${L('高频信号 · 3 个独立桶','Signals · 3 independent buckets')}</h3><ul class="ld-bk">${c.s_layer_buckets.map(bucketHTML).join('')}</ul><div class="ld-sub">${L('相对 BTC 强弱作为右侧趋势门槛，不计入桶票数。','Relative strength vs BTC is a right-side gate, not a bucket vote.')}</div></div>
    <div class="ld-card"><h3>${L('突发事件','Events')}</h3>${eventCard(c.ai_event_card)}</div></section>
-  ${dr}${evid(sym)}
+  ${plan(c,sym)}${dr}${evid(sym)}
   <p class="ld-foot">${L('快照 ','Snapshot ')}${tfmt(c.generated_at_utc)} · ${L('有效至 ','valid until ')}${tfmt(c.valid_until_utc)} · ${esc(d.state_basis||'')}</p>`}
 
 function render(){
