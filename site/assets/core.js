@@ -20,6 +20,8 @@ const trend=t=>EN?(TREND_EN[t]||t):t;
 const TIER={T1:L('T1 已执行回购 / 销毁','T1 buyback / burn live'),T2:L('T2 有机制 / 口径待核','T2 mechanism, to verify'),T3:L('T3 计划 / 治理中','T3 planned / in governance'),W:L('观察（叙事 / 赛道）','Watch (narrative / sector)')};
 const src=root.dataset.src, sdir=root.dataset.series, hsrc=root.dataset.hist, HOME=root.dataset.home||'';
 let D,C,SYMS,MAN,GT,HIST=null,VER='';
+const BUILT=(root.dataset.built||'').split(',').filter(Boolean);   // 已建决策台的币（leaders_config 白名单）
+const ldTag=s=>BUILT.includes(s)?` <a class="tg core-ld-tag" href="${HOME}#leaders/${esc(s)}" title="${L('核心标的决策台','Core-asset desk')}">🟢 ${L('已建决策台','Desk built')}</a>`:'';
 
 
 /* ---------- 规则说明（大白话，11-14 大叔要求：读者看得懂、自己隔久了也记得住） ---------- */
@@ -211,7 +213,7 @@ function rank(){
   const pill=(g,v,t,cur)=>`<span class="pill ${cur===v?'on':''}" data-f="${g}:${v}">${t}</span>`;
   return `<div class="ccard"><div class="filters"><span class="sm">${L('分层','Tier')}</span>${pill('tier','all',L('全部','All'),fTier)}${['T1','T2','T3','W'].map(t=>pill('tier',t,TIER[t],fTier)).join('')}<span class="sm">${L('候选','Candidate')}</span>${pill('tag','all',L('全部','All'),fTag)}${pill('tag','ambush',L('埋伏仓候选','Ambush'),fTag)}${pill('tag','channelB',L('渠道B','Channel B'),fTag)}</div>
   <div class="scroll"><table><thead><tr><th>${L('标的','Asset')}</th>${COLS.map(c=>`<th data-s="${c[0]}" class="${sortKey===c[0]?'sorted':''}">${c[1]}${sortKey===c[0]?(sortDir<0?' ↓':' ↑'):''}</th>`).join('')}<th>${L('收入 30 日','Revenue 30d')}</th><th>${L('价格 90 日','Price 90d')}</th></tr></thead><tbody>`+
-  rows.map(c=>{const r=c.fees.revenue,p=c.price;return `<tr data-go="coin/${c.sym}"><td><b>${c.sym}</b>${tagHTML(c)}</td>
+  rows.map(c=>{const r=c.fees.revenue,p=c.price;return `<tr data-go="coin/${c.sym}"><td><b>${c.sym}</b>${ldTag(c.sym)}${tagHTML(c)}</td>
   <td class="${cls(r&&r.d7v30)}">${fmtP(r&&r.d7v30)}</td><td class="${cls(r&&r.mom30)}">${fmtP(r&&r.mom30)}</td><td>${fmtX(c.val&&c.val.p_hr)}</td><td>${nz(c.hshare)?c.hshare.toFixed(0)+'%':'—'}</td>
   <td class="${cls(p&&p.ret30)}">${fmtP(p&&p.ret30)}</td><td class="${cls(p&&p.dd120)}">${fmtP(p&&p.dd120)}</td><td class="${cls(p&&p.vsMA200)}">${fmtP(p&&p.vsMA200)}</td><td class="${cls(p&&p.vol7v30)}">${fmtP(p&&p.vol7v30)}</td><td class="${cls(c.act&&c.act.d7v30)}">${fmtP(c.act&&c.act.d7v30)}</td><td>${c.vrank&&c.vrank.cur?'#'+c.vrank.cur:'—'}</td>
   <td>${spark(c.spark_rev)}</td><td>${spark(c.spark_px,90,24,'var(--s2)')}</td></tr>`}).join('')+`</tbody></table></div>
@@ -375,7 +377,7 @@ function market(){
   <div class="sm">${L(`前 15 里在观测池的：${ms.in_pool.join('、')||'无'}。绿框 = 观测池。近 7 日最强前 10：`,`In the pool: ${ms.in_pool.join(', ')||'none'}. Green border = pool. Top 10 over 7d: `)}${ms.top10_7d.map(esc).join('、')}。${L('每天重算；连续几周看，才能回答“只盯有收入的币会不会漏涨幅”。','Recomputed daily; only weeks of data can tell whether the pool misses the movers.')}</div></div>
   <div class="ccard"><div class="filters"><span class="sm">${L('范围','Scope')}</span>${pill('all',L('全部','All'))}${pill('pool',L('观测池','Pool'))}${pill('watch',L('观察标的','Watch'))}${pill('non',L('池外','Others'))}<span class="sm">${L(`现货成交额前 ${R.length} · 币安日线 · ${M.date}`,`Top ${R.length} by spot volume · Binance daily · ${M.date}`)}</span></div>
   <div class="scroll"><table><thead><tr><th>${L('标的','Asset')}</th><th>${L('收入线索（30 日）','Revenue clue (30d)')}</th>${MCOLS.map(c=>`<th data-ms="${c[0]}" class="${mSort===c[0]?'sorted':''}">${c[1]}${mSort===c[0]?(mDir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody>`+
-  rows.map(x=>`<tr ${C[x.sym]?`data-go="coin/${esc(x.sym)}"`:''}><td><b>${esc(x.sym)}</b>${x.pool?`<span class="tg pool">${L('观测池','Pool')}</span>`:x.watch?`<span class="tg">${L('观察','Watch')}</span>`:''}</td><td class="sm">${nz(x.rev30)&&x.rev30>0?'$'+fmtU(x.rev30,1):'—'}</td>
+  rows.map(x=>`<tr ${C[x.sym]?`data-go="coin/${esc(x.sym)}"`:''}><td><b>${esc(x.sym)}</b>${ldTag(x.sym)}${x.pool?`<span class="tg pool">${L('观测池','Pool')}</span>`:x.watch?`<span class="tg">${L('观察','Watch')}</span>`:''}</td><td class="sm">${nz(x.rev30)&&x.rev30>0?'$'+fmtU(x.rev30,1):'—'}</td>
   <td class="${cls(x.r7)}">${fmtP(x.r7)}</td><td class="${cls(x.r30)}">${fmtP(x.r30)}</td><td class="${cls(x.r90)}">${fmtP(x.r90)}</td><td class="${cls(x.dd120)}">${fmtP(x.dd120)}</td><td class="${cls(x.vsMA200)}">${fmtP(x.vsMA200)}</td><td class="${cls(x.vol7v30)}">${fmtP(x.vol7v30)}</td><td>${fmtU(x.qv30,1)}</td><td>${x.vrank?'#'+x.vrank:'—'}</td></tr>`).join('')+`</tbody></table></div>
   <div class="sm" style="margin-top:8px">${L('币安现货 USDT 交易对，按 30 日均成交额取前列；已剔除稳定币、黄金、包装币和代币化美股 / ETF。收入线索 = DefiLlama 协议名单按代币符号匹配的近 30 日协议收入，待核；链本身的手续费（如 TRX）不等于持币人收入。近期涨幅不加分（规则 R4），这页用来防漏和对照基准，不是追涨清单。',
   'Binance USDT spot pairs ranked by 30-day average volume; stablecoins, gold, wrapped tokens and tokenized stocks/ETFs removed. Revenue clue = DefiLlama protocol revenue matched by ticker (unverified); chain fees (e.g. TRX) are not holder revenue. Recent gains earn no points (R4): this page is a benchmark and a miss-check, not a momentum list.')}</div></div>`;
@@ -401,7 +403,7 @@ function volume(){
   <div class="ccard kpi"><div class="l">${L('观测池在榜','Pool coins on the board')}</div><div class="v">${V.rows.filter(x=>C[x.sym]&&x.cur&&x.cur<=50).length} / ${SYMS.length}</div><div class="s">${L('进合并前 50 的观测 / 观察标的','pool / watch names in the top 50')}</div></div></div>
   <div class="ccard"><div class="filters"><span class="sm">${L('筛选','Filter')}</span>${pill('all',L('前 150','Top 150'))}${pill('regular',VTAG.regular[0],cnt.regular)}${pill('entrant',VTAG.entrant[0],cnt.entrant)}${pill('exit',VTAG.exit[0],cnt.exit)}${pill('new',VTAG.new[0],cnt.new)}${pill('pool',L('观测池 + 观察','Pool + watch'))}</div>
   <div class="scroll"><table><thead><tr><th>${L('币','Coin')}</th><th style="text-align:left">${L('标签','Tags')}</th>${VC.map(c=>`<th data-vs="${c[0]}" class="${vSort===c[0]?'sorted':''}">${c[1]}${vSort===c[0]?(vDir>0?' ↑':' ↓'):''}</th>`).join('')}<th>${L('近 30 天排名','Rank 30d')}</th></tr></thead><tbody>`+
-  rows.map(x=>`<tr ${C[x.sym]?`data-go="coin/${esc(x.sym)}"`:''}><td><b>${esc(x.sym)}</b>${C[x.sym]?`<span class="tg ${C[x.sym].track==='pool'?'pool':''}">${C[x.sym].track==='pool'?L('观测池','Pool'):L('观察','Watch')}</span>`:''}</td><td style="text-align:left">${vtagHTML(x.tags)}</td>
+  rows.map(x=>`<tr ${C[x.sym]?`data-go="coin/${esc(x.sym)}"`:''}><td><b>${esc(x.sym)}</b>${ldTag(x.sym)}${C[x.sym]?`<span class="tg ${C[x.sym].track==='pool'?'pool':''}">${C[x.sym].track==='pool'?L('观测池','Pool'):L('观察','Watch')}</span>`:''}</td><td style="text-align:left">${vtagHTML(x.tags)}</td>
   <td><b>${x.cur?'#'+x.cur:'—'}</b></td><td>${x.spot?'#'+x.spot:'—'}</td><td>${x.fut?'#'+x.fut:'—'}</td><td>#${x.med}</td><td>${x.d30}</td><td>${nz(x.fut_share_30d)?x.fut_share_30d.toFixed(0)+'%':'—'}</td><td>${fmtU(x.qv_today,1)}</td><td>${fmtU(x.qv30,1)}</td><td>${spark((x.spark||[]).map(r=>r?-r:null),90,24,'var(--s3)')}</td></tr>`).join('')+`</tbody></table></div>
   ${more?`<div style="margin-top:8px"><span class="pill" data-vmore="1">${L('显示更多','Show more')}</span></div>`:''}
   <details class="why" style="margin-top:10px"><summary>${L('这张榜怎么算的','How this board is built')}</summary>
@@ -438,7 +440,7 @@ function rotation(){
   <div class="sm">${L(`回测结论（原件）：区间收益前 25 名里没有一个比 BTC 更早启动；前 30 名 / 31–100 / 101 名以后的收益中位相近，小币最大涨幅更大但更晚。这条和观测台规则 R4“近期强势不加分”方向一致。`,`From the study: none of the top 25 by return started before BTC; R4 (“recent strength earns nothing”) points the same way.`)}</div></div></div>
   <div class="ccard"><div class="filters"><span class="sm">${L('筛选','Filter')}</span>${pill('all',L('全部','All'))}${['lead','fade','follow','lag'].map(k=>pill(k,RCLS[k][0])).join('')}${pill('pool',L('观测池 + 观察','Pool + watch'))}</div>
   <div class="scroll"><table><thead><tr><th>${L('币','Coin')}</th><th style="text-align:left">${L('分类','Class')}</th><th style="text-align:left">${L('启动批次','Batch')}</th>${RC.map(c=>`<th data-rs="${c[0]}" class="${rSort===c[0]?'sorted':''}">${c[1]}${rSort===c[0]?(rDir<0?' ↓':' ↑'):''}</th>`).join('')}<th style="text-align:left">${L('现在结构','Structure now')}</th><th>${L('周线走势','Weekly path')}</th></tr></thead><tbody>`+
-  rows.map(x=>`<tr ${C[x.sym]?`data-go="coin/${esc(x.sym)}"`:''}><td><b>${esc(x.sym)}</b>${C[x.sym]?`<span class="tg pool">${L('观测','Pool')}</span>`:''}${x.low_act?`<span class="tg" title="${L('窗口内日成交额中位数低于 500 万美元','median daily volume < $5M')}">${L('低活跃','thin')}</span>`:''}</td><td style="text-align:left"><span style="color:${RCLS[x.cls][1]}">●</span> ${RCLS[x.cls][0]}</td><td style="text-align:left">${esc(x.queue||'')}</td>
+  rows.map(x=>`<tr ${C[x.sym]?`data-go="coin/${esc(x.sym)}"`:''}><td><b>${esc(x.sym)}</b>${ldTag(x.sym)}${C[x.sym]?`<span class="tg pool">${L('观测','Pool')}</span>`:''}${x.low_act?`<span class="tg" title="${L('窗口内日成交额中位数低于 500 万美元','median daily volume < $5M')}">${L('低活跃','thin')}</span>`:''}</td><td style="text-align:left"><span style="color:${RCLS[x.cls][1]}">●</span> ${RCLS[x.cls][0]}</td><td style="text-align:left">${esc(x.queue||'')}</td>
   <td class="${cls(x.r30)}">${pc(x.r30)}</td><td class="${cls(x.pre_rel)}">${fmtP(nz(x.pre_rel)?x.pre_rel*100:null,0)}pp</td><td class="${cls(x.ret_end)}">${pc(x.ret_end)}</td><td>${pc(x.max_rally)}</td><td class="${cls(x.from_peak)}">${pc(x.from_peak)}</td><td>${nz(x.comp)?(x.comp*100).toFixed(0):'—'}</td><td>${x.rank||'—'}</td><td style="text-align:left">${esc(x.structure)}</td><td>${spark((x.path||[]).map(p=>p[1]),90,24,RCLS[x.cls][1])}</td></tr>`).join('')+`</tbody></table></div>
   <div class="sm" style="margin-top:8px">${L(`未纳入：${(ROT.skipped||[]).map(x=>esc(x.symbol)+'（'+esc(x.skipped)+'）').join('；')}。收益按币安永续日收盘；只是复盘描述，不是选币名单。`,`Excluded: ${(ROT.skipped||[]).map(x=>esc(x.symbol)).join(', ')}. Returns use Binance perpetual daily closes; a replay, not a pick list.`)}</div></div>`;
 }
@@ -592,6 +594,7 @@ document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.clo
 const VIEWS={home,docs:()=>docs(),list:listView,rank,market,volume,rotation,alerts,findings,research,method};
 const TABS=[['home',L('排行榜','Leaderboard')],['volume',L('成交额榜','Volume board')],['market',L('全市场','Market')],['rotation',L('拉盘复盘','Rally replay')],['alerts',L('风险提示','Risk alerts')],['docs',L('研究与规则','Research & rules')]];
 function render(){
+  if(root.hidden||(location.hash||'').startsWith('#leaders'))return;
   const h=(location.hash||'#home').slice(1); const [p,arg]=h.split('/');
   root.querySelectorAll('.ctabs a').forEach(a=>a.classList.toggle('on',a.dataset.p===(['coin','mech','rank','list'].includes(p)?'home':['method','research','findings'].includes(p)?'docs':p)));
   if(p==='rank')hF='pool'; if(p==='list')hF='all';
@@ -600,6 +603,7 @@ function render(){
   tipify(V)
 }
 root.addEventListener('click',e=>{
+  if(e.target.closest('a.core-ld-tag'))return;   // 「已建决策台」直达链接：走默认跳转
   const g=e.target.closest('[data-go]');if(g){location.hash='#'+g.dataset.go;window.scrollTo(0,root.offsetTop-10);return}
   const n=e.target.closest('.ctabs a');if(n){e.preventDefault();location.hash='#'+n.dataset.p;return}
   const hf=e.target.closest('[data-hf]');if(hf){hF=hf.dataset.hf;render();return}
@@ -614,6 +618,7 @@ root.addEventListener('click',e=>{
   const f=e.target.closest('[data-f]');if(f){const [a,b]=f.dataset.f.split(':');if(a==='tier')fTier=b;else fTag=b;render();return}
   const s=e.target.closest('th[data-s]');if(s){const k=s.dataset.s;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=k==='vr'?1:-1}render()}
 });
+function boot(){
 fetch(src).then(r=>r.json()).then(d=>{
   D=d;C=d.coins;SYMS=Object.keys(C);MAN=d.manual||{};GT=d.gates||{};VER=String(d.generated||d.last_complete_day).replace(/\D/g,'');
   fetch(root.dataset.bt+'?v='+VER).then(r=>r.ok?r.json():null).then(x=>{BT=x;if(x)render()}).catch(()=>{});
@@ -625,4 +630,7 @@ fetch(src).then(r=>r.json()).then(d=>{
   <nav class="ctabs">${TABS.map(t=>`<a href="#${t[0]}" data-p="${t[0]}">${t[1]}</a>`).join('')}</nav><div id="cview"></div>`;
   window.addEventListener('hashchange',render); render();
 }).catch(()=>{root.innerHTML=`<div class="empty">${L('数据加载失败，稍后刷新。','Failed to load data; refresh later.')}</div>`});
+}
+/* 龙头选币 Tab 2：切到「海选排行榜」才拉 100 个币的大表（leaders.js 发 core:start）；没有 Tab 1 时照旧直接启动 */
+if(root.dataset.lazy)window.addEventListener('core:start',boot,{once:true});else boot();
 })();

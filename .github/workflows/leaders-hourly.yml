@@ -1,0 +1,41 @@
+# 龙头选币·核心标的决策台：每小时 UTC :17 跑 core/leaders/leaders_daily.py（现价 2 小时有效，超时前端自动降级成 ⚪）。
+# 只更新 data/leaders 和 site/data/leaders，不重出整站；推送冲突靠 rebase + 重试。单独并发组，不占 daily-pipeline。
+name: 核心标的决策台（每小时）
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: leaders-hourly
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 跑决策台
+        run: python3 core/leaders/leaders_daily.py
+      - name: 验收自测
+        run: python3 core/leaders/test_leaders.py
+      - name: 复制到站点并提交
+        run: |
+          rm -rf site/data/leaders && mkdir -p site/data && cp -r data/leaders/current site/data/leaders
+          git config user.name "uncleonchain-bot"
+          git config user.email "bot@uncleonchain.com"
+          git add data/leaders site/data/leaders
+          git diff --cached --quiet && echo "没有变化" && exit 0
+          git commit -m "核心标的决策台 $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git pull --rebase --autostash -X theirs origin main && git push && exit 0; sleep $((i*5)); done
+          exit 1

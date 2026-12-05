@@ -263,6 +263,10 @@ def board_core():
         if nx and days_since(nx) is not None and days_since(nx) >= 0:
             T.append(task("core", "card-due:" + str(c.get("sym", "")), f"{c.get('sym')} 卡片到下一检查日", "codex", 2))
     T += readme_tasks("core", os.path.join(ROOT, "core", "review", "README.md"))
+    for f in glob.glob(os.path.join(DATA, "leaders", "current", "coins", "*.json")):   # 核心标的决策台的提醒（估值锚复核、R4 变化、mNAV 手录…）
+        c = load(f, {}) or {}
+        for r in c.get("reminders") or []:
+            T.append(task("core", f"leaders:{c.get('symbol')}:{r['id']}", f"{c.get('symbol')} 决策台：{r['text']}", "大叔", 1 if r["level"] == "high" else 2 if r["level"] == "mid" else 3, ref="/core/#leaders/" + str(c.get("symbol"))))
     return T, I
 
 
