@@ -8,6 +8,7 @@ GitHub Actions 自带的定时（schedule）实测每天晚 6～10 小时。这�
 | am | 00:05 | 08:05 | 全部板块跑一遍（Coin Metrics / DefiLlama 多半还没出昨天的数，L2 / L3 沿用上一天） |
 | pm | 08:30 | 16:30 | 完整版，交易用的数据应在 17:15 前后到齐 |
 | retry | 09:50 | 17:50 | 交易用的数据还没到昨天才真跑，否则几秒就结束 |
+| hourly | 每小时 :17 | 每小时 :17 | 叫 `leaders-hourly.yml`（龙头选币决策台快照，2 小时有效） |
 
 Worker 没叫到时，`refresh.yml` 自己的 schedule 兜底（会晚几个小时，但不会漏）。重复叫不会重复跑：guard 看 `data/refresh_status.json`。
 
@@ -20,7 +21,7 @@ Worker 没叫到时，`refresh.yml` 自己的 schedule 兜底（会晚几个小�
 2. **建 Worker**：Cloudflare 控制台 → Workers & Pages → Create → Create Worker → 名字 `uncleonchain-refresh` → Deploy →
    Edit code，把本目录 `worker.js` 全部内容粘进去 → Deploy
 3. **存令牌**：这个 Worker → Settings → Variables and Secrets → Add → 类型 **Secret**，名字 `GH_TOKEN`，值 = 第 1 步的令牌
-4. **定时**：Settings → Trigger Events（或 Triggers → Cron Triggers）→ 加三条：`5 0 * * *`、`30 8 * * *`、`50 9 * * *`
+4. **定时**：Settings → Trigger Events（或 Triggers → Cron Triggers）→ 加四条：`5 0 * * *`、`30 8 * * *`、`50 9 * * *`、`17 * * * *`
 5. 验证：Worker 页面 → 定时那里可以点 **Trigger / Test** 手动触发一次 → 去 GitHub 仓库 Actions 页看到「总调度：一天两档全量更新」开跑就成了
 
 用命令行也行：在本目录 `npx wrangler deploy`，再 `npx wrangler secret put GH_TOKEN`（wrangler.toml 里已写好 crons）。
