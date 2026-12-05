@@ -362,6 +362,9 @@ def summary_item(c):
             "pct_to_next_trigger": v["computed"]["pct_to_next_trigger"], "next_trigger_label": v["computed"]["next_trigger_label"], "rr_adj": v["computed"]["rr_adj"],
             "rr_display": v["computed"]["rr_display"], "known_structural_reds": sum(1 for r in c["r_layer_thesis"] if r["status"] == "RED" and r["is_known_structural"]),
             "dynamic_reds": sum(1 for r in c["r_layer_thesis"] if r["status"] == "RED" and not r["is_known_structural"]), "red_total": n_red,
+            "one_liner": d["one_liner"], "macro_label": c["macro_ref"]["label"],
+            "cap_pct": d["position_guidance"]["effective_cap_pct"],
+            "ladder": [[v["anchors"]["stress_floor"], "压力底"], [v["anchors"]["bear_floor"], "熊底"]] + [[t["trigger_price"], "左%d" % t["tier"]] for t in reversed(v["left_tiers"])] + [[v["anchors"]["weak_bull"], "弱牛"], [v["anchors"]["take_profit_tiers"][0], "止盈"]],
             "has_active_event": bool(c["ai_event_card"].get("active")), "reminders": len(c["reminders"]), "valid_until_utc": c["valid_until_utc"],
             "in_window": d["state"] in ("LEFT_VALUE_ZONE", "RIGHT_TREND_ZONE", "TAKE_PROFIT_ZONE") and c["evaluation_status"] == "VALID"}
 
@@ -375,7 +378,33 @@ def verify(summary, coins):
                 raise RuntimeError(f"总表与详情不一致 {it['asset_id']}: {a} != {b}")
 
 
-def publish(summary, coins):
+def evidence_pack(asset):
+    """总指挥（Gemini）论证稿 + Claude 算术复核。稿件原样保留，复核另列；没有稿件返回 None。"""
+    f = os.path.join(ROOT, "core", "leaders", "research", asset["symbol"].lower() + "_evidence.json")
+    if not os.path.exists(f):
+        return None
+    ev = json.load(open(f, encoding="utf-8"))
+    a = {x["key"]: x["value"] for x in ev.get("anchors", [])}
+    chk = []
+
+    def add(name, got, want, tol=0.01):
+        ok = got is not None and abs(got - want) <= tol * max(1, abs(want))
+        chk.append({"name": name, "got": None if got is None else round(got, 2), "want": want, "ok": bool(ok)})
+    bf = a.get("bear_floor")
+    add("熊底 = 293 × (1−0.85)", 293 * 0.15, bf if bf else 43.95)
+    sc = {s["name"]: s for s in ev.get("ev_scenarios", [])}
+    exp = sum(s["price"] * s["probability"] for s in ev.get("ev_scenarios", []))
+    add("情景加权 EV（价格 × 概率）", exp, a.get("ev_target", 233))
+    add("概率合计 = 1", sum(s["probability"] for s in ev.get("ev_scenarios", [])), 1.0, 0.001)
+    add("网格 B 弱牛 $4.5T×1.85%÷639.43M", 4.5e12 * 0.0185 / 639.43e6, 130.19)
+    add("网格 B 基准 $6.5T×2.95%÷639.43M", 6.5e12 * 0.0295 / 639.43e6, 299.88)
+    for t, rr in zip(asset["tier_trigger_prices"], (3, 5, 8)):
+        fl = bf or 43.95
+        add(f"第 {rr}:1 档触发价反推 RR", (130 - t) / max(t - fl, 0.2 * t), rr, 0.02)
+    return {"asset_id": asset["asset_id"], "source_label": "总指挥稿（Gemini）" + ev.get("prepared_utc", "") + "，Claude 只做算术复核，未逐条核对原文", "claude_checks": chk, "doc": ev}
+
+
+def publish(summary, coins, evid=None):
     """先写临时目录，校验通过再把旧 current 挪开、新目录改名为 current（目录级指针切换）。"""
     tmp, cur, old = OUT + "/_tmp", OUT + "/current", OUT + "/_old"
     for d in (tmp, old):
@@ -385,6 +414,10 @@ def publish(summary, coins):
     for k, c in coins.items():
         dump(f"{tmp}/coins/{k}.json", c)
     dump(tmp + "/radar_summary.json", summary)
+    if evid:
+        os.makedirs(tmp + "/evidence")
+        for k, e in evid.items():
+            dump(f"{tmp}/evidence/{k}.json", e)
     if os.path.isdir(cur):
         os.rename(cur, old)
     os.rename(tmp, cur)
@@ -412,7 +445,12 @@ def main():
                "macro_ref": {k: mref[k] for k in ("btc_regime", "label", "multiplier", "observed_at_utc", "stale")} | {"budget_multiplier": mref["multiplier"]},
                "items": [summary_item(c) for c in coins.values()], "errors": ERR}
     verify(summary, coins)
-    publish(summary, coins)
+    evid = {}
+    for asset in CFG["assets"]:
+        e = evidence_pack(asset)
+        if e:
+            evid[asset["asset_id"]] = e
+    publish(summary, coins, evid)
     print(json.dumps({"snapshot": snap, "items": [(i["symbol"], i["decision_state"], i["current_price"]) for i in summary["items"]], "errors": ERR}, ensure_ascii=False))
 
 

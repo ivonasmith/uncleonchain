@@ -42,10 +42,21 @@ function list(){
   const pills=names.map((n,k)=>`<button type="button" class="ld-pill${SEC===n?' on':''}" data-sec="${esc(n)}">${all[k]}${n!=='all'?` <span class="ld-sub">${items.filter(i=>i.sector_label===n).length}</span>`:''}</button>`).join('');
   return `${macroBar(SUM.macro_ref)}
   <div class="ld-bar"><div class="ld-pills">${pills}</div><label class="ld-tg"><input type="checkbox" id="ld-win"${WIN?' checked':''}><span class="sw"></span>${L('仅看触发窗口','Trigger window only')}</label></div>
-  <div class="scroll"><table class="ld-tbl"><thead><tr><th>${L('币种与赛道','Asset')}</th><th>${L('当前状态灯','State')}</th><th>${L('实时现价','Price')}</th><th>${L('距下一动作价','To next level')}</th><th>${L('修正盈亏比 / 下一参考动作','Adj. R:R / next level')}</th><th>${L('论点红灯数','Thesis reds')}</th></tr></thead><tbody>
-  ${rows.map(i=>{const e=eff(i);return `<tr data-go="${esc(i.symbol)}"><td><b>${esc(i.symbol)}</b> <span class="ld-sub">${esc(i.sector_label)}</span>${i.reminders?` <span class="ld-flagn" title="${L('有待办提醒','Reminders pending')}">⚑ ${i.reminders}</span>`:''}</td><td>${pill(e.state,e.stale)}</td><td class="num">${fpx(i.current_price)}</td><td class="num">${e.stale?'—':fpc(i.pct_to_next_trigger)}</td><td>${e.stale?'—':`<b class="num">${esc(i.rr_display||'—')}</b> <span class="ld-sub">${esc(i.next_trigger_label||'')}</span>`}</td><td>${dots(i)}</td></tr>`}).join('')||`<tr><td colspan="6" class="ld-empty">${WIN?L('当前没有处在触发窗口的标的（数据过期的不计入）','No asset is in a trigger window (stale data excluded)'):L('这个赛道暂无标的','No assets in this sector yet')}</td></tr>`}
-  </tbody></table></div>
-  <p class="ld-foot">${L('快照 ','Snapshot ')}${tfmt(SUM.generated_at_utc)} · ${L('有效至 ','valid until ')}${tfmt(SUM.valid_until_utc)} · ${L('白名单封顶 10 个；信号阈值为初值，未回测。','Whitelist capped at 10; signal thresholds are first-pass, not backtested.')}</p>`}
+  <div class="ld-cards">${rows.map(card).join('')||`<div class="ld-empty">${WIN?L('当前没有处在触发窗口的标的（数据过期的不计入）','No asset is in a trigger window (stale data excluded)'):L('这个赛道暂无标的','No assets in this sector yet')}</div>`}</div>
+  <p class="ld-foot">${L('快照 ','Snapshot ')}${tfmt(SUM.generated_at_utc)} · ${L('有效至 ','valid until ')}${tfmt(SUM.valid_until_utc)} · ${L('点卡片进决策台；信号阈值为初值，未回测。','Tap a card for the desk; thresholds are first-pass, not backtested.')}</p>`}
+
+/* 总览卡片（最多 10 张一屏看完）：状态灯 + 现价 + 距下一动作价 + 修正盈亏比 + 迷你价格梯 */
+function mini(i){
+  const L_=i.ladder||[],p=i.current_price; if(!L_.length||!nz(p))return '';
+  const lo=Math.log(Math.min(L_[0][0]*0.85,p)),hi=Math.log(Math.max(L_[L_.length-1][0]*1.1,p)),X=v=>Math.max(0,Math.min(100,(Math.log(v)-lo)/(hi-lo)*100)).toFixed(1);
+  return `<div class="ld-mini">${L_.map(q=>`<i style="left:${X(q[0])}%" title="${esc(q[1])} $${q[0]}"></i>`).join('')}<b style="left:${X(p)}%"></b></div>`}
+function card(i){
+  const e=eff(i),st=ST[e.state]||ST.WAIT;
+  return `<article class="ld-ci ${st[2]}" data-go="${esc(i.symbol)}" tabindex="0" role="link">
+   <div class="ld-ch"><div><b class="ld-sym">${esc(i.symbol)}</b> <span class="ld-sub">${esc(i.sector_label)}</span>${i.reminders?` <span class="ld-flagn" title="${L('有待办提醒','Reminders pending')}">⚑ ${i.reminders}</span>`:''}</div>${dots(i)}</div>
+   <div class="ld-cs"><span class="ic">${st[0]}</span><b>${esc(st[1])}</b></div>
+   <div class="ld-ck"><div><span class="ld-sub">${L('现价','Price')}</span><b class="num">${fpx(i.current_price)}</b></div><div><span class="ld-sub">${L('距下一动作价','To next')}</span><b class="num">${e.stale?'—':fpc(i.pct_to_next_trigger)}</b></div><div><span class="ld-sub">${L('盈亏比','R:R')}</span><b class="num">${e.stale?'—':esc(i.rr_display||'—')}</b></div></div>
+   ${mini(i)}<div class="ld-sub ld-cf">${e.stale?L('快照已过有效期，暂不出信号','Snapshot expired; no signal'):esc(i.next_trigger_label||'')+(nz(i.cap_pct)?` · ${L('仓位上限','cap')} ${i.cap_pct}%`:'')}</div></article>`}
 
 /* 价格水位尺：横向（宽屏）+ 竖向梯（窄屏）共用同一份点位 */
 function ruler(c){
@@ -69,6 +80,35 @@ function eventCard(ev){
 
 const LV={high:'bad',mid:'mid',low:'na'};
 const remind=r=>(r&&r.length)?`<ul class="ld-rem">${r.map(x=>`<li class="${LV[x.level]||'na'}"><b>${x.level==='high'?L('待办','To do'):x.level==='mid'?L('留意','Note'):L('提醒','Tip')}</b> ${esc(x.text)}</li>`).join('')}</ul>`:'';
+const EVD={};
+const U=v=>(v==null||v==='U'||v==='null')?`<i class="ld-sub">${L('未提供','not provided')}</i>`:esc(String(v));
+const SRC_=u=>(u&&u!=='U')?`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${L('来源','src')}</a>`:`<i class="ld-sub">${L('无来源','no source')}</i>`;
+function evid(sym){
+  const e=EVD[sym]; if(e===undefined)return '';
+  if(!e)return `<details class="ld-fold"><summary>${L('论证过程','Reasoning')}</summary><div class="ld-sub">${L('暂无论证稿','No write-up yet')}</div></details>`;
+  const d=e.doc, bad=e.claude_checks.filter(x=>!x.ok).length, B=`<span class="badge">${L('人工判断·未回测','judgement · untested')}</span>`;
+  const anc=d.anchors.map(a=>`<tr><td><b>${esc(a.key)}</b><div class="num">${esc(a.value)}</div></td><td>${esc(a.meaning)}<div class="ld-sub">${L('算法','Method')}：${esc(a.formula)}</div><div class="ld-sub">${L('证伪','Invalid if')}：${esc(a.invalidation)} · ${L('复核','Review')} ${esc(a.next_review)}</div><div class="ld-sub">${a.inputs.map(i=>esc(i.name)+'='+esc(i.value)+' '+SRC_(i.source_url)).join(' · ')}</div></td></tr>`).join('');
+  const sc=d.ev_scenarios.map(x=>`<tr><td>${esc(x.name)}</td><td class="num">$${x.price}</td><td class="num">${Math.round(x.probability*100)}%</td><td class="ld-sub">${esc(x.basis)}</td></tr>`).join('');
+  const cy=d.cycle_comparison.map(x=>`<tr><td class="ld-sub">${esc(x.cycle)}</td><td class="num">${U(x.peak_price)}</td><td class="num">${U(x.trough_price)}</td><td class="num">${U(x.drawdown_pct)}%</td><td>${SRC_(x.source_url)}</td></tr>`).join('');
+  const sm=d.state_machine_thresholds.map(x=>`<li><b>${esc(x.name)}</b>：${esc(x.value)} ${B}<div class="ld-sub">${esc(x.detail)}</div></li>`).join('');
+  const oh=d.overheat_signals.map(x=>`<li><b>${esc(x.id)} ${esc(x.name)}</b><div class="ld-sub">${L('阈值','Threshold')}：${U(x.threshold)}</div></li>`).join('');
+  const bk=d.buckets.map(b=>`<h5>${esc(b.bucket)}</h5><ul class="ld-sub ld-sigs">${b.sub_signals.map(s=>`<li>${esc(s.name)} · ${L('绿','G')}：${U(s.green)} · ${L('红','R')}：${U(s.red)}</li>`).join('')}</ul><div class="ld-sub">${L('合并','Combine')}：${esc(b.combine_rule)}</div>`).join('');
+  const rl=d.r_layer.map(r=>`<li><b>${esc(r.rule_id)} ${esc(r.name)}</b><div class="ld-sub">${L('绿','G')}：${U(r.green)}<br>${L('黄','Y')}：${U(r.yellow)}<br>${L('红','R')}：${U(r.red)}</div><div class="ld-sub">${L('为什么','Why')}：${esc(r.why)} · ${L('复核','Review')}：${esc(r.review)}</div><div class="ld-sub">${L('最近读数','Latest')}：${U(r.latest_reading&&r.latest_reading.value)} ${SRC_(r.latest_reading&&r.latest_reading.source_url)}</div></li>`).join('');
+  const bt=d.backtest, ds=d.data_sources.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.name)}</a> <span class="ld-sub">${esc(x.frequency)} · ${esc(x.cost)} · ${esc(x.known_issues)}</span></li>`).join('');
+  const ck=e.claude_checks.map(x=>`<tr><td>${esc(x.name)}</td><td class="num">${x.got}</td><td class="num">${x.want}</td><td class="${x.ok?'ok':'no'}">${x.ok?'✓':'✗'}</td></tr>`).join('');
+  return `<details class="ld-fold ld-ev"><summary>${L('论证过程','Reasoning')} <span class="ld-sub">${L('估值锚 · 情景 · 阈值 · 灯规则 · 数据源 · 缺口','anchors · scenarios · thresholds · rules · sources · gaps')}</span></summary>
+  <div class="ld-sub">${esc(e.source_label)}</div>
+  <h4>${L('估值锚怎么来的','How the anchors were derived')}</h4><table>${anc}</table>
+  <h4>${L('情景与概率','Scenarios')} ${B}</h4><table>${sc}</table>
+  <h4>${L('周期对照','Cycle comparison')}</h4><table>${cy}</table>
+  <h4>${L('状态机阈值','State-machine thresholds')}</h4><ul class="ld-sigs">${sm}</ul>
+  <h4>${L('过热信号（稿件原版）','Overheat signals (as drafted)')}</h4><ul class="ld-sigs">${oh}</ul>
+  <h4>${L('三个信号桶','Signal buckets')}</h4>${bk}
+  <h4>${L('论点灯规则','Thesis-light rules')}</h4><ul class="ld-sigs">${rl}</ul>
+  <h4>${L('回测','Backtest')}</h4><div class="ld-sub">${bt.done?'':L('未回测。','Not backtested. ')}${esc(bt.proposed_plan||'')}</div>
+  <h4>${L('数据源','Data sources')}</h4><ul class="ld-sigs">${ds}</ul>
+  <h4>${L('已知缺口','Known gaps')}</h4><ul class="ld-sub ld-sigs">${d.gaps.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>
+  <h4>${L('Claude 算术复核','Arithmetic re-check')} ${bad?`<span class="no">${bad} ${L('项不符','mismatch')}</span>`:`<span class="ok">${L('全部吻合','all match')}</span>`}</h4><table><tr><th>${L('项目','Item')}</th><th>${L('算得','Got')}</th><th>${L('稿件','Doc')}</th><th></th></tr>${ck}</table></details>`}
 function detail(sym){
   const c=CO[sym]; if(!c)return `<div class="ld-empty">${L('加载中…','Loading…')}</div>`;
   const e=eff(c), d=c.decision_switch, v=c.valuation, cp=v.computed, pg=d.position_guidance, m=c.macro_ref, st=ST[e.state];
@@ -99,7 +139,7 @@ function detail(sym){
    <p class="ld-foot">${L('权重是仓位上限的比例；台阶触发价由修正赔率公式反推（UTC 日收盘触发，5% 迟滞）。','Weights are shares of the position cap; trigger prices are solved from the adjusted-odds formula (UTC close, 5% hysteresis).')}</p></section>
   <section class="ld-two"><div class="ld-card"><h3>${L('高频信号 · 3 个独立桶','Signals · 3 independent buckets')}</h3><ul class="ld-bk">${c.s_layer_buckets.map(bucketHTML).join('')}</ul><div class="ld-sub">${L('相对 BTC 强弱作为右侧趋势门槛，不计入桶票数。','Relative strength vs BTC is a right-side gate, not a bucket vote.')}</div></div>
    <div class="ld-card"><h3>${L('突发事件','Events')}</h3>${eventCard(c.ai_event_card)}</div></section>
-  ${dr}
+  ${dr}${evid(sym)}
   <p class="ld-foot">${L('快照 ','Snapshot ')}${tfmt(c.generated_at_utc)} · ${L('有效至 ','valid until ')}${tfmt(c.valid_until_utc)} · ${esc(d.state_basis||'')}</p>`}
 
 function render(){
@@ -107,12 +147,14 @@ function render(){
   if(!SUM){root.innerHTML=`<div class="ld-empty">${L('加载中…','Loading…')}</div>`;return}
   if(m){const it=SUM.items.find(i=>i.symbol.toUpperCase()===m[1].toUpperCase());
     if(!it){root.innerHTML=`<div class="ld-empty">${L('没有这个标的','Unknown asset')}</div>`;return}
+    if(EVD[it.symbol]===undefined&&it.asset_id)fetch(CDIR.replace('coins/','evidence/')+it.asset_id+'.json?v='+SUM.snapshot_id).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{EVD[it.symbol]=j;if(location.hash.toLowerCase().includes('leaders/'+it.symbol.toLowerCase()))render()});
     if(!CO[it.symbol]){root.innerHTML=detail(it.symbol);fetch(CDIR+it.asset_id+'.json?v='+SUM.snapshot_id).then(r=>r.json()).then(j=>{CO[it.symbol]=j;if(location.hash.toLowerCase().includes('leaders/'+it.symbol.toLowerCase()))render()}).catch(()=>{root.innerHTML=`<div class="ld-empty">${L('详情加载失败，稍后刷新','Detail failed to load')}</div>`});return}
     root.innerHTML=detail(it.symbol);return}
   root.innerHTML=list()}
 root.addEventListener('click',e=>{
   const p=e.target.closest('[data-sec]');if(p){SEC=p.dataset.sec;render();return}
-  const r=e.target.closest('tr[data-go]');if(r){location.hash='#leaders/'+r.dataset.go}});
+  const r=e.target.closest('[data-go]');if(r&&root.contains(r)){location.hash='#leaders/'+r.dataset.go}});
+root.addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest&&e.target.closest('.ld-ci');if(r)location.hash='#leaders/'+r.dataset.go}});
 root.addEventListener('change',e=>{if(e.target.id==='ld-win'){WIN=e.target.checked;render()}});
 
 /* 页面级两个 Tab：核心标的（默认）/ 海选排行榜（懒加载，切过去才拉 100 个币的大表） */
