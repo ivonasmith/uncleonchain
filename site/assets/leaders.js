@@ -96,15 +96,11 @@ function evid(sym){
   const rl=d.r_layer.map(r=>`<li><b>${esc(r.rule_id)} ${esc(r.name)}</b><div class="ld-sub">${L('绿','G')}：${U(r.green)}<br>${L('黄','Y')}：${U(r.yellow)}<br>${L('红','R')}：${U(r.red)}</div><div class="ld-sub">${L('为什么','Why')}：${esc(r.why)} · ${L('复核','Review')}：${esc(r.review)}</div><div class="ld-sub">${L('最近读数','Latest')}：${U(r.latest_reading&&r.latest_reading.value)} ${SRC_(r.latest_reading&&r.latest_reading.source_url)}</div></li>`).join('');
   const bt=d.backtest, ds=d.data_sources.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener nofollow">${esc(x.name)}</a> <span class="ld-sub">${esc(x.frequency)} · ${esc(x.cost)} · ${esc(x.known_issues)}</span></li>`).join('');
   const ck=e.claude_checks.map(x=>`<tr><td>${esc(x.name)}</td><td class="num">${x.got}</td><td class="num">${x.want}</td><td class="${x.ok?'ok':'no'}">${x.ok?'✓':'✗'}</td></tr>`).join('');
-  return `<details class="ld-fold ld-ev"><summary>${L('论证过程','Reasoning')} <span class="ld-sub">${L('估值锚 · 情景 · 阈值 · 灯规则 · 数据源 · 缺口','anchors · scenarios · thresholds · rules · sources · gaps')}</span></summary>
+  return `<details class="ld-fold ld-ev"><summary>${L('论证过程','Reasoning')} <span class="ld-sub">${L('估值锚推导 · 状态机阈值 · 桶规则 · 回测方案 · 数据源 · 缺口 · 算术复核','anchors · thresholds · bucket rules · backtest plan · sources · gaps · checks')}</span></summary>
   <div class="ld-sub">${esc(e.source_label)}</div>
   <h4>${L('估值锚怎么来的','How the anchors were derived')}</h4><table>${anc}</table>
-  <h4>${L('情景与概率','Scenarios')} ${B}</h4><table>${sc}</table>
-  <h4>${L('周期对照','Cycle comparison')}</h4><table>${cy}</table>
   <h4>${L('状态机阈值','State-machine thresholds')}</h4><ul class="ld-sigs">${sm}</ul>
-  <h4>${L('过热信号（稿件原版）','Overheat signals (as drafted)')}</h4><ul class="ld-sigs">${oh}</ul>
   <h4>${L('三个信号桶','Signal buckets')}</h4>${bk}
-  <h4>${L('论点灯规则','Thesis-light rules')}</h4><ul class="ld-sigs">${rl}</ul>
   <h4>${L('回测','Backtest')}</h4><div class="ld-sub">${bt.done?'':L('未回测。','Not backtested. ')}${esc(bt.proposed_plan||'')}</div>
   <h4>${L('数据源','Data sources')}</h4><ul class="ld-sigs">${ds}</ul>
   <h4>${L('已知缺口','Known gaps')}</h4><ul class="ld-sub ld-sigs">${d.gaps.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>
@@ -112,23 +108,130 @@ function evid(sym){
 function plan(c,sym){
   const v=c.valuation, a=v.anchors, P=v.current_price; if(!nz(P))return '';
   const pc=x=>(x>=0?'+':'')+Math.round(x*100)/100+'%', up=x=>pc((x/P-1)*100);
-  const rr=p=>{const fl=p>a.bear_floor?a.bear_floor:(p>a.stress_floor?a.stress_floor:null);if(fl===null)return null;if(p>=a.weak_bull)return null;return (a.weak_bull-p)/Math.max(p-fl,0.2*p)};
+  const rr=p=>{if(p<=a.bear_floor||p>=a.weak_bull)return null;return (a.weak_bull-p)/Math.max(p-a.bear_floor,0.2*p)};
   const tr=v.left_tiers.map(t=>t.trigger_price);
   const grid=[...new Set([a.stress_floor,35,40,a.bear_floor,50,...tr,70,80,100,a.weak_bull,P].map(x=>Math.round(x*100)/100))].sort((x,y)=>x-y);
   const mark=p=>p===P?`<b>${L('现价','Now')}</b>`:p===a.stress_floor?L('压力底','Stress floor'):p===a.bear_floor?L('熊底','Bear floor'):p===a.weak_bull?L('弱牛目标','Weak-bull target'):tr.includes(p)?L('第 '+(tr.indexOf(p)+1)+' 档','Tier '+(tr.indexOf(p)+1)):'';
   const rows=grid.map(p=>{const r=rr(p),dn=p>=a.bear_floor?(p-a.bear_floor)/p*100:null,ds=p>a.stress_floor?(p-a.stress_floor)/p*100:null;
-    const ok=r!==null&&r>=3;return `<tr class="${p===P?'hit':''}"><td class="num">${fpx(p)}</td><td>${mark(p)}</td><td class="num ${r===null?'':ok?'ok':'no'}">${r===null?'—':r>10?'>10 : 1':r.toFixed(1)+' : 1'}</td><td class="num">${dn===null?(p>a.stress_floor?L('已破熊底','below bear'):'—'):'-'+dn.toFixed(1)+'%'}</td><td class="num">${ds===null?'—':'-'+ds.toFixed(1)+'%'}</td><td class="num">${p<a.weak_bull?'+'+((a.weak_bull/p-1)*100).toFixed(0)+'%':'—'}</td></tr>`}).join('');
+    const ok=r!==null&&r>=3;return `<tr class="${p===P?'hit':''}"><td class="num">${fpx(p)} <span class="ld-sub">${mark(p)}</span></td><td class="num ${r===null?'':ok?'ok':'no'}">${r===null?(p<=a.stress_floor?L('熔断','halt'):p<=a.bear_floor?L('暂停','paused'):'—'):r>10?'>10 : 1':r.toFixed(1)+' : 1'}</td><td class="num">${dn===null?(p>a.stress_floor?L('已破熊底','below bear'):'—'):(dn<0.05?'0%':'-'+dn.toFixed(1)+'%')}</td><td class="num mh">${ds===null?'—':'-'+ds.toFixed(1)+'%'}</td><td class="num">${p<a.weak_bull?'+'+((a.weak_bull/p-1)*100).toFixed(0)+'%':'—'}</td></tr>`}).join('');
   const e=EVD[sym], sc=(e&&e.doc&&e.doc.ev_scenarios)||[];
   const wsum=sc.reduce((s,x)=>s+x.price*x.probability,0);
-  const scr=sc.map(x=>`<tr><td>${esc(x.name)}</td><td class="num">${fpx(x.price)}</td><td class="num ${x.price>=P?'ok':'no'}">${up(x.price)}</td><td class="num">${Math.round(x.probability*100)}%</td></tr>`).join('');
+  const scr=sc.map(x=>`<tr><td>${esc(x.name)}</td><td class="num">${fpx(x.price)}</td><td class="num ${x.price>=P?'up':'dn'}">${up(x.price)}</td><td class="num">${Math.round(x.probability*100)}%</td></tr>`).join('');
   const tp=a.take_profit_tiers||[], cut=['1/3','1/3','1/2'], left=['2/3','1/3','1/6'];
-  const tpr=tp.map((p,i)=>`<tr><td><b>${L('止盈第 '+(i+1)+' 档','Take-profit '+(i+1))}</b></td><td class="num">${fpx(p)}</td><td class="num ok">${up(p)}</td><td>${L('减 ','Cut ')}${cut[i]||''}${L('，剩 ','; keep ')}${left[i]||''}</td></tr>`).join('');
-  return `<section class="ld-card ld-plan"><h4>${L('每个价位合不合适','Is each price worth it')} <span class="ld-sub">${L('修正盈亏比 = (弱牛目标−价) ÷ 到熊底的下行；下行不足 20% 按 20% 算','Adj. R:R = (weak-bull − price) ÷ downside to floor; downside floored at 20%')}</span></h4>
-  <div class="scroll"><table class="ld-tt"><thead><tr><th>${L('价位','Price')}</th><th></th><th>${L('盈亏比','R:R')}</th><th>${L('距熊底（安全边际）','To bear floor')}</th><th>${L('距压力底','To stress floor')}</th><th>${L('到弱牛涨幅','Gain to weak-bull')}</th></tr></thead><tbody>${rows}</tbody></table></div>
+  const tpr=tp.map((p,i)=>`<tr><td><b>${L('止盈第 '+(i+1)+' 档','Take-profit '+(i+1))}</b></td><td class="num">${fpx(p)}</td><td class="num up">${up(p)}</td><td>${L('减 ','Cut ')}${cut[i]||''}${L('，剩 ','; keep ')}${left[i]||''}</td></tr>`).join('');
+  return `<section class="ld-card ld-plan"><h4>${L('每个价位合不合适','Is each price worth it')} <span class="ld-sub">${L('修正盈亏比 = (弱牛目标−价) ÷ 到熊底的下行；下行不足 20% 按 20% 算；跌破熊底暂停，跌破压力底熔断','Adj. R:R = (weak-bull − price) ÷ downside to bear floor, min 20%; paused below the bear floor, halted below stress')}</span></h4>
+  <div class="scroll"><table class="ld-tt"><thead><tr><th>${L('价位','Price')}</th><th>${L('盈亏比','R:R')}</th><th>${L('距熊底（安全边际）','To bear floor')}</th><th class="mh">${L('距压力底','To stress floor')}</th><th>${L('到弱牛涨幅','Gain to weak-bull')}</th></tr></thead><tbody>${rows}</tbody></table></div>
   <h4>${L('牛市回报预期与出货计划','Bull-case returns & exit plan')}</h4>
   <div class="scroll"><table class="ld-tt"><thead><tr><th>${L('出货档','Exit tier')}</th><th>${L('价位','Price')}</th><th>${L('较现价涨幅','vs now')}</th><th>${L('动作','Action')}</th></tr></thead><tbody>${tpr}</tbody></table></div>
   <div class="scroll"><table class="ld-tt"><thead><tr><th>${L('情景','Scenario')}</th><th>${L('价位','Price')}</th><th>${L('较现价涨幅','vs now')}</th><th>${L('概率','Prob.')}</th></tr></thead><tbody>${scr||`<tr><td colspan="4" class="ld-sub">${L('情景表加载中…','Loading scenarios…')}</td></tr>`}</tbody></table></div>
   <div class="ld-sub">${L('概率加权期望价','Probability-weighted price')} <b class="num">${fpx(sc.length?wsum:a.ev_target)}</b> (${up(sc.length?wsum:a.ev_target)}) · ${L('情景与概率为人工先验，未回测','scenarios and probabilities are judgement, untested')} · ${L('出货比例为稿件初值，同样未回测','exit ratios are drafted values, untested')}</div></section>`}
+/* ---------- 二级研究维度（L1 公链 M1–M7）：实时读数优先，稿件静态读数标「沿用」 ---------- */
+const OPEN=new Set(); let LAB='ev', EVW='base', TGP=true, TGC2=false, SBP=null;
+const ib=(id,lbl)=>`<button type="button" class="ib" data-l2="${id}" aria-expanded="${OPEN.has(id)}" aria-label="${esc(L('展开口径：','Details: ')+lbl)}">ⓘ</button>`;
+const l2=(id,h)=>`<div class="l2${OPEN.has(id)?' open':''}" id="l2-${id}">${h}</div>`;
+const vt=k=>`<span class="val ${k}">${{v:L('已验证','Verified'),d:L('描述统计','Descriptive'),a:L('假设','Assumption')}[k]}</span>`;
+const lnk=(t,u)=>`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(t)} ↗</a>`;
+const oldp=d=>`<span class="pill pill-warn">${L('沿用 ','As of ')}${esc(String(d).slice(5))}</span>`;
+const cl=x=>Math.max(0,Math.min(100,x));
+const kv=(k,v)=>`<span>${k}<b class="num">${v}</b></span>`;
+const sgn=(x,d=2)=>!nz(x)?'—':`<span class="${x<0?'sig-dn':'sig-up'}">${x>0?'+':''}${x.toFixed(d)}%${x<0?' ▼':' ▲'}</span>`;
+function gauge(o){
+  const t=(o.ticks||[]).map(([p,s])=>`<span class="gkl" style="left:${cl(p)}%">${s}</span><i class="gk" style="left:${cl(p)}%"></i>`).join('');
+  const f=(o.fills||[]).map(([c,l,w])=>`<i class="${c}" style="left:${cl(l)}%;width:${cl(w)}%"></i>`).join('');
+  const m=o.marker?`<span class="gm ${o.marker[1]||''}" style="left:${cl(o.marker[0])}%"></span>`:'';
+  return `<div class="gc${o.wide?' wide':''}"><div class="gc-top"><span class="gc-n">${o.name}${o.pill||''}</span>${ib(o.id,o.name)}</div>
+  <div class="gt-w">${t}<div class="gt">${f}</div>${m}</div><p class="gp">${o.plain}</p>${l2(o.id,o.detail)}</div>`}
+const fx=(v,d=5)=>nz(v)?v.toFixed(d):'—';
+
+function sbChart(sb){
+  const all=sb.series.map(([d,v])=>({d,v})), pts=TGC2?all.filter(p=>p.d>=sb.c2_start):all;
+  SBP=pts; if(pts.length<2)return '';
+  const NW=root.clientWidth<600, W=NW?420:920,H=NW?260:290,Lp=6,Rp=NW?52:70,Tp=14,Bp=26,pw=W-Lp-Rp,ph=H-Tp-Bp, FS=NW?10:11;
+  const mx=Math.max(...pts.map(p=>p.v))*1.08, step=mx>0.003?0.001:mx>0.0015?0.0005:0.0002, top=Math.ceil(mx/step)*step;
+  const X=i=>Lp+pw*i/(pts.length-1), Y=v=>Tp+ph*(1-v/top);
+  let o=[];
+  for(let t=0;t<=top+1e-12;t+=step){const y=Y(t).toFixed(1);o.push(`<line x1="${Lp}" y1="${y}" x2="${W-Rp}" y2="${y}" stroke="${t===0?'var(--chart-axis)':'var(--chart-grid)'}"/><text x="${W-Rp+8}" y="${+y+4}" fill="var(--text-muted)" font-size="${FS}" class="num">${t.toFixed(4)}</text>`)}
+  const yrs=[...new Set(pts.map(p=>p.d.slice(0,4)))];
+  yrs.forEach(yr=>{const i=pts.findIndex(p=>p.d.slice(0,4)===yr);if(i>0&&i<pts.length-8)o.push(`<text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="middle" fill="var(--text-muted)" font-size="${FS}">${NW?"'"+yr.slice(2):yr}</text>`)});
+  if(TGP){const q=sb.c2_quantiles;[['p10','var(--status-info)'],['p50','var(--chart-2)'],['p75','var(--status-warn)'],['p90','var(--status-alert)']].forEach(([k,c])=>{if(q[k]<top){const y=Y(q[k]).toFixed(1);o.push(`<line x1="${Lp}" y1="${y}" x2="${W-Rp}" y2="${y}" stroke="${c}" stroke-width="1.4" stroke-dasharray="5 4"/>`)}})}
+  o.push(`<polyline fill="none" stroke="var(--chart-1)" stroke-width="2" stroke-linejoin="round" points="${pts.map((p,i)=>X(i).toFixed(1)+','+Y(p.v).toFixed(1)).join(' ')}"/>`);
+  const l=pts[pts.length-1];o.push(`<circle cx="${X(pts.length-1).toFixed(1)}" cy="${Y(l.v).toFixed(1)}" r="4" fill="var(--chart-1)" stroke="var(--bg-surface)" stroke-width="2"/>`);
+  o.push(`<line id="ld-xh" x1="0" x2="0" y1="${Tp}" y2="${H-Bp}" stroke="var(--text-muted)" stroke-dasharray="3 3" visibility="hidden"/><rect id="ld-sbhit" x="${Lp}" y="${Tp}" width="${pw}" height="${ph}" fill="transparent" data-w="${W}" data-lp="${Lp}" data-pw="${pw}"/>`);
+  return `<svg id="ld-sb" viewBox="0 0 ${W} ${H}" width="100%" style="display:block;height:auto" role="img" aria-label="${L('SOL/BTC 汇率历史与第二周期分位线','SOL/BTC history with cycle-2 percentiles')}">${o.join('')}</svg>`}
+function sbHover(ev){
+  const svg=document.getElementById('ld-sb'), r=document.getElementById('ld-sbhit');if(!svg||!r||!SBP)return;
+  const b=svg.getBoundingClientRect(), W=+r.dataset.w, lp=+r.dataset.lp, pw=+r.dataset.pw;
+  const x=(ev.clientX-b.left)*W/b.width, i=Math.max(0,Math.min(SBP.length-1,Math.round((x-lp)/pw*(SBP.length-1)))), p=SBP[i];
+  const xh=document.getElementById('ld-xh'), px=(lp+pw*i/(SBP.length-1)).toFixed(1);
+  xh.setAttribute('x1',px);xh.setAttribute('x2',px);xh.setAttribute('visibility','visible');
+  const ro=document.getElementById('ld-sbro');if(ro)ro.innerHTML=`<span class="num">${p.d}</span> <b class="num">${p.v.toFixed(6)} BTC</b>`}
+
+function dims(c,sym){
+  const e=EVD[sym]; if(!e||!e.live||!e.dims)return '';
+  const lv=e.live, D=e.dims, rd=c.readings||{}, P=c.valuation.current_price, sb=lv.solbtc, bt=lv.beta, sp=lv.supply||{}, cy=lv.cycles;
+  const lerr=(lv.errors||[]).length?`<span class="pill pill-warn">${L('部分实时源失败','some live sources failed')}</span>`:'';
+  // M1/M2
+  let m12='';
+  if(sb){const q=sb.c2_quantiles, rel=sb.value<q.p50?L('低于','below'):L('高于','above');
+    m12=`<section class="fcard"><div class="fc-h"><div><h2 class="fc-t">M1 / M2 · ${L('SOL/BTC 周期位置与下跌弹性','SOL/BTC cycle position & downside beta')} <span class="pill pill-info">Binance ${sb.days.toLocaleString()} ${L('日全历史','days')}</span>${lerr}</h2><p class="fc-d">${L('剥掉 BTC 大盘后看 SOL 自己的位置：汇率在两轮周期里的分位，以及大盘下跌时 SOL 跌多少倍。','SOL’s own position after removing BTC beta.')}</p></div>
+     <div class="ld-tgs"><label class="uc-tg${TGP?' is-on':''}"><input type="checkbox" id="ld-tgp" hidden ${TGP?'checked':''}>${L('分位线','Percentiles')} <span class="st">${TGP?L('开','On'):L('关','Off')}</span></label>
+     <label class="uc-tg${TGC2?' is-on':''}"><input type="checkbox" id="ld-tgc2" hidden ${TGC2?'checked':''}>${L('只看第二周期','Cycle 2 only')} <span class="st">${TGC2?L('开','On'):L('关','Off')}</span></label></div></div>
+     <div class="ch-h"><b style="font-size:13.5px">${L('SOL/BTC 收盘（周采样）','SOL/BTC close (weekly sample)')}</b><span class="ch-ro" id="ld-sbro"><span class="num">${sb.asof}</span> <b class="num">${sb.value.toFixed(6)} BTC</b> · ${L('全历史','all-history')} ${sb.pct_all}% · ${L('第二周期','cycle 2')} ${sb.pct_c2}% ${L('分位','pctl')}</span></div>
+     <div class="lg"><span><i style="border-color:var(--chart-1)"></i>SOL/BTC</span>${TGP?`<span><i class="ds" style="border-color:var(--status-info)"></i>P10 ${q.p10}</span><span><i class="ds" style="border-color:var(--chart-2)"></i>P50 ${q.p50}</span><span><i class="ds" style="border-color:var(--status-warn)"></i>P75 ${q.p75}</span><span><i class="ds" style="border-color:var(--status-alert)"></i>P90 ${q.p90}</span>`:''}</div>
+     <div class="ch-box">${sbChart(sb)}</div>
+     <p class="gp" style="margin:6px 0 12px">${L(`汇率处在第二周期（${sb.c2_start.slice(0,4)} 年起）<b>${sb.pct_c2}%</b> 分位，${rel}中枢 P50 ${q.p50}。`,`Ratio sits at the ${sb.pct_c2}th percentile of cycle 2, ${rel} the P50 of ${q.p50}.`)}</p>
+     <div class="g2">${bt&&bt.down.beta?gauge({id:'beta-dn',name:L('BTC 下跌周的 SOL 倍数','SOL multiple in BTC down weeks'),pill:bt.down.beta>=1.5?`<span class="pill pill-warn">${L('高弹性','high')}</span>`:`<span class="pill pill-info">${L('常态','normal')}</span>`,
+        ticks:[[40,L('1.0 等幅','1.0×')],[80,L('2.0 高倍','2.0×')]],fills:[[bt.down.beta>=1.5?'fw':'fi',0,bt.down.beta/2.5*100]],marker:[bt.down.beta/2.5*100,bt.down.beta>=1.5?'w':''],
+        plain:L(`大盘周跌超 ${bt.threshold_pct}% 时，SOL 平均跌幅是大盘的 <b>${bt.down.beta} 倍</b>，逆风期要给插针留余量。`,`When BTC drops >${bt.threshold_pct}% in a week, SOL falls ${bt.down.beta}× as much.`),
+        detail:`<div class="kv">${kv(L('倍数','Multiple'),bt.down.beta)}${kv(L('样本','Sample'),bt.down.n+L(' 周（共 ',' wks of ')+bt.weeks+L(' 周）',''))}${vt('d')}</div>${L('口径','Method')}：${L('BTC 周收益 <','BTC weekly return <')} −${bt.threshold_pct}% ${L('的周，BTC 均跌','weeks: BTC avg')} ${sgn(bt.down.btc)}，SOL ${L('均跌','avg')} ${sgn(bt.down.sol)}。${bt.from} ~ ${bt.to}。<br>${L('稿件写 1.68，但按稿件自己的均值 −12.37 ÷ −8.42 算是 1.47；这里用实算值。','The draft says 1.68 but its own averages give 1.47; live value shown.')}<div class="src">${L('来源','Source')}：${lnk('Binance 周 K','https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints')} · ${L('每日更新','daily')}</div>`}):''}
+       ${bt&&bt.up.beta?gauge({id:'beta-up',name:L('BTC 上涨周的 SOL 倍数','SOL multiple in BTC up weeks'),pill:`<span class="pill pill-info">${L('常态','normal')}</span>`,
+        ticks:[[40,L('1.0 等幅','1.0×')],[80,L('2.0 高倍','2.0×')]],fills:[['fi',0,bt.up.beta/2.5*100]],marker:[bt.up.beta/2.5*100,''],
+        plain:L(`大盘周涨超 ${bt.threshold_pct}% 时，SOL 平均涨幅是大盘的 <b>${bt.up.beta} 倍</b>。`,`When BTC rises >${bt.threshold_pct}% in a week, SOL rises ${bt.up.beta}×.`),
+        detail:`<div class="kv">${kv(L('倍数','Multiple'),bt.up.beta)}${kv(L('样本','Sample'),bt.up.n+L(' 周',' wks'))}${vt('d')}</div>BTC ${L('均涨','avg')} ${sgn(bt.up.btc)}，SOL ${L('均涨','avg')} ${sgn(bt.up.sol)}。${L('下跌倍数 vs 上涨倍数','Down vs up multiple')}：${bt.down.beta} / ${bt.up.beta}。<div class="src">${L('来源','Source')}：Binance ${L('周 K','weekly klines')}</div>`}):''}</div></section>`}
+  // M3/M4
+  const cu=D.cu, pc=D.path_c_supply_2029;
+  const supG=nz(sp.circulating)?gauge({id:'supply',name:L('流通量 vs 2029 路径 C 上限','Circulating vs 2029 path-C cap'),pill:`<span class="pill pill-info">${L('实时','live')}</span>`,
+    ticks:[[sp.total/pc*100,L('总量','total')]],fills:[['fi',0,sp.circulating/pc*100]],marker:[sp.circulating/pc*100,''],
+    plain:L(`流通 <b>${sp.circulating}M</b>，距 2029 年保守供给上限 ${pc}M 还差 ${((pc/sp.circulating-1)*100).toFixed(1)}%；年通胀 ${sp.inflation_pct}%，按既定曲线递减。`,`Circulating ${sp.circulating}M; ${((pc/sp.circulating-1)*100).toFixed(1)}% to the 2029 cap of ${pc}M; inflation ${sp.inflation_pct}%.`),
+    detail:`<div class="kv">${kv(L('流通 / 总量','Circ / total'),sp.circulating+'M / '+sp.total+'M')}${kv(L('年通胀','Inflation'),sp.inflation_pct+'%')}${kv('epoch',sp.epoch)}${vt('d')}</div>${L('路径 C：通胀每年衰减 15% 推到 2029-04 的保守分母；SIMD-0550/0607 减发提案未激活，不计入。','Path C: inflation decays 15%/yr to 2029-04; SIMD-0550/0607 not active, excluded.')}<div class="src">${L('来源','Source')}：${lnk('Solana RPC getSupply / getInflationRate','https://solana.com/docs/rpc')} · ${L('路径 C 来自 V2.2 报告','path C from V2.2')}</div>`}):'';
+  const cuG=gauge({id:'cu',name:L('区块空间利用率（CU）','Block-space utilisation (CU)'),pill:oldp(D.asof),ticks:[[50,L('一半','Half')],[80,L('八成','80%')]],fills:[['fi',0,cu.util_pct]],marker:[cu.util_pct,''],
+    plain:L(`区块空间用了 <b>${cu.util_pct}%</b>，不到一半，拥堵定价还没启动。`,`Blocks are ${cu.util_pct}% full; congestion pricing has not kicked in.`),
+    detail:`<div class="kv">${kv(L('块均','Avg'),cu.cu_avg_m+'M / '+cu.cu_cap_m+'M CU')}${kv(L('30 日 REV','30d REV'),'$'+cu.rev_30d_musd+'M')}${kv(L('年化','Annual'),'$'+cu.rev_annual_musd+'M')}${vt('v')}</div>${L('观测窗','Window')} ${esc(cu.window)}：${L('网络费','fees')} $${cu.fee_musd}M + Jito ${L('小费','tips')} $${cu.jito_musd}M；${L('单位收入','per 1M CU')} $${cu.usd_per_m_cu} / ${cu.sol_per_m_cu} SOL。${L('本站暂无 CU 自动源，沿用稿件截点。','No CU feed yet; draft snapshot.')}<div class="src">${cu.sources.map(([t,u])=>lnk(t,u)).join(' · ')}</div>`});
+  const rb=D.rev_bridge;
+  const m34=`<section class="fcard"><div class="fc-h"><div><h2 class="fc-t">M3 / M4 · ${L('区块空间收入与供给','Block-space revenue & supply')}</h2><p class="fc-d">${L('先看物理产能和稀释，再谈价格，避免「币价涨→美元收入涨」的循环论证。','Capacity and dilution before price.')}</p></div></div>
+   <div class="g2">${cuG}${supG}</div>
+   <details class="ld-fold" style="margin-top:12px"><summary>${L('收入桥接表','Revenue bridge')} <span class="ld-sub">${L('理论产能','capacity')} ${rb.theoretical_cu_per_year} CU/${L('年','yr')}</span> ${oldp(D.asof)} ${vt('a')}</summary><div class="scroll"><table class="ld-dt"><thead><tr><th>${L('情景','Scenario')}</th><th class="num">${L('利用率','Util.')}</th><th class="num">${L('SOL/百万 CU','SOL/1M CU')}</th><th class="num">${L('年化 REV','Annual REV')}</th><th class="num">${L('币价','Price')}</th><th class="num">${L('美元 REV','USD REV')}</th></tr></thead><tbody>${rb.rows.map(r=>`<tr><td>${esc(r.name)}</td><td class="num">${r.u}%</td><td class="num">${esc(r.intensity)}</td><td class="num">${r.rev_msol}M SOL</td><td class="num">$${r.price}</td><td class="num">$${r.rev_busd}B</td></tr>`).join('')}</tbody></table></div></details></section>`;
+  // M5
+  const m5=`<section class="fcard"><div class="fc-h"><div><h2 class="fc-t">M5 · ${L('机构承接：ETF 与上市国库公司','Institutional holders: ETFs & treasuries')}</h2><p class="fc-d">${L('存量持仓不等于新增买盘；高频资金流看上面的资金流桶。','Holdings ≠ new buying; see the flow bucket above for daily flows.')}</p></div></div>
+   <ul class="ld-kv"><li>${L('美股现货 SOL ETF 持仓','US spot SOL ETF holdings')}<b class="num">~${D.etf_holdings_msol}M SOL（${L('质押','staked')} ${D.etf_staked_pct}%） ${oldp(D.asof)}</b></li><li>${L('ETF 近 5 个交易日净流','ETF 5-day net flow')}<b class="num">${nz(rd.etf5_musd)?`<span class="${rd.etf5_musd<0?'sig-dn':'sig-up'}">${rd.etf5_musd>0?'+':''}${rd.etf5_musd}M$</span>`:L('待接入','pending')}</b></li><li>${L('4 家上市国库公司合计','4 listed treasuries')}<b class="num">~${D.dat_total_msol}M SOL ${oldp(D.asof)}</b></li></ul>
+   <details class="ld-fold" style="margin-top:12px"><summary>${L('4 家国库公司 SEC 债务 / 股本台账','Treasury companies: SEC debt & equity')}</summary><div class="scroll"><table class="ld-dt"><thead><tr><th>${L('公司','Company')}</th><th>CIK</th><th>${L('盯什么','Watch')}</th><th>${L('原文','Filing')}</th></tr></thead><tbody>${D.dat.map(x=>`<tr><td><b>${esc(x.ticker)}</b> <span class="ld-sub">${esc(x.name)}</span></td><td class="num">${esc(x.cik)}</td><td>${esc(x.focus)}</td><td>${lnk('SEC',x.url)}</td></tr>`).join('')}</tbody></table></div><div class="ld-sub">${L('稿件提供，CIK 与条款未逐条核对原文；mNAV 无自动源，需手录。','From the draft; CIKs and terms not re-checked; mNAV needs manual entry.')}</div></details></section>`;
+  // M6/M7 R 墙
+  const R=Object.fromEntries(c.r_layer_thesis.map(r=>[r.rule_id,r])), ag=rd.agave_pct, X=D.r_extra||{};
+  const RP={GREEN:['pill-info',L('常态','OK')],YELLOW:['pill-warn',L('临近','Near')],RED:['pill-alert',L('越界','Breached')],NA:['pill-neutral',L('不适用','N/A')]};
+  const rp=s=>{const k=RP[s]||RP.NA;return `<span class="pill ${k[0]}">${k[1]}</span>`};
+  const r4=nz(ag)?gauge({id:'r4',wide:true,name:'R4 · '+L('客户端多样性（单一代码库占质押）','Client diversity (single-codebase stake share)'),pill:`<span class="pill pill-alert">${ag>=60?L('已越界 · 仓位上限 ×0.75','Breached · cap ×0.75'):L('常态','OK')}</span>`,
+    ticks:[[60,L('60% 慢速终局线','60% slow-finality')],[80,L('80% 快速终局线','80% fast-finality')]],fills:[['fi',0,Math.min(ag,60)],['fa',60,Math.max(0,ag-60)]],marker:[ag,ag>=60?'a':''],
+    plain:L(`Agave 系占质押 <b>${ag}%</b>，单一代码库超过八成，一个共识 bug 就可能停链；按已知结构红灯把仓位上限打 0.75 折。`,`Agave-family holds ${ag}% of stake; one consensus bug could halt the chain; cap ×0.75.`),
+    detail:`<div class="kv">${kv('Agave',ag+'%')}${kv('Firedancer',(100-ag).toFixed(2)+'%')}${kv(L('停机','Uptime'),esc(X.R4?X.R4.uptime:'—'))}${vt('d')}</div>${esc(R.R4?R.R4.reading:'')}<br>${esc(X.R4?X.R4.rule:'')}<br>${L('稿件 81.28% 用 validators.app 软件标签（11-20）；本站按节点版本号推断（1–19 = Agave 系，0.x 和 ≥20 = Firedancer 系），口径不同，数值会有出入。','The draft’s 81.28% uses validators.app labels; we infer from version numbers, so values differ.')}<div class="src">${L('来源','Source')}：${lnk('Solana RPC getVoteAccounts + getClusterNodes','https://solana.com/docs/rpc')} · ${L('每小时','hourly')}</div>`}):'';
+  const rm=['R1','R2','R3','R5'].filter(k=>R[k]).map(k=>{const r=R[k],x=X[k]&&k==='R1'?X[k]:null;return `<div class="gc"><div class="gc-top"><span class="gc-n">${k} · ${esc(r.name)} ${rp(r.status)}</span>${x?ib('r-'+k,r.name):''}</div><p class="gp">${esc(r.reading||'')}</p>${x?l2('r-'+k,`${esc(x.rule)}<br>${L('稿件读数','Draft reading')}：${esc(x.reading||'')} ${oldp(D.asof)}`):''}</div>`}).join('');
+  const qv=[['R2',L('通胀供给与长期筹码','Inflation & long-term supply')],['R3',L('生态竞争与 DEX 份额','Ecosystem & DEX share')],['R5',L('机构叙事与 RWA','Institutions & RWA')]].map(([k,n])=>`<li><b>${L('稿件 ','Draft ')}${k} ${n}</b>：${esc((X[k]||{}).rule||'')}${(X[k]||{}).reading?` · ${esc(X[k].reading)}`:''}</li>`).join('');
+  const m67=`<section class="fcard"><div class="fc-h"><div><h2 class="fc-t">M6 / M7 · ${L('论点防线（R1–R5）','Thesis guard (R1–R5)')}</h2><p class="fc-d">${L('上面论点灯的展开：慢变量，越界才折仓位上限。','The thesis lights expanded; slow variables.')}</p></div></div>
+   <div class="g2">${r4}</div><div class="r-mini" style="margin-top:12px">${rm}</div>
+   <details class="ld-fold" style="margin-top:12px"><summary>${L('季度复核项（稿件编号，未接入判灯）','Quarterly review items (draft numbering, not wired)')} ${oldp(D.asof)}</summary><ul class="ld-sub ld-sigs">${qv}</ul><div class="ld-sub">${L('稿件的 R2 / R3 / R5 和本站在用的 R2（出块）/ R3（解锁）/ R5（估值锚时效）编号不同，内容也不同；本站判灯只用上面这组。','Draft R2/R3/R5 differ from the wired R2/R3/R5; only the wired set drives the lights.')}</div></details></section>`;
+  // 实验室
+  const sc=(e.doc&&e.doc.ev_scenarios)||[], sw=D.ev_stress_weights||[], w=(x,i)=>EVW==='stress'&&nz(sw[i])?sw[i]:x.probability;
+  const evT=sc.reduce((s,x,i)=>s+x.price*w(x,i),0);
+  const labEV=`<div class="seg"><button type="button" data-evw="base" class="${EVW==='base'?'on':''}">${L('默认权重','Default')} 15/35/35/15</button><button type="button" data-evw="stress" class="${EVW==='stress'?'on':''}">${L('保守压力','Stress')} 25/35/25/15</button></div>
+   <div class="scroll"><table class="ld-dt"><thead><tr><th>${L('2029-04 情景','2029-04 scenario')}</th><th class="num">${L('代表价','Price')}</th><th class="num">${L('较现价','vs now')}</th><th class="num">${L('概率','Prob.')}</th><th class="num">${L('加权贡献','Weighted')}</th></tr></thead><tbody>${sc.map((x,i)=>`<tr><td>${esc(x.name)}</td><td class="num">$${x.price}</td><td class="num">${sgn((x.price/P-1)*100,0)}</td><td class="num">${Math.round(w(x,i)*100)}%</td><td class="num">$${(x.price*w(x,i)).toFixed(2)}</td></tr>`).join('')}<tr class="hit"><td>${L('概率加权 EV','Probability-weighted EV')}</td><td class="num">$${evT.toFixed(2)}</td><td class="num">${sgn((evT/P-1)*100,0)}</td><td></td><td class="num">EV/P ${(evT/P).toFixed(2)}×</td></tr></tbody></table></div><div class="ld-sub">${vt('a')} ${L('概率是人工先验，未回测；保守权重来自稿件。','Probabilities are judgement, untested.')}</div>`;
+  const cr=(k,n,x)=>x?`<tr><td>${n}</td><td class="num">${x.peak_date} · $${x.peak.toLocaleString()}</td><td class="num">${x.trough_date} · $${x.trough.toLocaleString()}${x.ongoing?` <span class="pill pill-neutral">${L('进行中','ongoing')}</span>`:''}</td><td class="num">${sgn(x.drawdown_pct)}</td><td class="num">${x.rally_from_c1_trough_x?x.rally_from_c1_trough_x+'×':'—'}</td></tr>`:'';
+  const labCY=cy?`<div class="scroll"><table class="ld-dt"><thead><tr><th>${L('周期','Cycle')}</th><th class="num">${L('峰值','Peak')}</th><th class="num">${L('谷底','Trough')}</th><th class="num">${L('最大回撤','Max DD')}</th><th class="num">${L('上轮底→本轮顶','Prior trough→peak')}</th></tr></thead><tbody>${cr('s1','SOL '+L('第一周期','cycle 1'),cy.SOL.c1)}${cr('b1','BTC '+L('第一周期','cycle 1'),cy.BTC.c1)}${cr('s2','SOL '+L('第二周期','cycle 2'),cy.SOL.c2)}${cr('b2','BTC '+L('第二周期','cycle 2'),cy.BTC.c2)}</tbody></table></div><div class="ld-sub">Binance ${L('日 K 盘中极值，每日更新','daily high/low, updated daily')}（${esc(lv.day)}）。${L('第二周期谷底是至今最低，还在走。SOL 本轮回撤已超过 BTC 第一周期全程。','Cycle-2 troughs are lows so far.')}</div>`:`<div class="ld-sub">${L('待接入','pending')}</div>`;
+  const os=(e.doc&&e.doc.overheat_signals)||[], self=D.overheat_self||[], on=D.overheat_note||[];
+  const labOH=`<div class="scroll"><table class="ld-dt"><thead><tr><th></th><th>${L('稿件原版（顶部资金背离）','Draft (top divergence)')}</th><th>${L('现行初值（技术超买，在用）','Current (overbought, wired)')}</th><th>${L('冲突','Conflict')}</th></tr></thead><tbody>${os.map((x,i)=>`<tr><td><b>${esc(x.id)}</b></td><td>${esc(x.name.replace(/（V2\.2 原版第 5\.2 节）/,''))}</td><td>${esc(self[i]||'')}</td><td class="ld-sub">${esc(on[i]||'')}</td></tr>`).join('')}</tbody></table></div><div class="ld-sub">${L('两套口径测的东西不同，O4 / O6 方向相反；要你拍板用哪套。现在判灯用的是右边「在用」那列。','The two sets measure different things; pick one. The lights use the wired column.')}</div>`;
+  const lab=`<section class="fcard"><div class="fc-h"><div><h2 class="fc-t">${L('估值与口径对照','Valuation & definitions lab')}</h2></div></div>
+   <div class="labt" role="tablist">${[['ev',L('EV 情景加权','EV scenarios')],['cy',L('SOL vs BTC 周期','SOL vs BTC cycles')],['oh',L('过热 6 项双口径','Overheat: two definitions')]].map(([k,t])=>`<button type="button" role="tab" data-lab="${k}" class="${LAB===k?'on':''}" aria-selected="${LAB===k}">${t}</button>`).join('')}</div>
+   ${LAB==='ev'?labEV:LAB==='cy'?labCY:labOH}</section>`;
+  return `<div class="ld-layer"><b>${L('L1 公链研究维度 · M1–M7','L1 research dimensions · M1–M7')}</b><span>${L('实时读数每日 / 每小时更新；「沿用」= 稿件截点，暂无自动源','Live where possible; “as of” = draft snapshot')}</span></div>${m12}${m34}${m5}${m67}${lab}<div class="ld-layer"><b>${L('台账与审计','Ledger & audit')}</b></div>`}
+
 function detail(sym){
   const c=CO[sym]; if(!c)return `<div class="ld-empty">${L('加载中…','Loading…')}</div>`;
   const e=eff(c), d=c.decision_switch, v=c.valuation, cp=v.computed, pg=d.position_guidance, m=c.macro_ref, st=ST[e.state];
@@ -153,13 +256,14 @@ function detail(sym){
    <div class="ld-cap">${cap}</div><div class="ld-rl"><span class="ld-sub">${L('论点灯','Thesis')}</span>${rl}</div></section>
   <section class="ld-card"><div class="ld-kpis"><div><div class="ld-sub">${L('修正后盈亏比','Adj. R:R')}</div><div class="ld-big num">${esc(cp.rr_display||(cp.floor_status==='TARGET_REACHED'?L('目标已达','target hit'):L('不计算','n/a')))}</div><div class="ld-sub">${esc({FLOOR_BREACHED:L('已破熊底，暂停按熊底计算','Below bear floor'),STRESS_BREACHED:L('已破压力底，赔率不再计算','Below stress floor'),TARGET_REACHED:L('弱牛目标已达','Weak-bull target reached')}[cp.floor_status]||'')}</div></div>
    <div><div class="ld-sub">${L('距下一触发价','To next level')}</div><div class="ld-big num">${fpc(cp.pct_to_next_trigger)}</div><div class="ld-sub">${esc(cp.next_trigger_label||'')}</div></div>
+   <div><div class="ld-sub">EV / P</div><div class="ld-big num">${nz(cp.ev_multiple)?cp.ev_multiple.toFixed(2)+'×':'—'}</div><div class="ld-sub">${L('情景加权 EV ','Weighted EV ')}$${v.anchors.ev_target}</div></div>
    <div><div class="ld-sub">${L('实时现价','Price')}</div><div class="ld-big num">${fpx(v.current_price)}</div><div class="ld-sub">${tfmt(v.price_observed_at_utc)}</div></div></div>
    <div class="ld-rulerwrap">${ruler(c)}</div>
    <div class="scroll"><table class="ld-tbl"><thead><tr><th>${L('参考台阶','Step')}</th><th>${L('触发价（UTC 日收盘）','Trigger (UTC close)')}</th><th>${L('修正盈亏比','Adj. R:R')}</th><th>${L('基准权重','Base weight')}</th><th>${L('按当前宏观折算','Macro-adjusted')}${nz(mult)?` ×${mult}`:''}</th></tr></thead><tbody>${tiers}</tbody></table></div>
    <p class="ld-foot">${L('权重是仓位上限的比例；台阶触发价由修正赔率公式反推（UTC 日收盘触发，5% 迟滞）。','Weights are shares of the position cap; trigger prices are solved from the adjusted-odds formula (UTC close, 5% hysteresis).')}</p></section>
   <section class="ld-two"><div class="ld-card"><h3>${L('高频信号 · 3 个独立桶','Signals · 3 independent buckets')}</h3><ul class="ld-bk">${c.s_layer_buckets.map(bucketHTML).join('')}</ul><div class="ld-sub">${L('相对 BTC 强弱作为右侧趋势门槛，不计入桶票数。','Relative strength vs BTC is a right-side gate, not a bucket vote.')}</div></div>
    <div class="ld-card"><h3>${L('突发事件','Events')}</h3>${eventCard(c.ai_event_card)}</div></section>
-  ${plan(c,sym)}${dr}${evid(sym)}
+  ${plan(c,sym)}${dims(c,sym)}${dr}${evid(sym)}
   <p class="ld-foot">${L('快照 ','Snapshot ')}${tfmt(c.generated_at_utc)} · ${L('有效至 ','valid until ')}${tfmt(c.valid_until_utc)} · ${esc(d.state_basis||'')}</p>`}
 
 function render(){
@@ -175,7 +279,13 @@ root.addEventListener('click',e=>{
   const p=e.target.closest('[data-sec]');if(p){SEC=p.dataset.sec;render();return}
   const r=e.target.closest('[data-go]');if(r&&root.contains(r)){location.hash='#leaders/'+r.dataset.go}});
 root.addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest&&e.target.closest('.ld-ci');if(r)location.hash='#leaders/'+r.dataset.go}});
-root.addEventListener('change',e=>{if(e.target.id==='ld-win'){WIN=e.target.checked;render()}});
+root.addEventListener('change',e=>{if(e.target.id==='ld-win'){WIN=e.target.checked;render()}if(e.target.id==='ld-tgp'){TGP=e.target.checked;render()}if(e.target.id==='ld-tgc2'){TGC2=e.target.checked;render()}});
+root.addEventListener('click',e=>{
+  const b=e.target.closest('[data-l2]');if(b){const id=b.dataset.l2,el=document.getElementById('l2-'+id);if(OPEN.has(id))OPEN.delete(id);else OPEN.add(id);b.setAttribute('aria-expanded',OPEN.has(id));if(el)el.classList.toggle('open',OPEN.has(id));return}
+  const t=e.target.closest('[data-lab]');if(t){LAB=t.dataset.lab;render();return}
+  const w=e.target.closest('[data-evw]');if(w){EVW=w.dataset.evw;render();return}
+  if(e.target.closest('#ld-sb'))sbHover(e)});
+root.addEventListener('mousemove',e=>{if(e.target.closest&&e.target.closest('#ld-sb'))sbHover(e)});
 
 /* 页面级两个 Tab：核心标的（默认）/ 海选排行榜（懒加载，切过去才拉 100 个币的大表） */
 const tabs=document.getElementById('ld-tabs'), board=document.getElementById('core');

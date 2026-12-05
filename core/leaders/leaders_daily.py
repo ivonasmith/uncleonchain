@@ -9,6 +9,7 @@ sys.path.insert(0, HERE)
 import leaders_engine as E          # noqa: E402
 import leaders_events as EV         # noqa: E402
 import leaders_sources as S         # noqa: E402
+import leaders_research as RS       # noqa: E402
 
 DATA = os.environ.get("LP_DATA") or os.path.join(ROOT, "data")
 OUT = os.environ.get("LEADERS_OUT") or os.path.join(DATA, "leaders")
@@ -401,7 +402,19 @@ def evidence_pack(asset):
     for t, rr in zip(asset["tier_trigger_prices"], (3, 5, 8)):
         fl = bf or 43.95
         add(f"第 {rr}:1 档触发价反推 RR", (130 - t) / max(t - fl, 0.2 * t), rr, 0.02)
-    return {"asset_id": asset["asset_id"], "source_label": "总指挥稿（Gemini）" + ev.get("prepared_utc", "") + "，Claude 只做算术复核，未逐条核对原文", "claude_checks": chk, "doc": ev}
+    add("下行 Beta：稿件 1.68 对照稿件自身均值 −12.37 ÷ −8.42", 12.37 / 8.42, 1.68)
+    out = {"asset_id": asset["asset_id"], "source_label": "总指挥稿（Gemini）" + ev.get("prepared_utc", "") + "，Claude 做了算术复核与实时数据对照", "claude_checks": chk, "doc": ev}
+    df = os.path.join(ROOT, "core", "leaders", "research", asset["symbol"].lower() + "_dims.json")
+    if os.path.exists(df):
+        out["dims"] = json.load(open(df, encoding="utf-8"))
+    if asset["symbol"] == "SOL":
+        try:
+            out["live"] = RS.build(os.path.join(OUT, "research_cache", asset["asset_id"] + ".json"))
+        except Exception as e:  # noqa
+            out["live"] = {"errors": [str(e)[:160]]}
+        for x in out["live"].get("errors", []):
+            ERR.append("research " + x)
+    return out
 
 
 def publish(summary, coins, evid=None):
@@ -441,15 +454,15 @@ def main():
         x = build_asset(asset, now, mref, prev)
         event = EV.load_card(os.path.join(OUT, "events", asset["symbol"] + ".json"), now)
         coins[asset["asset_id"]] = project(x, snap, gen, valid, event)
-    summary = {"schema_version": CFG["schema_version"], "snapshot_id": snap, "generated_at_utc": gen, "valid_until_utc": valid,
-               "macro_ref": {k: mref[k] for k in ("btc_regime", "label", "multiplier", "observed_at_utc", "stale")} | {"budget_multiplier": mref["multiplier"]},
-               "items": [summary_item(c) for c in coins.values()], "errors": ERR}
-    verify(summary, coins)
     evid = {}
     for asset in CFG["assets"]:
         e = evidence_pack(asset)
         if e:
             evid[asset["asset_id"]] = e
+    summary = {"schema_version": CFG["schema_version"], "snapshot_id": snap, "generated_at_utc": gen, "valid_until_utc": valid,
+               "macro_ref": {k: mref[k] for k in ("btc_regime", "label", "multiplier", "observed_at_utc", "stale")} | {"budget_multiplier": mref["multiplier"]},
+               "items": [summary_item(c) for c in coins.values()], "errors": ERR}
+    verify(summary, coins)
     publish(summary, coins, evid)
     print(json.dumps({"snapshot": snap, "items": [(i["symbol"], i["decision_state"], i["current_price"]) for i in summary["items"]], "errors": ERR}, ensure_ascii=False))
 

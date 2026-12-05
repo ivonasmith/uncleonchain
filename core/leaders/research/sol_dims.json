@@ -1,0 +1,42 @@
+{
+  "_note": "SOL 二级研究维度里暂时没有自动源的静态读数，取自总指挥（Gemini）sol_ui_v2_1 设计稿与 V2.2 报告，截点 2026-11-20。前端统一标「沿用 11-20」。有自动源的（SOL/BTC、Beta、周期、供给、R1/R2/R4、资金费率、稳定币）不在这里，走 leaders_research.py 与 leaders_daily.py 实时读数。",
+  "asof": "2026-11-20",
+  "source_label": "V2.2 报告 / 总指挥设计稿",
+  "path_c_supply_2029": 639.43,
+  "cu": {
+    "util_pct": 34.57, "cu_avg_m": 17.29, "cu_cap_m": 50, "wallclock_pct": 32.54,
+    "window": "2026-10-22 ~ 2026-11-21", "rev_30d_musd": 17.764, "fee_musd": 14.126, "jito_musd": 3.638,
+    "rev_annual_musd": 216.12, "rev_annual_msol": 3.14, "usd_per_m_cu": 0.08424, "sol_per_m_cu": 0.001225,
+    "sources": [["DefiLlama Fees", "https://defillama.com/chain/solana"], ["Solana RPC", "https://solana.com/developers/docs/rpc"]],
+    "level": "verified"
+  },
+  "rev_bridge": {
+    "theoretical_cu_per_year": "7.884×10¹⁵",
+    "rows": [
+      {"name": "当前实测基线（2026-11）", "u": 32.5, "intensity": "0.00123 (1.0×)", "rev_msol": 3.14, "price": 68.75, "rev_busd": 0.22},
+      {"name": "压力弱牛（低拥堵）", "u": 60.0, "intensity": "0.00147 (1.2×)", "rev_msol": 6.96, "price": 130, "rev_busd": 0.90},
+      {"name": "V2.2 基准", "u": 80.0, "intensity": "0.00159 (1.3×)", "rev_msol": 10.05, "price": 300, "rev_busd": 3.01},
+      {"name": "乐观超级周期", "u": 80.0, "intensity": "0.00196 (1.6×)", "rev_msol": 12.37, "price": 525, "rev_busd": 6.49}
+    ],
+    "level": "assumption"
+  },
+  "etf_holdings_msol": 14.12,
+  "etf_staked_pct": 99.3,
+  "dat_total_msol": 16.15,
+  "dat": [
+    {"name": "Forward Industries", "ticker": "FWDI", "cik": "0000038264", "focus": "$50M Erebor 贷款含 LTV 补保条款，允许现金 / 稳定币补保，缓冲较厚", "url": "https://www.sec.gov/Archives/edgar/data/0000038264/000168316826007543/forward_ex9901.htm"},
+    {"name": "Upexi", "ticker": "UPXI", "cik": "0001775194", "focus": "$57.30M BitGo 设施含 30 天可召回与多币种融资摩擦，极端下跌尾部风险源", "url": "https://www.sec.gov/edgar/browse/?CIK=0001775194"},
+    {"name": "DeFi Development Corp.", "ticker": "DFDV", "cik": "0001805526", "focus": "盯完全稀释 mNAV（>2.0× 过热 / <0.7× 折价压力），折价期增发购币停滞", "url": "https://www.sec.gov/Archives/edgar/data/1805526/000180552626000142/dfdv-exx991_102626.htm"},
+    {"name": "Solana Company (fka Helius)", "ticker": "HSDT", "cik": "0001610853", "focus": "权证与可转债使基本与稀释股本差异大；财报超 100 天未更新冻结 mNAV 灯号", "url": "https://www.sec.gov/Archives/edgar/data/1610853/000110465926037194/hsdt-20251231x10k.htm"}
+  ],
+  "r_extra": {
+    "R1": {"rule": "红线：连 2 季 REV 降 >20% 或单季 <$51M（年化 $200M 警戒线）", "reading": "30 日 REV $17.764M（年化 $216.12M）"},
+    "R2": {"rule": "季度复核：流通偏离路径 C、SIMD-0550/0607 进度、ETF 3 个月持币净降 >5%、4 家 DAT 债务变动"},
+    "R3": {"rule": "红线：现货 DEX 份额连 2 季 <30%", "reading": "现货份额守在三成上方，永续被竞品分流"},
+    "R4": {"rule": "解除：连续 2 个月 <60% 且中本聪系数 ≥15、无 >1 小时停机。阈值文本冲突：蓝图 >66% 黄 / V2.2 60%·80% 终局线 / V1.2 看板 >70% 红", "uptime": "连续无停机 >1,018 天"},
+    "R5": {"rule": "原文缺量化红黄线；拟议：非稳定币 RWA 连降 3 季或合规渠道受阻", "reading": "ETF ~14.12M SOL · Q3 代币化股票 $7.1B"}
+  },
+  "overheat_self": ["日线 RSI14 ≥ 75", "现价高于 50 日均线 ≥ 40%", "7 日涨幅 ≥ 40%", "稳定币 7 日增 ≥ 5% 且价涨 ≥ 25%", "OI 7 日增幅 ≥ 50%", "SOL/BTC 30 日涨幅 ≥ 40%"],
+  "overheat_note": ["维度不同：资金流转负 vs 价格超买", "原版 O2 已具象阈值，可自动化", "原版缺阈值，无免费源", "方向相反：背离停滞 vs 加速冲顶", "原版依赖 SEC 股本与美股股价，滞后", "方向相反：汇率滞涨 vs 汇率暴涨；原版缺天数"],
+  "ev_stress_weights": [0.25, 0.35, 0.25, 0.15]
+}
