@@ -23,7 +23,7 @@ const BK={GREEN:['●','ok',L('偏绿','Green')],YELLOW:['●','mid',L('中性',
 let SUM=null, SEC='all', WIN=false; const CO={};
 const expired=o=>!o||!o.valid_until_utc||Date.now()>Date.parse(o.valid_until_utc);
 /* 过期的快照在前端自动降级成 P0（现价超 2h 没刷新），并退出「仅看触发窗口」 */
-const eff=o=>expired(o)?{state:'INSUFFICIENT_DATA',stale:true}:{state:o.decision_state||(o.decision_switch&&o.decision_switch.state),stale:false};
+const eff=o=>({state:o.decision_state||(o.decision_switch&&o.decision_switch.state),stale:!!expired(o)});
 const pill=(s,stale)=>{const x=ST[s]||ST.WAIT;return `<span class="ld-st ${x[2]}"><i>${x[0]}</i><b>${esc(x[1])}</b></span>`+(stale?`<span class="ld-sub">${L('快照已过有效期','Snapshot expired')}</span>`:'')};
 const dots=(it)=>{const n=it.dynamic_reds,k=it.known_structural_reds;return `<span class="ld-reds" title="${L('已知结构红灯 '+k+'（只折减参考上限，不占一票否决）；新变红动态红灯 '+n,'Known structural reds '+k+'; new dynamic reds '+n)}">${k?`<span class="rd s">${k}</span>`:''}${n?`<span class="rd d">${n}</span>`:''}${!k&&!n?'<span class="ld-sub">0</span>':''}</span>`};
 
@@ -55,8 +55,8 @@ function card(i){
   return `<article class="ld-ci ${st[2]}" data-go="${esc(i.symbol)}" tabindex="0" role="link">
    <div class="ld-ch"><div><b class="ld-sym">${esc(i.symbol)}</b> <span class="ld-sub">${esc(i.sector_label)}</span>${i.reminders?` <span class="ld-flagn" title="${L('有待办提醒','Reminders pending')}">⚑ ${i.reminders}</span>`:''}</div>${dots(i)}</div>
    <div class="ld-cs"><span class="ic">${st[0]}</span><b>${esc(st[1])}</b></div>
-   <div class="ld-ck"><div><span class="ld-sub">${L('现价','Price')}</span><b class="num">${fpx(i.current_price)}</b></div><div><span class="ld-sub">${L('距下一动作价','To next')}</span><b class="num">${e.stale?'—':fpc(i.pct_to_next_trigger)}</b></div><div><span class="ld-sub">${L('盈亏比','R:R')}</span><b class="num">${e.stale?'—':esc(i.rr_display||'—')}</b></div></div>
-   ${mini(i)}<div class="ld-sub ld-cf">${e.stale?L('快照已过有效期，暂不出信号','Snapshot expired; no signal'):esc(i.next_trigger_label||'')+(nz(i.cap_pct)?` · ${L('仓位上限','cap')} ${i.cap_pct}%`:'')}</div></article>`}
+   <div class="ld-ck"><div><span class="ld-sub">${L('现价','Price')}</span><b class="num">${fpx(i.current_price)}</b></div><div><span class="ld-sub">${L('距下一动作价','To next')}</span><b class="num">${fpc(i.pct_to_next_trigger)}</b></div><div><span class="ld-sub">${L('盈亏比','R:R')}</span><b class="num">${esc(i.rr_display||'—')}</b></div></div>
+   ${mini(i)}<div class="ld-sub ld-cf">${(e.stale?L('快照已过期 · ','Stale · '):'')+esc(i.next_trigger_label||'')+(nz(i.cap_pct)?` · ${L('仓位上限','cap')} ${i.cap_pct}%`:'')}</div></article>`}
 
 /* 价格水位尺：横向（宽屏）+ 竖向梯（窄屏）共用同一份点位 */
 function ruler(c){
@@ -133,7 +133,7 @@ function detail(sym){
   const c=CO[sym]; if(!c)return `<div class="ld-empty">${L('加载中…','Loading…')}</div>`;
   const e=eff(c), d=c.decision_switch, v=c.valuation, cp=v.computed, pg=d.position_guidance, m=c.macro_ref, st=ST[e.state];
   const mult=m.budget_multiplier, stale=e.stale;
-  const one=stale&&e.state==='INSUFFICIENT_DATA'&&d.state!=='INSUFFICIENT_DATA'?L('快照已超过有效期（现价超 2 小时未刷新），暂不出信号','Snapshot past its validity window (price older than 2h); no signal'):d.one_liner;
+  const one=(stale?L('【快照已超 2 小时未刷新，以下为上次结论】','[Snapshot older than 2h — last conclusion] '):'')+d.one_liner;
   const cap=nz(pg.effective_cap_pct)?`${L('仓位上限','Position cap')} <b class="num">${pg.effective_cap_pct}%</b> <span class="ld-sub">= ${pg.base_cap_pct}% × ${L('结构红灯折减','structural-red discount')} ${pg.r_discount} × ${L('宏观','macro')} ${mult}x</span>`:`<span class="ld-sub">${L('宏观读数不可用，暂不折算','Macro unavailable; no weight cap computed')}</span>`;
   const chips=SUM.items.map(i=>`<a class="ld-pill${i.symbol===sym?' on':''}" href="#leaders/${esc(i.symbol)}">${esc(i.symbol)}</a>`).join('');
   const rcls=x=>(BK[x]||BK.NA);
@@ -151,8 +151,8 @@ function detail(sym){
   ${remind(c.reminders)}
   <section class="ld-hero ${st[2]}"><div class="ld-hl"><span class="ic">${st[0]}</span><div><div class="ld-h1">${esc(st[1])}</div><div class="ld-one">${esc(one)}</div></div></div>
    <div class="ld-cap">${cap}</div><div class="ld-rl"><span class="ld-sub">${L('论点灯','Thesis')}</span>${rl}</div></section>
-  <section class="ld-card"><div class="ld-kpis"><div><div class="ld-sub">${L('修正后盈亏比','Adj. R:R')}</div><div class="ld-big num">${stale?'—':esc(cp.rr_display||(cp.floor_status==='TARGET_REACHED'?L('目标已达','target hit'):L('不计算','n/a')))}</div><div class="ld-sub">${esc({FLOOR_BREACHED:L('已破熊底，暂停按熊底计算','Below bear floor'),STRESS_BREACHED:L('已破压力底，赔率不再计算','Below stress floor'),TARGET_REACHED:L('弱牛目标已达','Weak-bull target reached')}[cp.floor_status]||'')}</div></div>
-   <div><div class="ld-sub">${L('距下一触发价','To next level')}</div><div class="ld-big num">${stale?'—':fpc(cp.pct_to_next_trigger)}</div><div class="ld-sub">${esc(cp.next_trigger_label||'')}</div></div>
+  <section class="ld-card"><div class="ld-kpis"><div><div class="ld-sub">${L('修正后盈亏比','Adj. R:R')}</div><div class="ld-big num">${esc(cp.rr_display||(cp.floor_status==='TARGET_REACHED'?L('目标已达','target hit'):L('不计算','n/a')))}</div><div class="ld-sub">${esc({FLOOR_BREACHED:L('已破熊底，暂停按熊底计算','Below bear floor'),STRESS_BREACHED:L('已破压力底，赔率不再计算','Below stress floor'),TARGET_REACHED:L('弱牛目标已达','Weak-bull target reached')}[cp.floor_status]||'')}</div></div>
+   <div><div class="ld-sub">${L('距下一触发价','To next level')}</div><div class="ld-big num">${fpc(cp.pct_to_next_trigger)}</div><div class="ld-sub">${esc(cp.next_trigger_label||'')}</div></div>
    <div><div class="ld-sub">${L('实时现价','Price')}</div><div class="ld-big num">${fpx(v.current_price)}</div><div class="ld-sub">${tfmt(v.price_observed_at_utc)}</div></div></div>
    <div class="ld-rulerwrap">${ruler(c)}</div>
    <div class="scroll"><table class="ld-tbl"><thead><tr><th>${L('参考台阶','Step')}</th><th>${L('触发价（UTC 日收盘）','Trigger (UTC close)')}</th><th>${L('修正盈亏比','Adj. R:R')}</th><th>${L('基准权重','Base weight')}</th><th>${L('按当前宏观折算','Macro-adjusted')}${nz(mult)?` ×${mult}`:''}</th></tr></thead><tbody>${tiers}</tbody></table></div>

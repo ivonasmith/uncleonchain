@@ -1,5 +1,29 @@
 [
  {
+  "version": "2026.12.05.1",
+  "date": "2026-12-05",
+  "notify": false,
+  "title_zh": "核心标的：卡片首页、逐价位盈亏比、出货计划、论证过程",
+  "title_en": "Core assets: card home, per-price odds, exit plan, reasoning",
+  "items": [
+   {
+    "type": "new",
+    "zh": "首页改为卡片，网页一排 2 张，点进去看详情；说明文案收进 ⓘ。",
+    "en": "Card home, two per row on desktop; click through to detail; the intro text moved into an info tip."
+   },
+   {
+    "type": "new",
+    "zh": "详情页新增「每个价位合不合适」（逐价位盈亏比、距熊底安全边际）、止盈三档出货计划、四档情景涨幅，以及折叠的「论证过程」（总指挥稿 + Claude 算术复核）。概率与出货比例为人工先验，未回测。",
+    "en": "Detail page adds per-price odds and safety margin, a three-step exit plan, scenario returns, and a collapsible reasoning section (drafted by the lead, arithmetic re-checked). Probabilities and exit ratios are judgement, untested."
+   },
+   {
+    "type": "fix",
+    "zh": "快照超过 2 小时不再整页变灰，保留上次结论并加「快照已过期」提示。",
+    "en": "A snapshot older than 2h no longer greys out the page; the last conclusion stays with a stale notice."
+   }
+  ]
+ },
+ {
   "version": "2026.12.04.3",
   "date": "2026-12-04",
   "notify": true,
