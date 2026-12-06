@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T09:28:17+00:00",
+ "generated": "2026-12-06T09:08:13+00:00",
  "n": 48,
  "prompt": "你在给「链上大叔研究台」Alpha 雷达补证（只研究正规项目，不写买卖建议）。对清单里每个协议，查官方网站 / 文档 / 公告、DefiLlama 方法论和可核对的链上信息，\n按下面格式交一个 JSON 数组（文件名 <日期>_checks.json）。第一项 one_liner 用一句大白话说清它是什么（给没听过的人看）。每条事实带来源链接和核对日期；查不到写 \"U\"，不要估，不要编。\n结论 verdict 只能是：研究观察（对象明确、有可证伪假设、没查到否决项）/ 待核验（关键事实缺失或冲突，写清缺什么）/ 拒绝（身份错误、已确认风险、不是对普通人开放的正规项目，写证据）。\n「已有代币」本身不是拒绝理由：清单里 kind = tokenless 的如果查到其实已经有代币，写进 token_stance 和 missing、verdict 给待核验；kind = surge / site / manual 的本来就可能有代币，照常研究它的新玩法。\n只靠搜索摘要、打不开官网和文档的，verdict 最多给待核验，不给拒绝（拒绝必须有一手证据）。\n分数按 framework.json 附录一锚点给（M A F E G T D 是 0–4；TM 是 -1–3，有已证实不良记录给 -1；TE 是 0–3；不知道写 U，没有代币时 TE 写 NA）。M（新参与机制：这个玩法新在哪）优先查，每个分数写 why 和 src。\n综合分 v3（11-17）另要三项：R 资源导入 0–10（0 查不到 / 3 一般融资或小型生态资助 / 6 头部机构领投或头部交易所、公链官方扶持 / 10 多个头部资源同时导入，必须给出处）；\nteam.public_n = 能查到真实身份的核心成员人数（数字，查不到写 U）；team.caliber = 普通 / 成功交付 / 头部背景（成员有可核对的成功项目 = 成功交付；有头部项目或顶级机构核心经历 = 头部背景）；有已证实的跑路、欺诈等不良记录写 team.bad_record = true 并给证据。\n资金参与方式 entry 从 buy / stake / points / use / presale / mine / none 里选（none = 暂时没有资金入口），写 entry_why。\n每张卡要回答三件事：量从哪来（flow 四个标签各给 高 / 中 / 低 / 待验证 + 证据）、量是不是真的（刷量 / 补贴迹象）、激励结束后还剩多少（capture、next_review）。\n关键事件（积分开放 / 结束、主网上线、发币、费率改动）写进 events，每条要日期和官方出处。",
  "schema": {
@@ -97,6 +97,38 @@
  },
  "items": [
   {
+   "key": "x:launchpad:stonkfun",
+   "name": "StonkFun",
+   "status": "原始线索",
+   "kind": "site",
+   "fresh": true,
+   "bucket": "invest",
+   "discovered": "2026-12-06",
+   "category": "Launchpad",
+   "chains": [
+    "Solana"
+   ],
+   "rev30": null,
+   "tvl": null,
+   "defillama": "https://defillama.com/protocol/stonkfun",
+   "url": null,
+   "twitter": "LaunchOnSF",
+   "manual": null,
+   "pending": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "TE"
+   ],
+   "missing_before": []
+  },
+  {
    "key": "g:9146",
    "name": "Central City",
    "status": "待核验",
@@ -109,7 +141,7 @@
     "Base",
     "Arc"
    ],
-   "rev30": 1461714,
+   "rev30": 1331840,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/central-city",
    "url": null,
@@ -194,11 +226,45 @@
     "Ethereum",
     "opBNB"
    ],
-   "rev30": 1073123,
+   "rev30": 1231411,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/venus-core-pool",
    "url": "https://app.venus.io",
    "twitter": "VenusProtocol",
+   "manual": null,
+   "pending": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "TE"
+   ],
+   "missing_before": []
+  },
+  {
+   "key": "s:parent#metronome",
+   "name": "Metronome Synth",
+   "status": "原始线索",
+   "kind": "surge",
+   "fresh": true,
+   "bucket": "invest",
+   "discovered": "2026-12-06",
+   "category": "Synthetics",
+   "chains": [
+    "Ethereum",
+    "OP Mainnet",
+    "Base"
+   ],
+   "rev30": 290574,
+   "tvl": null,
+   "defillama": "https://defillama.com/protocol/metronome-synth",
+   "url": "https://metronome.io",
+   "twitter": "MetronomeDAO",
    "manual": null,
    "pending": [
     "M",
@@ -262,7 +328,7 @@
     "Monad",
     "Hyperliquid L1"
    ],
-   "rev30": 134686,
+   "rev30": 158975,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/metric-v1",
    "url": "https://www.metric.xyz",
@@ -294,11 +360,42 @@
     "Elysium",
     "0G"
    ],
-   "rev30": 125175,
+   "rev30": 125554,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/ascend",
    "url": "https://ascend.finance",
    "twitter": "Ascend0G",
+   "manual": null,
+   "pending": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "missing_before": []
+  },
+  {
+   "key": "g:6432",
+   "name": "OnRe",
+   "status": "原始线索",
+   "kind": "tokenless",
+   "fresh": true,
+   "bucket": "watch",
+   "discovered": "2026-12-06",
+   "category": "RWA",
+   "chains": [
+    "Solana"
+   ],
+   "rev30": 105743,
+   "tvl": null,
+   "defillama": "https://defillama.com/protocol/onre",
+   "url": "https://app.onre.finance",
+   "twitter": "onrefinance",
    "manual": null,
    "pending": [
     "M",
@@ -325,45 +422,11 @@
    "chains": [
     "Off Chain"
    ],
-   "rev30": 10538278,
+   "rev30": 10390128,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/papertrade",
    "url": "https://papertrade.xyz",
    "twitter": "papertrade_xyz",
-   "manual": null,
-   "pending": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "TE"
-   ],
-   "missing_before": []
-  },
-  {
-   "key": "s:412",
-   "name": "THORChain DEX",
-   "status": "原始线索",
-   "kind": "surge",
-   "fresh": false,
-   "bucket": "invest",
-   "discovered": "2026-11-27",
-   "category": "Dexs",
-   "chains": [
-    "THORChain",
-    "Bitcoin",
-    "Litecoin"
-   ],
-   "rev30": 2017503,
-   "tvl": null,
-   "defillama": "https://defillama.com/protocol/thorchain-dex",
-   "url": "https://thorchain.org",
-   "twitter": "THORChain",
    "manual": null,
    "pending": [
     "M",
@@ -391,7 +454,7 @@
    "chains": [
     "Base"
    ],
-   "rev30": 826349,
+   "rev30": 830426,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/veranta",
    "url": "https://www.veranta.xyz",
@@ -425,7 +488,7 @@
     "Ethereum",
     "BSC"
    ],
-   "rev30": 658773,
+   "rev30": 637424,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/nullmask",
    "url": "https://nullmask.io",
@@ -459,7 +522,7 @@
     "Arbitrum",
     "Sonic"
    ],
-   "rev30": 339806,
+   "rev30": 339788,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/peapods-finance",
    "url": "https://peapods.finance",
@@ -492,43 +555,11 @@
     "Hyperliquid L1",
     "Off Chain"
    ],
-   "rev30": 314528,
+   "rev30": 331486,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/paperstrategy-pstr",
    "url": "https://paperstrategy.xyz",
    "twitter": "paperstrategy_",
-   "manual": null,
-   "pending": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "TE"
-   ],
-   "missing_before": []
-  },
-  {
-   "key": "s:8481",
-   "name": "Fables",
-   "status": "原始线索",
-   "kind": "surge",
-   "fresh": false,
-   "bucket": "invest",
-   "discovered": "2026-11-15",
-   "category": "Dexs",
-   "chains": [
-    "Robinhood Chain"
-   ],
-   "rev30": 302510,
-   "tvl": null,
-   "defillama": "https://defillama.com/protocol/fables",
-   "url": "https://www.fables.fi",
-   "twitter": "fablesfi",
    "manual": null,
    "pending": [
     "M",
@@ -556,11 +587,43 @@
    "chains": [
     "Ethereum"
    ],
-   "rev30": 275984,
+   "rev30": 280199,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/frankencoin",
    "url": "https://frankencoin.com",
    "twitter": "frankencoinzchf",
+   "manual": null,
+   "pending": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "TE"
+   ],
+   "missing_before": []
+  },
+  {
+   "key": "s:8481",
+   "name": "Fables",
+   "status": "原始线索",
+   "kind": "surge",
+   "fresh": false,
+   "bucket": "invest",
+   "discovered": "2026-11-15",
+   "category": "Dexs",
+   "chains": [
+    "Robinhood Chain"
+   ],
+   "rev30": 269855,
+   "tvl": null,
+   "defillama": "https://defillama.com/protocol/fables",
+   "url": "https://www.fables.fi",
+   "twitter": "fablesfi",
    "manual": null,
    "pending": [
     "M",
@@ -588,45 +651,11 @@
    "chains": [
     "Ethereum"
    ],
-   "rev30": 196934,
+   "rev30": 228588,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/tbtc",
    "url": "https://threshold.network",
    "twitter": "TheTNetwork",
-   "manual": null,
-   "pending": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "TE"
-   ],
-   "missing_before": []
-  },
-  {
-   "key": "s:3320",
-   "name": "Safe",
-   "status": "原始线索",
-   "kind": "surge",
-   "fresh": false,
-   "bucket": "invest",
-   "discovered": "2026-11-27",
-   "category": "Services",
-   "chains": [
-    "Ethereum",
-    "Arbitrum",
-    "Gnosis"
-   ],
-   "rev30": 154483,
-   "tvl": null,
-   "defillama": "https://defillama.com/protocol/safe",
-   "url": "https://safe.global",
-   "twitter": "safe",
    "manual": null,
    "pending": [
     "M",
@@ -654,7 +683,7 @@
    "chains": [
     "Elysium"
    ],
-   "rev30": 152786,
+   "rev30": 157203,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/eloscape",
    "url": null,
@@ -686,7 +715,7 @@
    "chains": [
     "Off Chain"
    ],
-   "rev30": 592847,
+   "rev30": 589007,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/catapult-trade",
    "url": "https://catapult.trade",
@@ -721,7 +750,7 @@
     "Binance"
    ],
    "rev30": null,
-   "tvl": 34550623,
+   "tvl": 33999935,
    "defillama": "https://defillama.com/protocol/lista-launchpool-staking",
    "url": "https://lista.org",
    "twitter": "lista_dao",
@@ -752,7 +781,7 @@
    "chains": [
     "Hyperliquid L1"
    ],
-   "rev30": 440568,
+   "rev30": 460221,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/coinbase-wallet-perps",
    "url": "https://www.coinbase.com",
@@ -784,42 +813,11 @@
     "Solana",
     "BSC"
    ],
-   "rev30": 370833,
+   "rev30": 400403,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/turboflow-prediction-markets",
    "url": "https://www.tf.xyz",
    "twitter": "TurboFlow_xyz",
-   "manual": null,
-   "pending": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "missing_before": []
-  },
-  {
-   "key": "g:7978",
-   "name": "Propr",
-   "status": "原始线索",
-   "kind": "tokenless",
-   "fresh": false,
-   "bucket": "watch",
-   "discovered": "2026-11-18",
-   "category": "Trading App",
-   "chains": [
-    "Ethereum"
-   ],
-   "rev30": 317310,
-   "tvl": null,
-   "defillama": "https://defillama.com/protocol/propr",
-   "url": "https://app.propr.xyz",
-   "twitter": "ProprXYZ",
    "manual": null,
    "pending": [
     "M",
@@ -846,11 +844,42 @@
    "chains": [
     "RISE"
    ],
-   "rev30": 298184,
+   "rev30": 325588,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/risex",
    "url": "https://www.rise.trade",
    "twitter": "risextrade",
+   "manual": null,
+   "pending": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "missing_before": []
+  },
+  {
+   "key": "g:7978",
+   "name": "Propr",
+   "status": "原始线索",
+   "kind": "tokenless",
+   "fresh": false,
+   "bucket": "watch",
+   "discovered": "2026-11-18",
+   "category": "Trading App",
+   "chains": [
+    "Ethereum"
+   ],
+   "rev30": 297945,
+   "tvl": null,
+   "defillama": "https://defillama.com/protocol/propr",
+   "url": "https://app.propr.xyz",
+   "twitter": "ProprXYZ",
    "manual": null,
    "pending": [
     "M",
@@ -879,7 +908,7 @@
     "Ethereum",
     "Base"
    ],
-   "rev30": 208361,
+   "rev30": 207811,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/pocket-universe-perps",
    "url": "https://www.pocketuniverse.app",
@@ -910,7 +939,7 @@
    "chains": [
     "Katana"
    ],
-   "rev30": 200732,
+   "rev30": 187387,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/katana-perps",
    "url": "https://perps.katana.network",
@@ -941,7 +970,7 @@
    "chains": [
     "BSC"
    ],
-   "rev30": 146296,
+   "rev30": 142012,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/ming",
    "url": null,
@@ -972,7 +1001,7 @@
    "chains": [
     "Hyperliquid L1"
    ],
-   "rev30": 137207,
+   "rev30": 138717,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/blockchain-wallet-perps",
    "url": "https://www.blockchain.com",
@@ -1003,7 +1032,7 @@
    "chains": [
     "Hyperliquid L1"
    ],
-   "rev30": 128388,
+   "rev30": 126440,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/entropy.io",
    "url": "https://entropy.io",
@@ -1034,7 +1063,7 @@
    "chains": [
     "Ethereum"
    ],
-   "rev30": 110957,
+   "rev30": 124595,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/wbtc",
    "url": "https://wbtc.network",
@@ -1065,7 +1094,7 @@
    "chains": [
     "Solana"
    ],
-   "rev30": 107879,
+   "rev30": 107906,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/exponent-yield-exchange",
    "url": "https://www.exponent.finance",
@@ -1098,44 +1127,11 @@
     "Plasma",
     "Arc"
    ],
-   "rev30": 104865,
+   "rev30": 103602,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/merkl",
    "url": "https://app.merkl.xyz",
    "twitter": "merkl_xyz",
-   "manual": null,
-   "pending": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "missing_before": []
-  },
-  {
-   "key": "g:5806",
-   "name": "Bloom Trading Bot",
-   "status": "原始线索",
-   "kind": "tokenless",
-   "fresh": false,
-   "bucket": "watch",
-   "discovered": "2026-11-27",
-   "category": "Telegram Bot",
-   "chains": [
-    "Solana",
-    "BSC",
-    "Base"
-   ],
-   "rev30": 102038,
-   "tvl": null,
-   "defillama": "https://defillama.com/protocol/bloom-trading-bot",
-   "url": "https://www.bloombot.app",
-   "twitter": "BloomTrading",
    "manual": null,
    "pending": [
     "M",
@@ -1164,7 +1160,7 @@
     "Monad",
     "BSC"
    ],
-   "rev30": 8562382,
+   "rev30": 8674405,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/fomo-wallet",
    "url": "https://fomo.family",
@@ -1201,7 +1197,7 @@
     "Solana",
     "Base"
    ],
-   "rev30": 4709154,
+   "rev30": 4622539,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/gmgn",
    "url": "https://gmgn.ai",
@@ -1236,7 +1232,7 @@
    "chains": [
     "Hyperliquid L1"
    ],
-   "rev30": 4353225,
+   "rev30": 4132026,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/trade[xyz]",
    "url": "https://app.trade.xyz",
@@ -1273,7 +1269,7 @@
     "X Layer",
     "Monad"
    ],
-   "rev30": 3853850,
+   "rev30": 3825135,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/flap-sh",
    "url": null,
@@ -1308,7 +1304,7 @@
    "chains": [
     "Off Chain"
    ],
-   "rev30": 3292471,
+   "rev30": 3206334,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/azverse-perps",
    "url": null,
@@ -1344,7 +1340,7 @@
    "chains": [
     "Off Chain"
    ],
-   "rev30": 2213664,
+   "rev30": 2112268,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/antarctic",
    "url": "https://www.antarctic.exchange",
@@ -1379,7 +1375,7 @@
    "chains": [
     "Tron"
    ],
-   "rev30": 1810551,
+   "rev30": 1781453,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/tronsave",
    "url": "https://tronsave.io",
@@ -1415,7 +1411,7 @@
    "chains": [
     "TxFlow"
    ],
-   "rev30": 1788207,
+   "rev30": 1732758,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/txflow-perps",
    "url": "https://app.txflow.com",
@@ -1453,7 +1449,7 @@
     "Blast",
     "Sonic"
    ],
-   "rev30": 1521311,
+   "rev30": 1524507,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/okx-swap",
    "url": "https://www.okx.com",
@@ -1489,7 +1485,7 @@
    "chains": [
     "Off Chain"
    ],
-   "rev30": 1427495,
+   "rev30": 1377104,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/xox-perps",
    "url": "https://www.xox.exchange",
@@ -1526,7 +1522,7 @@
     "Ethereum",
     "Sonic"
    ],
-   "rev30": 1060192,
+   "rev30": 1054850,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/veda",
    "url": "https://veda.tech",
@@ -1564,7 +1560,7 @@
     "Ethereum",
     "BSC"
    ],
-   "rev30": 994856,
+   "rev30": 1039699,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/rabby-perps",
    "url": "https://rabby.io",
@@ -1600,7 +1596,7 @@
    "chains": [
     "Robinhood Chain"
    ],
-   "rev30": 723371,
+   "rev30": 675986,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/the-standard-reserve",
    "url": "https://www.standardreserve.xyz",
@@ -1638,7 +1634,7 @@
     "XRPL",
     "Eclipse"
    ],
-   "rev30": 647522,
+   "rev30": 654721,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/relay",
    "url": "https://docs.relay.link",
@@ -1674,7 +1670,7 @@
    "chains": [
     "Hyperliquid L1"
    ],
-   "rev30": 601077,
+   "rev30": 610590,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/hyperdash-perps",
    "url": "https://hyperdash.com",
@@ -1711,7 +1707,7 @@
     "BSC",
     "Solana"
    ],
-   "rev30": 500195,
+   "rev30": 501052,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/loan-meme",
    "url": null,
