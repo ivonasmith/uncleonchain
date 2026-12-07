@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T01:15:31+00:00",
+ "generated": "2026-12-07T10:53:10+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -54,7 +54,7 @@
   {
    "board": "alpha",
    "id": "alpha:research",
-   "title": "机会卡补证（队列 48 个，从上往下补，M 新参与机制优先查）",
+   "title": "机会卡补证（队列 50 个，从上往下补，M 新参与机制优先查）",
    "who": "codex",
    "pri": 1,
    "deliver": "alpha/review/codex_2026-12-07_checks.json（JSON 数组，reviewer = codex）",
@@ -63,6 +63,13 @@
     {
      "key": "x:launchpad:stonkfun",
      "name": "StonkFun",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "site"
+    },
+    {
+     "key": "x:launchpad:noxa-fun",
+     "name": "NOXA Fun",
      "status": "原始线索",
      "fresh": true,
      "kind": "site"
@@ -80,6 +87,13 @@
      "status": "待核验",
      "fresh": false,
      "kind": "manual"
+    },
+    {
+     "key": "s:parent#aave",
+     "name": "Aave",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "surge"
     },
     {
      "key": "s:parent#venus-finance",
@@ -145,15 +159,15 @@
      "kind": "surge"
     },
     {
-     "key": "s:4063",
-     "name": "Peapods Finance",
+     "key": "s:parent#paperstrategy",
+     "name": "Paperstrategy",
      "status": "原始线索",
      "fresh": false,
      "kind": "surge"
     },
     {
-     "key": "s:parent#paperstrategy",
-     "name": "Paperstrategy",
+     "key": "s:4063",
+     "name": "Peapods Finance",
      "status": "原始线索",
      "fresh": false,
      "kind": "surge"
@@ -243,13 +257,6 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:9367",
-     "name": "MING",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
      "key": "g:parent#blockchain-wallet",
      "name": "Blockchain Wallet",
      "status": "原始线索",
@@ -257,8 +264,8 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:8498",
-     "name": "entropy.io",
+     "key": "g:9367",
+     "name": "MING",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -266,6 +273,13 @@
     {
      "key": "g:2",
      "name": "WBTC",
+     "status": "原始线索",
+     "fresh": false,
+     "kind": "tokenless"
+    },
+    {
+     "key": "g:8498",
+     "name": "entropy.io",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -322,20 +336,6 @@
     {
      "key": "g:7016",
      "name": "Antarctic",
-     "status": "待核验",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:5864",
-     "name": "TRONSAVE",
-     "status": "待核验",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:parent#txflow",
-     "name": "TxFlow Perps",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
@@ -787,12 +787,12 @@
      "name": "four.meme"
     },
     {
-     "slug": "volta",
-     "name": "Volta"
-    },
-    {
      "slug": "stockereum",
      "name": "Stockereum"
+    },
+    {
+     "slug": "volta",
+     "name": "Volta"
     },
     {
      "slug": "bags",
@@ -1034,8 +1034,7 @@
      "待接入平台": [
       "ascend-launchpad",
       "clanker",
-      "montra",
-      "sentry"
+      "montra"
      ]
     }
    ],
@@ -1073,6 +1072,30 @@
     "T",
     "TM",
     "TE"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-07_checks.json"
+  },
+  {
+   "key": "alpha:x:launchpad:noxa-fun",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "NOXA Fun",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
    ],
    "source_refs": [
     "data/alpha/research_queue.json"
@@ -1136,6 +1159,31 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-15T12:27:58Z",
+   "deliver": "alpha/review/codex_2026-12-07_checks.json"
+  },
+  {
+   "key": "alpha:s:parent#aave",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "Aave",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "TE"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
    "deliver": "alpha/review/codex_2026-12-07_checks.json"
   },
   {
@@ -1264,7 +1312,7 @@
   {
    "key": "alpha:g:6432",
    "board": "alpha",
-   "priority": 1,
+   "priority": 2,
    "task_type": "research",
    "name": "OnRe",
    "missing": [
@@ -1288,7 +1336,7 @@
   {
    "key": "alpha:s:9065",
    "board": "alpha",
-   "priority": 1,
+   "priority": 2,
    "task_type": "research",
    "name": "Papertrade",
    "missing": [
@@ -1361,11 +1409,11 @@
    "deliver": "alpha/review/codex_2026-12-07_checks.json"
   },
   {
-   "key": "alpha:s:4063",
+   "key": "alpha:s:parent#paperstrategy",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Peapods Finance",
+   "name": "Paperstrategy",
    "missing": [
     "M",
     "A",
@@ -1386,11 +1434,11 @@
    "deliver": "alpha/review/codex_2026-12-07_checks.json"
   },
   {
-   "key": "alpha:s:parent#paperstrategy",
+   "key": "alpha:s:4063",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Paperstrategy",
+   "name": "Peapods Finance",
    "missing": [
     "M",
     "A",
@@ -1706,30 +1754,6 @@
    "deliver": "alpha/review/codex_2026-12-07_checks.json"
   },
   {
-   "key": "alpha:g:9367",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "research",
-   "name": "MING",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-07_checks.json"
-  },
-  {
    "key": "alpha:g:parent#blockchain-wallet",
    "board": "alpha",
    "priority": 2,
@@ -1754,11 +1778,11 @@
    "deliver": "alpha/review/codex_2026-12-07_checks.json"
   },
   {
-   "key": "alpha:g:8498",
+   "key": "alpha:g:9367",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "entropy.io",
+   "name": "MING",
    "missing": [
     "M",
     "A",
@@ -1783,6 +1807,30 @@
    "priority": 2,
    "task_type": "research",
    "name": "WBTC",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-07_checks.json"
+  },
+  {
+   "key": "alpha:g:8498",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "research",
+   "name": "entropy.io",
    "missing": [
     "M",
     "A",
@@ -2174,11 +2222,11 @@
    "deliver": "alpha/review/codex_2026-12-07_checks.json"
   },
   {
-   "key": "alpha:g:9296",
+   "key": "alpha:g:8916",
    "board": "alpha",
    "priority": 2,
    "task_type": "evidence",
-   "name": "The Standard Reserve",
+   "name": "Relay",
    "missing": [
     "M",
     "F",
@@ -2201,11 +2249,11 @@
    "deliver": "alpha/review/codex_2026-12-07_checks.json"
   },
   {
-   "key": "alpha:g:8916",
+   "key": "alpha:g:9296",
    "board": "alpha",
    "priority": 2,
    "task_type": "evidence",
-   "name": "Relay",
+   "name": "The Standard Reserve",
    "missing": [
     "M",
     "F",
