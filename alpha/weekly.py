@@ -9,7 +9,7 @@
   A4：研究观察组 / 对照组样本数、最早定档日、距第 90 天还差几天
   门槛复核：无币收入榜 30 天收入分位（P25 / P50 / P75 / P90），给「10 万美元门槛要不要调」攒依据
 输出：data/alpha/weekly/<YYYY-Www>.json + .md；data/alpha/weekly/opps_<周>.json（看板快照，下周比对用）
-用法：python3 alpha/weekly.py [--week 2026-W46]
+用法：python3 alpha/weekly.py [--week 2026-W46] [--force]（已出过的周默认只并入 <周>.结论.md，--force 才用当前数据重算）
 """
 import json, os, statistics as st, sys
 import datetime as dt
@@ -53,6 +53,20 @@ def main():
     s0, e0 = start.isoformat(), end.isoformat()
     inwk = lambda d: d and s0 <= d[:10] < e0
 
+    # 已经出过的周只并入结论，不重算：看板 / A4 / 门槛读的是「现在」的文件，重算会用今天的数据盖掉那一周的快照（12-07 发现）。要重算加 --force
+    mp0 = os.path.join(W, f"{tag}.md")
+    if os.path.exists(os.path.join(W, f"{tag}.json")) and os.path.exists(mp0) and "--force" not in sys.argv:
+        md0 = open(mp0, encoding="utf-8").read()
+        head0 = "## 本周结论 / 规则调整"
+        try:
+            con = open(os.path.join(W, f"{tag}.结论.md"), encoding="utf-8").read().strip()
+        except OSError:
+            con = ""
+        if con and head0 in md0:
+            md0 = md0[:md0.index(head0)] + head0 + "\n" + con + "\n"
+            open(mp0, "w", encoding="utf-8").write(md0)
+        print(md0)
+        return
     leads = (load(os.path.join(D, "alpha_leads.json"), {}) or {}).get("leads", {})
     hist = load(os.path.join(D, "alpha_history.json"), []) or []
     feed = (load(os.path.join(D, "alpha_feed.json"), {}) or {}).get("items", {})
