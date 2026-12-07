@@ -20,6 +20,7 @@
   Notion「Alpha 雷达」入口页 https://app.notion.com/p/418b72fc8cae8152b4c2f062d2ac389c（11-14 建，私有草稿，大叔可移动）：机会卡 / 线索台账 / 历史案例库 / 周复盘 / 数据源台账 / 规则版本 六个数据库 + 备份附件；行数据用 `alpha/notion_rows.py` 生成，数据源 ID 写在脚本头。
   Notion 同步走服务器（11-14）：`alpha/notion_sync.py`（Notion REST API，repo secret `NOTION_TOKEN`，入口页要连接该集成）在 alpha-daily 里每天同步机会卡 + 线索，每周一出 weekly 并同步周复盘；没 token 跳过，失败不影响日更。
   周复盘的「结论」由复盘会话写进 **`data/alpha/weekly/<周>.结论.md`**（流水线从不写它；11-23 W47 写在 .md 末节被 pm 档产物盖掉过），`weekly.py` 生成 .md 时并进末节，同步时只在 Notion 为空才带入（不覆盖人写的）；每档 Notion 同步带 `weekly --recent`，最近 3 周有结论文件的都补一次。本仓库 NOTION_TOKEN 11-14 已配好，首跑实测：机会卡更新 34、线索更新 33（按键找到已有行就更新，不重复新建）。
+  weekly.py（12-07）：已出过的周重跑只并入 `<周>.结论.md`，不再用当天数据重算门槛 / 看板 / A4 快照；要重算加 `--force`。W49 门槛复核满 4 周，结论维持 $100K（依据见 data/alpha/weekly/2026-W49.结论.md），A4 可判时再复核。
   看板（大叔 11-14 定：没补证的也要马上能看到，不能藏）：最上面「新发现」（3 天内新进、不分状态）→ 已补证 → 待补证，全部展开；卡上标补证来源（Claude 自动 / Codex）。
   **每日自动补证 11-15 起改用 Grok API**：`alpha/grok_research.py` 在 alpha-daily 里跑（alpha_daily → 补证 → opps 并入），key = repo secret `XAI_API_KEY`，预算 `alpha_config.grok`（每天 daily_usd、每月 monthly_usd = 5，大叔定超过 5 美元要告诉他：到线就停、工作流最后一步标红），花费账本 `data/alpha/research_cost.json`，结果 `alpha/review/grok_<日期>_checks.json`（reviewer = grok-auto），机器检查拒绝要一手证据、分数要来源。手动试跑 `alpha-research-try.yml`（只打印）。
   补证队列 `data/alpha/research_queue.json`（opps.py 每天生成：新发现 → 可投资 → 收入高，含提示词和交付格式）；交回 `alpha/review/<来源>_<日期>_checks.json` 后推 main 触发 alpha-daily 重算。研究文件可直接带 `scores`（M A F E G T TM TE，每个带 why / src）和 `entry`，opps.py 优先采用。
