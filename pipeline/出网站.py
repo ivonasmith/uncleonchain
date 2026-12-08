@@ -765,7 +765,9 @@ CHAIN_KEY = {"Solana": "solana", "BSC": "bsc", "Base": "base", "Robinhood Chain"
              "Near": "near", "Aptos": "aptos", "Hedera": "hedera", "OP Mainnet": "optimism", "ZKsync Era": "era",
              "Elysium Kinetiq": "elysium"}
 KEY_CHAIN = {v: k for k, v in CHAIN_KEY.items()}
-MAIN_CHAINS = ["solana", "bsc", "robinhood", "base", "arc", "monad"]
+MAIN_CHAINS = ["solana", "bsc", "robinhood", "base", "arc", "monad"]       # 只管配色（--c-*）；跨链排行的生态筛选名单见 LP_CHAIN_MIN，按数据动态
+LP_CHAIN_MIN = 0.01
+LP_CHAIN_LABEL = {"elysium": "Elysium"}
 
 
 def chain_name(k):
@@ -3591,7 +3593,7 @@ function apply(){
  if(touched)history.replaceState(null,'','#'+new URLSearchParams(st).toString());window._vis=vis;window._sum=sum;}
 let touched=location.hash.includes('=');   // #alerts 这类锚点不覆盖，免得首页跳过来定位不到
 document.querySelectorAll('.pill[data-f]').forEach(b=>b.onclick=()=>{st[b.dataset.f]=b.dataset.v;touched=true;apply()});
-try{const h=new URLSearchParams(location.hash.slice(1));['chain','p','tier','tok','al'].forEach(k=>{if(h.get(k))st[k]=h.get(k)})}catch(e){}
+try{const h=new URLSearchParams(location.hash.slice(1));['chain','p','tier','tok','al'].forEach(k=>{if(h.get(k))st[k]=h.get(k)});if(st.chain!=='all'&&st.chain!=='other'&&!MAIN.includes(st.chain))st.chain='all'}catch(e){}
 apply();
 const lab=%LAB%;
 window.shareMatrix=function(){
@@ -3630,15 +3632,15 @@ def build_launchpad(sd, matrix):
     tot_prev = sum((p.get("前日") or 0) for p in matrix["协议"])
     tot_7 = sum((p.get("7日") or 0) for p in matrix["协议"])
     tot_30 = sum(ch_30.values())
-    main = sorted([k for k in ch_day if k in MAIN_CHAINS], key=lambda k: -ch_day[k])
-    other = sum(v for k, v in ch_day.items() if k not in MAIN_CHAINS)
+    # 生态筛选动态统计（大叔 12-08）：当日手续费占全赛道 ≥1% 的链单列，其余并进「其他链」；链名单每天按数据重算
+    main = sorted([k for k, v in ch_day.items() if v / tot_day >= LP_CHAIN_MIN], key=lambda k: -ch_day[k])
     active_n = sum(1 for p in matrix["协议"] if (p.get("当日") or 0) > 0)
     lead = max(matrix["协议"], key=lambda p: p.get("当日") or 0)
     NEWS = new_listings(matrix)
     rows = ""
     for p in ps:
         keys = [CHAIN_KEY.get(c, c.lower().replace(" ", "")) for c in p["链"]]
-        grp = [k if k in MAIN_CHAINS else "other" for k in keys]
+        grp = [k if k in main else "other" for k in keys]
         c30 = p.get("分链30日") or {}
         ck = max(c30, key=c30.get) if c30 else (keys[0] if keys else "other")          # 份额条颜色 = 手续费最多的那条链
         ck = ck if ck in MAIN_CHAINS else "other"
@@ -3680,8 +3682,8 @@ def build_launchpad(sd, matrix):
                  f'<td data-col="d7" class="v7">{f_usd(p.get("7日"))}</td><td data-col="d30" class="v30">{f_usd(p.get("30日"))}</td>'
                  f'<td>{spark(sp, "up" if (p.get("日环比") or 0) >= 0 else "dn")}</td></tr>')
     chain_pills = f'<button class="pill on" data-f="chain" data-v="all">{T("全部", "All")}</button>' + "".join(
-        f'<button class="pill" data-f="chain" data-v="{k}">{esc(chain_name(k))}<small>{ch_day[k]/tot_day*100:.0f}%</small></button>' for k in main
-    ) + f'<button class="pill" data-f="chain" data-v="other">{T("其他链", "Other")}</button>'
+        f'<button class="pill" data-f="chain" data-v="{k}">{esc(LP_CHAIN_LABEL.get(k) or chain_name(k))}<small>{ch_day[k]/tot_day*100:.0f}%</small></button>' for k in main
+    ) + f'<button class="pill" data-f="chain" data-v="other">{T("其他链", "Other")}<small>{(1 - sum(ch_day[k] for k in main) / tot_day) * 100:.0f}%</small></button>'
     arc = (sd or {}).get("Arc") or {}
     tpath, bk = launchpad_history(matrix)
     total_html = ""
@@ -3717,7 +3719,7 @@ def build_launchpad(sd, matrix):
 <p class="tnote" style="margin-top:18px">{T("温度怎么算、这一轮走到哪、各阶段一般持续多久：", "How the temperature works and stage durations: ")}<a href="{U("/launchpad/cycle/")}">{T("发射台活动温度 →", "Launchpad activity temperature →")}</a></p>"""
     lab = {"chain": {"all": T("全部生态", "All chains"), "other": T("其他链", "Other chains")}, "p": {"d1": T("当日", "Day"), "d7": T("7 日", "7d"), "d30": T("30 日", "30d")},
            "tier": {"all": T("全部金额档", "All tiers"), "big": T("主力 ≥$100K", "Major ≥$100K"), "mid": T("腰部 $10K–100K", "Mid $10K–100K"), "small": T("黑马 <$10K", "Small <$10K")}}
-    js = (MATRIX_JS.replace("%MAIN%", json.dumps(MAIN_CHAINS)).replace("%DATE%", matrix["日期"]).replace("%LAB%", json.dumps(lab, ensure_ascii=False))
+    js = (MATRIX_JS.replace("%MAIN%", json.dumps(main)).replace("%DATE%", matrix["日期"]).replace("%LAB%", json.dumps(lab, ensure_ascii=False))
           .replace("%SHOW%", T("显示", "Showing")).replace("%PROTO%", T("协议", "Protocol")).replace("%CHAIN%", T("链", "Chain"))
           .replace("%SHARE%", T("手续费份额", "Fee share")).replace("%DOD%", T("日环比", "DoD")).replace("%TITLE%", T("发射台矩阵", "Launchpad matrix"))
           .replace("%SRC%", T("数据：DefiLlama · 口径：手续费", "Data: DefiLlama · fees")))
