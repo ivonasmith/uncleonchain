@@ -936,7 +936,7 @@ def put_series(name, ser, freq="d", meta=None, label=None, revisions=None):
     return [f"/data/{SERIES_DIR}/{name}.json{v}", f"/data/{SERIES_DIR}/{name}.recent.json{v}"]
 
 
-def put_multi(name, start_ser, freq="d", revisions=None):
+def put_multi(name, start_ser, freq="d", revisions=None, rewrite=False):
     """多条同起点日度序列合成一份（L2 价格 + 成本线 + 状态图用）：{key: {日期: 值}}。"""
     keys = list(start_ser)
     all_d = sorted(set().union(*[set(d for d, v in start_ser[k].items() if v is not None) for k in keys]))
@@ -950,9 +950,9 @@ def put_multi(name, start_ser, freq="d", revisions=None):
     os.makedirs(base, exist_ok=True)
     pa, pr = os.path.join(base, f"{name}.json"), os.path.join(base, f"{name}.recent.json")
     old_a = load(pa)
-    if not old_a or old_a.get("archive_end") != cut or set(old_a.get("extra") or {}) != set(keys):    # 加了新序列也要重写归档
-        a = {"id": name, "freq": "D", "archive_end": cut, "start": arch[0] if arch else None,
-             "extra": {k: [r6(start_ser[k].get(d)) for d in arch] for k in keys}}
+    a = {"id": name, "freq": "D", "archive_end": cut, "start": arch[0] if arch else None,
+         "extra": {k: [r6(start_ser[k].get(d)) for d in arch] for k in keys}}
+    if not old_a or old_a.get("archive_end") != cut or set(old_a.get("extra") or {}) != set(keys) or (rewrite and old_a != a):    # 加了新序列 / 历史列被改（周期图后置确认，rewrite=True）也要重写归档
         with open(pa, "w", encoding="utf-8") as fh:
             json.dump(a, fh, ensure_ascii=False, separators=(",", ":"))
     r = {"id": name, "freq": "D", "archive_end": cut, "updated": last, "start": rec[0] if rec else None,
@@ -5727,6 +5727,8 @@ def leg_cycle_chart():
         d0 = dt.date.fromisoformat(ser["start"])
         px = {(d0 + dt.timedelta(days=i)).isoformat(): v for i, v in enumerate(ser["series"].get("price") or []) if v}
         st = {(d0 + dt.timedelta(days=i)).isoformat(): v for i, v in enumerate(ser["series"].get("state") or []) if v is not None}
+        st = leg_chart_void_recovery(st, ser.get("state_codes") or R.L2_ORDER)
+        G["LEGST"] = st
         legs = list(hist["legs"]) + ([hist["current"]] if hist.get("current") else [])
         up, dn = {}, {}
         for n, lg in enumerate(legs):
@@ -5742,7 +5744,7 @@ def leg_cycle_chart():
         G["LEGPX_END"] = max(px)
         for k, v in leg_cycle_lanes(G.get("S") or {}, sorted(px), max(px))[0].items():
             cols[k] = {d: x for d, x in v.items() if d >= start}
-        G["LEGCHART"] = put_multi("leg_chart", cols)
+        G["LEGCHART"] = put_multi("leg_chart", cols, rewrite=True)
     codes = ser.get("state_codes") or R.L2_ORDER
     short = {"BULL": ("牛市", "Bull"), "BULL_RISK": ("顶部风险", "Top risk"), "BULL_PULLBACK": ("牛市回撤", "Pullback"), "BEAR": ("熊市", "Bear"),
              "BEAR_ZONE": ("熊底区", "Bottom zone"), "RECOVERY": ("熊末→牛初", "Late bear→bull")}
@@ -5773,6 +5775,29 @@ def leg_cycle_chart():
             + '</div>' + cyc_dialog(cfg, codes))
 
 
+def leg_chart_void_recovery(st, codes):
+    """周期图背景的后置确认（大叔 12-04 定）：「熊末→牛初」是后置确认的阶段，之后收盘跌破本轮最低收盘退回熊市 / 熊底区，说明底部没有确认，
+    这一段当时就不该存在——图上按它之前的状态显示（熊市仍未结束）。只改图的显示列；l2_series、解读日志、台账仍是当时的判定，不回改。
+    收尾是牛市（含顶部风险）的真阶段不动。"""
+    if "RECOVERY" not in codes:
+        return st
+    rec, fail = codes.index("RECOVERY"), {codes.index(c) for c in ("BEAR", "BEAR_ZONE") if c in codes}
+    days = sorted(st)
+    out, i = dict(st), 0
+    while i < len(days):
+        if st[days[i]] != rec:
+            i += 1
+            continue
+        j = i
+        while j < len(days) and st[days[j]] == rec:
+            j += 1
+        if i > 0 and j < len(days) and st[days[j]] in fail:
+            for k in range(i, j):
+                out[days[k]] = st[days[i - 1]]
+        i = j
+    return out
+
+
 def cyc_now_line():
     """周期图下面一行：现在的 L2 阶段 + 退回熊市那条收盘线（原「牛熊分段是滞后的」长段落收进说明弹窗）。"""
     l2 = G.get("L2") or {}
@@ -5780,7 +5805,17 @@ def cyc_now_line():
     code = stt.get("code")
     if not code or code not in R.L2_STATES:
         return ""
-    out = T(f'现在：<b>{esc(R.L2_STATES[code][0])}</b>，第 {stt.get("days", "—")} 天', f'Now: <b>{esc(R.L2_STATES[code][1])}</b>, day {stt.get("days", "—")}')
+    days = stt.get("days", "—")
+    lst = G.get("LEGST") or {}     # 图上按后置确认改过的状态列：当前状态的连续天数跟图一致
+    codes = (G.get("L2S") or {}).get("state_codes") or R.L2_ORDER
+    if lst and code in codes and lst.get(max(lst)) == codes.index(code):
+        ds, n = sorted(lst), 0
+        for d in reversed(ds):
+            if lst[d] != codes.index(code):
+                break
+            n += 1
+        days = n
+    out = T(f'现在：<b>{esc(R.L2_STATES[code][0])}</b>，第 {days} 天', f'Now: <b>{esc(R.L2_STATES[code][1])}</b>, day {days}')
     low, px = cyc.get("cycle_low"), l2.get("price")
     if code == "RECOVERY" and low and px:
         out += T(f' · 本轮最低收盘 {low:,.0f}，日线收盘跌破才退回熊市（现在高 {(px / low - 1) * 100:+.1f}%）',
@@ -5833,6 +5868,7 @@ def cyc_dialog(cfg, codes):
     body = (f'<h4>{T("怎么看", "How to read it")}</h4>' + li([   # 大叔 11-30 定稿原话
                 T("换腿规则：收盘价从高 / 低点反向走满 10% 才确认换腿。", "Leg rule: a leg switches only after the close reverses a full 10% from the high / low."),
                 T("阶段变色：需等收盘和链上条件确认才变色，转折处总会晚一段——是当天的判定，不是预测。", "Phase colours: they change only once closes and on-chain conditions confirm, so turns show up late — the day's call, not a forecast."),
+                T("熊末 → 牛初是后置确认：之后收盘跌破本轮最低收盘，就说明底部没确认，这一段在图上按之前的状态显示，熊市仍未结束。", "Late bear → early bull is confirmed after the fact: if a later close breaks the cycle low, the bottom was never confirmed and the stretch is drawn as the state before it — the bear market is not over."),
                 T(f"当前状态（熊末 → 牛初）：日线收盘跌破 {low:,.0f} 才退回熊市，盘中插针跌破不算。", f"Current state (late bear → early bull): only a daily close below {low:,.0f} returns it to bear; intraday wicks do not count.") if code == "RECOVERY" and low else ""])
             + (f'<h4>{T("美联储与宏观（打开开关后）", "Fed & macro (when switched on)")}</h4>' + li([
                 T("利率阶段：实心 = 加息，斜线 = 降息，点 = 零利率，淡灰 = 暂停。", "Fed: solid = hiking, hatched = cutting, dotted = zero, pale = on hold."),

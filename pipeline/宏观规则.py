@@ -2002,3 +2002,9 @@ RULE_CHANGES.append(
              "新增发现来源：有币协议收入新起量、手动线索。",
      "EN": "Analog matching ignores auto scores and shows a min–max range; D is not auto-scored; listings under a tokened parent wait on the watchlist; case prices re-aligned to daily closes with the 1-year max from week 1 as the main multiple; "
            "Spacemesh valuation dropped; team with a proven bad record scores −1; two new discovery sources (revenue ramp with token, manual leads)."})
+
+
+RULE_CHANGES.append(
+    {"日期": "2026-12-08", "锚": "2026-12-08-recovery", "范围": "周期图", "EN范围": "Cycle chart", "原因EN": "'Late bear → early bull' is confirmed after the fact; once a close broke the cycle low the bottom had not been confirmed, yet the chart kept the stretch coloured as confirmed.", "原因": "「熊末→牛初」是后置确认的阶段；12-03 收盘跌破本轮最低收盘 58,525 后，说明那段底部并没有确认，图上却仍按「底部已确认」着色。",
+     "内容": "宏观页周期图的背景：凡「熊末→牛初」之后被收盘跌破、退回熊市 / 熊底区的那一段，按它之前的状态显示（本轮 8-27 至 12-02 显示为熊底区；2014-07 至 10 月显示为熊市）；最新一天换状态当天就画背景。只改图的显示列，l2_series、解读日志、台账保持当时的判定。",
+     "EN": "On the macro-page cycle chart, any 'late bear → early bull' stretch later broken by a close (back to bear / bottom zone) is drawn as the state before it (Aug 27 – Dec 2 shows as bottom zone; Jul – Oct 2014 as bear); a state change on the latest day is drawn that day. Display column only; l2_series, logs and ledgers keep the verdicts of the time."})
