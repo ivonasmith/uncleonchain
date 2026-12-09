@@ -1477,8 +1477,8 @@ def l2_chart():
             vals = ser["series"].get(k) or []
             cols[k] = {(d0 + dt.timedelta(days=i)).isoformat(): v for i, v in enumerate(vals) if v is not None and (d0 + dt.timedelta(days=i)).isoformat() >= start}
         st = ser["series"].get("state") or []
-        cols["st"] = {(d0 + dt.timedelta(days=i)).isoformat(): v for i, v in enumerate(st) if v is not None and (d0 + dt.timedelta(days=i)).isoformat() >= start}
-        G["L2CHART"] = put_multi("l2_chart", cols)
+        cols["st"] = leg_chart_void_recovery({d: v for d, v in (((d0 + dt.timedelta(days=i)).isoformat(), v) for i, v in enumerate(st)) if v is not None and d >= start}, ser.get("state_codes") or R.L2_ORDER)
+        G["L2CHART"] = put_multi("l2_chart", cols, rewrite=True)
     codes = ser.get("state_codes") or R.L2_ORDER
     states = [{"n": T(R.L2_STATES[c][0], R.L2_STATES[c][1]), "c": R.L2_STATES[c][4]} for c in codes]
     leg = "".join(f'<span><i style="background:var(--{R.L2_STATES[c][4]})"></i>{esc(T(R.L2_STATES[c][0], R.L2_STATES[c][1]))}</span>' for c in codes)
