@@ -9,6 +9,7 @@
 用法：
   python3 跑日更.py                             # 日常
   python3 跑日更.py --rebuild-from 2026-08-23   # 同时重算这一天以来的 PONS 逐日销毁
+  python3 跑日更.py --core / --rest             # Actions 里分两段：先 拉日度～拉Arc，再链上新台之后的慢步骤
   python3 跑日更.py --site                      # GitHub 仓库里用：再拉宏观、写解读日志、生成 site/ 静态网站
   目录里没有的步骤脚本会自动跳过（仓库里没有 打包.py，Claude 工具目录里没有 出网站.py）。
 退出码：0 正常；2 网络被拦截；3 拉日度失败；4 出看板失败；5 出网站失败
@@ -35,6 +36,7 @@ def step(name, args=(), timeout=None):
 
 
 def main():
+    core_only, rest_only = "--core" in sys.argv, "--rest" in sys.argv   # Actions 里分两段跑：--core 跑完先上传，--rest 再跑慢的链上步骤（12-08 起链上扫描把整台机器拖死，手续费数据跟着丢）
     print("── 网络预检")
     blocked = preflight()
     if "api.llama.fi" in blocked:
@@ -43,14 +45,17 @@ def main():
     if blocked:
         print("⚠️ 部分数据源被拦截，相关板块会缺数：", "、".join(blocked))
     print()
-    if not step("拉日度.py"):
-        sys.exit(3)
-    extra = []
-    if "--rebuild-from" in sys.argv:
-        extra = ["--rebuild-from", sys.argv[sys.argv.index("--rebuild-from") + 1]]
-    step("读销毁.py", extra)
-    step("拉估值.py")
-    step("拉Arc.py")
+    if not rest_only:
+        if not step("拉日度.py"):
+            sys.exit(3)
+        extra = []
+        if "--rebuild-from" in sys.argv:
+            extra = ["--rebuild-from", sys.argv[sys.argv.index("--rebuild-from") + 1]]
+        step("读销毁.py", extra)
+        step("拉估值.py")
+        step("拉Arc.py")
+        if core_only:
+            return
     step("拉链上新台.py", timeout=45 * 60)   # 链上自动发现新发射台（Robinhood / BSC / Base / Arc）；挂了只缺这一块
     step("拉新台线索.py", timeout=30 * 60)   # Solana 前端拆分 + GeckoTerminal 目录 + DEX Screener 自称 + 候选补身份
     step("发射台名录.py", timeout=15 * 60)   # 名录：DefiLlama 介绍 + 抓官网简介 / X / logo（data/onchain/档案.json、logo/）

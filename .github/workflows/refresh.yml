@@ -246,9 +246,11 @@ jobs:
         with: { python-version: "${{ env.PY }}" }
       - name: 安装中文字体
         run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
-      - name: 发射台日更
+      # 12-08 起链上扫描（拉链上新台）把整台机器拖死、连手续费数据一起丢，矩阵停在 12-06。先跑手续费那几步并单独上传，再跑慢的；
+      # 解包按文件名顺序，out-launchpad-0core 排在 out-launchpad 前面，整段跑完时后者覆盖前者。
+      - name: 发射台日更 · 第一段（手续费 / 销毁 / 估值 / Arc）
         continue-on-error: true
-        timeout-minutes: 70
+        timeout-minutes: 20
         env:
           LP_DATA: ${{ github.workspace }}/data
           LP_OUT: ${{ github.workspace }}/build
@@ -256,7 +258,25 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           ETHERSCAN_KEY: ${{ secrets.ETHERSCAN_KEY }}
           ALCHEMY_KEY: ${{ secrets.ALCHEMY_KEY }}
-        run: python3 pipeline/跑日更.py
+        run: python3 pipeline/跑日更.py --core
+      - name: 打包第一段
+        if: always()
+        run: |
+          tar czf out-launchpad-0core.tgz data/日度数据.json data/发射台矩阵.json data/Arc数据.json data/估值序列.json data/销毁台账.json data/销毁累计.json data/销毁修正记录.json 2>/dev/null || tar czf out-launchpad-0core.tgz data/日度数据.json data/发射台矩阵.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: out-launchpad-0core, path: out-launchpad-0core.tgz, retention-days: 3 }
+      - name: 发射台日更 · 第二段（链上新台 / 名录 / 平台深度 / 预警）
+        continue-on-error: true
+        timeout-minutes: 55
+        env:
+          LP_DATA: ${{ github.workspace }}/data
+          LP_OUT: ${{ github.workspace }}/build
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ETHERSCAN_KEY: ${{ secrets.ETHERSCAN_KEY }}
+          ALCHEMY_KEY: ${{ secrets.ALCHEMY_KEY }}
+        run: python3 pipeline/跑日更.py --rest
       - if: always()
         run: |
           # data/ 根目录的台账 + onchain；排除别的 job 负责的子目录
