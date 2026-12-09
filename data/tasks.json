@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T01:05:52+00:00",
+ "generated": "2026-12-09T09:36:01+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -278,8 +278,8 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:9367",
-     "name": "MING",
+     "key": "g:parent#exponent",
+     "name": "Exponent Yield Exchange",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -292,15 +292,15 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:parent#exponent",
-     "name": "Exponent Yield Exchange",
+     "key": "g:2977",
+     "name": "Merkl",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
     },
     {
-     "key": "g:2977",
-     "name": "Merkl",
+     "key": "g:9367",
+     "name": "MING",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -1826,11 +1826,11 @@
    "deliver": "alpha/review/codex_2026-12-09_checks.json"
   },
   {
-   "key": "alpha:g:9367",
+   "key": "alpha:g:parent#exponent",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "MING",
+   "name": "Exponent Yield Exchange",
    "missing": [
     "M",
     "A",
@@ -1874,11 +1874,11 @@
    "deliver": "alpha/review/codex_2026-12-09_checks.json"
   },
   {
-   "key": "alpha:g:parent#exponent",
+   "key": "alpha:g:2977",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Exponent Yield Exchange",
+   "name": "Merkl",
    "missing": [
     "M",
     "A",
@@ -1898,11 +1898,11 @@
    "deliver": "alpha/review/codex_2026-12-09_checks.json"
   },
   {
-   "key": "alpha:g:2977",
+   "key": "alpha:g:9367",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Merkl",
+   "name": "MING",
    "missing": [
     "M",
     "A",
@@ -2138,33 +2138,6 @@
    "deliver": "alpha/review/codex_2026-12-09_checks.json"
   },
   {
-   "key": "alpha:g:parent#okx-dex",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "evidence",
-   "name": "OKX Swap",
-   "missing": [
-    "M",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "独立关联地址/自成交及去补贴留存审计未完成。",
-    "未独立重放全部费用与支付，适配器方法可能更新。",
-    "当前官方自身 token/积分/空投立场及适用日期 U。",
-    "官方原始表态日期 U，不用页面读取日期代替。"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "partial",
-   "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-09_checks.json"
-  },
-  {
    "key": "alpha:g:8415",
    "board": "alpha",
    "priority": 2,
@@ -2182,6 +2155,33 @@
     "独立关联地址/自成交及去补贴留存审计未完成。",
     "未独立重放全部费用与支付，适配器方法可能更新。",
     "官方计划不等于代币已发行或用户已获得权益；当前链上代币状态/分配需另核。",
+    "官方原始表态日期 U，不用页面读取日期代替。"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "partial",
+   "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
+   "deliver": "alpha/review/codex_2026-12-09_checks.json"
+  },
+  {
+   "key": "alpha:g:parent#okx-dex",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "evidence",
+   "name": "OKX Swap",
+   "missing": [
+    "M",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "独立关联地址/自成交及去补贴留存审计未完成。",
+    "未独立重放全部费用与支付，适配器方法可能更新。",
+    "当前官方自身 token/积分/空投立场及适用日期 U。",
     "官方原始表态日期 U，不用页面读取日期代替。"
    ],
    "source_refs": [
