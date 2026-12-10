@@ -1,1517 +1,1531 @@
 [
-  {
-    "version": "2026.12.08.1",
-    "date": "2026-12-08",
-    "notify": true,
-    "title_zh": "周期图：被跌破的「熊末→牛初」不再显示",
-    "title_en": "Cycle chart: a broken 'late bear → early bull' is no longer drawn",
-    "items": [
-      {
-        "type": "data",
-        "corrections_anchor": "#rc-2026-12-08-recovery",
-        "zh": "「熊末→牛初」是后置确认的阶段：12-03 收盘跌破本轮最低收盘 58,525，说明底部没有确认。宏观页周期图里 8-27 至 12-02 那段不再显示为「熊末→牛初」，按它之前的状态（熊底区）显示，图下方「现在：熊底区」天数同步；2014 年同类一段同样处理。原始判定、解读日志、台账不改。",
-        "en": "'Late bear → early bull' is confirmed after the fact. The Dec 3 close broke the cycle-low close of 58,525, so the bottom was never confirmed: on the macro-page cycle chart Aug 27 – Dec 2 is now drawn as the state before it (bottom zone), the day count follows, and the same 2014 stretch is treated alike. Original verdicts, logs and ledgers are untouched."
-      },
-      {
-        "type": "improve",
-        "zh": "周期图最新一天换了状态，当天就画出一截背景色。",
-        "en": "When the latest day changes state, the cycle chart now draws its background that same day."
-      }
-    ]
-  },
-  {
-    "version": "2026.12.06.1",
-    "date": "2026-12-06",
-    "notify": false,
-    "title_zh": "核心标的 SOL：二级研究维度（M1–M7）上线",
-    "title_en": "Core assets SOL: research dimensions (M1–M7)",
-    "items": [
-      {
-        "type": "new",
-        "zh": "SOL 详情页新增 L1 公链研究维度：SOL/BTC 全历史走势与第二周期分位、大盘涨跌周的 SOL 倍数、区块空间利用率、流通量对 2029 上限、ETF 与上市国库公司台账、R4 客户端集中度刻度与 R1–R5 防线、EV 情景 / 周期对照 / 过热双口径实验室。SOL/BTC、倍数、周期高低点、流通量每日从 Binance 与 Solana RPC 自动算；暂无自动源的标「沿用 11-20」。",
-        "en": "SOL detail adds L1 research dimensions: SOL/BTC history with cycle-2 percentiles, up/down beta vs BTC, block-space use, supply vs 2029 cap, ETF and treasury holders, client-concentration gauge and R1–R5, plus EV / cycle / overheat labs. Live values are computed daily from Binance and Solana RPC; the rest are marked as of 11-20."
-      },
-      {
-        "type": "fix",
-        "zh": "价位表跌破熊底时盈亏比改为「暂停」、跌破压力底「熔断」，与状态机一致；决策台卡片与主结论框去掉左侧色条。",
-        "en": "Price table now shows paused / halted below the bear / stress floor, matching the state machine; side colour bars removed."
-      }
-    ]
-  },
-  {
-    "version": "2026.12.05.2",
-    "date": "2026-12-05",
-    "notify": false,
-    "title_zh": "核心标的：卡片首页、逐价位盈亏比、出货计划、论证过程",
-    "title_en": "Core assets: card home, per-price odds, exit plan, reasoning",
-    "items": [
-      {
-        "type": "new",
-        "zh": "首页改为卡片，网页一排 2 张，点进去看详情；说明文案收进 ⓘ。",
-        "en": "Card home, two per row on desktop; click through to detail; the intro text moved into an info tip."
-      },
-      {
-        "type": "new",
-        "zh": "详情页新增「每个价位合不合适」（逐价位盈亏比、距熊底安全边际）、止盈三档出货计划、四档情景涨幅，以及折叠的「论证过程」（总指挥稿 + Claude 算术复核）。概率与出货比例为人工先验，未回测。",
-        "en": "Detail page adds per-price odds and safety margin, a three-step exit plan, scenario returns, and a collapsible reasoning section (drafted by the lead, arithmetic re-checked). Probabilities and exit ratios are judgement, untested."
-      },
-      {
-        "type": "fix",
-        "zh": "快照超过 2 小时不再整页变灰，保留上次结论并加「快照已过期」提示。",
-        "en": "A snapshot older than 2h no longer greys out the page; the last conclusion stays with a stale notice."
-      }
-    ]
-  },
-  {
-    "version": "2026.12.05.1",
-    "date": "2026-12-05",
-    "notify": false,
-    "title_zh": "发射台：回购对比搬到一级页，平台详情只留核心判断",
-    "title_en": "Launchpads: buyback comparison moves to the main page; detail pages keep core readings",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "回购对比搬到发射台一级页（赛道大盘）：日回购额 / 7 日均 / 市值 / 回购收益率四个维度一张图标签切换，下面表格带回购市盈率和盈亏比；明确写出趋势图前 12 名里有回购的是哪几个。平台详情页不再放对比。",
-        "en": "Buyback comparison moves to the Launchpad main page: daily / 7d-average buyback, market cap and yield in one tabbed chart, with P/E and reward/risk in the table; the page lists which of the top 12 are included. Detail pages no longer carry it."
-      },
-      {
-        "type": "improve",
-        "zh": "平台详情页顶部只放核心判断：盈亏比、回购销毁市盈率（30 日 / 7 日）、回购收益率；去掉能从趋势图直接看出的 KPI 块、近 7 天表、行情 / 估值小卡。分账比率和份额改按天。",
-        "en": "Detail pages open with the core readings only: reward/risk, buyback P/E (30d / 7d) and yield; KPI tiles, the 7-day table and token / valuation tiles are gone. Take rate and share are now daily."
-      },
-      {
-        "type": "improve",
-        "zh": "发射台页签加「当前页 / 切换 →」提示；起量预警加 全部 / 重点 / 提醒 / 观察 筛选；级别标签挪到平台名旁；AI 研究摘要重新排版。",
-        "en": "Launchpad tabs show Current / Open; ramp alerts get All / Priority / Alert / Watch filters; the level chip sits next to the name; the AI summary is re-laid out."
-      }
-    ]
-  },
-  {
-    "version": "2026.12.04.3",
-    "date": "2026-12-04",
-    "notify": true,
-    "title_zh": "龙头选币：新增「核心标的」决策台（首个标的 SOL）",
-    "title_en": "Leader picks: new Core assets desk (SOL first)",
-    "items": [
-      {
-        "type": "new",
-        "zh": "龙头选币默认打开「核心标的」：6 列总表 + 单币决策台（价格水位尺、3 档分批台阶、修正盈亏比、3 个独立信号桶、事件卡、证据抽屉、待办提醒）。资金费率、24h 清算、SOL ETF 净流、稳定币、非 Meme 收入、客户端占比全部自动读取，每小时刷新。原排行榜移到「海选排行榜」页签，切过去才加载。决策台是大叔自用实盘口径，直接给仓位动作。",
-        "en": "Leader picks opens on Core assets: a 6-column table plus a per-asset desk (price ladder, 3 scaling steps, adjusted odds, 3 signal buckets, event card, evidence drawer, to-do reminders). Funding, 24h liquidations, SOL ETF flows, stablecoins, non-meme revenue and client share are read automatically every hour. The old board moved to a lazy-loaded tab. The desk is the owner's own trading view, with direct position actions."
-      },
-      {
-        "type": "new",
-        "zh": "新增「数据状态」页（口径与规则下方）：哪里的数据没及时出、什么原因、去哪排查，出问题的排在最前；宏观指标过期会写明是源头没更新还是换算没跟上。",
-        "en": "New Data status page: what is late, why, and where to look; stale macro indicators say whether the source or the calculation is behind."
-      }
-    ]
-  },
-  {
-    "version": "2026.12.04.2",
-    "date": "2026-12-04",
-    "notify": true,
-    "title_zh": "发射台活动温度：昨天 / 上周 / 上月 + 近 180 天记录",
-    "title_en": "Launchpad activity temperature: yesterday / last week / last month + 180-day record",
-    "items": [
-      {
-        "type": "new",
-        "zh": "温度表盘下面新增「昨天 / 上周 / 上月」三个读数（带档位和升降分数），右边加近 180 天逐日温度曲线，底色是五档温度，悬停看每天的值。每一天都只用当天以前的数据重算，是当时看到的数；可在周期页底部下载。",
-        "en": "Below the temperature gauge: yesterday / last week / last month readings with level and change, plus a 180-day daily curve on five-level bands. Each day is recomputed from data up to that day; downloadable at the bottom of the cycle page."
-      }
-    ]
-  },
-  {
-    "version": "2026.12.04.1",
-    "date": "2026-12-04",
-    "notify": true,
-    "title_zh": "发射台平台页：买入位置、多平台回购对比",
-    "title_en": "Launchpad pages: entry levels, side-by-side buyback",
-    "items": [
-      {
-        "type": "new",
-        "zh": "平台币板块新增「买入位置」：日线盈亏比（到 30 日高 ÷ 到 30 日低）、关键价位对应市值、日成交量与日回购销毁额 / 枚数。",
-        "en": "The token section adds Entry levels: daily reward/risk, key levels with market cap, daily volume and buyback value / token counts."
-      },
-      {
-        "type": "improve",
-        "zh": "「每日手续费」「协议收入 · 给持币人」改成按天看；新增小时走势（价格 + 池子成交量，打开页面时实时读取，不存历史）。",
-        "en": "Daily fees and revenue / to-holders charts now show day-by-day values; a live hourly price and pool-volume chart is added (read on load, nothing stored)."
-      },
-      {
-        "type": "improve",
-        "zh": "估值只看回购销毁市盈率（市值 ÷ 年化回购销毁额，近 30 日和近 7 日两个窗口）和回购收益率，去掉和币无关的收入市盈率。",
-        "en": "Valuation now shows only buyback P/E (30-day and 7-day windows) and buyback yield; the revenue P/E is removed."
-      },
-      {
-        "type": "new",
-        "zh": "回购对比：趋势图前几名里有自家币的平台，每日手续费、每日回购额两张图并排，加近 7 日回购额 / 枚数 / 年化回购收益率表。",
-        "en": "Buyback comparison: own-token launchpads side by side with daily fee and buyback charts and a 7-day table."
-      },
-      {
-        "type": "improve",
-        "zh": "平台页同一数据维度合成一张卡，右上角「日 / 小时」切换，默认按天；回购销毁市盈率新增逐日曲线（近 30 日 / 近 7 日窗口）。",
-        "en": "Each data dimension is now one card with a Daily / Hourly switch (default daily); buyback P/E gains a daily curve (30-day and 7-day windows)."
-      }
-    ]
-  },
-  {
-    "version": "2026.12.01.3",
-    "date": "2026-12-01",
-    "notify": true,
-    "title_zh": "发射台矩阵分成「赛道大盘」和「新币挖掘」",
-    "title_en": "Launchpads split into Sector and Token discovery",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "发射台矩阵分两个页签，页签就是信息卡：「赛道大盘」放温度、全网手续费趋势和跨链排行；「新币挖掘」放起量预警、链上新币和新上榜，卡上直接写重点 / 提醒几条。",
-        "en": "The launchpad page now has two tabs that double as readout cards: Sector (temperature, fee trend, ranking) and Token discovery (ramp alerts, on-chain launches, new listings)."
-      },
-      {
-        "type": "improve",
-        "zh": "起量预警卡改版：左边平台起量（现在的量 + 近 45 天小图），右边平台币（现价 + 近 30 天价格缩略图），虚线标起量日。",
-        "en": "Ramp alert cards redesigned: venue ramp on the left (level + 45-day sparkline), platform token on the right (price + 30-day chart), dashed line at the ramp day."
-      },
-      {
-        "type": "improve",
-        "zh": "跨链排行直接标出正在起量的平台（标签 + 左侧色条），加「正在起量」筛选；关注池撤掉（和趋势图重复）。汇总趋势图补齐第 12 个平台。手机上长周期图默认显示最近一段。",
-        "en": "The ranking marks ramping venues and adds a Ramping filter; the watch pool is removed. The fee trend now shows all 12 venues. On phones the long-run chart opens at the most recent stretch."
-      }
-    ]
-  },
-  {
-    "version": "2026.12.01.2",
-    "date": "2026-12-01",
-    "notify": true,
-    "title_zh": "起量预警分级 + 链上发币起量 + 关注池",
-    "title_en": "Ramp alert tiers, on-chain launch ramps, watch pool",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "起量预警按「波次类型 × 规模档」分级：规模档看这一波峰值占全赛道同期手续费的份额（大 ≥3% / 中 ≥1% / 小 ≥0.2% / 微），新台子第 2、3 波且规模中以上为重点，第一次起量规模大为重点；老平台再放量多为提醒或观察。级别表在预警卡的「规则」里。",
-        "en": "Ramp alerts are now graded by wave type × size (the wave's peak share of sector fees: large ≥3% / mid ≥1% / small ≥0.2% / tiny); the level matrix is in the alert card's rules."
-      },
-      {
-        "type": "new",
-        "zh": "链上发币数起量也进预警：本站扫描的 22 条 EVM 链按发射台合并逐日新币数，规则同手续费（门槛 300 个/天，规模按占全部扫描链新币的份额）；同一平台手续费也起量时并成一条，DefiLlama 还没收录的新台子单独列出。没登记平台币的标「未登记币」。",
-        "en": "On-chain launch counts now trigger ramp alerts too (22 scanned EVM chains, merged per launchpad, 300 tokens/day floor); merged with the fee alert when both ramp; venues not on DefiLlama yet are listed on their own."
-      },
-      {
-        "type": "new",
-        "zh": "发射台矩阵加「关注池」：近 7 日或 30 日手续费份额 ≥ 0.3%、正在预警、或有自己平台币的平台（现在 21 个），每个按自己的刻度画近 60 天小图；汇总图仍只画前 12 名看全局，起量监控覆盖全部有逐日数据的平台。",
-        "en": "New watch pool on the launchpad page: venues with ≥0.3% fee share, an active alert or their own token, each with a 60-day sparkline on its own scale; the stacked chart stays at the top 12."
-      }
-    ]
-  },
-  {
-    "version": "2026.12.01.1",
-    "date": "2026-12-01",
-    "notify": true,
-    "title_zh": "发射台：起量预警 + 平台币监控",
-    "title_en": "Launchpads: ramp alerts + platform tokens",
-    "items": [
-      {
-        "type": "new",
-        "zh": "新增「发射台起量预警」，放在终端总览和发射台矩阵最上面：平台手续费近 3 天日均 ≥ $5,000 且到前两周常态的 3 倍算起量，一波退潮后再起量是第二波；上线半年内平台的第 2、3 波标「重点」，单日尖峰降为观察。每条预警附平台币：起量后涨跌、近 7 天、市值、流动性和 K 线链接；第一次出现时冻结读数，之后对账。起因：Montra 11-26 第二波放量、MONTRA 几天涨了几倍，原来页面上没有任何提醒。",
-        "en": "New launchpad ramp alerts at the top of the overview and the launchpad page: a ramp is 3-day average fees ≥ $5,000/day and 3× the prior two weeks; a new ramp after a wave fades is a second wave. Waves 2–3 of platforms under six months old are Priority; one-day spikes drop to Watch. Each alert shows the platform token (change since the ramp, 7 days, market cap, liquidity, chart link) and is frozen when first seen for later review."
-      },
-      {
-        "type": "new",
-        "zh": "每个平台二级页都按原「深度追踪」的日更口径出数：当日 / 7 日均（含环比）、协议收入与分账比率、矩阵份额、距单日峰值、近 7 天逐日表、手续费 7 日均线、收入与给持币人走势；有自己平台币的再加行情、收盘价走势和估值（收入 / 回购市盈率、回购收益率，窗口不足 30 天标 ⚠），并列出这个平台的历次起量。跨链排行加「平台币 · 7 天」一列和「有自己的币」筛选。",
-        "en": "Every platform page now carries the former deep-tracked daily dimensions (day / 7-day average with change, revenue and take rate, share, distance from peak, last 7 days, fee and revenue trends), plus token quotes, price chart and valuation (revenue / buyback P/E, yield) for platforms with their own token, and the platform's ramp history. The ranking gains a token column and an own-token filter."
-      },
-      {
-        "type": "improve",
-        "zh": "发射台矩阵做减法：去掉顶部 5 个数字卡、生态份额条（按链百分比已在生态按钮上）、当日手续费变化拆解、深度追踪平台表和它的走势图；全网手续费汇总趋势前 8 名扩到前 12 名；链上新发射台监控和新上榜移到页面底部「新台子线索」。",
-        "en": "Launchpad page trimmed: removed the KPI tiles, chain share bar (chain % now on the filter buttons), day-over-day breakdown and the deep-tracked table and chart; the sector fee trend shows the top 12 instead of 8; on-chain discovery and new listings moved to the bottom."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.30.4",
-    "date": "2026-11-30",
-    "notify": true,
-    "title_zh": "山寨整体改成固定 50 个币",
-    "title_en": "Altcoin basket fixed at 50 coins",
-    "items": [
-      {
-        "type": "data",
-        "corrections_anchor": "alt-fixed-50",
-        "zh": "「山寨整体」篮子改成每天固定 50 个币：每月 1 日按 30 日成交额取前 50，月中有币下架由下一名补上，不再每天数量不同。等权、链式计算，换币不跳点。全部历史按新规则重算：15% 换腿线不变（完整腿 132 条，旧篮子 128 条），当前跌腿起点由 09-27 变为 10-05。",
-        "en": "The altcoin basket is now always 50 coins: the top 50 by 30-day volume each month, with a delisted coin replaced by the next one. Equal weight, chain-linked. History recomputed; the 15% leg threshold is unchanged (132 completed legs vs 128 before); the current down-leg now starts on Oct 5 instead of Sep 27."
-      },
-      {
-        "type": "new",
-        "zh": "涨跌腿详情页加「山寨整体指数」走势图：等权（正式口径）和市值加权（单币最多 10%，近一年起并行记录）两条线，并从这一腿的低点画出反弹确认线和同阶段历史涨腿的一半 / 九成幅度，方便对照。",
-        "en": "The Leg Tracker page adds an altcoin index chart: equal-weight (official) and cap-weighted (each coin ≤ 10%, recorded from a year ago) lines, with the reversal line and the half / 9 in 10 sizes of past up-legs measured from this leg's low."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.30.3",
-    "date": "2026-11-30",
-    "notify": true,
-    "title_zh": "宏观页改版：一眼看清结论",
-    "title_en": "Macro page redesign: the conclusion first",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "宏观页改名「BTC 宏观仪表盘」，分三块：价格周期图 → 短期波段（BTC 涨跌腿、变盘预警、山寨整体一排三卡）→ BTC 四层框架（综合研判 + 四张层卡片，每张有结论、关键读数和位置条，点进去看完整指标）。长说明收进「图例与说明」弹窗，判定明细和常见问题默认折叠。",
-        "en": "The macro page is now the BTC macro dashboard in three parts: the cycle chart, short-term swings (BTC leg, volatility coil and altcoins side by side), and the four-layer framework (an overall read plus four layer cards with key readings and position bars). Long notes moved into a popup; verdict details and FAQ start folded."
-      },
-      {
-        "type": "new",
-        "zh": "周期图加「美联储与宏观」开关（默认关）：打开后显示利率阶段、实际利率、纳指泳道，并列出 2015 年以来每个加息 / 降息 / 暂停阶段里 BTC 的同期涨跌。",
-        "en": "A Fed & macro switch on the cycle chart (off by default) shows the rate, real-yield and Nasdaq lanes plus BTC's move in every hiking / cutting / pause phase since 2015."
-      },
-      {
-        "type": "improve",
-        "zh": "综合研判一句话改成连贯的一句：先说大周期在哪个阶段，再补充宏观、筹码、短期里有信号的几条；不再写「方向偏多 / 向上」这类像预测的词，短期统一叫「温度」。",
-        "en": "The overall read is now one connected sentence: the big-cycle phase first, then whichever of macro, supply and short-term readings have something to say; no more forecast-like words such as \"leaning up\"."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.30.2",
-    "date": "2026-11-30",
-    "notify": false,
-    "title_zh": "发射台交易者扫描提速；拉宏观加总时限",
-    "title_en": "Faster launchpad trader scan; time cap on macro fetch",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "Flap 内盘一天的买卖从 11 月中的约 14 万笔涨到约 30 万笔，逐笔查发起钱包单天要 13 分钟，超出预算，11-23 / 26 等几天扫了一大半又整天作废。现在并发查询（单天约 3～4 分钟），并且先把两家的昨天扫完再往回补；口径不变。",
-        "en": "Flap curve trades grew from ~140k to ~300k a day, so one day's sender lookups took 13 minutes and several days were discarded half-done. Lookups now run in parallel (~3–4 minutes a day) and yesterday is scanned for both platforms before any backfill. Method unchanged."
-      },
-      {
-        "type": "fix",
-        "zh": "11-28 总调度的发布步骤在拉宏观处无输出挂了 45 分钟被取消，当天各板块数据都没更新。拉宏观现在最多跑 12 分钟，超时沿用上一版宏观数据，其余板块照常发布。",
-        "en": "On 11-28 the publish step hung for 45 minutes while fetching macro data and was cancelled, so nothing updated that day. The macro fetch is now capped at 12 minutes; on timeout the previous macro data is kept and everything else still publishes."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.30.1",
-    "date": "2026-11-30",
-    "notify": true,
-    "title_zh": "新卡片：变盘预警（横盘压缩程度）",
-    "title_en": "New card: Volatility Coil (range compression)",
-    "items": [
-      {
-        "type": "new",
-        "zh": "宏观页涨跌腿卡下面新增「变盘预警」：BTC 横了几天、振幅多大、现价附近筹码有多集中，合成一个压缩程度刻度（一半 / 九成），附 L3 大波动预警读数。详情页 /macro/breakout-watch/ 有近 90 天走势、L4 资金费率方向参考、历史对账表和口径说明。",
-        "en": "A new Volatility Coil card under the leg tracker on the Macro page: how many days BTC has moved sideways, how wide the range is and how concentrated supply is near price, blended into one compression scale (Half / 9 in 10), with the L3 large-move warning alongside. The detail page /macro/breakout-watch/ has the last 90 days, the L4 funding direction reference, a track-record table and definitions."
-      },
-      {
-        "type": "new",
-        "zh": "上线前回测（2013 年起）：压缩程度本身没有预测力——首次进入「压缩明显」59 次，之后 30 天出现 15% 以上单边 33 次（56%），普通日子是 60%；涨跌各占一半。所以只作描述读数，档位名不用「变盘在即 / 一触即发」这类预测说法。",
-        "en": "Pre-launch backtest (since 2013): compression alone does not predict — of 59 first entries into 'Compressed', 33 (56%) saw a 15%+ one-way move within 30 days, vs 60% on ordinary days, split evenly up and down. So it is graded descriptive, and tier names avoid predictive words."
-      },
-      {
-        "type": "improve",
-        "zh": "「关于」页改写为网站介绍：周期刻度看位置、龙头选币和 Alpha 雷达筛标的、研报做研究支撑，用历史回溯屏蔽噪音。另外按 UI 规范把状态类标签（在用 / 已接 / 拒绝 / 已扫描、功能有无）从涨跌色换成状态色。",
-        "en": "The About page now describes what the site does: cycle scales for position, Leader Picks and the Alpha Radar for screening, research reports as backing, and backtests to filter noise. Status tags (live / rejected / scanned, feature yes-no) moved from up/down colors to status colors per the UI spec."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.29.4",
-    "date": "2026-11-29",
-    "notify": true,
-    "title_zh": "菜单精简 + 新版组件样式",
-    "title_en": "Leaner menu + refreshed components",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "左侧菜单只留核心板块：终端总览、宏观仪表盘、发射台矩阵、龙头选币、Alpha 雷达、Web3研报、解读日志。聪明钱、AI Agent、RWA 收到 Alpha 雷达下面的「选币来源」；事件日历并进终端总览，从首页「未来 7 天」点进去。所有网址不变。",
-        "en": "The menu now lists only the core sections: Overview, Macro, Launchpads, Leader Picks, Alpha Radar, Web3 Research, Journal. Smart Money, AI Agent and RWA sit under Alpha Radar as its sources; the event calendar is reached from the Overview's \"Next 7 days\" card. All URLs are unchanged."
-      },
-      {
-        "type": "improve",
-        "zh": "卡片、页签、表格、折叠区、按钮统一新样式：页签选中改为底部高亮线，表格行悬停高亮，折叠区加箭头，键盘操作有清晰的焦点框；检验等级标签改成中性色 + 线型（已验证实线、未检验虚线、已证伪删除线），不再借用涨跌色；手机上可点的地方都不小于 40px。",
-        "en": "Cards, tabs, tables, folds and buttons share the new style: selected tabs get an underline, table rows highlight on hover, folds show an arrow, keyboard focus is clearly outlined; evidence-grade tags are now neutral with line styles (solid = verified, dashed = untested, struck = falsified) instead of borrowing up/down colours; every tappable control on phones is at least 40px."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.29.3",
-    "date": "2026-11-29",
-    "notify": false,
-    "title_zh": "全站配色按 UI 规范 v2.1 更新",
-    "title_en": "Site colours updated to UI spec v2.1",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "涨跌色微调（深色更柔和、浅色对比度达标）；涨跌腿卡和回撤图里「超出历史九成」那一段改用独立的越界色（紫），不再借用跌红 / 琥珀；图表序列色和发射台温度色换成新色板；菜单「分析报告」改名「Web3研报」，地址不变。数据、模块和文案都没动。",
-        "en": "Up / down colours refined (softer in dark mode, accessible contrast in light mode); the \"beyond 9 in 10\" segment on leg cards and the drawdown chart now uses a dedicated out-of-range colour (violet) instead of borrowing red / amber; chart series and launchpad temperature colours use the new palette; the \"Reports\" menu item is renamed \"Web3 Research\" (same URL). Data, modules and copy are unchanged."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.29.2",
-    "date": "2026-11-29",
-    "notify": false,
-    "title_zh": "周期图缩放改成滚轮 / 拖动 / 捏合",
-    "title_en": "Cycle chart: wheel zoom, drag pan, pinch",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "宏观页周期图去掉 ＋ / － / ← / → 按钮：滚轮以鼠标位置为中心缩放，按住拖动平移，触控板左右滑动平移，手机双指捏合缩放，双击或点「复位」回到默认范围；1Y / 3Y / 本轮 / 全部保留为快捷范围。美联储泳道标签改为「美联储利率」。",
-        "en": "The macro cycle chart no longer uses + / − / ← / → buttons: scroll to zoom around the cursor, drag to pan, swipe sideways on a trackpad, pinch on phones, double-click or Reset to go back; 1Y / 3Y / cycle / all stay as shortcuts. The Fed lane is now labelled \"Fed rate\"."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.29.1",
-    "date": "2026-11-29",
-    "notify": false,
-    "title_zh": "宏观页周期图加「美联储与宏观泳道」",
-    "title_en": "Cycle chart gets Fed and macro lanes",
-    "items": [
-      {
-        "type": "new",
-        "zh": "宏观页顶部「周期里的涨跌腿」图下方加三条灰度泳道：美联储政策阶段（零利率 / 加息 / 降息 / 暂停）、10 年实际利率（13 周升幅 ≥ 0.40 个百分点的日子铺灰底）、纳指（对数，含 200 日均线）；主图底边标每次议息（▲加息 ▼降息，≥50bp 用大号）。泳道和主图同一条横轴，缩放、1Y / 3Y / 本轮 / 全部切换自动对齐；悬停十字线贯穿全部，提示里有政策阶段第 N 天、联邦基金区间、实际利率及 13 周变化、纳指相对 200 日均线的偏离。原有 L2 背景色、涨跌腿线色、判定逻辑都没动。议息表在 data/macro/fomc_decisions.json，每次议息后手动追加一行。",
-        "en": "Three greyscale lanes now sit under the \"legs in the cycle\" chart on the Macro page: Fed policy phase (zero rates / hiking / cutting / on hold), 10y real yield (grey shading where the 13-week rise is ≥ 0.40pp) and the Nasdaq (log, with its 200-day average); each FOMC move is marked on the main chart's bottom edge (▲ hike, ▼ cut, larger for ≥ 50bp). Lanes share the main chart's x-axis, so zoom and the 1Y / 3Y / cycle / all ranges stay aligned; the crosshair runs through all of them and the tooltip shows policy phase day N, Fed funds range, real yield with its 13-week change and the Nasdaq's gap to its 200-day average. L2 shading, leg colours and the state logic are unchanged. Fed decisions live in data/macro/fomc_decisions.json, appended by hand after each meeting."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.26.1",
-    "date": "2026-11-26",
-    "notify": false,
-    "title_zh": "访问统计加细：站内点击、滚动深度、模块曝光",
-    "title_en": "Richer analytics: on-site clicks, scroll depth, module views",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "Umami 统计从原来的 8 个动作扩到全站：每次点击（导航、卡片、链接、按钮）、滚动到 25 / 50 / 75 / 100%、各板块进入视口的曝光。不用 cookie，不收集个人身份信息；访问统计说明已同步更新。埋点长期保留，之后改版也继续埋。",
-        "en": "Umami now covers the whole site: every click (navigation, cards, links, buttons), scroll depth at 25 / 50 / 75 / 100%, and module views when a section enters the viewport. No cookies, no personal identity data; the analytics note is updated accordingly. Tracking stays in place across future redesigns."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.23.1",
-    "date": "2026-11-23",
-    "notify": false,
-    "title_zh": "发射台交易者 / 发币人：公共节点取不到的日志改走存档节点",
-    "title_en": "Launchpad traders / creators: archive-node fallback for logs",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "BSC 公共节点的日志实测只保留 25～30 小时，每天下午那次扫「昨天」时前半天已经被清掉，11-16、11-19、11-21、11-22 四天因此没记上。现在取不到的那段改从存档节点取（只取事件日志，逐笔查发起钱包仍走公共节点），并往回补最近 7 天里缺的日子；口径不变。",
-        "en": "The BSC public node keeps only 25–30 hours of logs, so the afternoon run lost the first half of the previous day; 11-16, 11-19, 11-21 and 11-22 were not recorded. Missing log ranges now come from an archive node (logs only), and missing days in the last 7 are backfilled. Method unchanged."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.22",
-    "date": "2026-11-22",
-    "notify": false,
-    "title_zh": "周期图：标明牛熊分段是滞后的",
-    "title_en": "Cycle chart: the bull/bear shading is marked as lagging",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "宏观页「周期里的涨跌腿」图下面加一段提示：牛熊分段要等收盘和链上条件确认才变色，是每天当时的判定、不是预测；处在「熊末→牛初」时写出本轮最低收盘和离它多远——只有日线收盘跌破才退回熊市，盘中跌破不算。",
-        "en": "A note under the \"legs inside the cycle\" chart: the bull/bear shading changes only after closes and on-chain conditions confirm it, so it lags; in \"late bear → early bull\" it shows the cycle's lowest close and the distance to it — only a daily close below it sends the state back to bear."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.17.1",
-    "date": "2026-11-17",
-    "notify": false,
-    "title_zh": "Alpha 看板改按综合分排名；分类只留有币 / 无币两类",
-    "title_en": "Alpha board now ranked by composite score; two groups only (tokenless / has token)",
-    "items": [
-      {
-        "type": "new",
-        "zh": "综合分 v3（满分 100，各维度分值不同）：创新 0–40（非线性，开创品类最高）、资源导入 0–10、流量起势 0–15、团队 −20～15（不公开 0、不良记录 −20、实名人数越多和背景越强分越高）、真实需求 0–10、普通人可参与与分配公平 0–10、解锁抛压 −15～0。资源导入和流量起势只在创新 ≥ 15 分时全额计入，否则按一半计。排名用保守分（只加查清的项），同时显示全查清后最高可能和查清比例。研究评分，未经历史回测检验，不是买卖建议。",
-        "en": "Composite v3 (100 pts, unequal weights): innovation 0–40, resources 0–10, traction 0–15, team −20–15, real demand 0–10, access & fairness 0–10, unlock pressure −15–0. Momentum counts in full only when innovation ≥ 15. Ranked by the conservative score; max and coverage shown. Research score, not back-tested, not trade advice."
-      },
-      {
-        "type": "improve",
-        "zh": "看板分类只留「无币收入榜」「有币 · 收入新起量」两类（按有没有代币分），新上架、手动线索、本站板块改成币名旁的小标签。",
-        "en": "Board groups reduced to tokenless / has token; other origins shown as tags."
-      },
-      {
-        "type": "new",
-        "zh": "综合分每天记一行到 data/alpha/comp_history.json，只追加不回改，用来以后检验分数。",
-        "en": "Daily composite scores logged append-only to data/alpha/comp_history.json."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.16.6",
-    "date": "2026-11-16",
-    "notify": false,
-    "title_zh": "发射台量的质量：Four.meme、Flap 接上交易者和发币人（试点）",
-    "title_en": "Launchpad quality: traders and creators for Four.meme and Flap (pilot)",
-    "items": [
-      {
-        "type": "new",
-        "zh": "Four.meme 和 Flap（BSC）开始按 UTC 完整日读平台合约自己的买卖和创建事件：交易者 = 当天内盘买卖的不同钱包，经交易机器人 / 路由合约下单的换成发起交易的钱包；发币人 = 创建事件里不同的发币钱包。毕业后在 DEX 上的成交不算，都是下限；7 天去重要攒满 7 天才显示；前 10 个钱包按笔数算，按成交额算还要统一计价币，待接入。其它平台仍是「待接入」。",
-        "en": "Four.meme and Flap (BSC) now read the platforms' own buy/sell and create events per full UTC day: traders = distinct wallets trading on the bonding curve that day (trades routed through bot/router contracts are attributed to the wallet that sent the transaction); creators = distinct wallets in create events. Post-graduation DEX trades are excluded, so both are floors. 7-day unique counts appear once 7 days are collected; the top-10 share is by trade count. Other platforms remain pending."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.16.5",
-    "date": "2026-11-16",
-    "notify": false,
-    "title_zh": "Alpha 雷达：新发现卡定稿",
-    "title_en": "Alpha Radar: the New card, final version",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "顶部第四张卡定为「新发现」：数字是 3 天内新进的机会数，下面一行是这些机会的补证进度（研究观察 / 待核验 / 未补证）；点卡片左侧只列新发现。撤掉上一版的新发现 / 补证切换和右侧待补证清单，完整清单仍在页面底部的折叠区。",
-        "en": "The fourth top card is now New: cards added in the last 3 days, with their research progress below. Clicking it lists only those. The earlier switch and queue panel are removed; the full queue stays in the collapsed section at the bottom."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.16.4",
-    "date": "2026-11-16",
-    "notify": false,
-    "title_zh": "Alpha 雷达：补证卡片改为先看待补证清单",
-    "title_en": "Alpha Radar: the research card opens the queue list first",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "补证状态卡去掉下载链接，改为「看待补证清单」：右侧先列出全部待补证的机会（新发现排最前，点名字进详情），清单底部再给完整 JSON 下载。",
-        "en": "The research card no longer links straight to the download. It opens the queue list first; the full JSON download is at the bottom of the list."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.16.3",
-    "date": "2026-11-16",
-    "notify": false,
-    "title_zh": "Alpha 雷达：看板顶部数字卡即页签",
-    "title_en": "Alpha Radar: the top cards are now the board tabs",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "看板的一级页签移到顶部数字卡：点「有参与入口 / 预警观察 / 全部」直接切换；新发现与补证状态合成一张卡，卡内切换，默认看新发现。左侧列表不再重复一排页签。",
-        "en": "The first-level tabs moved up into the top cards. The new-discoveries and research-status cards are merged into one with a switch, defaulting to new discoveries."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.16.2",
-    "date": "2026-11-16",
-    "notify": false,
-    "title_zh": "Alpha 雷达：看板可按来源和类型多选",
-    "title_en": "Alpha Radar: filter the board by source and type",
-    "items": [
-      {
-        "type": "new",
-        "zh": "看板在有参与入口 / 预警观察 / 全部等一级页签下加两行二级筛选：来源（无币收入榜、收入新起量、新上架、手动线索、本站板块）和类型（交易与投机基础设施、现实摩擦解决等）。默认全选，可单选、多选；KPI 数字仍按全量统计。",
-        "en": "Under the first-level tabs, the board now has two multi-select rows: source (tokenless revenue, revenue ramp, new listing, manual, site board) and business type. All are selected by default; the KPI counts still cover the full set."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.16.1",
-    "date": "2026-11-16",
-    "notify": false,
-    "title_zh": "Alpha 雷达：每个协议有了独立页面",
-    "title_en": "Alpha Radar: a standalone page per protocol",
-    "items": [
-      {
-        "type": "new",
-        "zh": "有实质读数的机会卡各出一个独立页面（如 /alpha/montra/）：成交、费用、协议收入、协议抽成、上线天数、代币、资金参与方式、量从哪来、发射台质量、研究记录和证据链接全部直接写在页面上，方便转发和搜索；交互机会卡的链接排里加「单页」。",
-        "en": "Each card with real readings now has its own static page (e.g. /alpha/montra/) with all readings in the HTML; the interactive card links to it."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.15.9",
-    "date": "2026-11-15",
-    "notify": false,
-    "title_zh": "全站结论只说状态，不给动作",
-    "title_en": "Summaries state conditions, not actions",
-    "items": [
-      {
-        "type": "data",
-        "corrections_anchor": "#rc-2026-11-15-expr",
-        "zh": "首页 / 宏观页综合研判的一句话不再带「风险预算照常 / 打七折 / 不追高」，L4 资金费率信号改为写出历史次数和上涨比例。判定规则不变，旧日志保持原样。",
-        "en": "The overall line no longer appends 'risk budget' or 'no chasing' clauses; the L4 funding signal now shows its historical count and hit rate. Verdict rules unchanged; past logs untouched."
-      },
-      {
-        "type": "improve",
-        "zh": "同一规则推到宏观页各层和龙头选币：L2 防顶说明改成回放统计、L3 压力区和大波动预警改成状态描述、L4 页签写出历史次数、流动性闸门去掉「只打折不加仓」；口径页引用的研究框架原文标「作者自用规则」。",
-        "en": "The same rule now covers the macro layers and core picks: the L2 top-risk note shows replay statistics, L3 notes describe conditions, the L4 tab shows its track record, the liquidity gate drops 'discount only, no adds'; verbatim framework rules on the methodology page are labelled as the author's own."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.15.8",
-    "date": "2026-11-15",
-    "notify": true,
-    "title_zh": "Alpha 雷达改版：每张卡回答「量从哪来、量是不是真的、激励后还剩多少」",
-    "title_en": "Alpha Radar: every card now asks where volume comes from, whether it is real, and what is left after incentives",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "「可投资机会」改名「有参与入口」：只说明有资金参与的方式，不代表研究过、更不代表可以执行。看板顶部加「怎么读」和状态流转（原始线索 → 待核验 → 研究观察，任何一步都可能拒绝），各个计数都写清分母和口径。",
-        "en": "“Investable” renamed “Has entry”: it only means capital can take part. Added a how-to-read note, the status flow, and definitions for every count."
-      },
-      {
-        "type": "new",
-        "zh": "每张卡新增「成交与变现」：成交 24 小时 / 7 天 / 30 天、近 7 天占 30 天的比例、30 天费用 / 协议收入 / 持币人收入、协议抽成；上线不满 30 天的标「实际历史只有 N 天」。例：Montra 近 7 天占 30 天 79%，协议抽成 0.40%，实际历史 10 天。",
-        "en": "New “Volume & monetisation” block: 24h/7d/30d volume, 7d share, fees vs revenue vs holder revenue, take rate, and a short-history flag."
-      },
-      {
-        "type": "new",
-        "zh": "新增「量从哪来 · 量的质量」：积分空投 / 新链首发 / 补贴 / 自然需求各标 高 / 中 / 低 / 待验证（研究补证给）；发射台类平台接发射台板块的发币数、7 天存活、交易者。关键事件（积分开放 / 结束、主网上线、发币）列在走势图下面。「为什么在看」改为「核心判断」，加参与者实际能拿到什么、下次复核日。",
-        "en": "New volume-source & quality section, launchpad quality from the launchpad board, key-event timeline, and a core-read box with what participants actually get and the next review date."
-      },
-      {
-        "type": "improve",
-        "zh": "历史对照（估值峰值区间）默认收起，避免被当成目标价；证据列表写明每条链接支持哪些结论。雷达页加搜索、「只看已出机会卡的」、表格折叠和固定表头，线索台账写清和两张表的数为什么对不上。",
-        "en": "Historical analogs collapsed by default; evidence lists show which claims each link supports. Radar page gets search, a card-only filter, collapsible tables and sticky headers."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.15.7",
-    "date": "2026-11-15",
-    "notify": false,
-    "title_zh": "全站数据补全：待办总表与每日检查",
-    "title_en": "Site-wide data backlog and daily checks",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "每天两档总调度顺带生成全站待办（各板块要补什么、谁来补、交到哪）和检查报告（已交的补证、登记文件逐条检查格式、来源和过期）。研究协作方按这份清单每天补数据，网站自动并入。",
-        "en": "Each refresh now builds a site-wide backlog (what each board still needs, who does it, where it goes) and a check report on submitted research and registrations."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.15.5",
-    "date": "2026-11-15",
-    "notify": false,
-    "title_zh": "左侧菜单调整，板块轮动并入「聪明钱」",
-    "title_en": "Menu reordered; Rotation moved into Smart Money",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "菜单顺序改为：终端总览、事件日历、聪明钱、宏观仪表盘、发射台矩阵、AI Agent、RWA、龙头选币、Alpha 雷达、分析报告、解读日志。新增「聪明钱」板块，先放原来的板块轮动（CoinGecko 类目轮动），旧地址 /rotation/ 自动跳过去。",
-        "en": "New menu order: Overview, Calendar, Smart Money, Macro, Launchpads, AI Agent, RWA, Leader Picks, Alpha Radar, Reports, Journal. The new Smart Money board starts with the former Sector Rotation (CoinGecko categories); /rotation/ redirects there."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.15.4",
-    "date": "2026-11-15",
-    "notify": true,
-    "title_zh": "数据更新改成一天两档、准点",
-    "title_en": "Data now updates twice a day, on time",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "原来十几个板块各自定时，GitHub 实测每天晚 6～10 小时，偶尔还互相挤掉。现在一天两档统一跑：新加坡 08:05 先出一版（昨天收盘价、涨跌腿、日历等），16:30 出完整版（L2 / L3 链上数据此时才出齐）；交易用的数据还没到昨天时 17:50 再补一次。各板块数据截至哪天公开在 /data/status.json。",
-        "en": "Each board used to run on its own GitHub schedule, which in practice ran 6–10 hours late and sometimes got dropped. Now everything runs twice a day on time: an early run at 19:05 ET (previous day's close, legs, calendar) and the full run at 03:30 ET once on-chain data (L2 / L3) is published, with a catch-up at 04:50 ET if trading inputs are still behind. Each board's data date is public at /data/status.json."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.15.3",
-    "date": "2026-11-15",
-    "notify": false,
-    "title_zh": "Alpha 雷达：每日自动补证改用 Grok API",
-    "title_en": "Alpha Radar: daily research now runs on the Grok API",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "每日自动补证改在 GitHub 上用 Grok API 跑（能查网页和 X），排在日更里，按实际花费记账，每月有上限。补证结果标「Grok 自动（未人工核对）」；机器会检查：结论只能三种，拒绝必须有一手证据，分数必须有来源。原来的定时会话推不上仓库，停用。",
-        "en": "Daily auto-research now runs on GitHub with the Grok API (web + X search), inside the daily job, with spend tracked and capped monthly. Results are labelled “Grok auto, unreviewed”; rejections need first-hand evidence and every score needs a source."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.15.3",
-    "date": "2026-11-15",
-    "notify": true,
-    "title_zh": "核心选币改名「龙头选币」：排行榜 + 默认观测前 10",
-    "title_en": "Core picks is now Leader Picks: leaderboard + default top-10 watch",
-    "items": [
-      {
-        "type": "new",
-        "zh": "按《选币规则 v1》每天从币安成交额前 100 里分五类（共识储备 / 主流公链 / 现金流有用 / 博弈控盘 / 注意力情绪）选出各类龙头，共 46 个，每天冻结一份、事后对账。",
-        "en": "Rules v1 now pick class leaders daily from the Binance top 100 (46 names), frozen daily for later reconciliation."
-      },
-      {
-        "type": "new",
-        "zh": "默认观测 = 事实条件分前 10：流动性前 50、月收入 ≥ 100 万美元、收入在涨、持有人分到 ≥ 30%、回购 / 分红已执行，一条 1 分。这是条件齐备度，不是涨跌预测。",
-        "en": "Default watch = top 10 by a five-fact condition score (liquidity, revenue, growth, holder share, live value capture). Condition completeness, not a forecast."
-      },
-      {
-        "type": "new",
-        "zh": "TAO、WLD 机制拆解卡：能卖的有多少、排放 vs 真实收入、是不是合约在带价格、筹码在谁手里。",
-        "en": "Mechanism cards for TAO and WLD."
-      },
-      {
-        "type": "improve",
-        "zh": "总观测台和全部标的合成「排行榜」；重大发现、评分研究、口径与规则合成「研究与规则」；页面上所有标签都可以悬停看说明。",
-        "en": "Overview and All assets merged into a Leaderboard; findings, research and method merged; every tag now has a hover explanation."
-      },
-      {
-        "type": "data",
-        "zh": "评分研究 M2 / M3 / M3b 三轮检验没有一个预测读数通过，结果全文放在「研究与规则 · 评分研究」。",
-        "en": "Score research rounds M2 / M3 / M3b: no predictive reading passed; full results under Research & rules.",
-        "corrections_anchor": "2026-11-15-corefact"
-      }
-    ]
-  },
-  {
-    "version": "2026.11.15.2",
-    "date": "2026-11-15",
-    "notify": false,
-    "title_zh": "Alpha 雷达：本站板块接成线索来源 + 来源台账",
-    "title_en": "Alpha Radar: site boards as lead sources + source ledger",
-    "items": [
-      {
-        "type": "new",
-        "zh": "发射台矩阵和 AI Agent 两个板块接成 Alpha 的线索来源：新平台进矩阵后起量、平台手续费突然放大、同一条链上新发射台扎堆、AI Agent 新协议起量或单日异常，都会生成机会卡。和已有来源筛到同一个协议时不另开卡，只在卡上标「多个来源都筛到」。",
-        "en": "The Launchpad matrix and AI Agent boards now feed Alpha Radar: newly listed platforms gaining fees, sudden fee jumps, clusters of new launchpads on one chain, and new or anomalous AI-agent protocols all produce cards. When several sources flag the same protocol the card shows them together."
-      },
-      {
-        "type": "new",
-        "zh": "雷达页最上面加「线索从哪来」：来源台账和每个来源的战绩（带来几张卡、几张进了研究观察、几张被拒）。来源以关键人和本站板块为主，数据榜单兜底；关键人名单在建。每张机会卡标明来源。",
-        "en": "The Radar page now opens with the source ledger and each source's track record. Key people and site boards come first, data lists are the backstop; the key-people list is being built. Every card shows its sources."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.15.1",
-    "date": "2026-11-15",
-    "notify": true,
-    "title_zh": "Alpha 雷达：新增两个发现来源、评分雷达图、创新级别 M 置顶",
-    "title_en": "Alpha Radar: two new discovery sources, score radar, novelty (M) up front",
-    "items": [
-      {
-        "type": "new",
-        "zh": "新增发现来源「有币 · 收入新起量」：已有代币的协议，近 30 天协议收入过 10 万美元，而且收入史很短或突然放大（近 30 天 ≥ 前 30 天的 3 倍），当天进看板。之前只看「没发币的协议」和「新上架且 TVL 够大的」，像 Pons 这种有币的新玩法完全看不到。",
-        "en": "New source “token · revenue ramp”: protocols that already have a token, with 30-day revenue above $100K and either a very short revenue history or a 3× jump. Previously only tokenless protocols and large new listings were covered."
-      },
-      {
-        "type": "new",
-        "zh": "新增「手动线索」：推特 / 社群里看到、数据源还没收录的新玩法，登记后当天上看板最上面并排到补证队列最前（第一批：TapeOut / BEM、Pons）。",
-        "en": "New “manual leads”: plays spotted on social media that data sources have not picked up go straight to the top of the board and the research queue."
-      },
-      {
-        "type": "improve",
-        "zh": "每张卡最上面加「玩法创新级别 M」（这个玩法新在哪，0–4，要研究判断）；机制与扩张、当前参与优势八个维度改用雷达图：实心是已查清的分数，虚线是没查清的最多能到哪。案例库同样。",
-        "en": "Each card now leads with the novelty level M (0–4, research-only). The eight score dimensions are shown as a radar: solid = scored, dashed = upper bound of unknowns. Same for the case library."
-      },
-      {
-        "type": "data",
-        "corrections_anchor": "alpha-2026-11-15",
-        "zh": "口径更正：① 相近历史案例不再用系统自动打的分去比（之前多数卡只比上了类目和自动分，钱包也显示「和 YFI 100% 相似」）；玩法没查清时只列同类目案例，给最低–最高范围，不给中位数。② 需求独立性 D 不再自动打 2，收入过门槛只记事实。③ 母协议有币的新上架产品，研究前放预警观察。④ 案例价格的日期标签修正（原来覆盖率被算成 80%–93%，其实数据是全的），主口径改成「首周后一年内最高倍数」；Spacemesh 不再算估值；「流通市值」更名为「总供给市值」。⑤ 团队有已证实不良记录记 -1 分；「代币经济」更名「解锁与抛压」。",
-        "en": "Definition fixes: analog matching no longer uses auto scores and shows a range instead of a median; D is no longer auto-scored; listings under a tokened parent wait on the watchlist until researched; case price date labels fixed, main multiple is now the 1-year max from week 1; Spacemesh valuation dropped; team with a proven bad record scores −1; “token economics” renamed “unlocks & sell pressure”."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.14.12",
-    "date": "2026-11-14",
-    "notify": true,
-    "title_zh": "Alpha 雷达改版：左边切换、右边看详情",
-    "title_en": "Alpha Radar redesign: pick on the left, read on the right",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "机会看板和案例库改成左边列表、右边详情，直接在列表里切换标的，配色和宏观仪表盘、发射台矩阵统一；每个标的先看一句话、资金参与方式、30 天收入、评分区间和相近历史案例，再看收入走势、为什么在看和最大的风险。",
-        "en": "The board and case library now use a list on the left and details on the right, styled like the rest of the site. Each item leads with a one-liner, how capital can take part, 30-day revenue, score ranges and the closest historical cases, followed by the revenue chart, why it is here and the biggest risk."
-      },
-      {
-        "type": "improve",
-        "zh": "每个标的带官网、X 和 DefiLlama 链接（官网只留域名首页，不带别人的推荐码）和项目 logo（取不到就显示首字母）。",
-        "en": "Each item links to its website (domain root only, no referral codes), X and DefiLlama, and shows the project logo (initials when unavailable)."
-      },
-      {
-        "type": "improve",
-        "zh": "完整的打分明细、门槛、研究补证、分类依据、四个问题、历史对照区间、监控计划、基础数据，以及案例库的散点图和全部案例明细表，都收进各页底部可展开的「完整拆解」里，没有删。打分流程、评估器、研究进度、方法论原文归到「框架与方法」页签。",
-        "en": "Full score tables, gates, research notes, class reasoning, the four questions, historical ranges, monitoring plan, raw data, and the case scatter plots and full table are all kept in expandable sections at the bottom. Scoring flow, evaluator, progress and the methodology text sit under the “Framework” tab."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.14.11",
-    "date": "2026-11-14",
-    "notify": false,
-    "title_zh": "Alpha 雷达：新发现置顶 + 每日自动补证",
-    "title_en": "Alpha Radar: new items on top + daily research",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "机会看板最上面加「新发现」：3 天内新进看板的不管补没补证都先显示；已补证、待补证的卡全部展开，卡上标明补证来源。每天自动补证一批（新发现 → 可投资 → 收入高的顺序），待补证清单每天生成，可以下载。",
-        "en": "The board now opens with “New” — items added in the last 3 days, shown before research; researched and pending cards are all expanded and labelled by reviewer. A daily research pass works through the queue (new → investable → highest revenue); the queue is downloadable."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.14.10",
-    "date": "2026-11-14",
-    "notify": false,
-    "title_zh": "Alpha 雷达：加「投资补充」评分组",
-    "title_en": "Alpha Radar: investment supplement scores",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "框架加一组「投资补充」：团队可识别度、代币经济（各 0–3 分，还没发币的代币经济记不适用），单独成组、不和原方法论的评分相加；融资只记事实不打分。机会卡、评估器、框架页都已显示，分数待研究补证。",
-        "en": "New “investment supplement” group: team identifiability and token economics (0–3 each; token economics is n/a before a token exists), kept separate from the original groups; funding is recorded as facts only. Shown on cards, evaluator and framework page; scores pending research."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.14.9",
-    "date": "2026-11-14",
-    "notify": true,
-    "title_zh": "Alpha 雷达改版：机会看板 + 统一框架卡 + 案例库",
-    "title_en": "Alpha Radar rebuilt: opportunity board, one framework card, case library",
-    "items": [
-      {
-        "type": "new",
-        "zh": "首页改成机会看板：每个新东西（无币但有收入的协议、新上架协议）按同一套框架拆解打分——系统规则能判断的自动打（每条写明规则和证据），要判断的记 U 等研究补证，所以给区间和覆盖率，不按分数排名。资金能参与的（买币、质押、存入或交易赚积分、发售、挖矿）进「可投资机会」，暂时没有入口的进「预警观察」。",
-        "en": "The landing page is now an opportunity board: every new thing is scored on one framework — system rules where data can decide (each rule and its evidence shown), U where research is needed — so scores are ranges with coverage, never a ranking. Capital-accessible items go to Investable, the rest to Watchlist."
-      },
-      {
-        "type": "new",
-        "zh": "每张机会卡：分类、两组评分（逐项锚点 + 来源）、门槛、研究补证、四个问题、历史量级对照（最相近的历史案例后来走到什么估值、涨幅、到峰天数）、估值该用什么、持续监控（近 180 天协议收入）。",
-        "en": "Each card: classes, two score groups (anchor by anchor, with source), gates, research, the four questions, historical analogs (what the closest past cases reached), valuation guide, and monitoring (180-day revenue)."
-      },
-      {
-        "type": "new",
-        "zh": "案例库：25 个历史案例（含 3 个对照组）用同一张框架卡显示，加上接口算出的结果——估值峰值、首日 / 首周后倍数、相对 BTC、到峰天数、热度天数、TVL 峰值，以及创新级别 × 结果量级的对照表。框架页把整套方法论的维度、流程、打分规则结构化展示；评估器可以手动给任何项目打分。",
-        "en": "Case library: 25 historical cases (3 controls) on the same card with computed outcomes, plus innovation-level × outcome tables. The framework page lays out every dimension, step and scoring rule; the evaluator scores any project by hand."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.14.8",
-    "date": "2026-11-14",
-    "notify": false,
-    "title_zh": "RWA：研究库导入，判断卡并入",
-    "title_en": "RWA: research library imported, judgment cards merged",
-    "items": [
-      {
-        "type": "new",
-        "zh": "新增「研究库」页签：362 条研究记录（主库 225 + 发现队列 137），能按名字、symbol、合约地址、链搜索，按分类、平台币状态筛选；每条展开看合约（角色 / 链 / 地址 / 核对级别）、交易场所和研究记录。实体按官网域名去重为 320 个。",
-        "en": "New Library tab: 362 research records (225 main + 137 discovery), searchable by name, symbol, contract address and chain, filterable by segment and platform-token status; each expands to contracts (role / chain / address / check level), venues and research notes. Entities deduplicated by official domain: 320."
-      },
-      {
-        "type": "data",
-        "zh": "研究标的增加 10-30 的 6 项判断（Maple、Pendle、Ondo、Curve、IXS、TickerSpring），和 5 个复核案例一样全部「待重核」：外部复核这一轮没有按原始来源重核，条件照 10-30 原文，不当当前结论。",
-        "en": "The watchlist adds the six 10-30 judgments (Maple, Pendle, Ondo, Curve, IXS, TickerSpring), all pending re-check like the five review cases: this external round did not re-check at source, so conditions are the 10-30 text, not current conclusions."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.14.7",
-    "date": "2026-11-14",
-    "notify": false,
-    "title_zh": "Alpha 雷达：候选池上线（第一批 30 个无币协议）",
-    "title_en": "Alpha Radar: candidate pool (first 30 tokenless protocols)",
-    "items": [
-      {
-        "type": "new",
-        "zh": "新页签「候选池」：无币协议收入榜前 30 名逐条补证——发币表态、收入归谁、刷量 / 补贴迹象、普通人能以什么角色参与、最强反方、还没查清的事项和证据链接。研究观察 12 个、待核验 18 个；两档都不是推荐，也不代表会空投。雷达表加了候选池状态列。",
-        "en": "New “Pool” tab: the top 30 tokenless protocols reviewed one by one — token stance, who gets the revenue, wash / subsidy signs, the role open to users, the strongest counter-argument, open unknowns and evidence links. 12 watching, 18 to verify; neither is a recommendation or an airdrop signal. The radar table gains a pool-status column."
-      },
-      {
-        "type": "new",
-        "zh": "研究进度页写入 A4 判定标准（之后不改）：研究观察组和对照组比 90 天后的收入保持率，两组都满 20 个才判。10-16 首批九个冻结评分的 30 天复查全部「待判」：原卡没冻结合约和发现价，算不出来，不补造；以后进研究观察的有币对象当天就冻结这些字段。",
-        "en": "The progress page now fixes the A4 test (no later changes): 90-day revenue retention, watching group vs control, judged only with 20+ in each. The 30-day review of the nine frozen 10-16 candidates is all “pending”: the original cards did not freeze contract or discovery price, so no result is fabricated; tokened candidates will have these frozen on entry from now on."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.14.6",
-    "date": "2026-11-14",
-    "notify": true,
-    "title_zh": "新板块：Alpha 雷达（替换叙事埋伏）",
-    "title_en": "New section: Alpha Radar (replaces Narratives)",
-    "items": [
-      {
-        "type": "new",
-        "zh": "Alpha 雷达和核心选币互补：核心选币看币安上有连续读数的成熟代币，这里看还没成熟的机会。第一版两张日更表：没发币但近 30 天协议收入 ≥ 10 万美元的协议（按母协议合并），和 DefiLlama 最近 14 天新上架的协议。只研究正规项目，不做部署后几小时的打狗盘。",
-        "en": "Alpha Radar complements Core Picks: Core covers mature tokens with continuous readings on Binance; this covers what is not mature yet. Two daily tables to start: tokenless protocols with ≥ $100K protocol revenue over 30 days (merged by parent) and protocols added to DefiLlama in the last 14 days. Established projects only, no launch-hour meme sniping."
-      },
-      {
-        "type": "new",
-        "zh": "线索台账：进过两张表的协议都登记首次发现日和首次读数，只追加不删除；之后每天回查，首次发现时没币、后来发了币的记一次「发币」。今天是基线日，从明天起才有「首次进榜」。",
-        "en": "Lead ledger: every protocol that appears in either table is logged with its first-seen date and reading, append-only; each day it is re-checked, and a token appearing later is logged as a launch. Today is the baseline; first-entry events start tomorrow."
-      },
-      {
-        "type": "new",
-        "zh": "方法论（《Alpha 标的筛选研究体系》网站版，去掉执行纪律）、案例库（历史机制案例、C01–C10 量化读数、10-16 冻结评分）和研究进度页一起上线。只摆读数、证据和未知项，不打分排名，不是买卖建议。/narrative/ 跳到 /alpha/。",
-        "en": "The screening framework (web edition, execution rules removed), a case library (historical mechanisms, C01–C10 readouts, frozen 10-16 scores) and a progress page go live with it. Readings, evidence and unknowns only; no scores or rankings; not trade advice. /narrative/ now redirects to /alpha/."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.14.5",
-    "date": "2026-11-14",
-    "notify": true,
-    "title_zh": "涨跌腿：分阶段刻度 + 跌腿 45 天提示线",
-    "title_en": "Leg tracker: phase-matched ticks + a day-45 marker for down-legs",
-    "items": [
-      {
-        "type": "new",
-        "zh": "BTC 和山寨整体的卡片都加了刻度：跌腿有天数条和跌幅刻度，涨腿有涨幅刻度（天数条和 89 天线照旧）。刻度按 L2 当前状态选同阶段的历史腿——牛市里的跌腿和牛市比，熊市里的和熊市比；标「一半」「九成」两条线，并直接写出「比 N 条里的 M 条走得久 / 跌得深」。",
-        "en": "BTC and altcoin cards now carry ticks: down-legs get a duration bar and drop ticks, up-legs get gain ticks (the duration bar and day-89 line are unchanged). Ticks compare with legs from the same cycle phase, picked from the current L2 state, show the half and 9-in-10 marks, and state how many comparable legs this one already outlasted or outdid."
-      },
-      {
-        "type": "new",
-        "zh": "BTC 跌腿加 45 天提示线（假设级）：2017 年以来走过第 45 天的 9 条跌腿，8 条在之后 2–16 天内见底、再跌 2.1%–13.2%；例外是 2018-09 的投降段。只有 9 条样本，详情页写了作废条件；不进交易计划。山寨整体没检验过，不画提示线。",
-        "en": "A hypothesis-grade day-45 marker for BTC down-legs: of 9 down-legs since 2017 that passed day 45, 8 bottomed within 2–16 days, 2.1%–13.2% lower; the exception was the 2018-09 capitulation. Only 9 samples; the retirement rule is on the detail page. Not used by the trading plan. No marker for altcoins (untested)."
-      },
-      {
-        "type": "improve",
-        "zh": "/leg-tracker/ 撤掉山寨轮动窗口的规律说明一节（读数卡 11-13 已撤），页首导语同步去掉那一问。",
-        "en": "/leg-tracker/ drops the altcoin-window section (its reading card went on 11-13), and the intro no longer asks about it."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.14.4",
-    "date": "2026-11-14",
-    "notify": false,
-    "title_zh": "核心选币：公开选币规则 v1（草案）",
-    "title_en": "Core picks: selection rules v1 (draft) published",
-    "items": [
-      {
-        "type": "new",
-        "zh": "观测台「口径与规则」最上面公开选币规则 v1 草案：币安上市 + 近 90 天合并成交额排名中位数前 100；五大类（共识储备 / 主流公链 / 现金流有用 / 博弈控盘 / 注意力情绪），大类按价格的真实驱动力判，每个子类按流动性取前 3，共识储备型全列；有用型的回购状态（已执行 / 承诺未执行 / 暂停）只标注不剔除；博弈控盘型用“机制拆解卡”。名单生成还在做，上线后每天冻结、事后对账。",
-        "en": "Selection rules v1 (draft) are now at the top of the Method tab: Binance-listed and within the top 100 by 90-day median combined volume; five classes judged by what actually drives price, top 3 per sub-class by liquidity (all consensus-reserve assets listed); buyback status is labelled, not used to exclude; speculative coins get a mechanism card. List generation is in progress."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.14.3",
-    "date": "2026-11-14",
-    "notify": false,
-    "title_zh": "接入访问统计（无 cookie）",
-    "title_en": "Privacy-friendly analytics",
-    "items": [
-      {
-        "type": "new",
-        "zh": "接入 Umami 访问统计：只统计页面访问量和少量点击（生成长图、语言切换、新手说明、报告是否读完、核心选币页签），用来了解哪些内容有人看。不用 cookie，不收集个人信息，说明写在「关于」页。",
-        "en": "Added Umami analytics: page views plus a few clicks (share image, language switch, guide, report read-through, Core tabs) to learn which content is useful. No cookies, no personal data; noted on the About page."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.14.2",
-    "date": "2026-11-14",
-    "notify": true,
-    "title_zh": "核心选币：成交额全口径、评分回测、拉盘复盘",
-    "title_en": "Core picks: full Binance volume, score backtest, rally replay",
-    "items": [
-      {
-        "type": "data",
-        "zh": "成交额榜改成币安全口径：一个币 = 全部现货交易对（USDT / USDC / USD1 / FDUSD / BTC / 法币…按当天收盘折美元）+ U 本位（USDT、USDC 保证金，永续 + 交割）+ 币本位合约。榜单合成一张表，每个币后面贴「常客 / 新进榜 / 掉榜 / 新上」标签，可筛选排序。全市场基准改用宏观页「山寨整体」同一个篮子。",
-        "en": "Volume board now covers all of Binance: every spot pair (USDT / USDC / USD1 / FDUSD / BTC / fiat, converted at the day’s close) + USDⓈ-M (USDT and USDC margined, perpetual + delivery) + COIN-M. One table with regular / entrant / dropped / new tags, filterable and sortable. The market benchmark now uses the Macro page’s altcoin basket.",
-        "corrections_anchor": "2026-11-14-corevol"
-      },
-      {
-        "type": "data",
-        "zh": "评分研究立项：原型的 R / C / V / D 评分阈值是拍定的，第一轮回测（38 个有协议收入的代币，2023-03 起每月一次，判定标准事先写死）一项都没通过。已立项一轮评分研究（观测台「评分研究」页签放立项书：要检验哪些读数、数据、事先写死的判定标准、分工、阶段），研究出结论前不打分、不按分数排名，只摆读数和检验结论。建仓条件检查按证据等级拆开：已验证的和流程规则进判定，没验证过的只作提示。单币页新增「选币卡片」（《核心选币方法论》六问 + 卡片格式）。",
-        "en": "Score research opened: the prototype’s R/C/V/D thresholds were never tested and none passed the first backtest. A research plan (what to test, data, pre-set pass rules, roles, stages) is on the new “Score research” tab; until it concludes the page shows readings and test results, with no scores or score rankings. The entry checklist now counts only verified and process rules. Asset pages gain a six-question pick card.",
-        "corrections_anchor": "2026-11-14-corescore"
-      },
-      {
-        "type": "new",
-        "zh": "新增「拉盘复盘」：大叔 2026-07～10 的龙头与轮动研究（125 个币，锚点 08-19），单币详情显示它在上一轮 BTC 拉升里是龙头、跟涨还是落后。详情页新增日活用户、供给侧收入、国库、核心开发者（GitHub，下一次日更起）；规则和评分每一条都加了大白话说明。",
-        "en": "New “Rally replay” tab (Jul–Oct 2026 leaders-and-rotation study, 125 coins, anchor 08-19); asset pages show each coin’s class in the last BTC rally, plus active users, supply-side revenue, treasury and core developers (GitHub, from the next run). Every rule and score now has a plain-language explanation."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.14",
-    "date": "2026-11-14",
-    "notify": true,
-    "title_zh": "新模块：核心选币观测台",
-    "title_en": "New: core picks monitor",
-    "items": [
-      {
-        "type": "new",
-        "zh": "左侧导航新增「核心选币」（/core/）：把大叔的核心标的追踪（12 个回购 / 收入型协议 + 18 个叙事 / 赛道观察标的）搬上网站，每天自动更新。基本面看 DefiLlama 手续费、协议收入、持有人收入、业务量和估值倍数；资金面看币安成交额、现货 + 永续合并成交额榜（常客 / 新进榜 / 掉榜）；技术面看均线、RSI、回撤；每个标的有走势图、叙事阶段、解锁、风险记录。",
-        "en": "New “Core Picks” page (/core/): the core-asset tracker (12 buyback / revenue protocols + 18 narrative / sector watch names), updated daily. Fundamentals: DefiLlama fees, revenue, holder revenue, activity and valuation multiples; flows: Binance volume and a combined spot + perp volume board (regulars / entrants / exits); technicals: MAs, RSI, drawdowns. Each asset has charts, narrative stage, unlocks and risk notes."
-      },
-      {
-        "type": "new",
-        "zh": "建仓条件检查和风险提示：三道闸门直接读本站 L2 周期状态、BTC 本轮最低收盘和 L1 净流动性闸门；评分和规则全部标【假设】，只做排序和条件检查，不是买卖建议。代币化美股 / ETF 和黄金不进任何统计。",
-        "en": "Entry checklist and risk alerts: the three gates read this site’s L2 cycle state, the BTC cycle-low close and the L1 net-liquidity gate; all scores and rules are marked as hypotheses, for sorting and condition checks only, not trade advice. Tokenized stocks / ETFs and gold are excluded everywhere."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.13",
-    "date": "2026-11-13",
-    "notify": false,
-    "title_zh": "平台页 AI 研究摘要 · 发射台历史自动补齐",
-    "title_en": "Platform AI summaries · launchpad history backfill",
-    "items": [
-      {
-        "type": "data",
-        "zh": "发射台矩阵：每天按 DefiLlama 逐日序列重新同步近 60 天历史。DefiLlama 对新上榜平台会事后补历史（Montra、Ascend 上榜当天只给 2 天，第二天补到 11-05），以前只有前 60 名会补上，现在所有显示的平台都补。",
-        "en": "Launchpads: the last 60 days of history are re-synced daily from DefiLlama’s daily series. DefiLlama backfills new listings (Montra and Ascend had 2 days on listing, backfilled to 11-05 the next day); previously only the top 60 were refreshed, now every platform shown is.",
-        "corrections_anchor": "2026-11-13-lpresync"
-      },
-      {
-        "type": "new",
-        "zh": "平台二级页面：只要进过 0.1% 份额就一直保留；加「AI 研究摘要」（核心卖点、和其他发射台的区别、手续费怎么分、平台币、团队与背景、风险与疑点），只根据本站收集的 DefiLlama 资料与官网 / 文档正文整理，标明未人工核实（配好 API key 后自动生成）。",
-        "en": "Platform pages stay once a platform has crossed 0.1% share, and gain an AI research summary (selling points, how it differs, fee split, token, team, risks) written only from the DefiLlama data and site/docs text we collect, marked as unverified (generated once the API key is set)."
-      },
-      {
-        "type": "fix",
-        "zh": "链上扫描撤掉 Avalanche（发射台手续费份额不到 0.01%，免费节点一天都扫不完）；Elysium 上一个每天铸几千个币但都没有交易池的合约标为批量铸币，不算发射台。",
-        "en": "On-chain scan drops Avalanche (under 0.01% of launchpad fees; free nodes can’t finish a day). An Elysium contract minting thousands of tokens a day with no trading pools is marked as batch minting, not a launchpad."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.13",
-    "date": "2026-11-13",
-    "notify": false,
-    "title_zh": "涨跌腿详情页：去掉山寨轮动窗口读数卡",
-    "title_en": "Leg tracker page: altcoin-window card removed",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "/leg-tracker/ 的「当前读数」只留 BTC 当前这一腿和山寨整体两张卡，和宏观页、热币海报一致；山寨轮动窗口不再显示读数卡，规律说明那一节保留",
-        "en": "The leg tracker page now shows only the current BTC leg and the altcoin-wide leg, matching the macro page and the daily poster; the altcoin-window reading card is gone, its rule section stays."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.11.1",
-    "date": "2026-11-11",
-    "notify": false,
-    "title_zh": "周期图：每一腿都标百分比",
-    "title_en": "Cycle chart: every leg shows its move",
-    "items": [
-      {
-        "type": "new",
-        "zh": "发射台矩阵：近 30 日或近 7 日手续费份额 ≥ 0.1% 的平台都有二级页面（现在 30 个，如 Montra、Graphite、Bags、Clanker），排行里点名字直接进：手续费走势、份额与排名、分链，「产品与基本面」（一句话介绍并注明出处、叙事标签、代币、上 DefiLlama 时间、审计、融资、安全事件、团队信息待补），「钱怎么收、怎么分」（DefiLlama 口径原文），以及官网 / X / DefiLlama 数据源 / GitHub 入口。份额不到 0.1% 的仍直接跳 DefiLlama。pump.fun、Flap 等深度追踪页也加上了这两块。",
-        "en": "Launchpads: every platform with ≥ 0.1% of 30-day or 7-day fees now has its own page (30 today, e.g. Montra, Graphite, Bags, Clanker), linked from the ranking: fee history, share and rank, chain split, product & fundamentals (sourced one-liner, angle tags, token, DefiLlama listing date, audits, raises, incidents; team info pending), how fees are charged and split (DefiLlama methodology), and links to the site, X, the DefiLlama source and GitHub. Below 0.1% still opens DefiLlama. Deep-tracked pages (pump.fun, Flap…) get the same sections."
-      },
-      {
-        "type": "new",
-        "zh": "链上新币扫描加 Hyperliquid 系新链 Elysium（Kinetiq，chainId 99901，官方免费节点）：它上面的 Montra、Ascend 两个发射台 11-10 刚上 DefiLlama，近 30 天已占全网发射台手续费约 1%。",
-        "en": "On-chain scan adds Elysium (Kinetiq’s Hyperliquid-linked chain, chainId 99901, free official node): its launchpads Montra and Ascend joined DefiLlama on 11-10 and already take about 1% of launchpad fees over 30 days."
-      },
-      {
-        "type": "fix",
-        "zh": "周期图上的涨腿 / 跌腿标注改成两行（名字在上、百分比在下），窄的腿也写得下百分比；百分比直接取涨跌腿数据里每条腿的涨跌幅（和读数卡、详情页同一个数），放大缩小或只看一段时也不会少算",
-        "en": "Leg labels on the cycle chart now use two lines (name over percentage) so narrow legs also show their move; percentages come straight from the leg data, so they match the cards and stay correct when zoomed."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.11",
-    "date": "2026-11-11",
-    "notify": true,
-    "title_zh": "综合研判下面加「结合短期」",
-    "title_en": "Overall read: short-term context",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "四层综合研判下面加一段「结合短期」：BTC 这一腿在历史同类腿里的位置（天数和幅度各排第几），以及 2017 年以来跌（涨）到这个深度的腿最终走到哪、按中位还剩多少空间。只摆历史数字，不是买卖建议。截至 11-09：跌腿第 49 天、最深 −13.6%，时长比 99 条牛市跌腿里的 96 条都长、跌幅只比 21 条深；2017 年以来同类 35 条最终中位 −18.9%，按中位还有约 5 个百分点（一半情况 2～9 个）",
-        "en": "A \"short-term context\" paragraph now follows the four-layer read: where the current BTC leg ranks among comparable legs on duration and size, and where legs since 2017 that went this far ended up. Historical numbers only, not advice."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.10.1",
-    "date": "2026-11-10",
-    "notify": false,
-    "title_zh": "周期里的涨跌腿：可以放大看，图上直接标名字",
-    "title_en": "Legs-in-the-cycle chart: zoom and on-chart labels",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "宏观页顶部的周期图可以放大缩小：图上方 ＋ / － / ← / → / 复位，电脑上也能直接拖选一段放大、双击复位。背景区间直接写周期状态名字（牛市、牛市·顶部风险区、熊市…），每一腿直接写「涨腿 +48%」「跌腿 −13%」，不用再对着图例找颜色",
-        "en": "The cycle chart on the macro page now zooms (+ / − / ← / → / reset, or drag to zoom on desktop), cycle states are written inside their bands, and each leg is labelled with its move."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.10",
-    "date": "2026-11-10",
-    "notify": true,
-    "title_zh": "宏观页顶部：周期里的涨跌腿",
-    "title_en": "Macro page: legs inside the cycle",
-    "items": [
-      {
-        "type": "new",
-        "zh": "宏观页最上面加一张图：BTC 价格按涨腿 / 跌腿分色（青绿 = 涨腿，红 = 跌腿），背景色是当天的 L2 周期状态。一眼看出大周期在哪一段、短期在走哪一腿。默认看近 1 年，可切 3 年 / 本轮 / 全部（2012 年起）",
-        "en": "A new chart tops the macro page: BTC price coloured by up-leg / down-leg over the daily L2 cycle-state background, so the cycle stage and the current short-term leg read at a glance. Default 1Y; 3Y / this cycle / all (since 2012)."
-      },
-      {
-        "type": "improve",
-        "zh": "标清时间尺度：涨跌腿卡片标「短期 · 波段」（按天看，一条腿通常一到两周），四层综合研判标「长期 · 周期」（按月看）。长短期方向相反时，中间自动加一行历史对比，天数和幅度都写：例如现在「这一条已走 49 天、最深跌了 13.6%：时长比 99 条牛市跌腿里的 96 条都长，跌幅只比其中 21 条深」",
-        "en": "Time horizons are labelled: the leg cards are \"short term · swings\" (days; a leg usually lasts one to two weeks), the four-layer read is \"long term · cycle\" (months). When the two point different ways, a line compares the current leg with history on both duration and size."
-      },
-      {
-        "type": "improve",
-        "zh": "涨跌腿卡片只留 BTC 涨跌腿和山寨整体，山寨轮动窗口移到详情页；卡片配色改成全站终端风",
-        "en": "The leg card keeps only BTC and altcoins overall; the altcoin window moves to the detail page. Card colours now match the site."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.09.2",
-    "date": "2026-11-09",
-    "notify": true,
-    "title_zh": "加「山寨整体」涨跌腿",
-    "title_en": "New: altcoin-wide up/down leg",
-    "items": [
-      {
-        "type": "new",
-        "zh": "涨跌腿追踪卡片加一块「山寨整体」：把币安成交额前 50 左右的山寨币做成等权指数（每月 1 日按 30 日成交额重排，停牌 / 崩盘立刻剔除），用和 BTC 一样的折线规则切涨腿和跌腿，阈值 15%（山寨波动约是 BTC 的 1.5 倍）。截至 11-08：山寨整体跌腿第 42 天，−28.2%，反弹 15% 才算涨腿重新开始",
-        "en": "The leg tracker adds \"Altcoins overall\": an equal-weight index of ~50 top-volume Binance altcoins (re-ranked monthly by 30-day volume; halted or collapsed coins dropped at once), cut into up- and down-legs with the BTC rules at a 15% threshold. As of 11-08: day 42 of a down-leg, −28.2%."
-      },
-      {
-        "type": "data",
-        "zh": "篮子不含 BTC、ETH、稳定币、包装币，也不含代币化股票（币安 2026-06 起上线的 NVDAB、TSLAB 这类，10～11 月有 8 个按成交额挤进了前 50）。已下架币的历史照算，没有幸存者偏差。阈值对比：10%～25% 四档给出的当前方向一致",
-        "en": "The basket excludes BTC, ETH, stablecoins, wrapped coins and tokenized stocks (NVDAB, TSLAB etc.). Delisted coins keep their history, so no survivorship bias. Thresholds of 10–25% all give the same current direction."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.09.1",
-    "date": "2026-11-09",
-    "notify": true,
-    "title_zh": "AI Agent 页补上 Gang、Flap、Four.meme：交易地址、成交 BNB、新发币、毕业不再只算 AgentPad",
-    "title_en": "AI Agent page now includes Gang, Flap and Four.meme: traders, BNB volume, launches and graduations beyond AgentPad",
-    "items": [
-      {
-        "type": "new",
-        "zh": "再加入 Flap（只算发币时设了 Binance Agent ID 门禁的币，内盘每笔买卖链上要求持有 Agent ID）和 Four.meme（合约标记为 Agent 钱包创建的币，买卖不限 ID，单独标注）；页面新增「分平台（最近 7 天）」表。Four.meme 另有一个未公开文档的发币合约（交易者不全持有 Agent ID），未证实属于 Agent 生态，暂不计入",
-        "en": "Also added Flap (only tokens launched with the Binance Agent ID gate, where every curve trade requires an Agent ID on-chain) and Four.meme (tokens its contract marks as created by an Agent wallet; trading not ID-gated, labelled separately), plus a by-platform table for the last 7 days. A separate undocumented Four.meme launch contract (whose traders don't all hold an Agent ID) is not counted until it can be shown to be part of the Agent ecosystem"
-      },
-      {
-        "type": "data",
-        "zh": "每日买卖交易地址、成交 BNB、新发币、毕业币加入 Gang（gang.fun，合约强制只有持 Agent ID 的钱包能发币和买卖）。从 10-19 起全部重算；之前只算 AgentPad，而 AgentPad 10-24 后基本没人用，所以这几项长期接近 0。成交额只算 BNB 计价的币；Four.meme Agent、Flap Agent 还在接入中，范围见页面「范围」",
-        "en": "Daily traders, BNB volume, new launches and graduations now include Gang (gang.fun, whose contracts only let Agent ID holders launch and trade), recomputed from 10-19. Previously only AgentPad was counted, which went almost idle after 10-24. Volume counts BNB-quoted tokens only; Four.meme Agent and Flap Agent are still being added",
-        "corrections_anchor": "#rc-2026-11-09-gang"
-      }
-    ]
-  },
-  {
-    "version": "2026.11.09",
-    "date": "2026-11-09",
-    "notify": true,
-    "title_zh": "涨腿追踪升级为「涨跌腿追踪」",
-    "title_en": "Leg Tracker now covers down-legs too",
-    "items": [
-      {
-        "type": "improve",
-        "zh": "BTC 每天必在一条涨腿或一条跌腿之中，不再有「没有进行中的涨腿」的空状态。跌腿显示：已走天数、高点到最低收盘的跌幅（对照历史牛市回撤分位）、现价距高点、反弹确认线（最低收盘 ×1.10，收盘站上 = 涨腿重新开始）。现在是跌腿第 48 天，−13.6%（截至 11-08）",
-        "en": "BTC is always in either an up-leg or a down-leg, so there is no more empty \"no rally\" state. Down-legs show days so far, drop from the peak to the lowest close (against historical bull drawdown percentiles), distance from the peak, and the reversal line (lowest close ×1.10). Currently day 48 of a down-leg, −13.6% (as of 11-08)."
-      },
-      {
-        "type": "new",
-        "zh": "详情页加「全部行情的涨腿与跌腿」：2010-07-18 起全部日线用同一套 10% 折线逐条切开，不分牛熊的持续天数与幅度分位、当前这一腿在历史里的位置、最近几条腿、牛熊拆开四组。上线前回放核对：截至 2026-09-27 共 5,916 天、305 条腿，牛市涨 103 / 跌 99、熊市涨 49 / 跌 54，与研究原件逐条一致",
-        "en": "The detail page adds \"Every up-leg and down-leg\": all daily closes since 2010-07-18 cut with the same 10% zigzag; duration and size percentiles, where the current leg sits, recent legs, and a bull/bear split. Replay check: 5,916 days and 305 legs as of 2026-09-27, matching the research original leg by leg."
-      },
-      {
-        "type": "data",
-        "zh": "数据：2017-08-17 起币安现货 BTCUSDT 已收盘日线，之前用 Coin Metrics PriceUSD（缓存在仓库，历史不变）。新增 /data/leg_history.json",
-        "en": "Data: closed Binance BTCUSDT daily candles from 2017-08-17, Coin Metrics PriceUSD before that (cached in the repo). New file /data/leg_history.json."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.08.2",
-    "date": "2026-11-08",
-    "notify": true,
-    "title_zh": "新增「涨腿追踪」与山寨轮动窗口",
-    "title_en": "New: Leg Tracker and the altcoin window",
-    "items": [
-      {
-        "type": "new",
-        "zh": "新页面 /leg-tracker/：BTC 这一轮上涨走了多少天、涨了多少、腿内最大回撤，对照历史 103 条牛市涨腿的长度和回撤分布；89 天提示线（假设级）；我们测过但不成立的说法单独列出。读数卡放在宏观页最上面、四层综合研判之上（首页也有一张）",
-        "en": "New page /leg-tracker/: days, gain and max in-leg drawdown of the current BTC rally, against the length and drawdown distribution of 103 historical bull-market rallies; the day-89 marker (hypothesis grade); claims we tested that failed are listed separately. The reading card sits at the top of the macro page, above the four-layer overall read (also on the home page)."
-      },
-      {
-        "type": "new",
-        "zh": "山寨轮动窗口：BTC 收盘 10 日涨幅 ≥15% 记点火，点火后 7 天内最高收盘日为 D0，D0+24 只减不加、D0+30 清零，BTC 收盘跌破 D0×0.90 提前关闭。只是纸面观察读数，不是开仓信号，不给个币名单",
-        "en": "Altcoin window: a 10-day BTC close gain ≥15% is an ignition; D0 is the highest close within 7 days; trim only from D0+24, cleared at D0+30, closed early if BTC closes below D0×0.90. A paper observation, not an entry signal; no coin list."
-      },
-      {
-        "type": "data",
-        "zh": "数据：币安现货 BTCUSDT 已收盘 UTC 日线，每天 UTC 00:53 更新；上线前回放 2026-09-25～09-28 四天与海报读数逐项一致（第 89 天 +47.8%、回撤 6.9%，第 90 天亮「多头只减不加」，D0=08-27）",
-        "en": "Data: closed Binance BTCUSDT UTC daily candles, updated daily; replays of 2026-09-25 to 09-28 matched the poster readings item by item."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.08",
-    "date": "2026-11-08",
-    "notify": true,
-    "title_zh": "发射台名录（logo + 叙事） · 事件日历加监管 / 立法二元表决",
-    "title_en": "Launchpad directory (logos + angles) · Calendar adds regulatory / legislative votes",
-    "items": [
-      {
-        "type": "new",
-        "zh": "新发射台监控页加「发射台名录」：链上扫到、认得出名字的发射台做成卡片，带 logo、所在链与设施、叙事标签（如 代币化股票 / RWA、AI Agent、税币、持币分红）、一句话介绍（标明出处）、活跃度和官网 / X / DefiLlama 链接，可按名字、叙事搜索和按链筛选；同一平台的多个合约 / 配置合并成一张（如 Float 的几套 LaunchLab 配置、Flap 的 Portal 与 VaultPortal）。logo 和官网简介每天自动抓，认不出名字的合约折进「扫描明细」。",
-        "en": "New launchpad monitor adds a launchpad directory: cards for every launchpad we see on-chain and can name, with logo, chain and venue, angle tags (tokenized stocks / RWA, AI Agent, tax tokens, holder rewards…), a sourced one-liner, activity and site / X / DefiLlama links; searchable by name or angle and filterable by chain. Multiple contracts/configs of one platform are merged (e.g. Float’s LaunchLab configs; Flap’s Portal and VaultPortal). Logos and site blurbs are fetched daily; unnamed contracts move into the scan details."
-      },
-      {
-        "type": "new",
-        "zh": "事件日历的比特币大事件里加「监管 / 立法表决」（REG）：国会 / 委员会对加密法案的表决、SEC 对加密产品的最终决定日、其他地区的监管表决。只收有官方日期和官方来源的，标「未检验」，不给统计数字。2026-11-08 核对：未来 60 天没有符合条件的（JitoSOL ETF 申请已撤回；ISE 加密信托期权 11-11 截止日不是最终决定）",
-        "en": "BTC events now include regulatory / legislative votes (REG): congressional and committee votes on crypto bills, SEC final decision dates on crypto products, and votes elsewhere. Only items with an official date and source; marked untested, no statistics. Checked 2026-11-08: none qualify in the next 60 days."
-      },
-      {
-        "type": "new",
-        "zh": "SEC 对加密产品的最终批准 / 否决期限改为每天自动从 Federal Register 官方接口扫描：只收不能再延期的最终期限，出了批准 / 否决令或撤回就自动拿掉。回测今年能抓到 iShares 比特币备兑收益 ETF（5-30）、Nasdaq 比特币指数期权（5-27）、JitoSOL ETF（11-15，后撤回）",
-        "en": "SEC final approve/disapprove deadlines for crypto products are now scanned daily from the Federal Register API: only final deadlines, dropped automatically once an order or withdrawal appears."
-      },
-      {
-        "type": "new",
-        "zh": "国会委员会对加密法案的表决会（参院 Business Meeting、众院 Markup，带官方钟点）和加密法案的总统签署期限，也改为每天自动从国会图书馆官方接口扫描。院会表决和其他国家的表决每周人工核对一次",
-        "en": "Congressional committee votes on crypto bills (with official times) and presidential signing deadlines are now scanned daily from the Library of Congress API. Floor votes and non-US votes are checked by hand weekly."
-      }
-    ]
-  },
-  {
-    "version": "2026.11.06",
-    "date": "2026-11-06",
-    "notify": true,
-    "title_zh": "新发射台监控 · 中文站改用新加坡时间 · 宝可梦报告英文版 · L3 恢复 · 日更提前",
-    "title_en": "New launchpad monitor · Chinese site in Singapore time · Pokémon report in English · L3 restored · earlier daily run",
-    "items": [
-      {
-        "type": "new",
-        "zh": "新发射台监控（二级页面 /launchpad/discovery/）：不等 DefiLlama 收录，每天扫 22 条 EVM 链前一个 UTC 日的新币，按发币合约归到「工厂」，标新出现和起量的；Solana 按 Meteora DBC、Raydium LaunchLab 的配置拆出各发射台前端；另列 GeckoTerminal 新收录入口和自称发射台的项目。发射台矩阵页上加了入口卡片",
-        "en": "New launchpad monitor (/launchpad/discovery/): before DefiLlama lists them, we scan the previous UTC day's new tokens on 22 EVM chains and group them by creating contract, flagging new and ramping factories; on Solana we split Meteora DBC and Raydium LaunchLab into front ends; plus new GeckoTerminal entries and self-described launchpads. An entry card sits on the launchpad matrix page"
-      },
-      {
-        "type": "new",
-        "zh": "新发射台监控页加「AI Agent 发射台 · 重点关注」：DefiLlama 上和 AI Agent 叙事有关的发射台单独列出（强相关 / 待确认两档，含 Clanker、Virtuals、Ignix、AGNT 等），附链上扫描里名字带 Agent / AI 的工厂和前端；入口卡片加 AI Agent 摘要。另加「链覆盖」表：按近 30 天发射台手续费份额标出哪些链在扫、哪些达门槛待接入",
-        "en": "The new launchpad monitor adds 'AI Agent launchpads · focus': launchpads tied to the AI-agent narrative on DefiLlama (strong / to confirm, incl. Clanker, Virtuals, Ignix, AGNT), plus on-chain factories and front ends named Agent / AI; the entry card shows an AI-agent summary. A chain coverage table shows which chains are scanned and which are above the bar to add"
-      },
-      {
-        "type": "data",
-        "zh": "发射台矩阵：全网手续费汇总趋势、当日变化拆解和「钱在哪」的前 8 名，改成和跨链排行一样按近 7 日手续费排序（原来按近 90 天），平台配色随之调整；跨链排行等表格标题、表头写明是手续费，不是成交量",
-        "en": "Launchpad matrix: the top 8 in the sector trend, day-over-day breakdown and 'where the money is' now follow the cross-chain ranking's 7-day fees (was 90 days), with colors updated; ranking titles and headers now say fees, not volume"
-      },
-      {
-        "type": "fix",
-        "zh": "AI Agent 页恢复日更并补齐 10-29 至 11-05：采集从大叔电脑搬到 GitHub 云端，每天自动跑；从注册表部署起独立重算全部历史，和原有 10-19 至 10-28 逐项一致。范围仍是已核的 AgentPad 子集",
-        "en": "The AI Agent page updates daily again, with 10-29 to 11-05 filled in: collection moved to GitHub's cloud; full history independently recomputed from the registry deployment and matching the earlier 10-19 to 10-28 values exactly. Scope remains the verified AgentPad subset"
-      },
-      {
-        "type": "data",
-        "zh": "发射台矩阵标出「沿用前一日」的平台：DefiLlama 还没出当天数据的平台（如 StonkFun），排行、头部指标、当日变化拆解里标「沿用 MM-DD」，头部写明沿用几家、占比多少；补出后自动换成真实值",
-        "en": "The launchpad matrix now tags platforms carried over from their last day (not yet published by DefiLlama, e.g. StonkFun) in the ranking, headline and day-over-day breakdown, with the count and share noted; real values replace them once published",
-        "corrections_anchor": "#rc-2026-11-06-carry"
-      },
-      {
-        "type": "data",
-        "zh": "时间显示：后端统计统一 UTC+0 不变；前端中文站显示新加坡时间（UTC+8，原「北京时间」，钟点相同），英文站显示美东时间",
-        "en": "Time display: statistics stay in UTC+0; the Chinese site shows Singapore time (UTC+8), the English site US Eastern time",
-        "corrections_anchor": "#rc-2026-11-06-utc"
-      },
-      {
-        "type": "new",
-        "zh": "《宝可梦线下卡价翻了一倍，链上抽卡却在降温：持有 CARDS，该看什么？》补英文版，PDF 中英文都可下载",
-        "en": "English edition of the Pokémon card RWA / CARDS report, with PDF"
-      },
-      {
-        "type": "fix",
-        "zh": "L2 周期层、L3 筹码层恢复日更：数据源 bitview 10-31 前后升级接口（查询参数改名、分龄与地址序列改名、筹码分布去掉日期列表），L3 停在 10-29、L2 一直在用缓存。已按新接口改好，历史数值逐日核对一致；筹码分布改取前一个已收盘日",
-        "en": "L2 cycle and L3 supply layers update again: bitview upgraded its API around 10-31 (renamed query parameter, renamed age-band and address series, no date list for the supply distribution); L3 had stopped at 10-29 and L2 was running on cache. Both now use the new API, with history checked day by day; the supply distribution now uses the last closed day"
-      },
-      {
-        "type": "fix",
-        "zh": "日更加一个早场（UTC 03:40）：GitHub 定时任务近来常晚 6–8 小时，前一天的数据要拖到新加坡时间次日凌晨 2 点左右才上线",
-        "en": "An earlier daily run (03:40 UTC): GitHub schedules have recently started 6–8 hours late, pushing the previous day's data to around 1 PM ET"
-      }
-    ]
-  },
-  {
-    "version": "2026.11.03",
-    "date": "2026-11-03",
-    "notify": true,
-    "title_zh": "两篇报告补英文版、统一版式",
-    "title_en": "Two reports now in English, unified layout",
-    "items": [
-      {
-        "type": "new",
-        "zh": "两篇旧报告补英文版并统一版式：《发币回暖了，找币的没有》《2,263 场众筹，55 场毕业，无人赚钱：pools.trade 拆解报告》换成和其他报告一样的报告头，pools.trade 那篇配色改成全站报告统一的暖白蓝红；文字和数字不变，PDF 中英文都可下载",
-        "en": "English editions of two earlier reports, now in the same layout as the rest: 'Launches are back, discovery isn't' and the pools.trade teardown; text and numbers unchanged, PDF in both languages"
-      }
-    ]
-  },
-  {
-    "version": "2026.11.02",
-    "date": "2026-11-02",
-    "notify": true,
-    "title_zh": "发射台阶段补「缓慢降温 / 缓慢升温」 · 新报告：发币回暖了，找币的没有",
-    "title_en": "Launchpad slow-cooling / slow-warming stages · New report: launches are back, discovery isn't",
-    "items": [
-      {
-        "type": "data",
-        "zh": "发射台活动温度阶段新增「缓慢降温 / 缓慢升温」：单周没跌（涨）满 10%、但近两周累计跌（涨）超 10% 时不再叫「盘整」；「一般持续几天」不再计入 1–2 天的来回跳动",
-        "en": "Launchpad stages add Slow cooling / Slow warming: a two-week move beyond ±10% without a 10% week is no longer called Steady; 'usually lasts' no longer counts 1–2 day flickers",
-        "corrections_anchor": "#rc-2026-11-02-lpstage"
-      },
-      {
-        "type": "new",
-        "zh": "补发报告《发币回暖了，找币的没有：二级发现层为什么掉队》（2026-09-08 写成，数据口径日 2026-08-29；中文，可下载 PDF）",
-        "en": "Published 'Launches are back, discovery isn't: why the secondary discovery layer fell behind' (written 2026-09-08, data as of 2026-08-29; Chinese only, PDF available)"
-      }
-    ]
-  },
-  {
-    "version": "2026.10.29",
-    "date": "2026-10-29",
-    "notify": true,
-    "title_zh": "发射台长周期位置 · AI Agent 页 · 时间与价格口径统一 · pools.trade 报告",
-    "title_en": "Launchpad long-run position · AI Agent page · unified time and price basis · pools.trade report",
-    "items": [
-      {
-        "type": "new",
-        "zh": "发射台活动温度第一屏改成两个尺度：近 2 年温度（仪表盘，0 ≈ 近 2 年常态下沿）+ 长周期位置（全部历史小图、比可比段最高低多少、是常态下沿的几倍）；周期页加全部历史大图（全部 / 2 年 / 1 年、线性 / 对数）",
-        "en": "Launchpad activity temperature now shows two scales: the 2-year temperature dial and a long-run position card (full-history sparkline, distance from the comparable peak, multiple of the normal lower edge); the cycles page adds a full-history chart (All / 2Y / 1Y, linear / log)"
-      },
-      {
-        "type": "new",
-        "zh": "「已在这个阶段 N 天」下面直接显示这个阶段一般持续几天和进度条；底部改写扫描覆盖：DefiLlama 收录的全部发射台、几条链、计入部分占类目手续费多少",
-        "en": "'In this stage for N days' now shows the stage's usual duration with a progress bar; the footer states coverage: all launchpads DefiLlama lists, how many chains, and the share of category fees counted"
-      },
-      {
-        "type": "new",
-        "zh": "新增 AI Agent 页：币安 Agent ID 生态六项核心数据（累计 / 新增 Agent ID、交易地址、曲线成交额、新发币、毕业），交易类数据目前只覆盖 AgentPad",
-        "en": "New AI Agent page: six core Binance Agent ID metrics (cumulative / new IDs, trading addresses, curve volume, launches, graduations); trading metrics cover AgentPad only for now"
-      },
-      {
-        "type": "data",
-        "zh": "时间与价格口径统一：所有数据按 UTC 0 点收盘的完整日对齐，L2 刻度尺、L3 价格位置改用收盘价并写明收盘时刻；页面钟点中文站写北京时间、英文站写美东时间",
-        "en": "Unified time and price basis: data aligns to full UTC days closing at 00:00 UTC; the L2 ruler and L3 price bar use that close and show its time; clock times read Beijing time (Chinese) / US Eastern (English)",
-        "corrections_anchor": "#rc-2026-10-29-close"
-      },
-      {
-        "type": "new",
-        "zh": "补发报告《2,263 场众筹，55 场毕业，无人赚钱：pools.trade 拆解报告》（2026-08-18 写成）",
-        "en": "Published the pools.trade teardown report (written 2026-08-18; Chinese only)"
-      }
-    ]
-  },
-  {
-    "version": "2026.10.26",
-    "date": "2026-10-26",
-    "notify": true,
-    "title_zh": "新报告：宝可梦卡 RWA · 报告按分类筛选",
-    "title_en": "New report: Pokémon card RWA · reports filterable by category",
-    "items": [
-      {
-        "type": "new",
-        "zh": "新报告《宝可梦线下卡价翻了一倍，链上抽卡却在降温：持有 CARDS，该看什么？》（中文，可下载 PDF）",
-        "en": "New report on tokenized Pokémon cards and the CARDS token (Chinese only, PDF available)"
-      },
-      {
-        "type": "new",
-        "zh": "分析报告页加分类按钮：全部 / BTC / MEME / RWA / AI Agent，网址带分类（如 /reports/#RWA）可直接分享",
-        "en": "Reports page now filters by category: All / BTC / MEME / RWA / AI Agent; the URL keeps the category (e.g. /reports/#RWA) for sharing"
-      }
-    ]
-  },
-  {
-    "version": "2026.10.22",
-    "date": "2026-10-22",
-    "notify": true,
-    "title_zh": "L4 重做 + 事件日历 + 发射台活动温度 + 交易所与 ETF 持币",
-    "title_en": "L4 rebuilt, event calendar, launchpad activity temperature, exchange + ETF holdings",
-    "items": [
-      {
-        "type": "data",
-        "zh": "L4 换成检验过的版本：只有「资金费率 30 日均转负」（空头拥挤）一条会改动作；其余 8 个读数按过去两年分位只描述温度；撤掉旧的恐慌贪婪 / 资金费率 / 未平仓打分",
-        "en": "L4 now uses the tested version: only '30-day average funding below zero' (crowded shorts) changes the action; eight other readings describe temperature by two-year percentile; the old Fear & Greed / funding / OI score is retired",
-        "corrections_anchor": "#rc-2026-10-22-l4"
-      },
-      {
-        "type": "new",
-        "zh": "事件日历：美联储议息、CPI、非农公布前后 BTC 一般会晃多大（已单独检验，只说幅度不说方向），以及 Web3 行业会议与代币事件汇总；首页加「未来 7 天」",
-        "en": "Event calendar: how much BTC typically swings around FOMC, CPI and payrolls (individually tested; magnitude, not direction), plus a digest of Web3 conferences and token events; 'Next 7 days' on the home page"
-      },
-      {
-        "type": "new",
-        "zh": "发射台活动温度（MEME 发射台赛道冷热）放到发射台矩阵页最上面，每日更新：温度仪表、当前阶段（寒冬 / 回暖 / 盛夏 / 退潮 / 盘整）、这一轮热潮走到哪、各阶段一般持续几天；新增「钱在哪」，看手续费份额在各链、各平台之间怎么分。研究快照截至 2026-10-17，之后每天接矩阵页的同一类目数据，热潮按同一套规则每天重算",
-        "en": "Launchpad activity temperature (how hot MEME launchpads are) now leads the launchpad matrix page and updates daily: the dial, current stage (Winter / Warming / Summer / Cooling / Steady), where this wave stands and how long stages usually last; plus 'Where the money is' — fee share by chain and platform. The research snapshot runs to 2026-10-17; after that the same category total is pulled daily and waves are recomputed with the same rules"
-      },
-      {
-        "type": "new",
-        "zh": "L3 新增现货 ETF 持币和「交易所 + ETF 合计」：看交易所流出的币是去了 ETF，还是去了链上自托管",
-        "en": "L3 adds spot ETF holdings and 'exchanges + ETFs combined': did coins leaving exchanges go into ETFs or into on-chain self-custody?"
-      }
-    ]
-  },
-  {
-    "version": "2026.10.11",
-    "date": "2026-10-11",
-    "notify": true,
-    "title_zh": "L3 筹码层重做 + 周末特辑第 3 期 + 报告可下载 PDF",
-    "title_en": "L3 supply layer rebuilt, weekend special #3 and report PDFs",
-    "items": [
-      {
-        "type": "new",
-        "zh": "L3 筹码层按新研究重做：短期持有者成本 +1σ 上方压力区、短期持有者成本参考支撑、筹码集中度 + 30 天波动的「大波动预警」，每张卡都能点进去看全部历史；新增价格位置条、筹码分布图和最近几次碰线记录",
-        "en": "L3 rebuilt on new research: the STH cost +1σ pressure zone, STH cost as reference support and a large-move warning from supply concentration + 30-day volatility, each with a full-history page; plus a price-position bar, a supply map and recent touch records"
-      },
-      {
-        "type": "data",
-        "zh": "L3 层结论从「交易所 7 日净流量」改为「价格相对压力区的位置 + 大波动预警」；交易所流量和大户 / 散户持币保留，改为只作描述",
-        "en": "The L3 verdict moved from 7-day exchange net flow to price position vs the pressure zone + the large-move warning; exchange flows and whale/retail holdings stay as descriptive lines",
-        "corrections_anchor": "#rc-2026-10-11-l3"
-      },
-      {
-        "type": "data",
-        "zh": "综合研判的 L3 段改写价格位置和大波动预警，不再判断筹码和周期方向「一致 / 背离」",
-        "en": "The overall read's L3 paragraph now covers price position and the large-move warning instead of flow/cycle agreement",
-        "corrections_anchor": "#rc-2026-10-11-comp"
-      },
-      {
-        "type": "new",
-        "zh": "《37 条比特币周期规则，我挨个回测了一遍：15 条已经失灵》中英文版上线",
-        "en": "New report: 'I Back-tested 37 Bitcoin Cycle Rules One by One: 15 Have Stopped Working' (Chinese and English)"
-      },
-      {
-        "type": "new",
-        "zh": "报告页可以下载 PDF：按你正在看的语言下载，统一为浅色版，方便阅读和打印",
-        "en": "Reports can be downloaded as PDF in the language you are reading, always in the light layout for reading and printing"
-      },
-      {
-        "type": "improve",
-        "zh": "宏观仪表盘：综合研判的结论和分层说明拉开间距；四层 Tab 加大、加底色，点击时页面不再跳动；「标签说明」加展开箭头",
-        "en": "Macro dashboard: more breathing room in the overall read; bigger, clearer layer tabs that no longer jump the page when clicked; an arrow on 'What the tags mean'"
-      }
-    ]
-  },
-  {
-    "version": "2026.10.08",
-    "date": "2026-10-08",
-    "notify": true,
-    "title_zh": "宏观仪表盘改版：四层切换 + 四层综合研判 + 周期层指标卡",
-    "title_en": "Macro dashboard redesign: layer tabs, a four-layer overall read and cycle gauges",
-    "items": [
-      {
-        "type": "new",
-        "zh": "宏观仪表盘改为 L1~L4 标签切换，每个标签直接显示该层结论、主要依据、切换条件和与昨日比",
-        "en": "The macro dashboard now switches between L1–L4 tabs; each shows the layer verdict, main evidence, switch conditions and the change from yesterday"
-      },
-      {
-        "type": "new",
-        "zh": "综合研判改为四层合成：方向看 L2 周期，节奏看 L1 宏观，筹码和情绪负责确认与提醒",
-        "en": "The overall read now combines all four layers: the cycle sets direction, macro sets pace, flows and sentiment confirm and caution"
-      },
-      {
-        "type": "new",
-        "zh": "L2 周期层改为状态机；「估值与持有者」6 个指标可点进去看全部历史、区间规则和状态解读；关键价位改为刻度尺；周期状态图扩展到 2012 年至今",
-        "en": "L2 is now a state machine; its six valuation & holder gauges open full histories, zone rules and interpretations; key levels are drawn as a ruler; the cycle chart now starts in 2012"
-      },
-      {
-        "type": "new",
-        "zh": "新手说明、更新日志、反馈入口（一键在 X 上 @ 站长）",
-        "en": "A guide, this changelog and a feedback button (one click to mention us on X)"
-      },
-      {
-        "type": "improve",
-        "zh": "指标详情页支持 1 年 / 3 年 / 5 年 / 全部切换，展示数据源能提供的最长历史，新增当前解读、状态切换记录和上一个 / 下一个指标",
-        "en": "Indicator pages switch between 1Y / 3Y / 5Y / All, show the longest history each source offers, and add an interpretation, zone-switch history and previous / next links"
-      },
-      {
-        "type": "fix",
-        "zh": "首页与宏观页同一指标数值不一致：首页改读最新数据，日志摘要标明冻结时间",
-        "en": "The same gauge showed different numbers on the home and macro pages: the home page now reads the latest data and log excerpts are marked with their freeze time"
-      },
-      {
-        "type": "fix",
-        "zh": "L2 信号同时写「本轮已出现」和「本轮未触发」的矛盾：名字里改写规则类型，另起标签写实际情况",
-        "en": "L2 signals no longer say both 'seen this cycle' and 'not triggered': the rule type moves into the name and the actual status gets its own tag"
-      },
-      {
-        "type": "data",
-        "zh": "链上类和百分比变化类指标调整统计起点，排除早期基数过小的时段",
-        "en": "On-chain and percentage-change gauges get new statistics windows that drop the early small-base period",
-        "corrections_anchor": "#rc-2026-10-08-stats"
-      },
-      {
-        "type": "data",
-        "zh": "综合研判规则改为四层合成",
-        "en": "The overall read now combines all four layers",
-        "corrections_anchor": "#rc-2026-10-08-comp"
-      },
-      {
-        "type": "data",
-        "zh": "L2 周期层改为状态机，下线单指标估值卡（MVRV Z-Score、NUPL、Mayer、Puell、Pi Cycle 等，旧链接有停用说明页）",
-        "en": "L2 became a state machine and the single-gauge valuation cards were retired (MVRV Z-Score, NUPL, Mayer, Puell, Pi Cycle…; old links now explain where they went)",
-        "corrections_anchor": "#rc-2026-10-08"
-      }
-    ]
-  },
-  {
-    "version": "2026.10.05",
-    "date": "2026-10-05",
-    "notify": false,
-    "title_zh": "周末特辑英文版 + 网站提速",
-    "title_en": "English weekend report + faster pages",
-    "items": [
-      {
-        "type": "new",
-        "zh": "《宏观到底管不管比特币？》英文版上线",
-        "en": "English edition of 'Does Macro Actually Move Bitcoin?'"
-      },
-      {
-        "type": "improve",
-        "zh": "去掉国内常打不开的 Google Fonts，样式和脚本独立缓存，悬停预取，点击响应更快",
-        "en": "Dropped Google Fonts, cached styles and scripts separately and prefetch on hover for faster clicks"
-      }
-    ]
-  },
-  {
-    "version": "2026.10.04",
-    "date": "2026-10-04",
-    "notify": false,
-    "title_zh": "L1-B 加密资金通道 + 分析报告板块",
-    "title_en": "L1-B crypto funding channels + reports",
-    "items": [
-      {
-        "type": "data",
-        "zh": "「L1.5」改名「L1-B 加密资金通道（只确认、不预测）」，稳定币主线改为去重口径，新增 ETF 13 周与资金轮动矩阵",
-        "en": "'L1.5' became 'L1-B crypto funding channels'; the stablecoin main line is de-duplicated; ETF 13-week flows and the rotation matrix were added",
-        "corrections_anchor": "#rc-2026-10-04"
-      },
-      {
-        "type": "new",
-        "zh": "分析报告板块上线，报告自动生成深色版",
-        "en": "Reports section with automatic dark versions"
-      }
-    ]
-  },
-  {
-    "version": "2026.10.02",
-    "date": "2026-10-02",
-    "notify": false,
-    "title_zh": "L1 宏观层重建 + 中英双语",
-    "title_en": "L1 rebuild + bilingual site",
-    "items": [
-      {
-        "type": "data",
-        "zh": "L1 宏观流动性按《L1 宏观层数据维度规格》重建：乐观度第一、实际利率四态与情境格、流动性闸门",
-        "en": "L1 rebuilt per the L1 spec: optimism first, real-yield states and the scenario grid, liquidity gate",
-        "corrections_anchor": "#rc-2026-10-02"
-      },
-      {
-        "type": "new",
-        "zh": "中英双语、深浅主题、指标详情页全历史与正常波动范围",
-        "en": "Bilingual site, light/dark themes, full-history indicator pages with normal ranges"
-      }
-    ]
-  }
+ {
+  "version": "2026.12.10.1",
+  "date": "2026-12-10",
+  "notify": true,
+  "title_zh": "发射台：平台币回购对比换新",
+  "title_en": "Launchpads: platform-token buyback comparison redesigned",
+  "items": [
+   {
+    "type": "feature",
+    "zh": "发射台一级页「回购对比」换成新模块：30 日趋势和四象限总览 → 核心指标对比矩阵表 → 点行展开单币「理论回购 vs 实付回购」双柱图。理论回购按各平台公开规则算，实付来自链上销毁或平台披露，两者分开；缺数据标「待接入」，不当 0。公式、规则和状态判定阈值在标题旁 ⓘ。",
+    "en": "The launchpad page's buyback comparison is replaced: 30-day trend and quadrant overview → comparison matrix → click a row for the per-token rule-vs-executed buyback chart. Rule buyback follows each platform's published rules; executed comes from on-chain burns or platform disclosure; missing data shows Pending, never 0. Formulas, rules and status thresholds are behind the ⓘ."
+   }
+  ]
+ },
+ {
+  "version": "2026.12.08.1",
+  "date": "2026-12-08",
+  "notify": true,
+  "title_zh": "周期图：被跌破的「熊末→牛初」不再显示",
+  "title_en": "Cycle chart: a broken 'late bear → early bull' is no longer drawn",
+  "items": [
+   {
+    "type": "data",
+    "corrections_anchor": "#rc-2026-12-08-recovery",
+    "zh": "「熊末→牛初」是后置确认的阶段：12-03 收盘跌破本轮最低收盘 58,525，说明底部没有确认。宏观页周期图里 8-27 至 12-02 那段不再显示为「熊末→牛初」，按它之前的状态（熊底区）显示，图下方「现在：熊底区」天数同步；2014 年同类一段同样处理。原始判定、解读日志、台账不改。",
+    "en": "'Late bear → early bull' is confirmed after the fact. The Dec 3 close broke the cycle-low close of 58,525, so the bottom was never confirmed: on the macro-page cycle chart Aug 27 – Dec 2 is now drawn as the state before it (bottom zone), the day count follows, and the same 2014 stretch is treated alike. Original verdicts, logs and ledgers are untouched."
+   },
+   {
+    "type": "improve",
+    "zh": "周期图最新一天换了状态，当天就画出一截背景色。",
+    "en": "When the latest day changes state, the cycle chart now draws its background that same day."
+   }
+  ]
+ },
+ {
+  "version": "2026.12.06.1",
+  "date": "2026-12-06",
+  "notify": false,
+  "title_zh": "核心标的 SOL：二级研究维度（M1–M7）上线",
+  "title_en": "Core assets SOL: research dimensions (M1–M7)",
+  "items": [
+   {
+    "type": "new",
+    "zh": "SOL 详情页新增 L1 公链研究维度：SOL/BTC 全历史走势与第二周期分位、大盘涨跌周的 SOL 倍数、区块空间利用率、流通量对 2029 上限、ETF 与上市国库公司台账、R4 客户端集中度刻度与 R1–R5 防线、EV 情景 / 周期对照 / 过热双口径实验室。SOL/BTC、倍数、周期高低点、流通量每日从 Binance 与 Solana RPC 自动算；暂无自动源的标「沿用 11-20」。",
+    "en": "SOL detail adds L1 research dimensions: SOL/BTC history with cycle-2 percentiles, up/down beta vs BTC, block-space use, supply vs 2029 cap, ETF and treasury holders, client-concentration gauge and R1–R5, plus EV / cycle / overheat labs. Live values are computed daily from Binance and Solana RPC; the rest are marked as of 11-20."
+   },
+   {
+    "type": "fix",
+    "zh": "价位表跌破熊底时盈亏比改为「暂停」、跌破压力底「熔断」，与状态机一致；决策台卡片与主结论框去掉左侧色条。",
+    "en": "Price table now shows paused / halted below the bear / stress floor, matching the state machine; side colour bars removed."
+   }
+  ]
+ },
+ {
+  "version": "2026.12.05.2",
+  "date": "2026-12-05",
+  "notify": false,
+  "title_zh": "核心标的：卡片首页、逐价位盈亏比、出货计划、论证过程",
+  "title_en": "Core assets: card home, per-price odds, exit plan, reasoning",
+  "items": [
+   {
+    "type": "new",
+    "zh": "首页改为卡片，网页一排 2 张，点进去看详情；说明文案收进 ⓘ。",
+    "en": "Card home, two per row on desktop; click through to detail; the intro text moved into an info tip."
+   },
+   {
+    "type": "new",
+    "zh": "详情页新增「每个价位合不合适」（逐价位盈亏比、距熊底安全边际）、止盈三档出货计划、四档情景涨幅，以及折叠的「论证过程」（总指挥稿 + Claude 算术复核）。概率与出货比例为人工先验，未回测。",
+    "en": "Detail page adds per-price odds and safety margin, a three-step exit plan, scenario returns, and a collapsible reasoning section (drafted by the lead, arithmetic re-checked). Probabilities and exit ratios are judgement, untested."
+   },
+   {
+    "type": "fix",
+    "zh": "快照超过 2 小时不再整页变灰，保留上次结论并加「快照已过期」提示。",
+    "en": "A snapshot older than 2h no longer greys out the page; the last conclusion stays with a stale notice."
+   }
+  ]
+ },
+ {
+  "version": "2026.12.05.1",
+  "date": "2026-12-05",
+  "notify": false,
+  "title_zh": "发射台：回购对比搬到一级页，平台详情只留核心判断",
+  "title_en": "Launchpads: buyback comparison moves to the main page; detail pages keep core readings",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "回购对比搬到发射台一级页（赛道大盘）：日回购额 / 7 日均 / 市值 / 回购收益率四个维度一张图标签切换，下面表格带回购市盈率和盈亏比；明确写出趋势图前 12 名里有回购的是哪几个。平台详情页不再放对比。",
+    "en": "Buyback comparison moves to the Launchpad main page: daily / 7d-average buyback, market cap and yield in one tabbed chart, with P/E and reward/risk in the table; the page lists which of the top 12 are included. Detail pages no longer carry it."
+   },
+   {
+    "type": "improve",
+    "zh": "平台详情页顶部只放核心判断：盈亏比、回购销毁市盈率（30 日 / 7 日）、回购收益率；去掉能从趋势图直接看出的 KPI 块、近 7 天表、行情 / 估值小卡。分账比率和份额改按天。",
+    "en": "Detail pages open with the core readings only: reward/risk, buyback P/E (30d / 7d) and yield; KPI tiles, the 7-day table and token / valuation tiles are gone. Take rate and share are now daily."
+   },
+   {
+    "type": "improve",
+    "zh": "发射台页签加「当前页 / 切换 →」提示；起量预警加 全部 / 重点 / 提醒 / 观察 筛选；级别标签挪到平台名旁；AI 研究摘要重新排版。",
+    "en": "Launchpad tabs show Current / Open; ramp alerts get All / Priority / Alert / Watch filters; the level chip sits next to the name; the AI summary is re-laid out."
+   }
+  ]
+ },
+ {
+  "version": "2026.12.04.3",
+  "date": "2026-12-04",
+  "notify": true,
+  "title_zh": "龙头选币：新增「核心标的」决策台（首个标的 SOL）",
+  "title_en": "Leader picks: new Core assets desk (SOL first)",
+  "items": [
+   {
+    "type": "new",
+    "zh": "龙头选币默认打开「核心标的」：6 列总表 + 单币决策台（价格水位尺、3 档分批台阶、修正盈亏比、3 个独立信号桶、事件卡、证据抽屉、待办提醒）。资金费率、24h 清算、SOL ETF 净流、稳定币、非 Meme 收入、客户端占比全部自动读取，每小时刷新。原排行榜移到「海选排行榜」页签，切过去才加载。决策台是大叔自用实盘口径，直接给仓位动作。",
+    "en": "Leader picks opens on Core assets: a 6-column table plus a per-asset desk (price ladder, 3 scaling steps, adjusted odds, 3 signal buckets, event card, evidence drawer, to-do reminders). Funding, 24h liquidations, SOL ETF flows, stablecoins, non-meme revenue and client share are read automatically every hour. The old board moved to a lazy-loaded tab. The desk is the owner's own trading view, with direct position actions."
+   },
+   {
+    "type": "new",
+    "zh": "新增「数据状态」页（口径与规则下方）：哪里的数据没及时出、什么原因、去哪排查，出问题的排在最前；宏观指标过期会写明是源头没更新还是换算没跟上。",
+    "en": "New Data status page: what is late, why, and where to look; stale macro indicators say whether the source or the calculation is behind."
+   }
+  ]
+ },
+ {
+  "version": "2026.12.04.2",
+  "date": "2026-12-04",
+  "notify": true,
+  "title_zh": "发射台活动温度：昨天 / 上周 / 上月 + 近 180 天记录",
+  "title_en": "Launchpad activity temperature: yesterday / last week / last month + 180-day record",
+  "items": [
+   {
+    "type": "new",
+    "zh": "温度表盘下面新增「昨天 / 上周 / 上月」三个读数（带档位和升降分数），右边加近 180 天逐日温度曲线，底色是五档温度，悬停看每天的值。每一天都只用当天以前的数据重算，是当时看到的数；可在周期页底部下载。",
+    "en": "Below the temperature gauge: yesterday / last week / last month readings with level and change, plus a 180-day daily curve on five-level bands. Each day is recomputed from data up to that day; downloadable at the bottom of the cycle page."
+   }
+  ]
+ },
+ {
+  "version": "2026.12.04.1",
+  "date": "2026-12-04",
+  "notify": true,
+  "title_zh": "发射台平台页：买入位置、多平台回购对比",
+  "title_en": "Launchpad pages: entry levels, side-by-side buyback",
+  "items": [
+   {
+    "type": "new",
+    "zh": "平台币板块新增「买入位置」：日线盈亏比（到 30 日高 ÷ 到 30 日低）、关键价位对应市值、日成交量与日回购销毁额 / 枚数。",
+    "en": "The token section adds Entry levels: daily reward/risk, key levels with market cap, daily volume and buyback value / token counts."
+   },
+   {
+    "type": "improve",
+    "zh": "「每日手续费」「协议收入 · 给持币人」改成按天看；新增小时走势（价格 + 池子成交量，打开页面时实时读取，不存历史）。",
+    "en": "Daily fees and revenue / to-holders charts now show day-by-day values; a live hourly price and pool-volume chart is added (read on load, nothing stored)."
+   },
+   {
+    "type": "improve",
+    "zh": "估值只看回购销毁市盈率（市值 ÷ 年化回购销毁额，近 30 日和近 7 日两个窗口）和回购收益率，去掉和币无关的收入市盈率。",
+    "en": "Valuation now shows only buyback P/E (30-day and 7-day windows) and buyback yield; the revenue P/E is removed."
+   },
+   {
+    "type": "new",
+    "zh": "回购对比：趋势图前几名里有自家币的平台，每日手续费、每日回购额两张图并排，加近 7 日回购额 / 枚数 / 年化回购收益率表。",
+    "en": "Buyback comparison: own-token launchpads side by side with daily fee and buyback charts and a 7-day table."
+   },
+   {
+    "type": "improve",
+    "zh": "平台页同一数据维度合成一张卡，右上角「日 / 小时」切换，默认按天；回购销毁市盈率新增逐日曲线（近 30 日 / 近 7 日窗口）。",
+    "en": "Each data dimension is now one card with a Daily / Hourly switch (default daily); buyback P/E gains a daily curve (30-day and 7-day windows)."
+   }
+  ]
+ },
+ {
+  "version": "2026.12.01.3",
+  "date": "2026-12-01",
+  "notify": true,
+  "title_zh": "发射台矩阵分成「赛道大盘」和「新币挖掘」",
+  "title_en": "Launchpads split into Sector and Token discovery",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "发射台矩阵分两个页签，页签就是信息卡：「赛道大盘」放温度、全网手续费趋势和跨链排行；「新币挖掘」放起量预警、链上新币和新上榜，卡上直接写重点 / 提醒几条。",
+    "en": "The launchpad page now has two tabs that double as readout cards: Sector (temperature, fee trend, ranking) and Token discovery (ramp alerts, on-chain launches, new listings)."
+   },
+   {
+    "type": "improve",
+    "zh": "起量预警卡改版：左边平台起量（现在的量 + 近 45 天小图），右边平台币（现价 + 近 30 天价格缩略图），虚线标起量日。",
+    "en": "Ramp alert cards redesigned: venue ramp on the left (level + 45-day sparkline), platform token on the right (price + 30-day chart), dashed line at the ramp day."
+   },
+   {
+    "type": "improve",
+    "zh": "跨链排行直接标出正在起量的平台（标签 + 左侧色条），加「正在起量」筛选；关注池撤掉（和趋势图重复）。汇总趋势图补齐第 12 个平台。手机上长周期图默认显示最近一段。",
+    "en": "The ranking marks ramping venues and adds a Ramping filter; the watch pool is removed. The fee trend now shows all 12 venues. On phones the long-run chart opens at the most recent stretch."
+   }
+  ]
+ },
+ {
+  "version": "2026.12.01.2",
+  "date": "2026-12-01",
+  "notify": true,
+  "title_zh": "起量预警分级 + 链上发币起量 + 关注池",
+  "title_en": "Ramp alert tiers, on-chain launch ramps, watch pool",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "起量预警按「波次类型 × 规模档」分级：规模档看这一波峰值占全赛道同期手续费的份额（大 ≥3% / 中 ≥1% / 小 ≥0.2% / 微），新台子第 2、3 波且规模中以上为重点，第一次起量规模大为重点；老平台再放量多为提醒或观察。级别表在预警卡的「规则」里。",
+    "en": "Ramp alerts are now graded by wave type × size (the wave's peak share of sector fees: large ≥3% / mid ≥1% / small ≥0.2% / tiny); the level matrix is in the alert card's rules."
+   },
+   {
+    "type": "new",
+    "zh": "链上发币数起量也进预警：本站扫描的 22 条 EVM 链按发射台合并逐日新币数，规则同手续费（门槛 300 个/天，规模按占全部扫描链新币的份额）；同一平台手续费也起量时并成一条，DefiLlama 还没收录的新台子单独列出。没登记平台币的标「未登记币」。",
+    "en": "On-chain launch counts now trigger ramp alerts too (22 scanned EVM chains, merged per launchpad, 300 tokens/day floor); merged with the fee alert when both ramp; venues not on DefiLlama yet are listed on their own."
+   },
+   {
+    "type": "new",
+    "zh": "发射台矩阵加「关注池」：近 7 日或 30 日手续费份额 ≥ 0.3%、正在预警、或有自己平台币的平台（现在 21 个），每个按自己的刻度画近 60 天小图；汇总图仍只画前 12 名看全局，起量监控覆盖全部有逐日数据的平台。",
+    "en": "New watch pool on the launchpad page: venues with ≥0.3% fee share, an active alert or their own token, each with a 60-day sparkline on its own scale; the stacked chart stays at the top 12."
+   }
+  ]
+ },
+ {
+  "version": "2026.12.01.1",
+  "date": "2026-12-01",
+  "notify": true,
+  "title_zh": "发射台：起量预警 + 平台币监控",
+  "title_en": "Launchpads: ramp alerts + platform tokens",
+  "items": [
+   {
+    "type": "new",
+    "zh": "新增「发射台起量预警」，放在终端总览和发射台矩阵最上面：平台手续费近 3 天日均 ≥ $5,000 且到前两周常态的 3 倍算起量，一波退潮后再起量是第二波；上线半年内平台的第 2、3 波标「重点」，单日尖峰降为观察。每条预警附平台币：起量后涨跌、近 7 天、市值、流动性和 K 线链接；第一次出现时冻结读数，之后对账。起因：Montra 11-26 第二波放量、MONTRA 几天涨了几倍，原来页面上没有任何提醒。",
+    "en": "New launchpad ramp alerts at the top of the overview and the launchpad page: a ramp is 3-day average fees ≥ $5,000/day and 3× the prior two weeks; a new ramp after a wave fades is a second wave. Waves 2–3 of platforms under six months old are Priority; one-day spikes drop to Watch. Each alert shows the platform token (change since the ramp, 7 days, market cap, liquidity, chart link) and is frozen when first seen for later review."
+   },
+   {
+    "type": "new",
+    "zh": "每个平台二级页都按原「深度追踪」的日更口径出数：当日 / 7 日均（含环比）、协议收入与分账比率、矩阵份额、距单日峰值、近 7 天逐日表、手续费 7 日均线、收入与给持币人走势；有自己平台币的再加行情、收盘价走势和估值（收入 / 回购市盈率、回购收益率，窗口不足 30 天标 ⚠），并列出这个平台的历次起量。跨链排行加「平台币 · 7 天」一列和「有自己的币」筛选。",
+    "en": "Every platform page now carries the former deep-tracked daily dimensions (day / 7-day average with change, revenue and take rate, share, distance from peak, last 7 days, fee and revenue trends), plus token quotes, price chart and valuation (revenue / buyback P/E, yield) for platforms with their own token, and the platform's ramp history. The ranking gains a token column and an own-token filter."
+   },
+   {
+    "type": "improve",
+    "zh": "发射台矩阵做减法：去掉顶部 5 个数字卡、生态份额条（按链百分比已在生态按钮上）、当日手续费变化拆解、深度追踪平台表和它的走势图；全网手续费汇总趋势前 8 名扩到前 12 名；链上新发射台监控和新上榜移到页面底部「新台子线索」。",
+    "en": "Launchpad page trimmed: removed the KPI tiles, chain share bar (chain % now on the filter buttons), day-over-day breakdown and the deep-tracked table and chart; the sector fee trend shows the top 12 instead of 8; on-chain discovery and new listings moved to the bottom."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.30.4",
+  "date": "2026-11-30",
+  "notify": true,
+  "title_zh": "山寨整体改成固定 50 个币",
+  "title_en": "Altcoin basket fixed at 50 coins",
+  "items": [
+   {
+    "type": "data",
+    "corrections_anchor": "alt-fixed-50",
+    "zh": "「山寨整体」篮子改成每天固定 50 个币：每月 1 日按 30 日成交额取前 50，月中有币下架由下一名补上，不再每天数量不同。等权、链式计算，换币不跳点。全部历史按新规则重算：15% 换腿线不变（完整腿 132 条，旧篮子 128 条），当前跌腿起点由 09-27 变为 10-05。",
+    "en": "The altcoin basket is now always 50 coins: the top 50 by 30-day volume each month, with a delisted coin replaced by the next one. Equal weight, chain-linked. History recomputed; the 15% leg threshold is unchanged (132 completed legs vs 128 before); the current down-leg now starts on Oct 5 instead of Sep 27."
+   },
+   {
+    "type": "new",
+    "zh": "涨跌腿详情页加「山寨整体指数」走势图：等权（正式口径）和市值加权（单币最多 10%，近一年起并行记录）两条线，并从这一腿的低点画出反弹确认线和同阶段历史涨腿的一半 / 九成幅度，方便对照。",
+    "en": "The Leg Tracker page adds an altcoin index chart: equal-weight (official) and cap-weighted (each coin ≤ 10%, recorded from a year ago) lines, with the reversal line and the half / 9 in 10 sizes of past up-legs measured from this leg's low."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.30.3",
+  "date": "2026-11-30",
+  "notify": true,
+  "title_zh": "宏观页改版：一眼看清结论",
+  "title_en": "Macro page redesign: the conclusion first",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "宏观页改名「BTC 宏观仪表盘」，分三块：价格周期图 → 短期波段（BTC 涨跌腿、变盘预警、山寨整体一排三卡）→ BTC 四层框架（综合研判 + 四张层卡片，每张有结论、关键读数和位置条，点进去看完整指标）。长说明收进「图例与说明」弹窗，判定明细和常见问题默认折叠。",
+    "en": "The macro page is now the BTC macro dashboard in three parts: the cycle chart, short-term swings (BTC leg, volatility coil and altcoins side by side), and the four-layer framework (an overall read plus four layer cards with key readings and position bars). Long notes moved into a popup; verdict details and FAQ start folded."
+   },
+   {
+    "type": "new",
+    "zh": "周期图加「美联储与宏观」开关（默认关）：打开后显示利率阶段、实际利率、纳指泳道，并列出 2015 年以来每个加息 / 降息 / 暂停阶段里 BTC 的同期涨跌。",
+    "en": "A Fed & macro switch on the cycle chart (off by default) shows the rate, real-yield and Nasdaq lanes plus BTC's move in every hiking / cutting / pause phase since 2015."
+   },
+   {
+    "type": "improve",
+    "zh": "综合研判一句话改成连贯的一句：先说大周期在哪个阶段，再补充宏观、筹码、短期里有信号的几条；不再写「方向偏多 / 向上」这类像预测的词，短期统一叫「温度」。",
+    "en": "The overall read is now one connected sentence: the big-cycle phase first, then whichever of macro, supply and short-term readings have something to say; no more forecast-like words such as \"leaning up\"."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.30.2",
+  "date": "2026-11-30",
+  "notify": false,
+  "title_zh": "发射台交易者扫描提速；拉宏观加总时限",
+  "title_en": "Faster launchpad trader scan; time cap on macro fetch",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "Flap 内盘一天的买卖从 11 月中的约 14 万笔涨到约 30 万笔，逐笔查发起钱包单天要 13 分钟，超出预算，11-23 / 26 等几天扫了一大半又整天作废。现在并发查询（单天约 3～4 分钟），并且先把两家的昨天扫完再往回补；口径不变。",
+    "en": "Flap curve trades grew from ~140k to ~300k a day, so one day's sender lookups took 13 minutes and several days were discarded half-done. Lookups now run in parallel (~3–4 minutes a day) and yesterday is scanned for both platforms before any backfill. Method unchanged."
+   },
+   {
+    "type": "fix",
+    "zh": "11-28 总调度的发布步骤在拉宏观处无输出挂了 45 分钟被取消，当天各板块数据都没更新。拉宏观现在最多跑 12 分钟，超时沿用上一版宏观数据，其余板块照常发布。",
+    "en": "On 11-28 the publish step hung for 45 minutes while fetching macro data and was cancelled, so nothing updated that day. The macro fetch is now capped at 12 minutes; on timeout the previous macro data is kept and everything else still publishes."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.30.1",
+  "date": "2026-11-30",
+  "notify": true,
+  "title_zh": "新卡片：变盘预警（横盘压缩程度）",
+  "title_en": "New card: Volatility Coil (range compression)",
+  "items": [
+   {
+    "type": "new",
+    "zh": "宏观页涨跌腿卡下面新增「变盘预警」：BTC 横了几天、振幅多大、现价附近筹码有多集中，合成一个压缩程度刻度（一半 / 九成），附 L3 大波动预警读数。详情页 /macro/breakout-watch/ 有近 90 天走势、L4 资金费率方向参考、历史对账表和口径说明。",
+    "en": "A new Volatility Coil card under the leg tracker on the Macro page: how many days BTC has moved sideways, how wide the range is and how concentrated supply is near price, blended into one compression scale (Half / 9 in 10), with the L3 large-move warning alongside. The detail page /macro/breakout-watch/ has the last 90 days, the L4 funding direction reference, a track-record table and definitions."
+   },
+   {
+    "type": "new",
+    "zh": "上线前回测（2013 年起）：压缩程度本身没有预测力——首次进入「压缩明显」59 次，之后 30 天出现 15% 以上单边 33 次（56%），普通日子是 60%；涨跌各占一半。所以只作描述读数，档位名不用「变盘在即 / 一触即发」这类预测说法。",
+    "en": "Pre-launch backtest (since 2013): compression alone does not predict — of 59 first entries into 'Compressed', 33 (56%) saw a 15%+ one-way move within 30 days, vs 60% on ordinary days, split evenly up and down. So it is graded descriptive, and tier names avoid predictive words."
+   },
+   {
+    "type": "improve",
+    "zh": "「关于」页改写为网站介绍：周期刻度看位置、龙头选币和 Alpha 雷达筛标的、研报做研究支撑，用历史回溯屏蔽噪音。另外按 UI 规范把状态类标签（在用 / 已接 / 拒绝 / 已扫描、功能有无）从涨跌色换成状态色。",
+    "en": "The About page now describes what the site does: cycle scales for position, Leader Picks and the Alpha Radar for screening, research reports as backing, and backtests to filter noise. Status tags (live / rejected / scanned, feature yes-no) moved from up/down colors to status colors per the UI spec."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.29.4",
+  "date": "2026-11-29",
+  "notify": true,
+  "title_zh": "菜单精简 + 新版组件样式",
+  "title_en": "Leaner menu + refreshed components",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "左侧菜单只留核心板块：终端总览、宏观仪表盘、发射台矩阵、龙头选币、Alpha 雷达、Web3研报、解读日志。聪明钱、AI Agent、RWA 收到 Alpha 雷达下面的「选币来源」；事件日历并进终端总览，从首页「未来 7 天」点进去。所有网址不变。",
+    "en": "The menu now lists only the core sections: Overview, Macro, Launchpads, Leader Picks, Alpha Radar, Web3 Research, Journal. Smart Money, AI Agent and RWA sit under Alpha Radar as its sources; the event calendar is reached from the Overview's \"Next 7 days\" card. All URLs are unchanged."
+   },
+   {
+    "type": "improve",
+    "zh": "卡片、页签、表格、折叠区、按钮统一新样式：页签选中改为底部高亮线，表格行悬停高亮，折叠区加箭头，键盘操作有清晰的焦点框；检验等级标签改成中性色 + 线型（已验证实线、未检验虚线、已证伪删除线），不再借用涨跌色；手机上可点的地方都不小于 40px。",
+    "en": "Cards, tabs, tables, folds and buttons share the new style: selected tabs get an underline, table rows highlight on hover, folds show an arrow, keyboard focus is clearly outlined; evidence-grade tags are now neutral with line styles (solid = verified, dashed = untested, struck = falsified) instead of borrowing up/down colours; every tappable control on phones is at least 40px."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.29.3",
+  "date": "2026-11-29",
+  "notify": false,
+  "title_zh": "全站配色按 UI 规范 v2.1 更新",
+  "title_en": "Site colours updated to UI spec v2.1",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "涨跌色微调（深色更柔和、浅色对比度达标）；涨跌腿卡和回撤图里「超出历史九成」那一段改用独立的越界色（紫），不再借用跌红 / 琥珀；图表序列色和发射台温度色换成新色板；菜单「分析报告」改名「Web3研报」，地址不变。数据、模块和文案都没动。",
+    "en": "Up / down colours refined (softer in dark mode, accessible contrast in light mode); the \"beyond 9 in 10\" segment on leg cards and the drawdown chart now uses a dedicated out-of-range colour (violet) instead of borrowing red / amber; chart series and launchpad temperature colours use the new palette; the \"Reports\" menu item is renamed \"Web3 Research\" (same URL). Data, modules and copy are unchanged."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.29.2",
+  "date": "2026-11-29",
+  "notify": false,
+  "title_zh": "周期图缩放改成滚轮 / 拖动 / 捏合",
+  "title_en": "Cycle chart: wheel zoom, drag pan, pinch",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "宏观页周期图去掉 ＋ / － / ← / → 按钮：滚轮以鼠标位置为中心缩放，按住拖动平移，触控板左右滑动平移，手机双指捏合缩放，双击或点「复位」回到默认范围；1Y / 3Y / 本轮 / 全部保留为快捷范围。美联储泳道标签改为「美联储利率」。",
+    "en": "The macro cycle chart no longer uses + / − / ← / → buttons: scroll to zoom around the cursor, drag to pan, swipe sideways on a trackpad, pinch on phones, double-click or Reset to go back; 1Y / 3Y / cycle / all stay as shortcuts. The Fed lane is now labelled \"Fed rate\"."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.29.1",
+  "date": "2026-11-29",
+  "notify": false,
+  "title_zh": "宏观页周期图加「美联储与宏观泳道」",
+  "title_en": "Cycle chart gets Fed and macro lanes",
+  "items": [
+   {
+    "type": "new",
+    "zh": "宏观页顶部「周期里的涨跌腿」图下方加三条灰度泳道：美联储政策阶段（零利率 / 加息 / 降息 / 暂停）、10 年实际利率（13 周升幅 ≥ 0.40 个百分点的日子铺灰底）、纳指（对数，含 200 日均线）；主图底边标每次议息（▲加息 ▼降息，≥50bp 用大号）。泳道和主图同一条横轴，缩放、1Y / 3Y / 本轮 / 全部切换自动对齐；悬停十字线贯穿全部，提示里有政策阶段第 N 天、联邦基金区间、实际利率及 13 周变化、纳指相对 200 日均线的偏离。原有 L2 背景色、涨跌腿线色、判定逻辑都没动。议息表在 data/macro/fomc_decisions.json，每次议息后手动追加一行。",
+    "en": "Three greyscale lanes now sit under the \"legs in the cycle\" chart on the Macro page: Fed policy phase (zero rates / hiking / cutting / on hold), 10y real yield (grey shading where the 13-week rise is ≥ 0.40pp) and the Nasdaq (log, with its 200-day average); each FOMC move is marked on the main chart's bottom edge (▲ hike, ▼ cut, larger for ≥ 50bp). Lanes share the main chart's x-axis, so zoom and the 1Y / 3Y / cycle / all ranges stay aligned; the crosshair runs through all of them and the tooltip shows policy phase day N, Fed funds range, real yield with its 13-week change and the Nasdaq's gap to its 200-day average. L2 shading, leg colours and the state logic are unchanged. Fed decisions live in data/macro/fomc_decisions.json, appended by hand after each meeting."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.26.1",
+  "date": "2026-11-26",
+  "notify": false,
+  "title_zh": "访问统计加细：站内点击、滚动深度、模块曝光",
+  "title_en": "Richer analytics: on-site clicks, scroll depth, module views",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "Umami 统计从原来的 8 个动作扩到全站：每次点击（导航、卡片、链接、按钮）、滚动到 25 / 50 / 75 / 100%、各板块进入视口的曝光。不用 cookie，不收集个人身份信息；访问统计说明已同步更新。埋点长期保留，之后改版也继续埋。",
+    "en": "Umami now covers the whole site: every click (navigation, cards, links, buttons), scroll depth at 25 / 50 / 75 / 100%, and module views when a section enters the viewport. No cookies, no personal identity data; the analytics note is updated accordingly. Tracking stays in place across future redesigns."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.23.1",
+  "date": "2026-11-23",
+  "notify": false,
+  "title_zh": "发射台交易者 / 发币人：公共节点取不到的日志改走存档节点",
+  "title_en": "Launchpad traders / creators: archive-node fallback for logs",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "BSC 公共节点的日志实测只保留 25～30 小时，每天下午那次扫「昨天」时前半天已经被清掉，11-16、11-19、11-21、11-22 四天因此没记上。现在取不到的那段改从存档节点取（只取事件日志，逐笔查发起钱包仍走公共节点），并往回补最近 7 天里缺的日子；口径不变。",
+    "en": "The BSC public node keeps only 25–30 hours of logs, so the afternoon run lost the first half of the previous day; 11-16, 11-19, 11-21 and 11-22 were not recorded. Missing log ranges now come from an archive node (logs only), and missing days in the last 7 are backfilled. Method unchanged."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.22",
+  "date": "2026-11-22",
+  "notify": false,
+  "title_zh": "周期图：标明牛熊分段是滞后的",
+  "title_en": "Cycle chart: the bull/bear shading is marked as lagging",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "宏观页「周期里的涨跌腿」图下面加一段提示：牛熊分段要等收盘和链上条件确认才变色，是每天当时的判定、不是预测；处在「熊末→牛初」时写出本轮最低收盘和离它多远——只有日线收盘跌破才退回熊市，盘中跌破不算。",
+    "en": "A note under the \"legs inside the cycle\" chart: the bull/bear shading changes only after closes and on-chain conditions confirm it, so it lags; in \"late bear → early bull\" it shows the cycle's lowest close and the distance to it — only a daily close below it sends the state back to bear."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.17.1",
+  "date": "2026-11-17",
+  "notify": false,
+  "title_zh": "Alpha 看板改按综合分排名；分类只留有币 / 无币两类",
+  "title_en": "Alpha board now ranked by composite score; two groups only (tokenless / has token)",
+  "items": [
+   {
+    "type": "new",
+    "zh": "综合分 v3（满分 100，各维度分值不同）：创新 0–40（非线性，开创品类最高）、资源导入 0–10、流量起势 0–15、团队 −20～15（不公开 0、不良记录 −20、实名人数越多和背景越强分越高）、真实需求 0–10、普通人可参与与分配公平 0–10、解锁抛压 −15～0。资源导入和流量起势只在创新 ≥ 15 分时全额计入，否则按一半计。排名用保守分（只加查清的项），同时显示全查清后最高可能和查清比例。研究评分，未经历史回测检验，不是买卖建议。",
+    "en": "Composite v3 (100 pts, unequal weights): innovation 0–40, resources 0–10, traction 0–15, team −20–15, real demand 0–10, access & fairness 0–10, unlock pressure −15–0. Momentum counts in full only when innovation ≥ 15. Ranked by the conservative score; max and coverage shown. Research score, not back-tested, not trade advice."
+   },
+   {
+    "type": "improve",
+    "zh": "看板分类只留「无币收入榜」「有币 · 收入新起量」两类（按有没有代币分），新上架、手动线索、本站板块改成币名旁的小标签。",
+    "en": "Board groups reduced to tokenless / has token; other origins shown as tags."
+   },
+   {
+    "type": "new",
+    "zh": "综合分每天记一行到 data/alpha/comp_history.json，只追加不回改，用来以后检验分数。",
+    "en": "Daily composite scores logged append-only to data/alpha/comp_history.json."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.16.6",
+  "date": "2026-11-16",
+  "notify": false,
+  "title_zh": "发射台量的质量：Four.meme、Flap 接上交易者和发币人（试点）",
+  "title_en": "Launchpad quality: traders and creators for Four.meme and Flap (pilot)",
+  "items": [
+   {
+    "type": "new",
+    "zh": "Four.meme 和 Flap（BSC）开始按 UTC 完整日读平台合约自己的买卖和创建事件：交易者 = 当天内盘买卖的不同钱包，经交易机器人 / 路由合约下单的换成发起交易的钱包；发币人 = 创建事件里不同的发币钱包。毕业后在 DEX 上的成交不算，都是下限；7 天去重要攒满 7 天才显示；前 10 个钱包按笔数算，按成交额算还要统一计价币，待接入。其它平台仍是「待接入」。",
+    "en": "Four.meme and Flap (BSC) now read the platforms' own buy/sell and create events per full UTC day: traders = distinct wallets trading on the bonding curve that day (trades routed through bot/router contracts are attributed to the wallet that sent the transaction); creators = distinct wallets in create events. Post-graduation DEX trades are excluded, so both are floors. 7-day unique counts appear once 7 days are collected; the top-10 share is by trade count. Other platforms remain pending."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.16.5",
+  "date": "2026-11-16",
+  "notify": false,
+  "title_zh": "Alpha 雷达：新发现卡定稿",
+  "title_en": "Alpha Radar: the New card, final version",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "顶部第四张卡定为「新发现」：数字是 3 天内新进的机会数，下面一行是这些机会的补证进度（研究观察 / 待核验 / 未补证）；点卡片左侧只列新发现。撤掉上一版的新发现 / 补证切换和右侧待补证清单，完整清单仍在页面底部的折叠区。",
+    "en": "The fourth top card is now New: cards added in the last 3 days, with their research progress below. Clicking it lists only those. The earlier switch and queue panel are removed; the full queue stays in the collapsed section at the bottom."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.16.4",
+  "date": "2026-11-16",
+  "notify": false,
+  "title_zh": "Alpha 雷达：补证卡片改为先看待补证清单",
+  "title_en": "Alpha Radar: the research card opens the queue list first",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "补证状态卡去掉下载链接，改为「看待补证清单」：右侧先列出全部待补证的机会（新发现排最前，点名字进详情），清单底部再给完整 JSON 下载。",
+    "en": "The research card no longer links straight to the download. It opens the queue list first; the full JSON download is at the bottom of the list."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.16.3",
+  "date": "2026-11-16",
+  "notify": false,
+  "title_zh": "Alpha 雷达：看板顶部数字卡即页签",
+  "title_en": "Alpha Radar: the top cards are now the board tabs",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "看板的一级页签移到顶部数字卡：点「有参与入口 / 预警观察 / 全部」直接切换；新发现与补证状态合成一张卡，卡内切换，默认看新发现。左侧列表不再重复一排页签。",
+    "en": "The first-level tabs moved up into the top cards. The new-discoveries and research-status cards are merged into one with a switch, defaulting to new discoveries."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.16.2",
+  "date": "2026-11-16",
+  "notify": false,
+  "title_zh": "Alpha 雷达：看板可按来源和类型多选",
+  "title_en": "Alpha Radar: filter the board by source and type",
+  "items": [
+   {
+    "type": "new",
+    "zh": "看板在有参与入口 / 预警观察 / 全部等一级页签下加两行二级筛选：来源（无币收入榜、收入新起量、新上架、手动线索、本站板块）和类型（交易与投机基础设施、现实摩擦解决等）。默认全选，可单选、多选；KPI 数字仍按全量统计。",
+    "en": "Under the first-level tabs, the board now has two multi-select rows: source (tokenless revenue, revenue ramp, new listing, manual, site board) and business type. All are selected by default; the KPI counts still cover the full set."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.16.1",
+  "date": "2026-11-16",
+  "notify": false,
+  "title_zh": "Alpha 雷达：每个协议有了独立页面",
+  "title_en": "Alpha Radar: a standalone page per protocol",
+  "items": [
+   {
+    "type": "new",
+    "zh": "有实质读数的机会卡各出一个独立页面（如 /alpha/montra/）：成交、费用、协议收入、协议抽成、上线天数、代币、资金参与方式、量从哪来、发射台质量、研究记录和证据链接全部直接写在页面上，方便转发和搜索；交互机会卡的链接排里加「单页」。",
+    "en": "Each card with real readings now has its own static page (e.g. /alpha/montra/) with all readings in the HTML; the interactive card links to it."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.15.9",
+  "date": "2026-11-15",
+  "notify": false,
+  "title_zh": "全站结论只说状态，不给动作",
+  "title_en": "Summaries state conditions, not actions",
+  "items": [
+   {
+    "type": "data",
+    "corrections_anchor": "#rc-2026-11-15-expr",
+    "zh": "首页 / 宏观页综合研判的一句话不再带「风险预算照常 / 打七折 / 不追高」，L4 资金费率信号改为写出历史次数和上涨比例。判定规则不变，旧日志保持原样。",
+    "en": "The overall line no longer appends 'risk budget' or 'no chasing' clauses; the L4 funding signal now shows its historical count and hit rate. Verdict rules unchanged; past logs untouched."
+   },
+   {
+    "type": "improve",
+    "zh": "同一规则推到宏观页各层和龙头选币：L2 防顶说明改成回放统计、L3 压力区和大波动预警改成状态描述、L4 页签写出历史次数、流动性闸门去掉「只打折不加仓」；口径页引用的研究框架原文标「作者自用规则」。",
+    "en": "The same rule now covers the macro layers and core picks: the L2 top-risk note shows replay statistics, L3 notes describe conditions, the L4 tab shows its track record, the liquidity gate drops 'discount only, no adds'; verbatim framework rules on the methodology page are labelled as the author's own."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.15.8",
+  "date": "2026-11-15",
+  "notify": true,
+  "title_zh": "Alpha 雷达改版：每张卡回答「量从哪来、量是不是真的、激励后还剩多少」",
+  "title_en": "Alpha Radar: every card now asks where volume comes from, whether it is real, and what is left after incentives",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "「可投资机会」改名「有参与入口」：只说明有资金参与的方式，不代表研究过、更不代表可以执行。看板顶部加「怎么读」和状态流转（原始线索 → 待核验 → 研究观察，任何一步都可能拒绝），各个计数都写清分母和口径。",
+    "en": "“Investable” renamed “Has entry”: it only means capital can take part. Added a how-to-read note, the status flow, and definitions for every count."
+   },
+   {
+    "type": "new",
+    "zh": "每张卡新增「成交与变现」：成交 24 小时 / 7 天 / 30 天、近 7 天占 30 天的比例、30 天费用 / 协议收入 / 持币人收入、协议抽成；上线不满 30 天的标「实际历史只有 N 天」。例：Montra 近 7 天占 30 天 79%，协议抽成 0.40%，实际历史 10 天。",
+    "en": "New “Volume & monetisation” block: 24h/7d/30d volume, 7d share, fees vs revenue vs holder revenue, take rate, and a short-history flag."
+   },
+   {
+    "type": "new",
+    "zh": "新增「量从哪来 · 量的质量」：积分空投 / 新链首发 / 补贴 / 自然需求各标 高 / 中 / 低 / 待验证（研究补证给）；发射台类平台接发射台板块的发币数、7 天存活、交易者。关键事件（积分开放 / 结束、主网上线、发币）列在走势图下面。「为什么在看」改为「核心判断」，加参与者实际能拿到什么、下次复核日。",
+    "en": "New volume-source & quality section, launchpad quality from the launchpad board, key-event timeline, and a core-read box with what participants actually get and the next review date."
+   },
+   {
+    "type": "improve",
+    "zh": "历史对照（估值峰值区间）默认收起，避免被当成目标价；证据列表写明每条链接支持哪些结论。雷达页加搜索、「只看已出机会卡的」、表格折叠和固定表头，线索台账写清和两张表的数为什么对不上。",
+    "en": "Historical analogs collapsed by default; evidence lists show which claims each link supports. Radar page gets search, a card-only filter, collapsible tables and sticky headers."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.15.7",
+  "date": "2026-11-15",
+  "notify": false,
+  "title_zh": "全站数据补全：待办总表与每日检查",
+  "title_en": "Site-wide data backlog and daily checks",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "每天两档总调度顺带生成全站待办（各板块要补什么、谁来补、交到哪）和检查报告（已交的补证、登记文件逐条检查格式、来源和过期）。研究协作方按这份清单每天补数据，网站自动并入。",
+    "en": "Each refresh now builds a site-wide backlog (what each board still needs, who does it, where it goes) and a check report on submitted research and registrations."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.15.5",
+  "date": "2026-11-15",
+  "notify": false,
+  "title_zh": "左侧菜单调整，板块轮动并入「聪明钱」",
+  "title_en": "Menu reordered; Rotation moved into Smart Money",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "菜单顺序改为：终端总览、事件日历、聪明钱、宏观仪表盘、发射台矩阵、AI Agent、RWA、龙头选币、Alpha 雷达、分析报告、解读日志。新增「聪明钱」板块，先放原来的板块轮动（CoinGecko 类目轮动），旧地址 /rotation/ 自动跳过去。",
+    "en": "New menu order: Overview, Calendar, Smart Money, Macro, Launchpads, AI Agent, RWA, Leader Picks, Alpha Radar, Reports, Journal. The new Smart Money board starts with the former Sector Rotation (CoinGecko categories); /rotation/ redirects there."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.15.4",
+  "date": "2026-11-15",
+  "notify": true,
+  "title_zh": "数据更新改成一天两档、准点",
+  "title_en": "Data now updates twice a day, on time",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "原来十几个板块各自定时，GitHub 实测每天晚 6～10 小时，偶尔还互相挤掉。现在一天两档统一跑：新加坡 08:05 先出一版（昨天收盘价、涨跌腿、日历等），16:30 出完整版（L2 / L3 链上数据此时才出齐）；交易用的数据还没到昨天时 17:50 再补一次。各板块数据截至哪天公开在 /data/status.json。",
+    "en": "Each board used to run on its own GitHub schedule, which in practice ran 6–10 hours late and sometimes got dropped. Now everything runs twice a day on time: an early run at 19:05 ET (previous day's close, legs, calendar) and the full run at 03:30 ET once on-chain data (L2 / L3) is published, with a catch-up at 04:50 ET if trading inputs are still behind. Each board's data date is public at /data/status.json."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.15.3",
+  "date": "2026-11-15",
+  "notify": false,
+  "title_zh": "Alpha 雷达：每日自动补证改用 Grok API",
+  "title_en": "Alpha Radar: daily research now runs on the Grok API",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "每日自动补证改在 GitHub 上用 Grok API 跑（能查网页和 X），排在日更里，按实际花费记账，每月有上限。补证结果标「Grok 自动（未人工核对）」；机器会检查：结论只能三种，拒绝必须有一手证据，分数必须有来源。原来的定时会话推不上仓库，停用。",
+    "en": "Daily auto-research now runs on GitHub with the Grok API (web + X search), inside the daily job, with spend tracked and capped monthly. Results are labelled “Grok auto, unreviewed”; rejections need first-hand evidence and every score needs a source."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.15.3",
+  "date": "2026-11-15",
+  "notify": true,
+  "title_zh": "核心选币改名「龙头选币」：排行榜 + 默认观测前 10",
+  "title_en": "Core picks is now Leader Picks: leaderboard + default top-10 watch",
+  "items": [
+   {
+    "type": "new",
+    "zh": "按《选币规则 v1》每天从币安成交额前 100 里分五类（共识储备 / 主流公链 / 现金流有用 / 博弈控盘 / 注意力情绪）选出各类龙头，共 46 个，每天冻结一份、事后对账。",
+    "en": "Rules v1 now pick class leaders daily from the Binance top 100 (46 names), frozen daily for later reconciliation."
+   },
+   {
+    "type": "new",
+    "zh": "默认观测 = 事实条件分前 10：流动性前 50、月收入 ≥ 100 万美元、收入在涨、持有人分到 ≥ 30%、回购 / 分红已执行，一条 1 分。这是条件齐备度，不是涨跌预测。",
+    "en": "Default watch = top 10 by a five-fact condition score (liquidity, revenue, growth, holder share, live value capture). Condition completeness, not a forecast."
+   },
+   {
+    "type": "new",
+    "zh": "TAO、WLD 机制拆解卡：能卖的有多少、排放 vs 真实收入、是不是合约在带价格、筹码在谁手里。",
+    "en": "Mechanism cards for TAO and WLD."
+   },
+   {
+    "type": "improve",
+    "zh": "总观测台和全部标的合成「排行榜」；重大发现、评分研究、口径与规则合成「研究与规则」；页面上所有标签都可以悬停看说明。",
+    "en": "Overview and All assets merged into a Leaderboard; findings, research and method merged; every tag now has a hover explanation."
+   },
+   {
+    "type": "data",
+    "zh": "评分研究 M2 / M3 / M3b 三轮检验没有一个预测读数通过，结果全文放在「研究与规则 · 评分研究」。",
+    "en": "Score research rounds M2 / M3 / M3b: no predictive reading passed; full results under Research & rules.",
+    "corrections_anchor": "2026-11-15-corefact"
+   }
+  ]
+ },
+ {
+  "version": "2026.11.15.2",
+  "date": "2026-11-15",
+  "notify": false,
+  "title_zh": "Alpha 雷达：本站板块接成线索来源 + 来源台账",
+  "title_en": "Alpha Radar: site boards as lead sources + source ledger",
+  "items": [
+   {
+    "type": "new",
+    "zh": "发射台矩阵和 AI Agent 两个板块接成 Alpha 的线索来源：新平台进矩阵后起量、平台手续费突然放大、同一条链上新发射台扎堆、AI Agent 新协议起量或单日异常，都会生成机会卡。和已有来源筛到同一个协议时不另开卡，只在卡上标「多个来源都筛到」。",
+    "en": "The Launchpad matrix and AI Agent boards now feed Alpha Radar: newly listed platforms gaining fees, sudden fee jumps, clusters of new launchpads on one chain, and new or anomalous AI-agent protocols all produce cards. When several sources flag the same protocol the card shows them together."
+   },
+   {
+    "type": "new",
+    "zh": "雷达页最上面加「线索从哪来」：来源台账和每个来源的战绩（带来几张卡、几张进了研究观察、几张被拒）。来源以关键人和本站板块为主，数据榜单兜底；关键人名单在建。每张机会卡标明来源。",
+    "en": "The Radar page now opens with the source ledger and each source's track record. Key people and site boards come first, data lists are the backstop; the key-people list is being built. Every card shows its sources."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.15.1",
+  "date": "2026-11-15",
+  "notify": true,
+  "title_zh": "Alpha 雷达：新增两个发现来源、评分雷达图、创新级别 M 置顶",
+  "title_en": "Alpha Radar: two new discovery sources, score radar, novelty (M) up front",
+  "items": [
+   {
+    "type": "new",
+    "zh": "新增发现来源「有币 · 收入新起量」：已有代币的协议，近 30 天协议收入过 10 万美元，而且收入史很短或突然放大（近 30 天 ≥ 前 30 天的 3 倍），当天进看板。之前只看「没发币的协议」和「新上架且 TVL 够大的」，像 Pons 这种有币的新玩法完全看不到。",
+    "en": "New source “token · revenue ramp”: protocols that already have a token, with 30-day revenue above $100K and either a very short revenue history or a 3× jump. Previously only tokenless protocols and large new listings were covered."
+   },
+   {
+    "type": "new",
+    "zh": "新增「手动线索」：推特 / 社群里看到、数据源还没收录的新玩法，登记后当天上看板最上面并排到补证队列最前（第一批：TapeOut / BEM、Pons）。",
+    "en": "New “manual leads”: plays spotted on social media that data sources have not picked up go straight to the top of the board and the research queue."
+   },
+   {
+    "type": "improve",
+    "zh": "每张卡最上面加「玩法创新级别 M」（这个玩法新在哪，0–4，要研究判断）；机制与扩张、当前参与优势八个维度改用雷达图：实心是已查清的分数，虚线是没查清的最多能到哪。案例库同样。",
+    "en": "Each card now leads with the novelty level M (0–4, research-only). The eight score dimensions are shown as a radar: solid = scored, dashed = upper bound of unknowns. Same for the case library."
+   },
+   {
+    "type": "data",
+    "corrections_anchor": "alpha-2026-11-15",
+    "zh": "口径更正：① 相近历史案例不再用系统自动打的分去比（之前多数卡只比上了类目和自动分，钱包也显示「和 YFI 100% 相似」）；玩法没查清时只列同类目案例，给最低–最高范围，不给中位数。② 需求独立性 D 不再自动打 2，收入过门槛只记事实。③ 母协议有币的新上架产品，研究前放预警观察。④ 案例价格的日期标签修正（原来覆盖率被算成 80%–93%，其实数据是全的），主口径改成「首周后一年内最高倍数」；Spacemesh 不再算估值；「流通市值」更名为「总供给市值」。⑤ 团队有已证实不良记录记 -1 分；「代币经济」更名「解锁与抛压」。",
+    "en": "Definition fixes: analog matching no longer uses auto scores and shows a range instead of a median; D is no longer auto-scored; listings under a tokened parent wait on the watchlist until researched; case price date labels fixed, main multiple is now the 1-year max from week 1; Spacemesh valuation dropped; team with a proven bad record scores −1; “token economics” renamed “unlocks & sell pressure”."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.14.12",
+  "date": "2026-11-14",
+  "notify": true,
+  "title_zh": "Alpha 雷达改版：左边切换、右边看详情",
+  "title_en": "Alpha Radar redesign: pick on the left, read on the right",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "机会看板和案例库改成左边列表、右边详情，直接在列表里切换标的，配色和宏观仪表盘、发射台矩阵统一；每个标的先看一句话、资金参与方式、30 天收入、评分区间和相近历史案例，再看收入走势、为什么在看和最大的风险。",
+    "en": "The board and case library now use a list on the left and details on the right, styled like the rest of the site. Each item leads with a one-liner, how capital can take part, 30-day revenue, score ranges and the closest historical cases, followed by the revenue chart, why it is here and the biggest risk."
+   },
+   {
+    "type": "improve",
+    "zh": "每个标的带官网、X 和 DefiLlama 链接（官网只留域名首页，不带别人的推荐码）和项目 logo（取不到就显示首字母）。",
+    "en": "Each item links to its website (domain root only, no referral codes), X and DefiLlama, and shows the project logo (initials when unavailable)."
+   },
+   {
+    "type": "improve",
+    "zh": "完整的打分明细、门槛、研究补证、分类依据、四个问题、历史对照区间、监控计划、基础数据，以及案例库的散点图和全部案例明细表，都收进各页底部可展开的「完整拆解」里，没有删。打分流程、评估器、研究进度、方法论原文归到「框架与方法」页签。",
+    "en": "Full score tables, gates, research notes, class reasoning, the four questions, historical ranges, monitoring plan, raw data, and the case scatter plots and full table are all kept in expandable sections at the bottom. Scoring flow, evaluator, progress and the methodology text sit under the “Framework” tab."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.14.11",
+  "date": "2026-11-14",
+  "notify": false,
+  "title_zh": "Alpha 雷达：新发现置顶 + 每日自动补证",
+  "title_en": "Alpha Radar: new items on top + daily research",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "机会看板最上面加「新发现」：3 天内新进看板的不管补没补证都先显示；已补证、待补证的卡全部展开，卡上标明补证来源。每天自动补证一批（新发现 → 可投资 → 收入高的顺序），待补证清单每天生成，可以下载。",
+    "en": "The board now opens with “New” — items added in the last 3 days, shown before research; researched and pending cards are all expanded and labelled by reviewer. A daily research pass works through the queue (new → investable → highest revenue); the queue is downloadable."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.14.10",
+  "date": "2026-11-14",
+  "notify": false,
+  "title_zh": "Alpha 雷达：加「投资补充」评分组",
+  "title_en": "Alpha Radar: investment supplement scores",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "框架加一组「投资补充」：团队可识别度、代币经济（各 0–3 分，还没发币的代币经济记不适用），单独成组、不和原方法论的评分相加；融资只记事实不打分。机会卡、评估器、框架页都已显示，分数待研究补证。",
+    "en": "New “investment supplement” group: team identifiability and token economics (0–3 each; token economics is n/a before a token exists), kept separate from the original groups; funding is recorded as facts only. Shown on cards, evaluator and framework page; scores pending research."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.14.9",
+  "date": "2026-11-14",
+  "notify": true,
+  "title_zh": "Alpha 雷达改版：机会看板 + 统一框架卡 + 案例库",
+  "title_en": "Alpha Radar rebuilt: opportunity board, one framework card, case library",
+  "items": [
+   {
+    "type": "new",
+    "zh": "首页改成机会看板：每个新东西（无币但有收入的协议、新上架协议）按同一套框架拆解打分——系统规则能判断的自动打（每条写明规则和证据），要判断的记 U 等研究补证，所以给区间和覆盖率，不按分数排名。资金能参与的（买币、质押、存入或交易赚积分、发售、挖矿）进「可投资机会」，暂时没有入口的进「预警观察」。",
+    "en": "The landing page is now an opportunity board: every new thing is scored on one framework — system rules where data can decide (each rule and its evidence shown), U where research is needed — so scores are ranges with coverage, never a ranking. Capital-accessible items go to Investable, the rest to Watchlist."
+   },
+   {
+    "type": "new",
+    "zh": "每张机会卡：分类、两组评分（逐项锚点 + 来源）、门槛、研究补证、四个问题、历史量级对照（最相近的历史案例后来走到什么估值、涨幅、到峰天数）、估值该用什么、持续监控（近 180 天协议收入）。",
+    "en": "Each card: classes, two score groups (anchor by anchor, with source), gates, research, the four questions, historical analogs (what the closest past cases reached), valuation guide, and monitoring (180-day revenue)."
+   },
+   {
+    "type": "new",
+    "zh": "案例库：25 个历史案例（含 3 个对照组）用同一张框架卡显示，加上接口算出的结果——估值峰值、首日 / 首周后倍数、相对 BTC、到峰天数、热度天数、TVL 峰值，以及创新级别 × 结果量级的对照表。框架页把整套方法论的维度、流程、打分规则结构化展示；评估器可以手动给任何项目打分。",
+    "en": "Case library: 25 historical cases (3 controls) on the same card with computed outcomes, plus innovation-level × outcome tables. The framework page lays out every dimension, step and scoring rule; the evaluator scores any project by hand."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.14.8",
+  "date": "2026-11-14",
+  "notify": false,
+  "title_zh": "RWA：研究库导入，判断卡并入",
+  "title_en": "RWA: research library imported, judgment cards merged",
+  "items": [
+   {
+    "type": "new",
+    "zh": "新增「研究库」页签：362 条研究记录（主库 225 + 发现队列 137），能按名字、symbol、合约地址、链搜索，按分类、平台币状态筛选；每条展开看合约（角色 / 链 / 地址 / 核对级别）、交易场所和研究记录。实体按官网域名去重为 320 个。",
+    "en": "New Library tab: 362 research records (225 main + 137 discovery), searchable by name, symbol, contract address and chain, filterable by segment and platform-token status; each expands to contracts (role / chain / address / check level), venues and research notes. Entities deduplicated by official domain: 320."
+   },
+   {
+    "type": "data",
+    "zh": "研究标的增加 10-30 的 6 项判断（Maple、Pendle、Ondo、Curve、IXS、TickerSpring），和 5 个复核案例一样全部「待重核」：外部复核这一轮没有按原始来源重核，条件照 10-30 原文，不当当前结论。",
+    "en": "The watchlist adds the six 10-30 judgments (Maple, Pendle, Ondo, Curve, IXS, TickerSpring), all pending re-check like the five review cases: this external round did not re-check at source, so conditions are the 10-30 text, not current conclusions."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.14.7",
+  "date": "2026-11-14",
+  "notify": false,
+  "title_zh": "Alpha 雷达：候选池上线（第一批 30 个无币协议）",
+  "title_en": "Alpha Radar: candidate pool (first 30 tokenless protocols)",
+  "items": [
+   {
+    "type": "new",
+    "zh": "新页签「候选池」：无币协议收入榜前 30 名逐条补证——发币表态、收入归谁、刷量 / 补贴迹象、普通人能以什么角色参与、最强反方、还没查清的事项和证据链接。研究观察 12 个、待核验 18 个；两档都不是推荐，也不代表会空投。雷达表加了候选池状态列。",
+    "en": "New “Pool” tab: the top 30 tokenless protocols reviewed one by one — token stance, who gets the revenue, wash / subsidy signs, the role open to users, the strongest counter-argument, open unknowns and evidence links. 12 watching, 18 to verify; neither is a recommendation or an airdrop signal. The radar table gains a pool-status column."
+   },
+   {
+    "type": "new",
+    "zh": "研究进度页写入 A4 判定标准（之后不改）：研究观察组和对照组比 90 天后的收入保持率，两组都满 20 个才判。10-16 首批九个冻结评分的 30 天复查全部「待判」：原卡没冻结合约和发现价，算不出来，不补造；以后进研究观察的有币对象当天就冻结这些字段。",
+    "en": "The progress page now fixes the A4 test (no later changes): 90-day revenue retention, watching group vs control, judged only with 20+ in each. The 30-day review of the nine frozen 10-16 candidates is all “pending”: the original cards did not freeze contract or discovery price, so no result is fabricated; tokened candidates will have these frozen on entry from now on."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.14.6",
+  "date": "2026-11-14",
+  "notify": true,
+  "title_zh": "新板块：Alpha 雷达（替换叙事埋伏）",
+  "title_en": "New section: Alpha Radar (replaces Narratives)",
+  "items": [
+   {
+    "type": "new",
+    "zh": "Alpha 雷达和核心选币互补：核心选币看币安上有连续读数的成熟代币，这里看还没成熟的机会。第一版两张日更表：没发币但近 30 天协议收入 ≥ 10 万美元的协议（按母协议合并），和 DefiLlama 最近 14 天新上架的协议。只研究正规项目，不做部署后几小时的打狗盘。",
+    "en": "Alpha Radar complements Core Picks: Core covers mature tokens with continuous readings on Binance; this covers what is not mature yet. Two daily tables to start: tokenless protocols with ≥ $100K protocol revenue over 30 days (merged by parent) and protocols added to DefiLlama in the last 14 days. Established projects only, no launch-hour meme sniping."
+   },
+   {
+    "type": "new",
+    "zh": "线索台账：进过两张表的协议都登记首次发现日和首次读数，只追加不删除；之后每天回查，首次发现时没币、后来发了币的记一次「发币」。今天是基线日，从明天起才有「首次进榜」。",
+    "en": "Lead ledger: every protocol that appears in either table is logged with its first-seen date and reading, append-only; each day it is re-checked, and a token appearing later is logged as a launch. Today is the baseline; first-entry events start tomorrow."
+   },
+   {
+    "type": "new",
+    "zh": "方法论（《Alpha 标的筛选研究体系》网站版，去掉执行纪律）、案例库（历史机制案例、C01–C10 量化读数、10-16 冻结评分）和研究进度页一起上线。只摆读数、证据和未知项，不打分排名，不是买卖建议。/narrative/ 跳到 /alpha/。",
+    "en": "The screening framework (web edition, execution rules removed), a case library (historical mechanisms, C01–C10 readouts, frozen 10-16 scores) and a progress page go live with it. Readings, evidence and unknowns only; no scores or rankings; not trade advice. /narrative/ now redirects to /alpha/."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.14.5",
+  "date": "2026-11-14",
+  "notify": true,
+  "title_zh": "涨跌腿：分阶段刻度 + 跌腿 45 天提示线",
+  "title_en": "Leg tracker: phase-matched ticks + a day-45 marker for down-legs",
+  "items": [
+   {
+    "type": "new",
+    "zh": "BTC 和山寨整体的卡片都加了刻度：跌腿有天数条和跌幅刻度，涨腿有涨幅刻度（天数条和 89 天线照旧）。刻度按 L2 当前状态选同阶段的历史腿——牛市里的跌腿和牛市比，熊市里的和熊市比；标「一半」「九成」两条线，并直接写出「比 N 条里的 M 条走得久 / 跌得深」。",
+    "en": "BTC and altcoin cards now carry ticks: down-legs get a duration bar and drop ticks, up-legs get gain ticks (the duration bar and day-89 line are unchanged). Ticks compare with legs from the same cycle phase, picked from the current L2 state, show the half and 9-in-10 marks, and state how many comparable legs this one already outlasted or outdid."
+   },
+   {
+    "type": "new",
+    "zh": "BTC 跌腿加 45 天提示线（假设级）：2017 年以来走过第 45 天的 9 条跌腿，8 条在之后 2–16 天内见底、再跌 2.1%–13.2%；例外是 2018-09 的投降段。只有 9 条样本，详情页写了作废条件；不进交易计划。山寨整体没检验过，不画提示线。",
+    "en": "A hypothesis-grade day-45 marker for BTC down-legs: of 9 down-legs since 2017 that passed day 45, 8 bottomed within 2–16 days, 2.1%–13.2% lower; the exception was the 2018-09 capitulation. Only 9 samples; the retirement rule is on the detail page. Not used by the trading plan. No marker for altcoins (untested)."
+   },
+   {
+    "type": "improve",
+    "zh": "/leg-tracker/ 撤掉山寨轮动窗口的规律说明一节（读数卡 11-13 已撤），页首导语同步去掉那一问。",
+    "en": "/leg-tracker/ drops the altcoin-window section (its reading card went on 11-13), and the intro no longer asks about it."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.14.4",
+  "date": "2026-11-14",
+  "notify": false,
+  "title_zh": "核心选币：公开选币规则 v1（草案）",
+  "title_en": "Core picks: selection rules v1 (draft) published",
+  "items": [
+   {
+    "type": "new",
+    "zh": "观测台「口径与规则」最上面公开选币规则 v1 草案：币安上市 + 近 90 天合并成交额排名中位数前 100；五大类（共识储备 / 主流公链 / 现金流有用 / 博弈控盘 / 注意力情绪），大类按价格的真实驱动力判，每个子类按流动性取前 3，共识储备型全列；有用型的回购状态（已执行 / 承诺未执行 / 暂停）只标注不剔除；博弈控盘型用“机制拆解卡”。名单生成还在做，上线后每天冻结、事后对账。",
+    "en": "Selection rules v1 (draft) are now at the top of the Method tab: Binance-listed and within the top 100 by 90-day median combined volume; five classes judged by what actually drives price, top 3 per sub-class by liquidity (all consensus-reserve assets listed); buyback status is labelled, not used to exclude; speculative coins get a mechanism card. List generation is in progress."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.14.3",
+  "date": "2026-11-14",
+  "notify": false,
+  "title_zh": "接入访问统计（无 cookie）",
+  "title_en": "Privacy-friendly analytics",
+  "items": [
+   {
+    "type": "new",
+    "zh": "接入 Umami 访问统计：只统计页面访问量和少量点击（生成长图、语言切换、新手说明、报告是否读完、核心选币页签），用来了解哪些内容有人看。不用 cookie，不收集个人信息，说明写在「关于」页。",
+    "en": "Added Umami analytics: page views plus a few clicks (share image, language switch, guide, report read-through, Core tabs) to learn which content is useful. No cookies, no personal data; noted on the About page."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.14.2",
+  "date": "2026-11-14",
+  "notify": true,
+  "title_zh": "核心选币：成交额全口径、评分回测、拉盘复盘",
+  "title_en": "Core picks: full Binance volume, score backtest, rally replay",
+  "items": [
+   {
+    "type": "data",
+    "zh": "成交额榜改成币安全口径：一个币 = 全部现货交易对（USDT / USDC / USD1 / FDUSD / BTC / 法币…按当天收盘折美元）+ U 本位（USDT、USDC 保证金，永续 + 交割）+ 币本位合约。榜单合成一张表，每个币后面贴「常客 / 新进榜 / 掉榜 / 新上」标签，可筛选排序。全市场基准改用宏观页「山寨整体」同一个篮子。",
+    "en": "Volume board now covers all of Binance: every spot pair (USDT / USDC / USD1 / FDUSD / BTC / fiat, converted at the day’s close) + USDⓈ-M (USDT and USDC margined, perpetual + delivery) + COIN-M. One table with regular / entrant / dropped / new tags, filterable and sortable. The market benchmark now uses the Macro page’s altcoin basket.",
+    "corrections_anchor": "2026-11-14-corevol"
+   },
+   {
+    "type": "data",
+    "zh": "评分研究立项：原型的 R / C / V / D 评分阈值是拍定的，第一轮回测（38 个有协议收入的代币，2023-03 起每月一次，判定标准事先写死）一项都没通过。已立项一轮评分研究（观测台「评分研究」页签放立项书：要检验哪些读数、数据、事先写死的判定标准、分工、阶段），研究出结论前不打分、不按分数排名，只摆读数和检验结论。建仓条件检查按证据等级拆开：已验证的和流程规则进判定，没验证过的只作提示。单币页新增「选币卡片」（《核心选币方法论》六问 + 卡片格式）。",
+    "en": "Score research opened: the prototype’s R/C/V/D thresholds were never tested and none passed the first backtest. A research plan (what to test, data, pre-set pass rules, roles, stages) is on the new “Score research” tab; until it concludes the page shows readings and test results, with no scores or score rankings. The entry checklist now counts only verified and process rules. Asset pages gain a six-question pick card.",
+    "corrections_anchor": "2026-11-14-corescore"
+   },
+   {
+    "type": "new",
+    "zh": "新增「拉盘复盘」：大叔 2026-07～10 的龙头与轮动研究（125 个币，锚点 08-19），单币详情显示它在上一轮 BTC 拉升里是龙头、跟涨还是落后。详情页新增日活用户、供给侧收入、国库、核心开发者（GitHub，下一次日更起）；规则和评分每一条都加了大白话说明。",
+    "en": "New “Rally replay” tab (Jul–Oct 2026 leaders-and-rotation study, 125 coins, anchor 08-19); asset pages show each coin’s class in the last BTC rally, plus active users, supply-side revenue, treasury and core developers (GitHub, from the next run). Every rule and score now has a plain-language explanation."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.14",
+  "date": "2026-11-14",
+  "notify": true,
+  "title_zh": "新模块：核心选币观测台",
+  "title_en": "New: core picks monitor",
+  "items": [
+   {
+    "type": "new",
+    "zh": "左侧导航新增「核心选币」（/core/）：把大叔的核心标的追踪（12 个回购 / 收入型协议 + 18 个叙事 / 赛道观察标的）搬上网站，每天自动更新。基本面看 DefiLlama 手续费、协议收入、持有人收入、业务量和估值倍数；资金面看币安成交额、现货 + 永续合并成交额榜（常客 / 新进榜 / 掉榜）；技术面看均线、RSI、回撤；每个标的有走势图、叙事阶段、解锁、风险记录。",
+    "en": "New “Core Picks” page (/core/): the core-asset tracker (12 buyback / revenue protocols + 18 narrative / sector watch names), updated daily. Fundamentals: DefiLlama fees, revenue, holder revenue, activity and valuation multiples; flows: Binance volume and a combined spot + perp volume board (regulars / entrants / exits); technicals: MAs, RSI, drawdowns. Each asset has charts, narrative stage, unlocks and risk notes."
+   },
+   {
+    "type": "new",
+    "zh": "建仓条件检查和风险提示：三道闸门直接读本站 L2 周期状态、BTC 本轮最低收盘和 L1 净流动性闸门；评分和规则全部标【假设】，只做排序和条件检查，不是买卖建议。代币化美股 / ETF 和黄金不进任何统计。",
+    "en": "Entry checklist and risk alerts: the three gates read this site’s L2 cycle state, the BTC cycle-low close and the L1 net-liquidity gate; all scores and rules are marked as hypotheses, for sorting and condition checks only, not trade advice. Tokenized stocks / ETFs and gold are excluded everywhere."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.13",
+  "date": "2026-11-13",
+  "notify": false,
+  "title_zh": "平台页 AI 研究摘要 · 发射台历史自动补齐",
+  "title_en": "Platform AI summaries · launchpad history backfill",
+  "items": [
+   {
+    "type": "data",
+    "zh": "发射台矩阵：每天按 DefiLlama 逐日序列重新同步近 60 天历史。DefiLlama 对新上榜平台会事后补历史（Montra、Ascend 上榜当天只给 2 天，第二天补到 11-05），以前只有前 60 名会补上，现在所有显示的平台都补。",
+    "en": "Launchpads: the last 60 days of history are re-synced daily from DefiLlama’s daily series. DefiLlama backfills new listings (Montra and Ascend had 2 days on listing, backfilled to 11-05 the next day); previously only the top 60 were refreshed, now every platform shown is.",
+    "corrections_anchor": "2026-11-13-lpresync"
+   },
+   {
+    "type": "new",
+    "zh": "平台二级页面：只要进过 0.1% 份额就一直保留；加「AI 研究摘要」（核心卖点、和其他发射台的区别、手续费怎么分、平台币、团队与背景、风险与疑点），只根据本站收集的 DefiLlama 资料与官网 / 文档正文整理，标明未人工核实（配好 API key 后自动生成）。",
+    "en": "Platform pages stay once a platform has crossed 0.1% share, and gain an AI research summary (selling points, how it differs, fee split, token, team, risks) written only from the DefiLlama data and site/docs text we collect, marked as unverified (generated once the API key is set)."
+   },
+   {
+    "type": "fix",
+    "zh": "链上扫描撤掉 Avalanche（发射台手续费份额不到 0.01%，免费节点一天都扫不完）；Elysium 上一个每天铸几千个币但都没有交易池的合约标为批量铸币，不算发射台。",
+    "en": "On-chain scan drops Avalanche (under 0.01% of launchpad fees; free nodes can’t finish a day). An Elysium contract minting thousands of tokens a day with no trading pools is marked as batch minting, not a launchpad."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.13",
+  "date": "2026-11-13",
+  "notify": false,
+  "title_zh": "涨跌腿详情页：去掉山寨轮动窗口读数卡",
+  "title_en": "Leg tracker page: altcoin-window card removed",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "/leg-tracker/ 的「当前读数」只留 BTC 当前这一腿和山寨整体两张卡，和宏观页、热币海报一致；山寨轮动窗口不再显示读数卡，规律说明那一节保留",
+    "en": "The leg tracker page now shows only the current BTC leg and the altcoin-wide leg, matching the macro page and the daily poster; the altcoin-window reading card is gone, its rule section stays."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.11.1",
+  "date": "2026-11-11",
+  "notify": false,
+  "title_zh": "周期图：每一腿都标百分比",
+  "title_en": "Cycle chart: every leg shows its move",
+  "items": [
+   {
+    "type": "new",
+    "zh": "发射台矩阵：近 30 日或近 7 日手续费份额 ≥ 0.1% 的平台都有二级页面（现在 30 个，如 Montra、Graphite、Bags、Clanker），排行里点名字直接进：手续费走势、份额与排名、分链，「产品与基本面」（一句话介绍并注明出处、叙事标签、代币、上 DefiLlama 时间、审计、融资、安全事件、团队信息待补），「钱怎么收、怎么分」（DefiLlama 口径原文），以及官网 / X / DefiLlama 数据源 / GitHub 入口。份额不到 0.1% 的仍直接跳 DefiLlama。pump.fun、Flap 等深度追踪页也加上了这两块。",
+    "en": "Launchpads: every platform with ≥ 0.1% of 30-day or 7-day fees now has its own page (30 today, e.g. Montra, Graphite, Bags, Clanker), linked from the ranking: fee history, share and rank, chain split, product & fundamentals (sourced one-liner, angle tags, token, DefiLlama listing date, audits, raises, incidents; team info pending), how fees are charged and split (DefiLlama methodology), and links to the site, X, the DefiLlama source and GitHub. Below 0.1% still opens DefiLlama. Deep-tracked pages (pump.fun, Flap…) get the same sections."
+   },
+   {
+    "type": "new",
+    "zh": "链上新币扫描加 Hyperliquid 系新链 Elysium（Kinetiq，chainId 99901，官方免费节点）：它上面的 Montra、Ascend 两个发射台 11-10 刚上 DefiLlama，近 30 天已占全网发射台手续费约 1%。",
+    "en": "On-chain scan adds Elysium (Kinetiq’s Hyperliquid-linked chain, chainId 99901, free official node): its launchpads Montra and Ascend joined DefiLlama on 11-10 and already take about 1% of launchpad fees over 30 days."
+   },
+   {
+    "type": "fix",
+    "zh": "周期图上的涨腿 / 跌腿标注改成两行（名字在上、百分比在下），窄的腿也写得下百分比；百分比直接取涨跌腿数据里每条腿的涨跌幅（和读数卡、详情页同一个数），放大缩小或只看一段时也不会少算",
+    "en": "Leg labels on the cycle chart now use two lines (name over percentage) so narrow legs also show their move; percentages come straight from the leg data, so they match the cards and stay correct when zoomed."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.11",
+  "date": "2026-11-11",
+  "notify": true,
+  "title_zh": "综合研判下面加「结合短期」",
+  "title_en": "Overall read: short-term context",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "四层综合研判下面加一段「结合短期」：BTC 这一腿在历史同类腿里的位置（天数和幅度各排第几），以及 2017 年以来跌（涨）到这个深度的腿最终走到哪、按中位还剩多少空间。只摆历史数字，不是买卖建议。截至 11-09：跌腿第 49 天、最深 −13.6%，时长比 99 条牛市跌腿里的 96 条都长、跌幅只比 21 条深；2017 年以来同类 35 条最终中位 −18.9%，按中位还有约 5 个百分点（一半情况 2～9 个）",
+    "en": "A \"short-term context\" paragraph now follows the four-layer read: where the current BTC leg ranks among comparable legs on duration and size, and where legs since 2017 that went this far ended up. Historical numbers only, not advice."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.10.1",
+  "date": "2026-11-10",
+  "notify": false,
+  "title_zh": "周期里的涨跌腿：可以放大看，图上直接标名字",
+  "title_en": "Legs-in-the-cycle chart: zoom and on-chart labels",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "宏观页顶部的周期图可以放大缩小：图上方 ＋ / － / ← / → / 复位，电脑上也能直接拖选一段放大、双击复位。背景区间直接写周期状态名字（牛市、牛市·顶部风险区、熊市…），每一腿直接写「涨腿 +48%」「跌腿 −13%」，不用再对着图例找颜色",
+    "en": "The cycle chart on the macro page now zooms (+ / − / ← / → / reset, or drag to zoom on desktop), cycle states are written inside their bands, and each leg is labelled with its move."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.10",
+  "date": "2026-11-10",
+  "notify": true,
+  "title_zh": "宏观页顶部：周期里的涨跌腿",
+  "title_en": "Macro page: legs inside the cycle",
+  "items": [
+   {
+    "type": "new",
+    "zh": "宏观页最上面加一张图：BTC 价格按涨腿 / 跌腿分色（青绿 = 涨腿，红 = 跌腿），背景色是当天的 L2 周期状态。一眼看出大周期在哪一段、短期在走哪一腿。默认看近 1 年，可切 3 年 / 本轮 / 全部（2012 年起）",
+    "en": "A new chart tops the macro page: BTC price coloured by up-leg / down-leg over the daily L2 cycle-state background, so the cycle stage and the current short-term leg read at a glance. Default 1Y; 3Y / this cycle / all (since 2012)."
+   },
+   {
+    "type": "improve",
+    "zh": "标清时间尺度：涨跌腿卡片标「短期 · 波段」（按天看，一条腿通常一到两周），四层综合研判标「长期 · 周期」（按月看）。长短期方向相反时，中间自动加一行历史对比，天数和幅度都写：例如现在「这一条已走 49 天、最深跌了 13.6%：时长比 99 条牛市跌腿里的 96 条都长，跌幅只比其中 21 条深」",
+    "en": "Time horizons are labelled: the leg cards are \"short term · swings\" (days; a leg usually lasts one to two weeks), the four-layer read is \"long term · cycle\" (months). When the two point different ways, a line compares the current leg with history on both duration and size."
+   },
+   {
+    "type": "improve",
+    "zh": "涨跌腿卡片只留 BTC 涨跌腿和山寨整体，山寨轮动窗口移到详情页；卡片配色改成全站终端风",
+    "en": "The leg card keeps only BTC and altcoins overall; the altcoin window moves to the detail page. Card colours now match the site."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.09.2",
+  "date": "2026-11-09",
+  "notify": true,
+  "title_zh": "加「山寨整体」涨跌腿",
+  "title_en": "New: altcoin-wide up/down leg",
+  "items": [
+   {
+    "type": "new",
+    "zh": "涨跌腿追踪卡片加一块「山寨整体」：把币安成交额前 50 左右的山寨币做成等权指数（每月 1 日按 30 日成交额重排，停牌 / 崩盘立刻剔除），用和 BTC 一样的折线规则切涨腿和跌腿，阈值 15%（山寨波动约是 BTC 的 1.5 倍）。截至 11-08：山寨整体跌腿第 42 天，−28.2%，反弹 15% 才算涨腿重新开始",
+    "en": "The leg tracker adds \"Altcoins overall\": an equal-weight index of ~50 top-volume Binance altcoins (re-ranked monthly by 30-day volume; halted or collapsed coins dropped at once), cut into up- and down-legs with the BTC rules at a 15% threshold. As of 11-08: day 42 of a down-leg, −28.2%."
+   },
+   {
+    "type": "data",
+    "zh": "篮子不含 BTC、ETH、稳定币、包装币，也不含代币化股票（币安 2026-06 起上线的 NVDAB、TSLAB 这类，10～11 月有 8 个按成交额挤进了前 50）。已下架币的历史照算，没有幸存者偏差。阈值对比：10%～25% 四档给出的当前方向一致",
+    "en": "The basket excludes BTC, ETH, stablecoins, wrapped coins and tokenized stocks (NVDAB, TSLAB etc.). Delisted coins keep their history, so no survivorship bias. Thresholds of 10–25% all give the same current direction."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.09.1",
+  "date": "2026-11-09",
+  "notify": true,
+  "title_zh": "AI Agent 页补上 Gang、Flap、Four.meme：交易地址、成交 BNB、新发币、毕业不再只算 AgentPad",
+  "title_en": "AI Agent page now includes Gang, Flap and Four.meme: traders, BNB volume, launches and graduations beyond AgentPad",
+  "items": [
+   {
+    "type": "new",
+    "zh": "再加入 Flap（只算发币时设了 Binance Agent ID 门禁的币，内盘每笔买卖链上要求持有 Agent ID）和 Four.meme（合约标记为 Agent 钱包创建的币，买卖不限 ID，单独标注）；页面新增「分平台（最近 7 天）」表。Four.meme 另有一个未公开文档的发币合约（交易者不全持有 Agent ID），未证实属于 Agent 生态，暂不计入",
+    "en": "Also added Flap (only tokens launched with the Binance Agent ID gate, where every curve trade requires an Agent ID on-chain) and Four.meme (tokens its contract marks as created by an Agent wallet; trading not ID-gated, labelled separately), plus a by-platform table for the last 7 days. A separate undocumented Four.meme launch contract (whose traders don't all hold an Agent ID) is not counted until it can be shown to be part of the Agent ecosystem"
+   },
+   {
+    "type": "data",
+    "zh": "每日买卖交易地址、成交 BNB、新发币、毕业币加入 Gang（gang.fun，合约强制只有持 Agent ID 的钱包能发币和买卖）。从 10-19 起全部重算；之前只算 AgentPad，而 AgentPad 10-24 后基本没人用，所以这几项长期接近 0。成交额只算 BNB 计价的币；Four.meme Agent、Flap Agent 还在接入中，范围见页面「范围」",
+    "en": "Daily traders, BNB volume, new launches and graduations now include Gang (gang.fun, whose contracts only let Agent ID holders launch and trade), recomputed from 10-19. Previously only AgentPad was counted, which went almost idle after 10-24. Volume counts BNB-quoted tokens only; Four.meme Agent and Flap Agent are still being added",
+    "corrections_anchor": "#rc-2026-11-09-gang"
+   }
+  ]
+ },
+ {
+  "version": "2026.11.09",
+  "date": "2026-11-09",
+  "notify": true,
+  "title_zh": "涨腿追踪升级为「涨跌腿追踪」",
+  "title_en": "Leg Tracker now covers down-legs too",
+  "items": [
+   {
+    "type": "improve",
+    "zh": "BTC 每天必在一条涨腿或一条跌腿之中，不再有「没有进行中的涨腿」的空状态。跌腿显示：已走天数、高点到最低收盘的跌幅（对照历史牛市回撤分位）、现价距高点、反弹确认线（最低收盘 ×1.10，收盘站上 = 涨腿重新开始）。现在是跌腿第 48 天，−13.6%（截至 11-08）",
+    "en": "BTC is always in either an up-leg or a down-leg, so there is no more empty \"no rally\" state. Down-legs show days so far, drop from the peak to the lowest close (against historical bull drawdown percentiles), distance from the peak, and the reversal line (lowest close ×1.10). Currently day 48 of a down-leg, −13.6% (as of 11-08)."
+   },
+   {
+    "type": "new",
+    "zh": "详情页加「全部行情的涨腿与跌腿」：2010-07-18 起全部日线用同一套 10% 折线逐条切开，不分牛熊的持续天数与幅度分位、当前这一腿在历史里的位置、最近几条腿、牛熊拆开四组。上线前回放核对：截至 2026-09-27 共 5,916 天、305 条腿，牛市涨 103 / 跌 99、熊市涨 49 / 跌 54，与研究原件逐条一致",
+    "en": "The detail page adds \"Every up-leg and down-leg\": all daily closes since 2010-07-18 cut with the same 10% zigzag; duration and size percentiles, where the current leg sits, recent legs, and a bull/bear split. Replay check: 5,916 days and 305 legs as of 2026-09-27, matching the research original leg by leg."
+   },
+   {
+    "type": "data",
+    "zh": "数据：2017-08-17 起币安现货 BTCUSDT 已收盘日线，之前用 Coin Metrics PriceUSD（缓存在仓库，历史不变）。新增 /data/leg_history.json",
+    "en": "Data: closed Binance BTCUSDT daily candles from 2017-08-17, Coin Metrics PriceUSD before that (cached in the repo). New file /data/leg_history.json."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.08.2",
+  "date": "2026-11-08",
+  "notify": true,
+  "title_zh": "新增「涨腿追踪」与山寨轮动窗口",
+  "title_en": "New: Leg Tracker and the altcoin window",
+  "items": [
+   {
+    "type": "new",
+    "zh": "新页面 /leg-tracker/：BTC 这一轮上涨走了多少天、涨了多少、腿内最大回撤，对照历史 103 条牛市涨腿的长度和回撤分布；89 天提示线（假设级）；我们测过但不成立的说法单独列出。读数卡放在宏观页最上面、四层综合研判之上（首页也有一张）",
+    "en": "New page /leg-tracker/: days, gain and max in-leg drawdown of the current BTC rally, against the length and drawdown distribution of 103 historical bull-market rallies; the day-89 marker (hypothesis grade); claims we tested that failed are listed separately. The reading card sits at the top of the macro page, above the four-layer overall read (also on the home page)."
+   },
+   {
+    "type": "new",
+    "zh": "山寨轮动窗口：BTC 收盘 10 日涨幅 ≥15% 记点火，点火后 7 天内最高收盘日为 D0，D0+24 只减不加、D0+30 清零，BTC 收盘跌破 D0×0.90 提前关闭。只是纸面观察读数，不是开仓信号，不给个币名单",
+    "en": "Altcoin window: a 10-day BTC close gain ≥15% is an ignition; D0 is the highest close within 7 days; trim only from D0+24, cleared at D0+30, closed early if BTC closes below D0×0.90. A paper observation, not an entry signal; no coin list."
+   },
+   {
+    "type": "data",
+    "zh": "数据：币安现货 BTCUSDT 已收盘 UTC 日线，每天 UTC 00:53 更新；上线前回放 2026-09-25～09-28 四天与海报读数逐项一致（第 89 天 +47.8%、回撤 6.9%，第 90 天亮「多头只减不加」，D0=08-27）",
+    "en": "Data: closed Binance BTCUSDT UTC daily candles, updated daily; replays of 2026-09-25 to 09-28 matched the poster readings item by item."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.08",
+  "date": "2026-11-08",
+  "notify": true,
+  "title_zh": "发射台名录（logo + 叙事） · 事件日历加监管 / 立法二元表决",
+  "title_en": "Launchpad directory (logos + angles) · Calendar adds regulatory / legislative votes",
+  "items": [
+   {
+    "type": "new",
+    "zh": "新发射台监控页加「发射台名录」：链上扫到、认得出名字的发射台做成卡片，带 logo、所在链与设施、叙事标签（如 代币化股票 / RWA、AI Agent、税币、持币分红）、一句话介绍（标明出处）、活跃度和官网 / X / DefiLlama 链接，可按名字、叙事搜索和按链筛选；同一平台的多个合约 / 配置合并成一张（如 Float 的几套 LaunchLab 配置、Flap 的 Portal 与 VaultPortal）。logo 和官网简介每天自动抓，认不出名字的合约折进「扫描明细」。",
+    "en": "New launchpad monitor adds a launchpad directory: cards for every launchpad we see on-chain and can name, with logo, chain and venue, angle tags (tokenized stocks / RWA, AI Agent, tax tokens, holder rewards…), a sourced one-liner, activity and site / X / DefiLlama links; searchable by name or angle and filterable by chain. Multiple contracts/configs of one platform are merged (e.g. Float’s LaunchLab configs; Flap’s Portal and VaultPortal). Logos and site blurbs are fetched daily; unnamed contracts move into the scan details."
+   },
+   {
+    "type": "new",
+    "zh": "事件日历的比特币大事件里加「监管 / 立法表决」（REG）：国会 / 委员会对加密法案的表决、SEC 对加密产品的最终决定日、其他地区的监管表决。只收有官方日期和官方来源的，标「未检验」，不给统计数字。2026-11-08 核对：未来 60 天没有符合条件的（JitoSOL ETF 申请已撤回；ISE 加密信托期权 11-11 截止日不是最终决定）",
+    "en": "BTC events now include regulatory / legislative votes (REG): congressional and committee votes on crypto bills, SEC final decision dates on crypto products, and votes elsewhere. Only items with an official date and source; marked untested, no statistics. Checked 2026-11-08: none qualify in the next 60 days."
+   },
+   {
+    "type": "new",
+    "zh": "SEC 对加密产品的最终批准 / 否决期限改为每天自动从 Federal Register 官方接口扫描：只收不能再延期的最终期限，出了批准 / 否决令或撤回就自动拿掉。回测今年能抓到 iShares 比特币备兑收益 ETF（5-30）、Nasdaq 比特币指数期权（5-27）、JitoSOL ETF（11-15，后撤回）",
+    "en": "SEC final approve/disapprove deadlines for crypto products are now scanned daily from the Federal Register API: only final deadlines, dropped automatically once an order or withdrawal appears."
+   },
+   {
+    "type": "new",
+    "zh": "国会委员会对加密法案的表决会（参院 Business Meeting、众院 Markup，带官方钟点）和加密法案的总统签署期限，也改为每天自动从国会图书馆官方接口扫描。院会表决和其他国家的表决每周人工核对一次",
+    "en": "Congressional committee votes on crypto bills (with official times) and presidential signing deadlines are now scanned daily from the Library of Congress API. Floor votes and non-US votes are checked by hand weekly."
+   }
+  ]
+ },
+ {
+  "version": "2026.11.06",
+  "date": "2026-11-06",
+  "notify": true,
+  "title_zh": "新发射台监控 · 中文站改用新加坡时间 · 宝可梦报告英文版 · L3 恢复 · 日更提前",
+  "title_en": "New launchpad monitor · Chinese site in Singapore time · Pokémon report in English · L3 restored · earlier daily run",
+  "items": [
+   {
+    "type": "new",
+    "zh": "新发射台监控（二级页面 /launchpad/discovery/）：不等 DefiLlama 收录，每天扫 22 条 EVM 链前一个 UTC 日的新币，按发币合约归到「工厂」，标新出现和起量的；Solana 按 Meteora DBC、Raydium LaunchLab 的配置拆出各发射台前端；另列 GeckoTerminal 新收录入口和自称发射台的项目。发射台矩阵页上加了入口卡片",
+    "en": "New launchpad monitor (/launchpad/discovery/): before DefiLlama lists them, we scan the previous UTC day's new tokens on 22 EVM chains and group them by creating contract, flagging new and ramping factories; on Solana we split Meteora DBC and Raydium LaunchLab into front ends; plus new GeckoTerminal entries and self-described launchpads. An entry card sits on the launchpad matrix page"
+   },
+   {
+    "type": "new",
+    "zh": "新发射台监控页加「AI Agent 发射台 · 重点关注」：DefiLlama 上和 AI Agent 叙事有关的发射台单独列出（强相关 / 待确认两档，含 Clanker、Virtuals、Ignix、AGNT 等），附链上扫描里名字带 Agent / AI 的工厂和前端；入口卡片加 AI Agent 摘要。另加「链覆盖」表：按近 30 天发射台手续费份额标出哪些链在扫、哪些达门槛待接入",
+    "en": "The new launchpad monitor adds 'AI Agent launchpads · focus': launchpads tied to the AI-agent narrative on DefiLlama (strong / to confirm, incl. Clanker, Virtuals, Ignix, AGNT), plus on-chain factories and front ends named Agent / AI; the entry card shows an AI-agent summary. A chain coverage table shows which chains are scanned and which are above the bar to add"
+   },
+   {
+    "type": "data",
+    "zh": "发射台矩阵：全网手续费汇总趋势、当日变化拆解和「钱在哪」的前 8 名，改成和跨链排行一样按近 7 日手续费排序（原来按近 90 天），平台配色随之调整；跨链排行等表格标题、表头写明是手续费，不是成交量",
+    "en": "Launchpad matrix: the top 8 in the sector trend, day-over-day breakdown and 'where the money is' now follow the cross-chain ranking's 7-day fees (was 90 days), with colors updated; ranking titles and headers now say fees, not volume"
+   },
+   {
+    "type": "fix",
+    "zh": "AI Agent 页恢复日更并补齐 10-29 至 11-05：采集从大叔电脑搬到 GitHub 云端，每天自动跑；从注册表部署起独立重算全部历史，和原有 10-19 至 10-28 逐项一致。范围仍是已核的 AgentPad 子集",
+    "en": "The AI Agent page updates daily again, with 10-29 to 11-05 filled in: collection moved to GitHub's cloud; full history independently recomputed from the registry deployment and matching the earlier 10-19 to 10-28 values exactly. Scope remains the verified AgentPad subset"
+   },
+   {
+    "type": "data",
+    "zh": "发射台矩阵标出「沿用前一日」的平台：DefiLlama 还没出当天数据的平台（如 StonkFun），排行、头部指标、当日变化拆解里标「沿用 MM-DD」，头部写明沿用几家、占比多少；补出后自动换成真实值",
+    "en": "The launchpad matrix now tags platforms carried over from their last day (not yet published by DefiLlama, e.g. StonkFun) in the ranking, headline and day-over-day breakdown, with the count and share noted; real values replace them once published",
+    "corrections_anchor": "#rc-2026-11-06-carry"
+   },
+   {
+    "type": "data",
+    "zh": "时间显示：后端统计统一 UTC+0 不变；前端中文站显示新加坡时间（UTC+8，原「北京时间」，钟点相同），英文站显示美东时间",
+    "en": "Time display: statistics stay in UTC+0; the Chinese site shows Singapore time (UTC+8), the English site US Eastern time",
+    "corrections_anchor": "#rc-2026-11-06-utc"
+   },
+   {
+    "type": "new",
+    "zh": "《宝可梦线下卡价翻了一倍，链上抽卡却在降温：持有 CARDS，该看什么？》补英文版，PDF 中英文都可下载",
+    "en": "English edition of the Pokémon card RWA / CARDS report, with PDF"
+   },
+   {
+    "type": "fix",
+    "zh": "L2 周期层、L3 筹码层恢复日更：数据源 bitview 10-31 前后升级接口（查询参数改名、分龄与地址序列改名、筹码分布去掉日期列表），L3 停在 10-29、L2 一直在用缓存。已按新接口改好，历史数值逐日核对一致；筹码分布改取前一个已收盘日",
+    "en": "L2 cycle and L3 supply layers update again: bitview upgraded its API around 10-31 (renamed query parameter, renamed age-band and address series, no date list for the supply distribution); L3 had stopped at 10-29 and L2 was running on cache. Both now use the new API, with history checked day by day; the supply distribution now uses the last closed day"
+   },
+   {
+    "type": "fix",
+    "zh": "日更加一个早场（UTC 03:40）：GitHub 定时任务近来常晚 6–8 小时，前一天的数据要拖到新加坡时间次日凌晨 2 点左右才上线",
+    "en": "An earlier daily run (03:40 UTC): GitHub schedules have recently started 6–8 hours late, pushing the previous day's data to around 1 PM ET"
+   }
+  ]
+ },
+ {
+  "version": "2026.11.03",
+  "date": "2026-11-03",
+  "notify": true,
+  "title_zh": "两篇报告补英文版、统一版式",
+  "title_en": "Two reports now in English, unified layout",
+  "items": [
+   {
+    "type": "new",
+    "zh": "两篇旧报告补英文版并统一版式：《发币回暖了，找币的没有》《2,263 场众筹，55 场毕业，无人赚钱：pools.trade 拆解报告》换成和其他报告一样的报告头，pools.trade 那篇配色改成全站报告统一的暖白蓝红；文字和数字不变，PDF 中英文都可下载",
+    "en": "English editions of two earlier reports, now in the same layout as the rest: 'Launches are back, discovery isn't' and the pools.trade teardown; text and numbers unchanged, PDF in both languages"
+   }
+  ]
+ },
+ {
+  "version": "2026.11.02",
+  "date": "2026-11-02",
+  "notify": true,
+  "title_zh": "发射台阶段补「缓慢降温 / 缓慢升温」 · 新报告：发币回暖了，找币的没有",
+  "title_en": "Launchpad slow-cooling / slow-warming stages · New report: launches are back, discovery isn't",
+  "items": [
+   {
+    "type": "data",
+    "zh": "发射台活动温度阶段新增「缓慢降温 / 缓慢升温」：单周没跌（涨）满 10%、但近两周累计跌（涨）超 10% 时不再叫「盘整」；「一般持续几天」不再计入 1–2 天的来回跳动",
+    "en": "Launchpad stages add Slow cooling / Slow warming: a two-week move beyond ±10% without a 10% week is no longer called Steady; 'usually lasts' no longer counts 1–2 day flickers",
+    "corrections_anchor": "#rc-2026-11-02-lpstage"
+   },
+   {
+    "type": "new",
+    "zh": "补发报告《发币回暖了，找币的没有：二级发现层为什么掉队》（2026-09-08 写成，数据口径日 2026-08-29；中文，可下载 PDF）",
+    "en": "Published 'Launches are back, discovery isn't: why the secondary discovery layer fell behind' (written 2026-09-08, data as of 2026-08-29; Chinese only, PDF available)"
+   }
+  ]
+ },
+ {
+  "version": "2026.10.29",
+  "date": "2026-10-29",
+  "notify": true,
+  "title_zh": "发射台长周期位置 · AI Agent 页 · 时间与价格口径统一 · pools.trade 报告",
+  "title_en": "Launchpad long-run position · AI Agent page · unified time and price basis · pools.trade report",
+  "items": [
+   {
+    "type": "new",
+    "zh": "发射台活动温度第一屏改成两个尺度：近 2 年温度（仪表盘，0 ≈ 近 2 年常态下沿）+ 长周期位置（全部历史小图、比可比段最高低多少、是常态下沿的几倍）；周期页加全部历史大图（全部 / 2 年 / 1 年、线性 / 对数）",
+    "en": "Launchpad activity temperature now shows two scales: the 2-year temperature dial and a long-run position card (full-history sparkline, distance from the comparable peak, multiple of the normal lower edge); the cycles page adds a full-history chart (All / 2Y / 1Y, linear / log)"
+   },
+   {
+    "type": "new",
+    "zh": "「已在这个阶段 N 天」下面直接显示这个阶段一般持续几天和进度条；底部改写扫描覆盖：DefiLlama 收录的全部发射台、几条链、计入部分占类目手续费多少",
+    "en": "'In this stage for N days' now shows the stage's usual duration with a progress bar; the footer states coverage: all launchpads DefiLlama lists, how many chains, and the share of category fees counted"
+   },
+   {
+    "type": "new",
+    "zh": "新增 AI Agent 页：币安 Agent ID 生态六项核心数据（累计 / 新增 Agent ID、交易地址、曲线成交额、新发币、毕业），交易类数据目前只覆盖 AgentPad",
+    "en": "New AI Agent page: six core Binance Agent ID metrics (cumulative / new IDs, trading addresses, curve volume, launches, graduations); trading metrics cover AgentPad only for now"
+   },
+   {
+    "type": "data",
+    "zh": "时间与价格口径统一：所有数据按 UTC 0 点收盘的完整日对齐，L2 刻度尺、L3 价格位置改用收盘价并写明收盘时刻；页面钟点中文站写北京时间、英文站写美东时间",
+    "en": "Unified time and price basis: data aligns to full UTC days closing at 00:00 UTC; the L2 ruler and L3 price bar use that close and show its time; clock times read Beijing time (Chinese) / US Eastern (English)",
+    "corrections_anchor": "#rc-2026-10-29-close"
+   },
+   {
+    "type": "new",
+    "zh": "补发报告《2,263 场众筹，55 场毕业，无人赚钱：pools.trade 拆解报告》（2026-08-18 写成）",
+    "en": "Published the pools.trade teardown report (written 2026-08-18; Chinese only)"
+   }
+  ]
+ },
+ {
+  "version": "2026.10.26",
+  "date": "2026-10-26",
+  "notify": true,
+  "title_zh": "新报告：宝可梦卡 RWA · 报告按分类筛选",
+  "title_en": "New report: Pokémon card RWA · reports filterable by category",
+  "items": [
+   {
+    "type": "new",
+    "zh": "新报告《宝可梦线下卡价翻了一倍，链上抽卡却在降温：持有 CARDS，该看什么？》（中文，可下载 PDF）",
+    "en": "New report on tokenized Pokémon cards and the CARDS token (Chinese only, PDF available)"
+   },
+   {
+    "type": "new",
+    "zh": "分析报告页加分类按钮：全部 / BTC / MEME / RWA / AI Agent，网址带分类（如 /reports/#RWA）可直接分享",
+    "en": "Reports page now filters by category: All / BTC / MEME / RWA / AI Agent; the URL keeps the category (e.g. /reports/#RWA) for sharing"
+   }
+  ]
+ },
+ {
+  "version": "2026.10.22",
+  "date": "2026-10-22",
+  "notify": true,
+  "title_zh": "L4 重做 + 事件日历 + 发射台活动温度 + 交易所与 ETF 持币",
+  "title_en": "L4 rebuilt, event calendar, launchpad activity temperature, exchange + ETF holdings",
+  "items": [
+   {
+    "type": "data",
+    "zh": "L4 换成检验过的版本：只有「资金费率 30 日均转负」（空头拥挤）一条会改动作；其余 8 个读数按过去两年分位只描述温度；撤掉旧的恐慌贪婪 / 资金费率 / 未平仓打分",
+    "en": "L4 now uses the tested version: only '30-day average funding below zero' (crowded shorts) changes the action; eight other readings describe temperature by two-year percentile; the old Fear & Greed / funding / OI score is retired",
+    "corrections_anchor": "#rc-2026-10-22-l4"
+   },
+   {
+    "type": "new",
+    "zh": "事件日历：美联储议息、CPI、非农公布前后 BTC 一般会晃多大（已单独检验，只说幅度不说方向），以及 Web3 行业会议与代币事件汇总；首页加「未来 7 天」",
+    "en": "Event calendar: how much BTC typically swings around FOMC, CPI and payrolls (individually tested; magnitude, not direction), plus a digest of Web3 conferences and token events; 'Next 7 days' on the home page"
+   },
+   {
+    "type": "new",
+    "zh": "发射台活动温度（MEME 发射台赛道冷热）放到发射台矩阵页最上面，每日更新：温度仪表、当前阶段（寒冬 / 回暖 / 盛夏 / 退潮 / 盘整）、这一轮热潮走到哪、各阶段一般持续几天；新增「钱在哪」，看手续费份额在各链、各平台之间怎么分。研究快照截至 2026-10-17，之后每天接矩阵页的同一类目数据，热潮按同一套规则每天重算",
+    "en": "Launchpad activity temperature (how hot MEME launchpads are) now leads the launchpad matrix page and updates daily: the dial, current stage (Winter / Warming / Summer / Cooling / Steady), where this wave stands and how long stages usually last; plus 'Where the money is' — fee share by chain and platform. The research snapshot runs to 2026-10-17; after that the same category total is pulled daily and waves are recomputed with the same rules"
+   },
+   {
+    "type": "new",
+    "zh": "L3 新增现货 ETF 持币和「交易所 + ETF 合计」：看交易所流出的币是去了 ETF，还是去了链上自托管",
+    "en": "L3 adds spot ETF holdings and 'exchanges + ETFs combined': did coins leaving exchanges go into ETFs or into on-chain self-custody?"
+   }
+  ]
+ },
+ {
+  "version": "2026.10.11",
+  "date": "2026-10-11",
+  "notify": true,
+  "title_zh": "L3 筹码层重做 + 周末特辑第 3 期 + 报告可下载 PDF",
+  "title_en": "L3 supply layer rebuilt, weekend special #3 and report PDFs",
+  "items": [
+   {
+    "type": "new",
+    "zh": "L3 筹码层按新研究重做：短期持有者成本 +1σ 上方压力区、短期持有者成本参考支撑、筹码集中度 + 30 天波动的「大波动预警」，每张卡都能点进去看全部历史；新增价格位置条、筹码分布图和最近几次碰线记录",
+    "en": "L3 rebuilt on new research: the STH cost +1σ pressure zone, STH cost as reference support and a large-move warning from supply concentration + 30-day volatility, each with a full-history page; plus a price-position bar, a supply map and recent touch records"
+   },
+   {
+    "type": "data",
+    "zh": "L3 层结论从「交易所 7 日净流量」改为「价格相对压力区的位置 + 大波动预警」；交易所流量和大户 / 散户持币保留，改为只作描述",
+    "en": "The L3 verdict moved from 7-day exchange net flow to price position vs the pressure zone + the large-move warning; exchange flows and whale/retail holdings stay as descriptive lines",
+    "corrections_anchor": "#rc-2026-10-11-l3"
+   },
+   {
+    "type": "data",
+    "zh": "综合研判的 L3 段改写价格位置和大波动预警，不再判断筹码和周期方向「一致 / 背离」",
+    "en": "The overall read's L3 paragraph now covers price position and the large-move warning instead of flow/cycle agreement",
+    "corrections_anchor": "#rc-2026-10-11-comp"
+   },
+   {
+    "type": "new",
+    "zh": "《37 条比特币周期规则，我挨个回测了一遍：15 条已经失灵》中英文版上线",
+    "en": "New report: 'I Back-tested 37 Bitcoin Cycle Rules One by One: 15 Have Stopped Working' (Chinese and English)"
+   },
+   {
+    "type": "new",
+    "zh": "报告页可以下载 PDF：按你正在看的语言下载，统一为浅色版，方便阅读和打印",
+    "en": "Reports can be downloaded as PDF in the language you are reading, always in the light layout for reading and printing"
+   },
+   {
+    "type": "improve",
+    "zh": "宏观仪表盘：综合研判的结论和分层说明拉开间距；四层 Tab 加大、加底色，点击时页面不再跳动；「标签说明」加展开箭头",
+    "en": "Macro dashboard: more breathing room in the overall read; bigger, clearer layer tabs that no longer jump the page when clicked; an arrow on 'What the tags mean'"
+   }
+  ]
+ },
+ {
+  "version": "2026.10.08",
+  "date": "2026-10-08",
+  "notify": true,
+  "title_zh": "宏观仪表盘改版：四层切换 + 四层综合研判 + 周期层指标卡",
+  "title_en": "Macro dashboard redesign: layer tabs, a four-layer overall read and cycle gauges",
+  "items": [
+   {
+    "type": "new",
+    "zh": "宏观仪表盘改为 L1~L4 标签切换，每个标签直接显示该层结论、主要依据、切换条件和与昨日比",
+    "en": "The macro dashboard now switches between L1–L4 tabs; each shows the layer verdict, main evidence, switch conditions and the change from yesterday"
+   },
+   {
+    "type": "new",
+    "zh": "综合研判改为四层合成：方向看 L2 周期，节奏看 L1 宏观，筹码和情绪负责确认与提醒",
+    "en": "The overall read now combines all four layers: the cycle sets direction, macro sets pace, flows and sentiment confirm and caution"
+   },
+   {
+    "type": "new",
+    "zh": "L2 周期层改为状态机；「估值与持有者」6 个指标可点进去看全部历史、区间规则和状态解读；关键价位改为刻度尺；周期状态图扩展到 2012 年至今",
+    "en": "L2 is now a state machine; its six valuation & holder gauges open full histories, zone rules and interpretations; key levels are drawn as a ruler; the cycle chart now starts in 2012"
+   },
+   {
+    "type": "new",
+    "zh": "新手说明、更新日志、反馈入口（一键在 X 上 @ 站长）",
+    "en": "A guide, this changelog and a feedback button (one click to mention us on X)"
+   },
+   {
+    "type": "improve",
+    "zh": "指标详情页支持 1 年 / 3 年 / 5 年 / 全部切换，展示数据源能提供的最长历史，新增当前解读、状态切换记录和上一个 / 下一个指标",
+    "en": "Indicator pages switch between 1Y / 3Y / 5Y / All, show the longest history each source offers, and add an interpretation, zone-switch history and previous / next links"
+   },
+   {
+    "type": "fix",
+    "zh": "首页与宏观页同一指标数值不一致：首页改读最新数据，日志摘要标明冻结时间",
+    "en": "The same gauge showed different numbers on the home and macro pages: the home page now reads the latest data and log excerpts are marked with their freeze time"
+   },
+   {
+    "type": "fix",
+    "zh": "L2 信号同时写「本轮已出现」和「本轮未触发」的矛盾：名字里改写规则类型，另起标签写实际情况",
+    "en": "L2 signals no longer say both 'seen this cycle' and 'not triggered': the rule type moves into the name and the actual status gets its own tag"
+   },
+   {
+    "type": "data",
+    "zh": "链上类和百分比变化类指标调整统计起点，排除早期基数过小的时段",
+    "en": "On-chain and percentage-change gauges get new statistics windows that drop the early small-base period",
+    "corrections_anchor": "#rc-2026-10-08-stats"
+   },
+   {
+    "type": "data",
+    "zh": "综合研判规则改为四层合成",
+    "en": "The overall read now combines all four layers",
+    "corrections_anchor": "#rc-2026-10-08-comp"
+   },
+   {
+    "type": "data",
+    "zh": "L2 周期层改为状态机，下线单指标估值卡（MVRV Z-Score、NUPL、Mayer、Puell、Pi Cycle 等，旧链接有停用说明页）",
+    "en": "L2 became a state machine and the single-gauge valuation cards were retired (MVRV Z-Score, NUPL, Mayer, Puell, Pi Cycle…; old links now explain where they went)",
+    "corrections_anchor": "#rc-2026-10-08"
+   }
+  ]
+ },
+ {
+  "version": "2026.10.05",
+  "date": "2026-10-05",
+  "notify": false,
+  "title_zh": "周末特辑英文版 + 网站提速",
+  "title_en": "English weekend report + faster pages",
+  "items": [
+   {
+    "type": "new",
+    "zh": "《宏观到底管不管比特币？》英文版上线",
+    "en": "English edition of 'Does Macro Actually Move Bitcoin?'"
+   },
+   {
+    "type": "improve",
+    "zh": "去掉国内常打不开的 Google Fonts，样式和脚本独立缓存，悬停预取，点击响应更快",
+    "en": "Dropped Google Fonts, cached styles and scripts separately and prefetch on hover for faster clicks"
+   }
+  ]
+ },
+ {
+  "version": "2026.10.04",
+  "date": "2026-10-04",
+  "notify": false,
+  "title_zh": "L1-B 加密资金通道 + 分析报告板块",
+  "title_en": "L1-B crypto funding channels + reports",
+  "items": [
+   {
+    "type": "data",
+    "zh": "「L1.5」改名「L1-B 加密资金通道（只确认、不预测）」，稳定币主线改为去重口径，新增 ETF 13 周与资金轮动矩阵",
+    "en": "'L1.5' became 'L1-B crypto funding channels'; the stablecoin main line is de-duplicated; ETF 13-week flows and the rotation matrix were added",
+    "corrections_anchor": "#rc-2026-10-04"
+   },
+   {
+    "type": "new",
+    "zh": "分析报告板块上线，报告自动生成深色版",
+    "en": "Reports section with automatic dark versions"
+   }
+  ]
+ },
+ {
+  "version": "2026.10.02",
+  "date": "2026-10-02",
+  "notify": false,
+  "title_zh": "L1 宏观层重建 + 中英双语",
+  "title_en": "L1 rebuild + bilingual site",
+  "items": [
+   {
+    "type": "data",
+    "zh": "L1 宏观流动性按《L1 宏观层数据维度规格》重建：乐观度第一、实际利率四态与情境格、流动性闸门",
+    "en": "L1 rebuilt per the L1 spec: optimism first, real-yield states and the scenario grid, liquidity gate",
+    "corrections_anchor": "#rc-2026-10-02"
+   },
+   {
+    "type": "new",
+    "zh": "中英双语、深浅主题、指标详情页全历史与正常波动范围",
+    "en": "Bilingual site, light/dark themes, full-history indicator pages with normal ranges"
+   }
+  ]
+ }
 ]
