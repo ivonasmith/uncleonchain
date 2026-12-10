@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T00:57:31+00:00",
+ "generated": "2026-12-10T08:54:22+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -82,8 +82,29 @@
      "kind": "surge"
     },
     {
+     "key": "s:parent#ethena",
+     "name": "Ethena USDe",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "surge"
+    },
+    {
      "key": "g:9591",
      "name": "Candles",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "tokenless"
+    },
+    {
+     "key": "g:9605",
+     "name": "Deadstock",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "tokenless"
+    },
+    {
+     "key": "g:6875",
+     "name": "Tydro",
      "status": "原始线索",
      "fresh": true,
      "kind": "tokenless"
@@ -119,13 +140,6 @@
     {
      "key": "s:4063",
      "name": "Peapods Finance",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "surge"
-    },
-    {
-     "key": "s:parent#paperstrategy",
-     "name": "Paperstrategy",
      "status": "原始线索",
      "fresh": false,
      "kind": "surge"
@@ -187,15 +201,15 @@
      "kind": "listing"
     },
     {
-     "key": "g:9498",
-     "name": "Coinbase Wallet Perps",
+     "key": "g:parent#turboflow",
+     "name": "Turboflow",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
     },
     {
-     "key": "g:parent#turboflow",
-     "name": "Turboflow",
+     "key": "g:9498",
+     "name": "Coinbase Wallet Perps",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -264,13 +278,6 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:8681",
-     "name": "Ascend",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
      "key": "g:6432",
      "name": "OnRe",
      "status": "原始线索",
@@ -280,13 +287,6 @@
     {
      "key": "g:2977",
      "name": "Merkl",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:9367",
-     "name": "MING",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -735,12 +735,12 @@
      "name": "StonkFun"
     },
     {
-     "slug": "launchlab",
-     "name": "LaunchLab"
-    },
-    {
      "slug": "pons-v2",
      "name": "Pons V2"
+    },
+    {
+     "slug": "launchlab",
+     "name": "LaunchLab"
     },
     {
      "slug": "bonk.fun-launchpad",
@@ -751,12 +751,12 @@
      "name": "Ascend Launchpad"
     },
     {
-     "slug": "graphite-protocol",
-     "name": "Graphite Protocol"
-    },
-    {
      "slug": "meteora-dynamic-bonding-curve",
      "name": "Meteora Dynamic Bonding Curve"
+    },
+    {
+     "slug": "graphite-protocol",
+     "name": "Graphite Protocol"
     },
     {
      "slug": "binance-alpha",
@@ -783,16 +783,16 @@
      "name": "Pons V1"
     },
     {
-     "slug": "stonkbrokers-safe-launch",
-     "name": "StonkBrokers Safe Launch"
-    },
-    {
      "slug": "bags",
      "name": "Bags"
     },
     {
      "slug": "stockereum",
      "name": "Stockereum"
+    },
+    {
+     "slug": "stonkbrokers-safe-launch",
+     "name": "StonkBrokers Safe Launch"
     },
     {
      "slug": "metaplex",
@@ -807,12 +807,12 @@
      "name": "Argus World"
     },
     {
-     "slug": "volta",
-     "name": "Volta"
-    },
-    {
      "slug": "stoxes.fun",
      "name": "Stoxes.fun"
+    },
+    {
+     "slug": "glazecorp-launchpad",
+     "name": "GlazeCorp Launchpad"
     },
     {
      "slug": "otc",
@@ -971,7 +971,7 @@
   {
    "board": "launchpad",
    "id": "launchpad:intro",
-   "title": "平台介绍（前 25 里 1 家没有）",
+   "title": "平台介绍（前 25 里 2 家没有）",
    "who": "codex",
    "pri": 3,
    "deliver": "按 pipeline/导入平台介绍.py 的格式",
@@ -980,9 +980,13 @@
     {
      "slug": "stoxes.fun",
      "name": "Stoxes.fun"
+    },
+    {
+     "slug": "glazecorp-launchpad",
+     "name": "GlazeCorp Launchpad"
     }
    ],
-   "n": 1,
+   "n": 2,
    "note": null
   },
   {
@@ -1136,11 +1140,84 @@
    "deliver": "alpha/review/codex_2026-12-10_checks.json"
   },
   {
+   "key": "alpha:s:parent#ethena",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "Ethena USDe",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "TE"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-10_checks.json"
+  },
+  {
    "key": "alpha:g:9591",
    "board": "alpha",
    "priority": 1,
    "task_type": "research",
    "name": "Candles",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-10_checks.json"
+  },
+  {
+   "key": "alpha:g:9605",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "Deadstock",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-10_checks.json"
+  },
+  {
+   "key": "alpha:g:6875",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "Tydro",
    "missing": [
     "M",
     "A",
@@ -1237,7 +1314,7 @@
   {
    "key": "alpha:s:8884",
    "board": "alpha",
-   "priority": 1,
+   "priority": 2,
    "task_type": "research",
    "name": "Nullmask",
    "missing": [
@@ -1262,34 +1339,9 @@
   {
    "key": "alpha:s:4063",
    "board": "alpha",
-   "priority": 1,
+   "priority": 2,
    "task_type": "research",
    "name": "Peapods Finance",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "TE"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-10_checks.json"
-  },
-  {
-   "key": "alpha:s:parent#paperstrategy",
-   "board": "alpha",
-   "priority": 1,
-   "task_type": "research",
-   "name": "Paperstrategy",
    "missing": [
     "M",
     "A",
@@ -1511,11 +1563,11 @@
    "deliver": "alpha/review/codex_2026-12-10_checks.json"
   },
   {
-   "key": "alpha:g:9498",
+   "key": "alpha:g:parent#turboflow",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Coinbase Wallet Perps",
+   "name": "Turboflow",
    "missing": [
     "M",
     "A",
@@ -1535,11 +1587,11 @@
    "deliver": "alpha/review/codex_2026-12-10_checks.json"
   },
   {
-   "key": "alpha:g:parent#turboflow",
+   "key": "alpha:g:9498",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Turboflow",
+   "name": "Coinbase Wallet Perps",
    "missing": [
     "M",
     "A",
@@ -1775,30 +1827,6 @@
    "deliver": "alpha/review/codex_2026-12-10_checks.json"
   },
   {
-   "key": "alpha:g:8681",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "research",
-   "name": "Ascend",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-10_checks.json"
-  },
-  {
    "key": "alpha:g:6432",
    "board": "alpha",
    "priority": 2,
@@ -1828,30 +1856,6 @@
    "priority": 2,
    "task_type": "research",
    "name": "Merkl",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-10_checks.json"
-  },
-  {
-   "key": "alpha:g:9367",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "research",
-   "name": "MING",
    "missing": [
     "M",
     "A",
