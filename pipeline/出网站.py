@@ -4315,17 +4315,36 @@ def bb_buyback_card(slug):
 TAB_JS = """<script>(function(){document.querySelectorAll('[data-tabs]').forEach(function(w){var bs=w.querySelectorAll('.tabs-bar button'),ps=w.querySelectorAll('.tab-p');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.toggle('on',x===b)});ps.forEach(function(p){p.hidden=p.dataset.t!==b.dataset.t});window.dispatchEvent(new Event('resize'))})})})})();</script>"""
 
 
-def bb_compare_section(matrix):
-    """发射台一级页「回购对比」（大叔 12-04）：趋势图前 LP_TOP_N 名里自家币有回购的平台并排。四个维度放一张卡，标签切换：
-    日回购额 / 7 日均回购额 / 市值 / 回购收益率（年化）；下面一张表放核心读数。对比不在各平台详情页里放。"""
+LP_CAPTURE = load(os.path.join(ROOT, "config", "launchpad_capture.json"), {}) or {}
+
+
+def _avg(xs):
+    xs = [x for x in xs if x is not None]
+    return sum(xs) / len(xs) if xs else None
+
+
+def bb_quad(xm, yp):
+    """手续费动量（F7/F28 − 1，%）× 币价 7 日涨跌（%）四象限的描述标签，0 为界；只描述，不判断好坏。"""
+    if xm is None or yp is None:
+        return "—"
+    if xm > 0 and yp > 0:
+        return T("手续费和币价同升", "fees and price both up")
+    if xm <= 0 and yp > 0:
+        return T("币价升，手续费没跟上", "price up, fees not following")
+    if xm > 0:
+        return T("手续费升，币价没涨", "fees up, price flat or down")
+    return T("手续费和币价都在降", "fees and price both down")
+
+
+def bb_matrix_rows(matrix):
+    """回购对比矩阵：趋势图前 LP_TOP_N 名里自家币有回购的平台，每行带逐日序列和读数（拿不到的字段 None）。"""
     lpd = G.get("LPD") or {}
     hist = matrix.get("历史") or {}
     top = lp_top8(matrix, hist)
-    slugs = [s for s in top if ((lpd.get("代币") or {}).get(s) or {}).get("kind") == "own"]
     rows, seen = [], set()
-    for s in slugs:
+    for s in top:
         tk = (lpd.get("代币") or {}).get(s) or {}
-        if tk.get("符号") in seen:
+        if tk.get("kind") != "own" or tk.get("符号") in seen:
             continue
         h = ((lpd.get("平台") or {}).get(s) or {}).get("持币人收入") or {}
         m = bb_metrics(s, tk, h)
@@ -4334,51 +4353,165 @@ def bb_compare_section(matrix):
         seen.add(tk["符号"])
         rows.append(m)
     rows.sort(key=lambda x: -(x["b7"] or 0))
-    if len(rows) < 2:
-        return ""
-    # 逐日序列：日回购额 / 7 日均 / 市值 / 年化收益率
     ds_all = [d for d in sorted(hist) if d >= shift_day(max(hist), -89)]
-    D, A7, MC, Y = {}, {}, {}, {}
-    for i, m in enumerate(rows):
-        k = f"p{i}"
-        tk, s = m["tk"], m["slug"]
+    dset = set(ds_all)
+    for m in rows:
+        s, tk = m["slug"], m["tk"]
         cl = _closes(s, tk)
         circ = (m["mc"] / m["px"]) if (m["mc"] and m["px"]) else None
         sym = VAL_SYM.get(s)
         vs = {x["日期"]: x["市值"] for x in ((((G.get("VALS") or {}).get("代币") or {}).get(sym) or {}).get("序列") or [])} if sym else {}
+        mcs = {d: (vs.get(d) or ((cl[d] * circ) if (d in cl and circ) else None)) for d in sorted(set(vs) | set(cl))}
+        fee = {d: hist[d][s] for d in sorted(hist) if hist[d].get(s) is not None}
+        fd = sorted(fee)
+        rule = LP_CAPTURE.get(s) or {}
+        cap = (rule.get("留存") or 0) * (rule.get("回购比例") or 0) if rule else None
         bb = m["bbs"]
         bd = sorted(bb)
-        D[k], A7[k], MC[k], Y[k] = {}, {}, {}, {}
+        S = {k: {} for k in ("d", "p", "t", "y", "f", "px")}
         for d in ds_all:
+            mc = mcs.get(d)
             if d in bb:
-                D[k][d] = bb[d]
-            w = [x for x in bd if x <= d][-7:]
-            if len(w) >= 3 and d in bb:
-                A7[k][d] = sum(bb[x] for x in w) / len(w)
-            mc = vs.get(d) or ((cl[d] * circ) if (d in cl and circ) else None)
-            if mc:
-                MC[k][d] = mc
-                if d in A7[k]:
-                    Y[k][d] = A7[k][d] * 365 / mc * 100
+                S["d"][d] = bb[d]
+                if mc:
+                    S["p"][d] = bb[d] / mc * 100
+                w = [x for x in bd if x <= d][-7:]
+                if len(w) >= 3 and mc:
+                    S["y"][d] = sum(bb[x] for x in w) / len(w) * 365 / mc * 100
+            if cap and mc and d in fee:
+                S["t"][d] = fee[d] * cap / mc * 100
+            fi = [x for x in fd if x <= d]
+            if len(fi) >= 28 and fi[-1] == d:
+                S["f"][d] = _avg([fee[x] for x in fi[-7:]]) / _avg([fee[x] for x in fi[-28:]])
+        cds = [d for d in sorted(cl) if d in dset][-30:]
+        S["px"] = {d: cl[d] for d in cds}
+        m["S"] = S
+        m["rule"], m["cap"] = rule, cap
+        w30 = [d for d in bd[-30:] if d in fee]
+        m["ac30"] = _avg([S["p"].get(d) for d in bd[-30:]]) if S["p"] else None
+        m["th30"] = _avg([S["t"].get(d) for d in bd[-30:]]) if (cap and S["t"]) else None
+        m["ful"] = (sum(bb[d] for d in w30) / sum(fee[d] * cap for d in w30)) if (cap and len(w30) >= 7 and sum(fee[d] for d in w30)) else None
+        m["mom"] = S["f"][max(S["f"])] if S["f"] else None
+        cd = sorted(cl)
+        m["px7"] = (cl[cd[-1]] / cl[cd[-8]] - 1) if len(cd) >= 8 else None
+        m["ma20"] = (cl[cd[-1]] / _avg([cl[d] for d in cd[-20:]]) - 1) if len(cd) >= 20 else None
+        m["ath"] = (cl[cd[-1]] / max(cl.values()) - 1) if len(cd) >= 20 else None
+        m["ath_n"] = len(cd)
+        m["lpmc"] = (tk.get("流动性") / m["mc"]) if (tk.get("流动性") and m["mc"]) else None
+        m["quad"] = bb_quad(((m["mom"] - 1) * 100) if m["mom"] else None, (m["px7"] * 100) if m["px7"] is not None else None)
+    return rows, ds_all
+
+
+def bb_quadrant_svg(rows):
+    """币价 7 日涨跌（纵）× 手续费动量 F7/F28 −1（横），气泡大小 = 近 30 日年化回购收益率。纯 SVG。"""
+    pts = [(m, (m["mom"] - 1) * 100, m["px7"] * 100) for m in rows if m["mom"] and m["px7"] is not None]
+    if len(pts) < 2:
+        return f'<p class="tnote">{T("待接入：数据点不足", "Pending: not enough data points")}</p>'
+    W, H, L, R, TP, B = 480, 320, 40, 12, 16, 34
+    xr = max(10.0, max(abs(p[1]) for p in pts) * 1.25)
+    yr = max(10.0, max(abs(p[2]) for p in pts) * 1.25)
+    X = lambda v: L + (v + xr) / (2 * xr) * (W - L - R)  # noqa: E731
+    Y = lambda v: TP + (yr - v) / (2 * yr) * (H - TP - B)  # noqa: E731
+    mx = max((m["yld"] or 0) for m, _, _ in pts) or 1
+    s = f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{T("币价 7 日涨跌 × 手续费动量", "7d price change × fee momentum")}" style="width:100%;max-width:760px;height:auto;display:block;margin:0 auto">'
+    s += f'<line x1="{X(0):.1f}" x2="{X(0):.1f}" y1="{TP}" y2="{H - B}" stroke="var(--chart-axis)"/><line x1="{L}" x2="{W - R}" y1="{Y(0):.1f}" y2="{Y(0):.1f}" stroke="var(--chart-axis)"/>'
+    lab = lambda x, y, a, t: f'<text x="{x}" y="{y}" text-anchor="{a}" font-size="12" fill="var(--text-muted)">{t}</text>'  # noqa: E731
+    s += lab(L + 6, TP + 12, "start", T("币价升 · 手续费降", "price up · fees down")) + lab(W - R - 6, TP + 12, "end", T("币价升 · 手续费升", "price up · fees up"))
+    s += lab(L + 6, H - B - 6, "start", T("币价降 · 手续费降", "price down · fees down")) + lab(W - R - 6, H - B - 6, "end", T("币价降 · 手续费升", "price down · fees up"))
+    s += lab((L + W - R) / 2, H - 8, "middle", T("手续费动量：近 7 日均 ÷ 近 28 日均 − 1（%）", "fee momentum: 7d avg ÷ 28d avg − 1 (%)"))
+    s += f'<text transform="translate(12 {(TP + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--text-muted)">{T("币价 7 日涨跌（%）", "7d price change (%)")}</text>'
+    for i, (m, x, y) in enumerate(pts):
+        r = 8 + 16 * ((m["yld"] or 0) / mx) ** 0.5
+        c = f"var(--{lp_color(rows.index(m))})"
+        cx, cy = X(x), Y(y)
+        s += (f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{c}" fill-opacity=".35" stroke="{c}" stroke-width="2"><title>{esc(m["tk"]["符号"])} · {x:+.1f}% · {y:+.1f}%</title></circle>'
+              f'<text x="{cx:.1f}" y="{cy + 4:.1f}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">{esc(m["tk"]["符号"])}</text>')
+    return s + "</svg>"
+
+
+def bb_compare_section(matrix):
+    """发射台一级页「回购对比」（大叔 12-10 换成《发射台矩阵 V2.0》）：趋势图前 LP_TOP_N 名里自家币有回购的平台。
+    上：一张卡五个标签（单位市值日回购 / 手续费动量 / 回购收益率 / 日回购额 / 象限）；中：横向对比表；下：逐币 30 日对照（理论 vs 实付回购 + 币价 + 四张读数）。"""
+    rows, ds_all = bb_matrix_rows(matrix)
+    if len(rows) < 2:
+        return ""
     ser = [{"k": f"p{i}", "n": m["tk"]["符号"], "c": lp_color(i)} for i, m in enumerate(rows)]
-    panes = [("d", T("日回购额", "Daily buyback"), "usd", D), ("a", T("7 日均回购额", "7d avg buyback"), "usd", A7), ("m", T("市值", "Market cap"), "usd", MC), ("y", T("回购收益率（年化）", "Buyback yield (annualized)"), "pct1", Y)]
+    panes = [("p", T("单位市值日回购", "Daily buyback / mkt cap"), "pct3", None), ("f", T("手续费动量", "Fee momentum"), "x", [{"v": 1, "label": "F7 = F28", "tone": "neutral"}]),
+             ("y", T("回购收益率（年化）", "Buyback yield (annualized)"), "pct1", None), ("d", T("日回购额", "Daily buyback"), "usd", None), ("q", T("象限", "Quadrant"), None, None)]
     bar = "".join(f'<button type="button" class="pill{" on" if i == 0 else ""}" data-t="{t}">{lb}</button>' for i, (t, lb, _, _) in enumerate(panes))
     body = ""
-    for i, (t, lb, fmt, data) in enumerate(panes):
-        src = write_data(f"launchpad/bbc-{t}.json", ds_all, data)
-        body += f'<div class="tab-p" data-t="{t}"{"" if i == 0 else " hidden"}>' + chart_div({"src": src, "fmt": fmt, "ranges": ["1M", "3M"], "range": "3M", "series": ser}) + "</div>"
+    for i, (t, lb, fmt, lines) in enumerate(panes):
+        if t == "q":
+            inner = bb_quadrant_svg(rows) + f'<p class="tnote">{T("气泡大小 = 近 30 日年化回购收益率。象限以 0 为界，只描述位置，不判断好坏。", "Bubble size = 30d annualized buyback yield. Quadrants split at 0; they describe position, not quality.")}</p>'
+        else:
+            src = write_data(f"launchpad/bbc-{t}.json", ds_all, {f"p{j}": m["S"][t] for j, m in enumerate(rows)})
+            cfg = {"src": src, "fmt": fmt, "ranges": ["1M", "3M"], "range": "3M", "series": ser}
+            if lines:
+                cfg["lines"] = lines
+            inner = chart_div(cfg)
+        body += f'<div class="tab-p" data-t="{t}"{"" if i == 0 else " hidden"}>{inner}</div>'
     f1 = lambda v: f_usd(v) if v is not None else "—"  # noqa: E731
-    trs = "".join(
-        f'<tr><td class="l"><a href="/launchpad/platforms/{m["slug"]}/">{esc(m["tk"]["符号"])}</a></td><td>{f_px(m["px"])}</td><td>{f1(m["mc"])}</td>'
-        f'<td>{f1(m["b1"])}</td><td><b>{f1(m["b7"])}</b></td>'
-        f'<td>{fmt_pct(m["yld"]) if m["yld"] else "—"}</td><td><b>{f"{m['pe30']:.1f}x" if m["pe30"] else "—"}</b></td>'
-        f'<td><b>{f"{m['rr']:.2f} : 1" if m["rr"] is not None else "—"}</b></td><td class="l muted">{m["src"]}</td></tr>' for m in rows)
+    NA = T("待接入", "pending")
+    pc = lambda v, dp=3: f"{v:.{dp}f}%" if v is not None else NA  # noqa: E731
+    trs = ""
+    for m in rows:
+        rl = m["rule"]
+        ful = f"{m['ful']:.0%}" if m["ful"] is not None else NA
+        qtag = f' <span class="lpa-tr">{esc(rl["核验"])}</span>' if (rl and m["ful"] is not None) else ""
+        mom = f"{m['mom']:.2f}" if m["mom"] else "—"
+        pe = f"{m['pe30']:.1f}x" if m["pe30"] else "—"
+        rr = f"{m['rr']:.2f} : 1" if m["rr"] is not None else "—"
+        trs += (f'<tr><td class="l"><a href="/launchpad/platforms/{m["slug"]}/">{esc(m["tk"]["符号"])}</a> <span class="lpa-tr">{esc(chain_name(m["tk"].get("链") or ""))}</span></td>'
+                f'<td>{f1(m["mc"])}</td><td><b>{f1(m["b7"])}</b></td>'
+                f'<td><b>{pc(m["ac30"])}</b></td><td>{pc(m["th30"])}</td><td>{ful}{qtag}</td><td>{mom}</td>'
+                f'<td><b>{pe}</b></td><td><b>{rr}</b></td>'
+                f'<td class="l">{m["quad"]}</td></tr>')
+    th = lambda s: f"<th>{s}</th>"  # noqa: E731
+    table = (f'<div class="tw" style="margin-top:12px"><table><thead><tr><th class="l">{T("平台币", "Token")}</th>{th(T("市值", "Mkt cap"))}{th(T("近 7 日回购", "7d buyback"))}'
+             f'{th(T("日回购 ÷ 市值 · 实付", "Daily buyback / cap · paid"))}{th(T("同口径 · 理论", "Rule-based"))}{th(T("兑现率", "Fulfilment"))}{th(T("手续费动量", "Fee mom."))}'
+             f'{th(T("回购市盈率", "Buyback P/E"))}{th(T("盈亏比", "Reward / risk"))}<th class="l">{T("读数", "Reading")}</th>'
+             f'</tr></thead><tbody>{trs}</tbody></table></div>')
+    # 逐币 30 日对照
+    tbar, tbody = "", ""
+    sg = lambda v: f"{v:+.1%}" if v is not None else "—"  # noqa: E731
+    card = lambda k, v, s_: f'<div class="glass hero"><div class="k">{k}</div><div class="v" style="font-size:20px">{v}</div><div class="s">{s_}</div></div>'  # noqa: E731
+    for i, m in enumerate(rows):
+        sym, rl, S = m["tk"]["符号"], m["rule"], m["S"]
+        tbar += f'<button type="button" class="pill{" on" if i == 0 else ""}" data-t="k{i}">{esc(sym)}</button>'
+        grp = f"bbd{i}"
+        a = chart_div({"src": write_data(f"launchpad/bbd-{m['slug']}.json", ds_all, {"ac": S["p"], "th": S["t"]}), "fmt": "pct3", "ranges": ["1M", "3M"], "range": "1M", "group": grp, "nohint": True,
+                       "series": [{"k": "ac", "n": T("实付回购 ÷ 市值", "paid buyback / cap"), "c": "s2", "area": True}] + ([{"k": "th", "n": T("理论回购 ÷ 市值", "rule-based / cap"), "c": "s1"}] if rl else [])})
+        b = chart_div({"src": write_data(f"launchpad/bdp-{m['slug']}.json", ds_all, {"px": S["px"]}), "fmt": "usdp", "ranges": ["1M", "3M"], "range": "1M", "group": grp, "nohint": True, "h": 200,
+                       "series": [{"k": "px", "n": T("收盘价", "Close"), "c": "s3"}]})
+        if rl:
+            rule_txt = T(f'{esc(rl["费用"])} · 总手续费 × {rl["留存"]:.0%}（协议留存）× {rl["回购比例"]:.0%}（回购）= {m["cap"]:.1%} · {esc(rl["执行"])} · 规则核验：{esc(rl["核验"])}',
+                         f'{esc(rl["费用"])} · fees × {rl["留存"]:.0%} retained × {rl["回购比例"]:.0%} buyback = {m["cap"]:.1%} · {esc(rl["执行"])} · rule check: {esc(rl["核验"])}')
+        else:
+            rule_txt = T("理论回购规则待接入（config/launchpad_capture.json），暂只显示实付。", "Rule-based buyback not configured yet; paid buyback only.")
+        cards = (card(T("回购兑现", "Fulfilment"), f"{m['ful']:.0%}" if m["ful"] is not None else NA, T("近 30 日实付 ÷ 理论", "30d paid ÷ rule-based"))
+                 + card(T("手续费动量", "Fee momentum"), f"{m['mom']:.2f}" if m["mom"] else "—", T(f'币价 7 日 {sg(m["px7"])}', f'7d price {sg(m["px7"])}'))
+                 + card(T("价格位置", "Price position"), sg(m["ma20"]), T(f'距 20 日均线 · 距近 {m["ath_n"]} 日高点 {sg(m["ath"])}', f'vs 20d MA · {sg(m["ath"])} from {m["ath_n"]}d high'))
+                 + card(T("池子深度", "Pool depth"), f"{m['lpmc']:.1%}" if m["lpmc"] is not None else NA, T("流动性 ÷ 市值", "liquidity ÷ mkt cap")))
+        w7, w14 = sorted(S["p"])[-7:], sorted(S["p"])[-14:-7]
+        trend = ""
+        if len(w7) >= 5 and len(w14) >= 5 and m["px7"] is not None:
+            a7, a14 = _avg([S["p"][d] for d in w7]), _avg([S["p"][d] for d in w14])
+            trend = T(f'近 7 日币价 {m["px7"]:+.1%}；日回购 ÷ 市值 {a14:.3f}% → {a7:.3f}%（前 7 日均 → 近 7 日均）。', f'7d price {m["px7"]:+.1%}; daily buyback / cap {a14:.3f}% → {a7:.3f}% (prior 7d avg → last 7d avg).')
+        tbody += (f'<div class="tab-p" data-t="k{i}"{"" if i == 0 else " hidden"}><p class="tnote" style="margin:8px 0">{rule_txt}</p>'
+                  f'<p style="margin:6px 0"><b>{m["quad"]}</b> · {trend}<span class="muted"> {T("实付口径：", "Paid basis: ")}{m["src"]}</span></p>{a}{b}<div class="grid g4" style="margin-top:10px">{cards}</div></div>')
     names = "、".join(m["tk"]["符号"] for m in rows)
+    note = T("口径：实付回购 = 链上销毁枚数 × 当日收盘价，或 DefiLlama 平台自报「给持币人」；理论回购 = 当日总手续费 × 协议留存 × 回购比例（规则来自大叔研究稿，未独立核验）；兑现率 = 近 30 日实付 ÷ 理论；"
+             "手续费动量 = 近 7 日均 ÷ 近 28 日均；收益率 = 近 30 日年化回购 ÷ 市值，市盈率 = 1 ÷ 收益率；盈亏比用日线 30 日高低；池子深度 = DexScreener 最深池流动性 ÷ 市值。"
+             "持币人数、未平仓合约 ÷ 市值、单位市值发币数还没接入，不用估值代替。只是读数，不是买卖建议。",
+             "Basis: paid buyback = burned tokens × daily close, or DefiLlama self-reported “to holders”; rule-based = daily fees × retained share × buyback share (rules from the author’s research, not independently verified); "
+             "fulfilment = 30d paid ÷ rule-based; fee momentum = 7d avg ÷ 28d avg; yield = 30d annualized buyback ÷ mkt cap, P/E = 1 ÷ yield; reward/risk from 30d daily highs and lows; pool depth = deepest DexScreener pool ÷ mkt cap. "
+             "Holder count, open interest ÷ mkt cap and launches per mkt cap are not wired yet and are not estimated. Readings, not advice.")
     return (f'<h2 id="buyback">{T("回购对比", "Buyback comparison")} <span class="sub">{T(f"趋势图前 {LP_TOP_N} 名里，自家币有回购的 {len(rows)} 个：{names}", f"of the top {LP_TOP_N} in the trend chart, {len(rows)} have own-token buybacks: {names}")}</span></h2>'
-            f'<div class="card" data-tabs style="padding:14px 18px"><div class="tabs-bar" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">{bar}</div>{body}</div>'
-            f'<div class="tw" style="margin-top:12px"><table><thead><tr><th class="l">{T("平台币", "Token")}</th><th>{T("现价", "Price")}</th><th>{T("市值", "Mkt cap")}</th><th>{T("最近完整日回购", "Latest-day buyback")}</th><th>{T("近 7 日回购", "7d buyback")}</th>'
-            f'<th>{T("回购收益率", "Yield")}</th><th>{T("回购市盈率", "Buyback P/E")}</th><th>{T("盈亏比", "Reward / risk")}</th><th class="l">{T("口径", "Basis")}</th></tr></thead><tbody>{trs}</tbody></table></div>'
-            f'<p class="tnote">{T("回购额口径不同：链上销毁 = 销毁枚数 × 当日收盘价；给持币人 = DefiLlama 上平台自报的回购 / 分红。收益率 = 近 7 日均 × 365 ÷ 市值（图）/ 近 30 日年化（表），市盈率 = 1 ÷ 收益率；盈亏比用日线 30 日高低。只是读数，不是买卖建议。", "Bases differ: on-chain = burned tokens × daily close; to-holders = self-reported on DefiLlama. Yield = 7d average × 365 ÷ mcap (chart) / 30d annualized (table); P/E = 1 ÷ yield; reward/risk uses 30d daily highs and lows. Readings, not advice.")}</p>{TAB_JS}')
+            f'<div class="card" data-tabs style="padding:14px 18px"><div class="tabs-bar" style="margin-bottom:8px">{bar}</div>{body}</div>'
+            f'{table}'
+            f'<h3 style="margin-top:18px">{T("逐币 30 日对照", "Token by token · 30 days")} <span class="sub">{T("理论 vs 实付回购 · 币价", "rule-based vs paid buyback · price")}</span></h3>'
+            f'<div class="card" data-tabs style="padding:14px 18px"><div class="tabs-bar" style="margin-bottom:8px">{tbar}</div>{tbody}</div>'
+            f'<details class="lpa-more"><summary>{T("口径与没接入的指标", "Basis and what is not wired yet")}</summary><p class="tnote">{note}</p></details>{TAB_JS}')
 
 
 def build_platform_pages(matrix, sd=None):
