@@ -25,6 +25,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 
 concurrency:
   group: refresh
@@ -238,7 +239,7 @@ jobs:
     needs: guard
     if: needs.guard.outputs.run == 'yes'
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -266,9 +267,11 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: out-launchpad-0core, path: out-launchpad-0core.tgz, retention-days: 3 }
-      - name: 发射台日更 · 第二段（链上新台 / 名录 / 平台深度 / 预警）
+      # 12-11 起第二段拆三段：12-08 以来每个 am / pm 档都在这一段跑满 55 分钟被杀（子步骤限时加起来 160 分钟，链上扫描一挂就吃光整段），
+      # 排在后面的「发射台预警」「出看板」永远跑不到，预警表停在 12-09。现在快步骤先跑、慢步骤单独限时、收尾 always() 保证跑到。
+      - name: 发射台日更 · 第二段（快：平台深度 / 回购 / 预警，只依赖日度数据）
         continue-on-error: true
-        timeout-minutes: 55
+        timeout-minutes: 20
         env:
           LP_DATA: ${{ github.workspace }}/data
           LP_OUT: ${{ github.workspace }}/build
@@ -276,7 +279,30 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           ETHERSCAN_KEY: ${{ secrets.ETHERSCAN_KEY }}
           ALCHEMY_KEY: ${{ secrets.ALCHEMY_KEY }}
-        run: python3 pipeline/跑日更.py --rest
+        run: python3 pipeline/跑日更.py --mid
+      - name: 发射台日更 · 第三段（慢：链上新台 / 线索 / 名录 / 质量，总限时 35 分钟）
+        continue-on-error: true
+        timeout-minutes: 35
+        env:
+          LP_DATA: ${{ github.workspace }}/data
+          LP_OUT: ${{ github.workspace }}/build
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ETHERSCAN_KEY: ${{ secrets.ETHERSCAN_KEY }}
+          ALCHEMY_KEY: ${{ secrets.ALCHEMY_KEY }}
+        run: python3 pipeline/跑日更.py --slow
+      - name: 发射台日更 · 收尾（带链上新数据重算预警 + 出看板，永远要跑）
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          LP_DATA: ${{ github.workspace }}/data
+          LP_OUT: ${{ github.workspace }}/build
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ETHERSCAN_KEY: ${{ secrets.ETHERSCAN_KEY }}
+          ALCHEMY_KEY: ${{ secrets.ALCHEMY_KEY }}
+        run: python3 pipeline/跑日更.py --wrap
       - if: always()
         run: |
           # data/ 根目录的台账 + onchain；排除别的 job 负责的子目录
@@ -389,6 +415,33 @@ jobs:
         run: |
           python3 pipeline/数据状态.py
           python3 -c "import json;d=json.load(open('data/refresh_status.json'));print('ready_for_trading =',d['ready_for_trading'],'未到：',d['not_ready'])" || true
+      - name: 数据过期告警（pm / retry 档跑完还缺数据就开 / 更新一条 issue，GitHub 邮件通知；全齐了自动关）
+        if: always() && needs.guard.outputs.slot == 'pm'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY' > /tmp/stale.txt
+          import json
+          d = json.load(open("data/refresh_status.json"))
+          st = d.get("stale") or []
+          print(",".join(f"{k}（{d['modules'][k].get('data_date') or '无'}）" for k in st))
+          PY
+          STALE=$(cat /tmp/stale.txt)
+          T="数据过期告警"
+          N=$(gh api "repos/${{ github.repository }}/issues?state=open&labels=data-stale&per_page=1" -q '.[0].number' 2>/dev/null || true)
+          if [ -n "$STALE" ]; then
+            BODY="应有数据日 $(python3 -c "import json;print(json.load(open('data/refresh_status.json'))['expected_data_date'])")，跑完 pm 档仍缺：$STALE
+          运行：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            if [ -n "$N" ] && [ "$N" != "null" ]; then
+              gh api -X POST "repos/${{ github.repository }}/issues/$N/comments" -f body="$BODY" >/dev/null
+            else
+              gh api -X POST "repos/${{ github.repository }}/issues" -f title="$T" -f body="$BODY" -f "labels[]=data-stale" >/dev/null
+            fi
+          elif [ -n "$N" ] && [ "$N" != "null" ]; then
+            gh api -X POST "repos/${{ github.repository }}/issues/$N/comments" -f body="已补齐，自动关闭。" >/dev/null
+            gh api -X PATCH "repos/${{ github.repository }}/issues/$N" -f state=closed >/dev/null
+          fi
       - name: IndexNow（pm 档；失败不影响）
         if: needs.guard.outputs.slot == 'pm'
         continue-on-error: true

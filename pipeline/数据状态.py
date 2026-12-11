@@ -9,6 +9,7 @@
 
 口径：后端一律 UTC。「应有数据日」= UTC 昨天（昨天 0 点收盘的完整日）。
   交易用的模块（trading=True）全部到昨天 → ready_for_trading = true。
+  发射台三份（backfill=true）不影响 ready_for_trading，但没到昨天时 pm / retry 会再跑一遍补缺口；跑完还缺的进 stale，workflow 据此开告警 issue。
   am 档（UTC 00:05）时 Coin Metrics / DefiLlama 多半还没出昨天的数，L2 / L3 晚一天是正常的，pm 档补齐。
 """
 import json, os, sys, datetime as dt
@@ -52,6 +53,11 @@ def modules(today):
         "aiagent": {"name": "AI Agent", "data_date": _d(aia.get("asof")), "updated_utc": aia.get("generated")},
         "rwa": {"name": "RWA", "data_date": _d(rwa.get("asof_llama")), "updated_utc": rwa.get("generated")},
     }
+    # 发射台三份数据：不进交易取数，但缺了要补跑（12-11 前补跑只看 trading 模块，发射台预警停在 12-09 没人补）
+    lm, lw, ld = _j("发射台矩阵.json"), _j("发射台预警.json"), _j("平台深度.json")
+    m["lp_matrix"] = {"name": "发射台矩阵", "data_date": _d(lm.get("日期")), "updated_utc": lm.get("生成时间UTC"), "backfill": True}
+    m["lp_deep"] = {"name": "发射台平台深度", "data_date": _d(ld.get("数据日")), "updated_utc": ld.get("生成时间UTC"), "backfill": True}
+    m["lp_alert"] = {"name": "发射台预警", "data_date": _d(lw.get("数据日")), "updated_utc": lw.get("生成时间UTC"), "backfill": True}
     want = (today - dt.timedelta(days=1)).isoformat()
     for k, x in m.items():
         if k == "cal":   # 日历不是收盘数据：今天跑过就算新
@@ -70,12 +76,13 @@ def guard(slot, now):
     done = (st.get("done") or {}).get(today, [])
     m, _w = modules(now.date())
     ready = all(x["fresh"] for x in m.values() if x.get("trading"))
+    filled = all(x["fresh"] for x in m.values() if x.get("backfill"))   # 发射台几份没到昨天 = 缺口，补跑要补
     if slot == "am":
         run = "am" not in done
     elif slot == "pm":
-        run = not ("pm" in done and ready)
-    else:  # retry
-        run = not ready
+        run = not ("pm" in done and ready and filled)
+    else:  # retry：交易数据没齐，或发射台有缺口，都再跑一遍
+        run = not (ready and filled)
         slot = "pm"
     return run, slot, ready
 
@@ -99,13 +106,14 @@ def write(slot, outcomes, run_url, started, now):
         "expected_data_date": want,
         "ready_for_trading": ready,
         "not_ready": [k for k, x in m.items() if x.get("trading") and not x["fresh"]],
+        "stale": [k for k, x in m.items() if (x.get("trading") or x.get("backfill")) and not x["fresh"]],
         "modules": m,
         "steps": outcomes,
         "done": done,
     }
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
-    print(json.dumps({k: out[k] for k in ("slot", "expected_data_date", "ready_for_trading", "not_ready")}, ensure_ascii=False))
+    print(json.dumps({k: out[k] for k in ("slot", "expected_data_date", "ready_for_trading", "not_ready", "stale")}, ensure_ascii=False))
 
 
 def main():
