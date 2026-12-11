@@ -8,8 +8,7 @@
 
 1. 大叔照常排好**浅色版 HTML**（现在这套暖白纸样式：卡片、表格、SVG 图表都行），中文一份，英文有就再给一份。
 2. Claude 放进来：`<日期>-<英文短名>.html`（中文）+ `<日期>-<英文短名>.en.html`（英文，可选，后补也行）。
-3. **深色版不用做**：出网站时自动生成 `raw-dark.html`——每个颜色明度翻转、色相保留，覆盖 `<style>`、内联 style、SVG 的
-   fill / stroke，任何排版都能适配。读者点太阳 / 月亮，报告跟着切换。图片（PNG / JPG）只压暗一点，不反色。
+3. **深色版不用做**：详情页深色时整块反色再转回色相（图片不反）；全屏阅读用的 `raw-dark.html` 仍按原办法自动生成（每个颜色明度翻转、色相保留）。
 4. **PDF**：放好 HTML 后跑一次 `python3 pipeline/出报告PDF.py`（本地 Playwright + Chromium），生成 `pdf/<slug>.pdf`（英文 `<slug>.en.pdf`），一并提交。
    报告页的「下载 PDF」按读者当前语言给对应文件，只出浅色版（深色不好读也费墨）；已有的不重出，`--force` 全部重出。
 5. 报告页**不再单独放摘要框**，面包屑下面直接是报告本体（报告开头自己写过重点）。
@@ -18,7 +17,8 @@
 ## 文件放法（按扩展名自动识别）
 
 - **整篇 HTML（推荐）**：`content/reports/2026-10-04-macro-vs-bitcoin.html`，英文版同名加 `.en.html`。
-  报告原样放进页面里的 iframe，自己的样式不和站点互相干扰；读者可以点「在新窗口全屏阅读」。
+  报告 body 原样写进详情页 HTML（12-11 起，SEO：爬虫直接读到全文），CSS 自动加 `#rbody` 前缀，和站点样式互不干扰；
+  深色模式整块反色（图片不反）。报告里别写 `<script>`（会被去掉）；base64 图片构建时拆成 `img/` 下的独立文件。读者仍可点「在新窗口全屏阅读」（raw.html，noindex）。
 - **带图片的文件夹**：`content/reports/<slug>/index.html`（英文 `index.en.html`）+ 同目录图片等附件。
 - **Markdown**：`content/reports/<slug>.md`，头部写元信息（同 content/posts），正文套站点排版。
 

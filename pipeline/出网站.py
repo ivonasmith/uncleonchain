@@ -485,6 +485,18 @@ HEADERS = """/assets/*
   Cache-Control: public, max-age=0, must-revalidate
 /*
   X-Content-Type-Options: nosniff
+/reports/:slug/raw.html
+  X-Robots-Tag: noindex
+/reports/:slug/raw-dark.html
+  X-Robots-Tag: noindex
+/reports/:slug/report.pdf
+  X-Robots-Tag: noindex
+/en/reports/:slug/raw.html
+  X-Robots-Tag: noindex
+/en/reports/:slug/raw-dark.html
+  X-Robots-Tag: noindex
+/en/reports/:slug/report.pdf
+  X-Robots-Tag: noindex
 """
 
 
@@ -7483,14 +7495,107 @@ def build_posts():
 # ---------------------------------------------------------------- 分析报告
 REPORT_JS = r"""<script>
 (function(){
-const f=document.getElementById('rf'),open=document.getElementById('rf-open');
-function fit(){try{const d=f.contentWindow.document;f.style.height=(d.documentElement.scrollHeight+4)+'px'}catch(e){}}
-function pick(){const t=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';
- const want=f.dataset[t];if(f.getAttribute('src')!==want){f.setAttribute('src',want)}if(open)open.href=want}
-f.addEventListener('load',()=>{fit();try{new ResizeObserver(fit).observe(f.contentWindow.document.body)}catch(e){};setTimeout(fit,800);setTimeout(fit,2500)});
-window.addEventListener('uc-theme',pick);window.addEventListener('resize',fit);pick();
+const o=document.getElementById('rf-open');if(!o)return;
+function pick(){o.href=document.documentElement.getAttribute('data-theme')==='light'?'raw.html':'raw-dark.html'}
+window.addEventListener('uc-theme',pick);pick();
 })();
 </script>"""
+
+
+# 报告正文直接写进详情页（SEO：爬虫不跑 JS 也能读到全文，见 docs/SEO规范.md S9）。
+# 隔离办法：容器 #rbody 先把站点样式 revert 掉（SVG 除外，保留 fill / stroke 属性），报告自己的 CSS 全部加 #rbody 前缀；
+# :root / html / body 映射到 #rbody 本身。深色模式整块反色再转回色相（图片再反一次保持原样），不用逐个改内联颜色。
+RB = "#rbody"
+
+
+def _split_sel(sel):
+    out, depth, cur = [], 0, ""
+    for ch in sel:
+        if ch in "([":
+            depth += 1
+        elif ch in ")]":
+            depth -= 1
+        if ch == "," and depth == 0:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    out.append(cur)
+    return [x.strip() for x in out if x.strip()]
+
+
+def _scope_one(sel):
+    m = re.match(r"^(?::root|html)((?:\[[^\]]*\]|:not\([^)]*\))*)(\s+body\b)?(.*)$", sel, re.S)
+    if m:
+        return RB + m.group(1) + m.group(3)
+    m = re.match(r"^body\b(.*)$", sel, re.S)
+    if m:
+        return RB + m.group(1)
+    return f"{RB} {sel}"
+
+
+def _scope_css(css):
+    """给报告 CSS 每条选择器加 #rbody 前缀（递归进 @media / @supports；@page、@font-face、@import 丢掉）。"""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    out, i, n = [], 0, len(css)
+    while i < n:
+        j = css.find("{", i)
+        if j < 0:
+            break
+        head = css[i:j].strip()
+        depth, k = 1, j + 1
+        while k < n and depth:
+            depth += {"{": 1, "}": -1}.get(css[k], 0)
+            k += 1
+        inner = css[j + 1:k - 1]
+        semi = head.rfind(";")             # @import / @charset 这种无块语句跟在前面
+        if semi >= 0:
+            head = head[semi + 1:].strip()
+        if head.startswith("@"):
+            if re.match(r"@(media|supports)\b", head):
+                out.append(f"{head}{{{_scope_css(inner)}}}")
+            elif re.match(r"@(-webkit-)?keyframes\b", head):
+                out.append(f"{head}{{{inner}}}")
+        elif head:
+            out.append(",".join(_scope_one(x) for x in _split_sel(head)) + "{" + inner + "}")
+        i = k
+    return "\n".join(out)
+
+
+REPORT_BASE_CSS = (f"{RB}{{all:revert;display:block;color-scheme:light;border-radius:14px;overflow:clip;"
+                   f"border:1px solid var(--line);margin:0 0 8px;font-size:16px;text-align:left}}"
+                   f"{RB} :where(:not(svg,svg *)){{all:revert}}{RB} :where(.shell)>*{{min-width:0}}"
+                   f"html[data-theme=dark] {RB}{{filter:invert(.93) hue-rotate(180deg)}}"
+                   f"html[data-theme=dark] {RB} img{{filter:invert(1) hue-rotate(180deg) brightness(.92)}}")
+
+# 手机上报告原文自己就有横向溢出（以前在 iframe 里横向滚），正文内联后在这里统一兜住；放在报告 CSS 后面
+REPORT_FIX_CSS = (f"@media(max-width:767px){{{RB} table{{display:block;overflow-x:auto;max-width:100%}}"
+                  f"{RB},{RB} code,{RB} .mono{{overflow-wrap:anywhere}}{RB} :where(div){{min-width:0}}}}")
+
+
+def report_inline(src, base, lang):
+    """报告 HTML → (正文, 作用域 CSS)。正文里的 base64 图片拆成 base/img/ 下的独立文件（页面轻、图片可被收录）。"""
+    raw = strip_webfonts(open(src, encoding="utf-8").read())
+    mb = re.search(r"<body[^>]*>(.*)</body>", raw, re.S | re.I)
+    body = mb.group(1) if mb else raw
+    body = re.sub(r"<script\b.*?</script>", "", body, flags=re.S | re.I)
+    css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", raw, re.S | re.I))
+    imgd = os.path.join(base, "img")
+    seen = {}
+
+    def img(m):
+        ext = {"jpeg": "jpg", "svg+xml": "svg"}.get(m.group(1), m.group(1))
+        data = m.group(2)
+        h = hashlib.md5(data.encode()).hexdigest()[:12]
+        if h not in seen:
+            import base64
+            os.makedirs(imgd, exist_ok=True)
+            with open(os.path.join(imgd, f"{h}.{ext}"), "wb") as fh:
+                fh.write(base64.b64decode(re.sub(r"\s", "", data)))
+            seen[h] = f"img/{h}.{ext}"
+        return f'src="{seen[h]}" loading="lazy"'
+    body = re.sub(r'src="data:image/(png|jpeg|jpg|gif|webp|svg\+xml);base64,([^"]+)"', img, body)
+    return body, _scope_css(css)
 
 
 def build_reports():
@@ -7520,20 +7625,24 @@ def build_reports():
     for r in ALL_REPORTS:
         cr = crumbs([(T("Web3研报", "Web3 Research"), "/reports/"), (LF(r, "标题"), None)])
         note = ZH_ONLY if LANG["v"] == "en" and not r.get("en_src") else ""
+        extra = ""
         if r["kind"] == "md":
             content = f'<div class="rbody"><div class="article">{r["html"]}</div></div>'
             scripts = ""
         else:
-            # 整篇 HTML 原样放进 iframe（报告自己的样式不和站点互相干扰）；浅色用原文，深色用构建时自动换色的副本
+            # 正文直接写进页面（不再用 iframe）；「全屏阅读」仍给 raw.html / raw-dark.html（_headers 里 noindex）
             pdf = report_pdf(r, LANG["v"])
             dl = (f'<a class="btn-dl" href="report.pdf" download="uncleonchain-{r["slug"]}{".en" if pdf and pdf.endswith(".en.pdf") else ""}.pdf">'
                   f'{T("下载 PDF", "Download PDF")}</a>' if pdf else "")
+            main = r.get("en_src") if LANG["v"] == "en" and r.get("en_src") else (r["src"] if r["kind"] == "html" else os.path.join(r["src"], "index.html"))
+            base = os.path.join(SITE, *(["en"] if LANG["v"] == "en" else []), "reports", r["slug"])
+            rbody, rcss = report_inline(main, base, LANG["v"])
             content = (f'<p class="tnote rtools">{dl}<a id="rf-open" href="raw.html" target="_blank" rel="noopener">{T("在新窗口全屏阅读 ↗", "Open full screen ↗")}</a></p>'
-                       f'<iframe id="rf" data-light="raw.html" data-dark="raw-dark.html" title="{esc(LF(r, "标题"))}" '
-                       f'style="width:100%;border:1px solid var(--line);border-radius:14px;min-height:80vh;display:block;background:var(--card)"></iframe>')
+                       f'<article id="rbody" data-theme="light" lang="{"en" if LANG["v"] == "en" and r.get("en_src") else "zh-CN"}">{rbody}</article>')
+            extra = f"<style>{REPORT_BASE_CSS}\n{rcss}\n{REPORT_FIX_CSS}</style>"
             scripts = REPORT_JS
         emit(f'reports/{r["slug"]}/index.html', f'{LF(r, "标题")} · {T("Web3研报", "Web3 Research")} · {T(BRAND, BRAND_EN)}', cr + note + content,
-             active="reports", desc=LF(r, "摘要"), scripts=scripts)
+             active="reports", desc=LF(r, "摘要"), scripts=scripts, extra_head=extra)
 
 
 # 报告深色副本：把每个颜色的明度翻转、色相保留（白纸 → 深底，深字 → 浅字，品牌蓝红金 → 同色系的亮色），

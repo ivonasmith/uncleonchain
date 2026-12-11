@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://uncleonchain.com/reports/2026-09-20-robinhood-chain-pons/">
 <link rel="alternate" hreflang="zh-CN" href="https://uncleonchain.com/reports/2026-09-20-robinhood-chain-pons/"><link rel="alternate" hreflang="en" href="https://uncleonchain.com/en/reports/2026-09-20-robinhood-chain-pons/"><link rel="alternate" hreflang="x-default" href="https://uncleonchain.com/reports/2026-09-20-robinhood-chain-pons/">
 <meta property="og:url" content="https://uncleonchain.com/reports/2026-09-20-robinhood-chain-pons/"><meta property="og:locale" content="zh_CN">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Robinhood Chain / PONS：蹭 RWA 叙事，还是真有本事？ · Web3研报", "description": "7–8 月的爆发是真的，但引擎不是股票代币化，而是 90 天免 Gas 补贴喂出来的机器人铸币经济；9 月 29 日补贴到期才是真正的压力测试。", "url": "https://uncleonchain.com/reports/2026-09-20-robinhood-chain-pons/", "mainEntityOfPage": "https://uncleonchain.com/reports/2026-09-20-robinhood-chain-pons/", "inLanguage": "zh-CN", "dateModified": "2026-11-29", "author": {"@type": "Organization", "name": "链上大叔研究台", "url": "https://uncleonchain.com/", "logo": "https://uncleonchain.com/assets/favicon-192.png", "sameAs": ["https://x.com/Uncle_Onchain"]}, "publisher": {"@type": "Organization", "name": "链上大叔研究台", "url": "https://uncleonchain.com/", "logo": "https://uncleonchain.com/assets/favicon-192.png", "sameAs": ["https://x.com/Uncle_Onchain"]}, "image": "https://uncleonchain.com/assets/og.png", "datePublished": "2026-09-20"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Robinhood Chain / PONS：蹭 RWA 叙事，还是真有本事？ · Web3研报", "description": "7–8 月的爆发是真的，但引擎不是股票代币化，而是 90 天免 Gas 补贴喂出来的机器人铸币经济；9 月 29 日补贴到期才是真正的压力测试。", "url": "https://uncleonchain.com/reports/2026-09-20-robinhood-chain-pons/", "mainEntityOfPage": "https://uncleonchain.com/reports/2026-09-20-robinhood-chain-pons/", "inLanguage": "zh-CN", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "链上大叔研究台", "url": "https://uncleonchain.com/", "logo": "https://uncleonchain.com/assets/favicon-192.png", "sameAs": ["https://x.com/Uncle_Onchain"]}, "publisher": {"@type": "Organization", "name": "链上大叔研究台", "url": "https://uncleonchain.com/", "logo": "https://uncleonchain.com/assets/favicon-192.png", "sameAs": ["https://x.com/Uncle_Onchain"]}, "image": "https://uncleonchain.com/assets/og.png", "datePublished": "2026-09-20"}</script>
 <meta property="og:title" content="Robinhood Chain / PONS：蹭 RWA 叙事，还是真有本事？ · Web3研报 · 链上大叔研究台"><meta property="og:description" content="7–8 月的爆发是真的，但引擎不是股票代币化，而是 90 天免 Gas 补贴喂出来的机器人铸币经济；9 月 29 日补贴到期才是真正的压力测试。">
 <meta property="og:type" content="article"><meta property="og:site_name" content="链上大叔研究台">
 <meta property="og:image" content="https://uncleonchain.com/assets/og.png">
@@ -19,7 +19,133 @@
 <link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css?v=8d39b6f724">
-
+<style>#rbody{all:revert;display:block;color-scheme:light;border-radius:14px;overflow:clip;border:1px solid var(--line);margin:0 0 8px;font-size:16px;text-align:left}#rbody :where(:not(svg,svg *)){all:revert}#rbody :where(.shell)>*{min-width:0}html[data-theme=dark] #rbody{filter:invert(.93) hue-rotate(180deg)}html[data-theme=dark] #rbody img{filter:invert(1) hue-rotate(180deg) brightness(.92)}
+#rbody{
+  --paper:#F5F2EA; --surface:#FFFFFF; --surface-2:#FAF8F4; --surface-3:#F0ECE4;
+  --ink:#1C1A17; --ink-2:#43403A; --muted:#7B6558; --muted-2:#8A8477;
+  --hair:#ECE7E0; --hair-2:#DED6C8;
+  --blue:#15628F; --blue-wash:#E7EFF5;
+  --red:#C02128; --red-wash:#F8E9E9;
+  --gold:#8A6D1F; --gold-wash:#FBF5E4;
+  --shadow:0 1px 2px rgba(28,26,23,.05);
+  --serif:Georgia,"Songti SC","Noto Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){#rbody:not([data-theme="light"]){
+    --paper:#16140F; --surface:#1E1B15; --surface-2:#24211A; --surface-3:#2C2820;
+    --ink:#EDE8DD; --ink-2:#CFC8BA; --muted:#A29885; --muted-2:#8E8676;
+    --hair:#332E25; --hair-2:#453E32;
+    --blue:#6BA8D2; --blue-wash:#14232E;
+    --red:#E0705C; --red-wash:#2E1A18;
+    --gold:#CBA44C; --gold-wash:#2B2515;
+    --shadow:0 1px 2px rgba(0,0,0,.45);
+  }}
+#rbody[data-theme="dark"]{
+  --paper:#16140F; --surface:#1E1B15; --surface-2:#24211A; --surface-3:#2C2820;
+  --ink:#EDE8DD; --ink-2:#CFC8BA; --muted:#A29885; --muted-2:#8E8676;
+  --hair:#332E25; --hair-2:#453E32;
+  --blue:#6BA8D2; --blue-wash:#14232E;
+  --red:#E0705C; --red-wash:#2E1A18;
+  --gold:#CBA44C; --gold-wash:#2B2515;
+  --shadow:0 1px 2px rgba(0,0,0,.45);
+}
+#rbody *{box-sizing:border-box}
+#rbody{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased;margin:0}
+#rbody h1,#rbody h2,#rbody h3,#rbody h4{margin:0;font-family:var(--serif);font-weight:700;text-wrap:balance;line-height:1.3}
+#rbody p{margin:0 0 10px}
+#rbody code,#rbody .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#rbody .shell{max-width:1240px;margin:0 auto;padding:34px 24px 90px;
+  display:grid;grid-template-columns:220px minmax(0,1fr);gap:44px;align-items:start}
+@media (max-width:960px){#rbody .shell{grid-template-columns:1fr;gap:26px;padding:24px 16px 60px}}
+#rbody nav{position:sticky;top:20px;font-size:13.5px;display:flex;flex-direction:column;gap:2px}
+@media (max-width:960px){#rbody nav{position:static;background:var(--surface);border:1px solid var(--hair);
+  padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2px 14px}}
+#rbody nav .navhead{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--hair-2)}
+@media (max-width:960px){#rbody nav .navhead{grid-column:1/-1}}
+#rbody nav a{color:var(--muted);text-decoration:none;padding:3px 0;display:flex;gap:8px}
+#rbody nav a:hover{color:var(--blue)}
+#rbody nav a .n{font-family:var(--mono);font-size:11.5px;color:var(--muted-2);flex:none;width:20px}
+#rbody header.top{border-top:5px solid var(--blue);padding-top:18px;margin-bottom:34px}
+#rbody .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;color:var(--gold);
+  font-weight:600;margin-bottom:10px;text-transform:uppercase}
+#rbody header.top h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.01em;margin-bottom:12px}
+#rbody header.top .deck{color:var(--ink-2);font-size:16.5px;max-width:74ch}
+#rbody .facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px;padding-top:14px;
+  border-top:1px solid var(--hair)}
+#rbody .fact{display:flex;flex-direction:column}
+#rbody .fact .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#rbody .fact .v{font-family:var(--mono);font-size:13.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+#rbody section{margin-bottom:42px;scroll-margin-top:22px}
+#rbody section > h2{font-size:23px;padding-bottom:9px;border-bottom:2px solid var(--ink);
+  margin-bottom:16px;display:flex;align-items:baseline;gap:12px}
+#rbody section > h2 .num{font-family:var(--mono);font-size:14px;color:var(--muted);font-weight:400;flex:none}
+#rbody h3{font-size:17px;margin:24px 0 10px}
+#rbody .lede{color:var(--ink-2);max-width:76ch;margin-bottom:14px}
+#rbody .rules{display:flex;flex-direction:column;gap:9px;margin:14px 0}
+#rbody .rule{display:flex;gap:13px;background:var(--surface);border:1px solid var(--hair);
+  border-left-width:3px;padding:12px 16px;box-shadow:var(--shadow)}
+#rbody .rule.iron{border-left-color:var(--red);background:var(--red-wash)}
+#rbody .rule.norm{border-left-color:var(--blue)}
+#rbody .rule.judge{border-left-color:var(--gold);background:var(--gold-wash)}
+#rbody .rule .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:3px 7px;
+  height:fit-content;margin-top:3px;flex:none;font-weight:600;border-radius:2px;white-space:nowrap;color:#fff}
+#rbody .rule.iron .tag{background:var(--red)}
+#rbody .rule.norm .tag{background:var(--blue)}
+#rbody .rule.judge .tag{background:var(--gold)}
+#rbody .rule .body{flex:1;min-width:0}
+#rbody .rule .body > b{color:var(--ink)}
+#rbody .rule .body p{margin:0}
+#rbody .rule .body p + p{margin-top:6px}
+#rbody .rule .sub{font-size:13.5px;color:var(--muted);margin-top:5px}
+#rbody .tw{overflow-x:auto;border:1px solid var(--hair);background:var(--surface);
+  margin:14px 0;box-shadow:var(--shadow)}
+#rbody table{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
+#rbody th,#rbody td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--hair);vertical-align:top}
+#rbody thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;background:var(--surface-2);border-bottom:1.5px solid var(--hair-2)}
+#rbody tbody tr:last-child td{border-bottom:0}
+#rbody td.n,#rbody th.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#rbody td.k{font-weight:600}
+#rbody .up{color:var(--blue);font-weight:600}
+#rbody .dn{color:var(--red);font-weight:600}
+#rbody .mid{color:var(--gold);font-weight:600}
+#rbody .note{display:flex;gap:12px;padding:13px 16px;background:var(--surface-2);
+  border-left:3px solid var(--hair-2);margin:14px 0;font-size:14.5px;color:var(--ink-2)}
+#rbody .note.warn{background:var(--red-wash);border-left-color:var(--red)}
+#rbody .note.open{background:var(--gold-wash);border-left-color:var(--gold)}
+#rbody .note .ic{flex:none;font-family:var(--mono);color:var(--muted);font-weight:700}
+#rbody .note.warn .ic{color:var(--red)}
+#rbody .note.open .ic{color:var(--gold)}
+#rbody .note b{color:var(--ink)}
+#rbody .note p{margin:0}
+#rbody .note p+p{margin-top:6px}
+#rbody .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:1px;
+  background:var(--hair);border:1px solid var(--hair);margin:14px 0}
+#rbody .stat{background:var(--surface);padding:13px 16px;display:flex;flex-direction:column;gap:2px}
+#rbody .stat .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#rbody .stat .v{font-family:var(--serif);font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+#rbody .stat .d{font-size:11.5px;color:var(--muted-2);margin-top:2px}
+#rbody figure{margin:18px 0;border:1px solid var(--hair);background:var(--surface);
+  padding:16px 16px 12px;box-shadow:var(--shadow)}
+#rbody figure img{width:100%;height:auto;display:block;border-radius:2px}
+#rbody figcaption{font-size:13px;color:var(--muted);margin-top:11px;padding-top:10px;border-top:1px solid var(--hair)}
+#rbody ul{margin:8px 0;padding-left:20px}
+#rbody li{margin:4px 0}
+#rbody ol{margin:8px 0;padding-left:20px}
+#rbody ol li{margin:4px 0}
+#rbody .kbd{font-family:var(--mono);font-size:12.5px;background:var(--surface-3);
+  padding:1.5px 6px;border-radius:3px;color:var(--ink)}
+#rbody footer{border-top:1px solid var(--hair-2);padding-top:18px;margin-top:10px;
+  font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+#rbody a{color:var(--blue)}
+#rbody a:focus-visible,#rbody button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#rbody .tldr{margin:14px 0}
+#rbody .src{color:var(--muted-2);font-size:12.5px}
+@media (prefers-reduced-motion:reduce){#rbody *{transition:none!important;animation:none!important}}
+@media(max-width:767px){#rbody table{display:block;overflow-x:auto;max-width:100%}#rbody,#rbody code,#rbody .mono{overflow-wrap:anywhere}#rbody :where(div){min-width:0}}</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4ab5991-72d0-4aa6-8670-4990dd3643b5" data-domains="uncleonchain.com"></script>
 </head>
 <body>
@@ -29,12 +155,379 @@
 <aside class="side">
 <a class="brand" href="/"><img class="av" src="/assets/avatar-96.png" alt="链上大叔"><span><b>链上大叔研究台</b><i>UNCLE ONCHAIN · TERMINAL</i></span></a>
 <div class="tools"><span class="lang" role="tablist" aria-label="Language"><a href="/reports/2026-09-20-robinhood-chain-pons/" class="on" hreflang="zh-CN" role="tab">中文</a><a href="/en/reports/2026-09-20-robinhood-chain-pons/" class="" hreflang="en" role="tab">EN</a></span><button class="thm" type="button" aria-label="切换浅色 / 深色" title="切换浅色 / 深色"><svg class="ic moon" viewBox="0 0 16 16"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><svg class="ic sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg></button></div>
-<nav class="snav"><div class="sgrp">Terminal</div><a href="/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg>终端总览</a><a href="/macro/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M1.5 10.5c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0c.9-1.8 1.9-2.6 2.9-2.2M1.5 5.5c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0"/></svg>宏观仪表盘</a><a href="/launchpad/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3 14V8.5M8 14V2.5M13 14V6"/><path d="M1.5 14h13"/></svg>发射台矩阵</a><a href="/core/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>龙头选币</a><a href="/alpha/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/><path d="M8 8l4.2-4.2"/></svg>Alpha 雷达</a><div class="nsubs"><span class="nsubl">选币来源</span><a href="/smart-money/" class="nsub">聪明钱</a><a href="/ai-agent/" class="nsub">AI Agent</a><a href="/rwa/" class="nsub">RWA</a></div><a href="/reports/" class="on"><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3 1.8h7l3 3v9.4H3z"/><path d="M10 1.8v3h3M5.5 11.5V9.5M8 11.5V7.5M10.5 11.5V8.5"/></svg>Web3研报</a><a href="/journal/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3.5 1.8h9v12.4h-9z"/><path d="M6 5h4M6 8h4M6 11h2.5"/></svg>解读日志</a><div class="sgrp">Records</div><a href="/methodology/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2 12.5 12.5 2l1.5 1.5L3.5 14H2z"/><path d="M9.5 5l1.5 1.5M7.5 7l1 1M5.5 9l1.5 1.5"/></svg>口径与规则</a><a href="/status/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M1.5 8h3l1.8-4.5 3 9L11.2 8h3.3"/></svg>数据状态</a><a href="/corrections/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>更正记录</a><a href="/about/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/></svg>关于</a><button type="button" class="navbtn" data-guide><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/></svg>新手说明</button><a href="/changelog/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3.5 1.8h9v12.4h-9z"/><path d="M6 5h4M6 8h4M6 11h2.5"/></svg>更新日志<span class="ver">v2026.12.11.1</span><i class="rdot" hidden></i></a></nav>
+<nav class="snav"><div class="sgrp">Terminal</div><a href="/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg>终端总览</a><a href="/macro/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M1.5 10.5c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0c.9-1.8 1.9-2.6 2.9-2.2M1.5 5.5c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0"/></svg>宏观仪表盘</a><a href="/launchpad/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3 14V8.5M8 14V2.5M13 14V6"/><path d="M1.5 14h13"/></svg>发射台矩阵</a><a href="/core/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>龙头选币</a><a href="/alpha/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/><path d="M8 8l4.2-4.2"/></svg>Alpha 雷达</a><div class="nsubs"><span class="nsubl">选币来源</span><a href="/smart-money/" class="nsub">聪明钱</a><a href="/ai-agent/" class="nsub">AI Agent</a><a href="/rwa/" class="nsub">RWA</a></div><a href="/reports/" class="on"><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3 1.8h7l3 3v9.4H3z"/><path d="M10 1.8v3h3M5.5 11.5V9.5M8 11.5V7.5M10.5 11.5V8.5"/></svg>Web3研报</a><a href="/journal/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3.5 1.8h9v12.4h-9z"/><path d="M6 5h4M6 8h4M6 11h2.5"/></svg>解读日志</a><div class="sgrp">Records</div><a href="/methodology/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2 12.5 12.5 2l1.5 1.5L3.5 14H2z"/><path d="M9.5 5l1.5 1.5M7.5 7l1 1M5.5 9l1.5 1.5"/></svg>口径与规则</a><a href="/status/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M1.5 8h3l1.8-4.5 3 9L11.2 8h3.3"/></svg>数据状态</a><a href="/corrections/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>更正记录</a><a href="/about/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/></svg>关于</a><button type="button" class="navbtn" data-guide><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/></svg>新手说明</button><a href="/changelog/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3.5 1.8h9v12.4h-9z"/><path d="M6 5h4M6 8h4M6 11h2.5"/></svg>更新日志<span class="ver">v2026.12.11.2</span><i class="rdot" hidden></i></a></nav>
 <div class="sfoot"><div class="live"><i></i>数据更新 新加坡时间 12-11 17:26</div>
 <a href="https://x.com/Uncle_Onchain" target="_blank" rel="noopener">𝕏 @Uncle_Onchain</a> <a class="sfb" href="#" data-feedback>✎ 反馈 / 纠错</a><p>本站只给数据和过程记录，不构成任何投资建议；不对任何交易结果负责。</p></div>
 </aside><label for="navtg" class="scrim"></label>
 <main class="main"><div class="mi">
-<nav class="crumbs" aria-label="breadcrumb"><a href="/reports/">Web3研报</a><span class="sep">/</span><span class="cur" aria-current="page">Robinhood Chain / PONS：蹭 RWA 叙事，还是真有本事？</span></nav><p class="tnote rtools"><a class="btn-dl" href="report.pdf" download="uncleonchain-2026-09-20-robinhood-chain-pons.pdf">下载 PDF</a><a id="rf-open" href="raw.html" target="_blank" rel="noopener">在新窗口全屏阅读 ↗</a></p><iframe id="rf" data-light="raw.html" data-dark="raw-dark.html" title="Robinhood Chain / PONS：蹭 RWA 叙事，还是真有本事？" style="width:100%;border:1px solid var(--line);border-radius:14px;min-height:80vh;display:block;background:var(--card)"></iframe>
+<nav class="crumbs" aria-label="breadcrumb"><a href="/reports/">Web3研报</a><span class="sep">/</span><span class="cur" aria-current="page">Robinhood Chain / PONS：蹭 RWA 叙事，还是真有本事？</span></nav><p class="tnote rtools"><a class="btn-dl" href="report.pdf" download="uncleonchain-2026-09-20-robinhood-chain-pons.pdf">下载 PDF</a><a id="rf-open" href="raw.html" target="_blank" rel="noopener">在新窗口全屏阅读 ↗</a></p><article id="rbody" data-theme="light" lang="zh-CN">
+<div class="shell">
+<nav>
+  <span class="navhead">目录</span>
+  <a href="#s0"><span class="n">00</span>摘要</a>
+  <a href="#s1"><span class="n">01</span>背景</a>
+  <a href="#s2"><span class="n">02</span>热度曲线实测</a>
+  <a href="#s3"><span class="n">03</span>TVL拆解</a>
+  <a href="#s4"><span class="n">04</span>流量误解</a>
+  <a href="#s5"><span class="n">05</span>移植战绩</a>
+  <a href="#s6"><span class="n">06</span>EVM纠偏</a>
+  <a href="#s7"><span class="n">07</span>补贴到期</a>
+  <a href="#s8"><span class="n">08</span>Solana参照</a>
+  <a href="#s9"><span class="n">09</span>行业痛点</a>
+  <a href="#s10"><span class="n">10</span>股票配meme</a>
+  <a href="#s11"><span class="n">11</span>Arc链</a>
+  <a href="#s12"><span class="n">12</span>数据打假清单</a>
+  <a href="#s13"><span class="n">13</span>下一轮信号</a>
+  <a href="#s14"><span class="n">14</span>来源清单</a>
+</nav>
+<main>
+
+<header class="top">
+  <p class="kicker">周末特辑 · 产品大叔研报 · 2026-09-20</p>
+  <h1>Robinhood Chain / PONS：蹭 RWA 叙事，还是真有本事？</h1>
+  <p class="deck">数据口径：除特别标注外，均为 2026-09-19/09-20 抓取的滚动数据，来源随每条数据标注，第十四节附完整来源清单。第二、六、十一节的日线趋势图为实测数据（DefiLlama API + Robinhood Chain 官方 Blockscout，抓取于 2026-09-20）。本文只做机制拆解与数据统计，<b>不构成投资建议</b>。</p>
+  <div class="facts">
+    <div class="fact"><span class="k">研究对象</span><span class="v">Robinhood Chain · PONS · Arc</span></div>
+    <div class="fact"><span class="k">数据截至</span><span class="v">2026-09-19 / 09-20</span></div>
+    <div class="fact"><span class="k">关键节点</span><span class="v">09-29 免gas补贴到期</span></div>
+    <div class="fact"><span class="k">署名</span><span class="v">产品大叔 ｜ @Uncle_Onchain</span></div>
+  </div>
+</header>
+
+<section id="s0">
+  <h2><span class="num">00</span>摘要（TL;DR）</h2>
+  <div class="stats">
+    <div class="stat"><span class="k">TVL（9/19）</span><span class="v">$980M</span><span class="d">7/1 至今持续新高</span></div>
+    <div class="stat"><span class="k">链手续费</span><span class="v dn">−74%</span><span class="d">9/4 $25.1M → 9/19 $6.6M</span></div>
+    <div class="stat"><span class="k">网络gas费</span><span class="v dn">−97%</span><span class="d">早9月 $8M/日 → 9/16 $230K/日</span></div>
+    <div class="stat"><span class="k">PONS份额峰值</span><span class="v">29.6%</span><span class="d">占Solana+PONS meme成交，9/19已回落到5.99%</span></div>
+  </div>
+  <div class="rules">
+    <div class="rule iron"><span class="tag">判断①</span><div class="body">
+      <p><b>Robinhood Chain 7-8 月的爆发是真实的，但引擎是"零成本铸币的机器人经济"，不是"股票代币化"本身。</b>91% 的日活来自 PONS 一个发射台，链上手续费收入的绝对大头来自 meme 铸币和交易。</p>
+    </div></div>
+    <div class="rule iron"><span class="tag">判断②</span><div class="body">
+      <p><b>9 月 29 日是真正的分水岭</b>：90 天免 gas 补贴（7 月 1 日上线起算）到期，补贴对象是 Robinhood Wallet 发出的交易。9/19 的数据已经提前验证了"没补贴会怎样"——网络自身的 gas 费从峰值 $8M/日暴跌到 $230K/日（跌 97%），但交易笔数只跌了 32%，说明用户还在，愿意付的钱大幅减少。但这只是补贴撤走<b>前</b>的预演，真正的压力测试是补贴撤走<b>后</b>。</p>
+    </div></div>
+    <div class="rule norm"><span class="tag">判断③</span><div class="body">
+      <p><b>"股票配 meme"是把闲置股票代币库存转化成成交量的记账戏法，不是产品创新。</b>交易者层面这个赛道比纯 meme 更烂：真正代币化股票的盈利仓位占比只有 19.3%，普通 meme 反而有 51.1%。股票配 meme 池子是糟糕的硬蹭，RWA 这条叙事路径需要重新找立足点，不是靠给 meme 挂个股票皮肤就能站住。</p>
+    </div></div>
+    <div class="rule norm"><span class="tag">判断④</span><div class="body">
+      <p><b>Arc 链用 USDC 直接做 gas、做交易对计价，是机制层面的真改良</b>，从根子上堵死了股票配对那种"周末浮筹挤压"的漏洞，但 Arc 这条链本身大概率接不住下一轮机会——机制对了，载体不一定对。</p>
+    </div></div>
+    <div class="rule judge"><span class="tag">判断⑤</span><div class="body">
+      <p><b>这是阶段性叙事，大概率不会原样复制到下一轮</b>，会重演的是"新公链+免 gas 补贴+发射台"这个组合拳模式，不是同一条链或同一批赢家。真正值得盯的信号是第一个同时具备"稳定币定价"和"零售分发入口"的发射台/公链——这个组合现在还没人做到。</p>
+    </div></div>
+  </div>
+</section>
+
+<section id="s1">
+  <h2><span class="num">01</span>Robinhood、Robinhood Chain、PONS 背景</h2>
+  <p><b>Robinhood Markets</b>：2013 年由 Vladimir Tenev 和 Baiju Bhatt（斯坦福校友，此前做高频交易系统）创立，2021 年 7 月纳斯达克上市（代码 HOOD），融资约 21 亿美元，初始估值约 320 亿美元，现为标普 500 成分股。核心产品是零佣金股票/期权/加密货币交易 App，主打年轻散户（平均客户年龄 35 岁），是 2021 年"散户抱团股"事件的核心平台。截至最新披露（2025 年报，2026-02-10 发布）：注册用户（Funded Customers）超 2700 万，平台资产总额（Total Platform Assets）3240 亿美元，同比 +68%；2025 年营收 44.73 亿美元（官方口径约 45 亿美元），净利润 18.83 亿美元，总资产（资产负债表口径）381 亿美元。近两年战略明显加密化：收购 Bitstamp 交易所，在欧盟上线代币化股票/ETF交易，向财富管理和私人银行服务扩展，进军东南亚市场。<span class="src">（来源：Wikipedia、Robinhood 投资者关系披露 2026-02-10）</span></p>
+  <p><b>Robinhood Chain</b>：基于 Arbitrum Orbit（Nitro）技术栈的 EVM L2，Solidity/Vyper 原生开发，ERC-4337，ETH 作 gas，目前是单一 Robinhood 自己的排序器（尚未去中心化，出块权在 Robinhood 手里），约 100ms 出块，2026 年 7 月 1 日主网上线。定位是承载 Robinhood 自家代币化股票/ETF交易，以及第三方发射台生态。发射台毕业池全部进 Uniswap v3/v4。SVM/Anchor 代码零复用，意味着任何 Solana 团队想迁移过来都要用 Solidity + Uniswap v4 Hook 重写并重新审计。<span class="src">（来源：docs.robinhood.com/chain；Arbitrum 官方博客）</span></p>
+  <p><b>PONS</b>：跑在 Robinhood Chain 上的发射台，玩法与 pump.fun 一致——任何人一键发币，沿 bonding curve 交易，达到阈值后毕业进入 Uniswap 池。7 月底上线后迅速成为全链手续费的绝对大头。9 月 2 日单日手续费一度冲到 $5.95M，全加密协议排第 4；同日日发币量约 2.5 万枚，累计发币 64.6 万枚、16.7 万创作者。<span class="src">（来源：CoinDesk 2026-09-03）</span></p>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span>Robinhood Chain 热度曲线：日线实测数据（7/1–9/19）</h2>
+  <p class="lede">这一版直接从 DefiLlama/Blockscout 按天拉取实测序列（7 月 1 日主网上线至今），换掉了此前从新闻报道摘录、日期不连续、口径不统一的节点数据，可信度更高，也顺带纠正了一处被媒体带偏的细节——见下方"关键修正"。</p>
+  <figure>
+    <img src="img/869f1e051981.png" loading="lazy" alt="Robinhood Chain TVL 日线走势 7/1–9/19">
+    <figcaption>TVL 从 7/1 的 $0 持续爬升到 9/19 的 $980M，全程没有像手续费那样的回落，9/19 仍是全序列最高点。数据源：DefiLlama historicalChainTvl。</figcaption>
+  </figure>
+  <figure>
+    <img src="img/d2962843d9ea.png" loading="lazy" alt="Robinhood Chain 链手续费与 PONS 手续费日线走势">
+    <figcaption>链手续费与 PONS 手续费真实峰值均出现在 9/4，而非多数报道引用的 9/2。数据源：DefiLlama overview/fees。</figcaption>
+  </figure>
+  <div class="note warn"><span class="ic">⚠ 关键修正</span><div>
+    <p>多数媒体（包括本报告早期草稿）引用的"9 月 2 日创手续费峰值"其实不是全序列最高点。DefiLlama 的按天数据显示，链手续费和 PONS 手续费的真实峰值都出现在 <b>9 月 4 日</b>——链手续费 $25.1M、PONS 手续费 $9.05M，均明显高于 9/2 当天的 $19.5M / $5.96M。合理的解释是：9/2 的报道是在数据还在实时上涨、当天尚未结算完整时发出的（CoinDesk 该文发布于 9/3），两天后的真实峰值没有被同等关注度的报道跟进，导致"9/2 是峰值"这个说法被广泛引用，但并不准确。</p>
+    <p>这也提醒一件事：任何引用"峰值发生在哪天"的分析，都应该以链上可回溯的完整日线数据为准，不能只信第一篇报道的时间点。</p>
+  </div></div>
+  <p>峰值之后的回落：链手续费从 9/4 的 $25.1M 回落到 9/19 的 $6.6M，跌幅约 <b>74%</b>；这与 CoinDesk 报道的另一个更窄口径（Robinhood Wallet 交易产生的"网络 gas 费"）不是同一个指标。CoinDesk 09-19 这篇报道本身给出了两种统计窗口：单日峰值对比是早 9 月峰值约 <b>$8M/日 → 9/16 当天 $230K/日（跌 97%）</b>；7 日均值对比是 <b>09-04 当周日均 $4M → 09-16 当周日均 $641K（跌 82%）</b>。两个百分比都对，差异只是统计窗口不同，不是互相矛盾。DefiLlama 的"链手续费"是链上全部协议手续费的加总（含 PONS 等应用的交易手续费），CoinDesk 的"gas 费"特指纯网络转账成本，两者口径不同、不能互相替代，但方向完全一致：都在大跌，且都发生在补贴仍然生效的窗口里。</p>
+  <div class="note"><span class="ic">◆</span><div>
+    <p>同一篇 CoinDesk 报道还有一个当下快照能佐证"用户没走"：截至 9/19 前 24 小时，链上应用（主要是 PONS 等发射台协议）合计仍在收取约 $8M 手续费、留存 $1.5M 净收入，而网络自身的 gas 费只有 $230K——应用层收入远高于网络层，这是"用户没有离场，只是单笔愿意付的钱大幅减少"这个判断的另一个切面。<span class="src">（来源：CoinDesk 2026-09-19，Robinhood Chain fees collapse 97% even as transactions stay near record highs）</span></p>
+  </div></div>
+  <figure>
+    <img src="img/d04f2d424e69.png" loading="lazy" alt="Robinhood Chain 日交易笔数走势">
+    <figcaption>Blockscout 接口仅覆盖最近 30 天，7/1–8/19 无法回溯。交易笔数峰值同样出现在 9/4（1400 万笔），到 9/19 回落到 837 万笔，跌幅约 40%——远小于手续费跌幅（约 74%），进一步验证"用户没有离场，只是单笔愿意付的钱大幅下降"，这符合"热度自然冷却"的特征，不是"用户逃离"。</figcaption>
+  </figure>
+  <div class="note open"><span class="ic">◇</span><div>
+    <p><b>未能补全的数据</b>（如实说明，没有编数字）：Robinhood Chain 的逐日活跃地址数（DAU）、PONS 逐日发币量与毕业数，目前没有找到公开可拉取的时间序列接口，只有新闻报道里的孤立快照可交叉核对（如 07-27 Pons 单日新发 12,384 枚，占全链新代币 73%；08-31 Pons 新发 17,909 枚；09-01 Pons 成交额 $370.2M、占全链发射台合计的 59%），这些不能当作连续序列使用。</p>
+  </div></div>
+  <p><b>真正的压力测试还没有发生</b>：以上所有回落都还在补贴仍然生效的窗口内，9/29 补贴到期后每笔交易叠加真实 gas 成本，是在已经冷却的基础上再加一层真实成本冲击。</p>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span>TVL 确实在涨——但成分和 meme 无关</h2>
+  <p>TVL 日线序列（DefiLlama historicalChainTvl）：07-25 $325M → 08-31 $714M → 09-04 $838M → 09-07 $907M → 09-17 $929M → 09-19 $980M。手续费峰值（09-04）之后 TVL 仍 +17%。</p>
+  <p>同一窗口 meme 指标反向：Pons 日手续费 09-04 $9.05M → 09-19 $3.08M（-66%，DefiLlama 实测）；链上网络 gas 费 7 日均值（CoinDesk 窄口径，不同于上面 DefiLlama 的链手续费聚合口径）09-04 当周日均 $4M → 09-16 当周日均 $641K（-82%，来源见第二节）；PONS burn-adjusted 市值 09-05 $636M → 09-17 $477M（-25%）。</p>
+  <div class="tw"><table>
+    <thead><tr><th>构成</th><th class="n">金额</th><th class="n">占比</th><th>性质</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Morpho Blue</td><td class="n">$544M</td><td class="n">55%</td><td>其中 Steakhouse USDG 金库 $456M+，为 <b>Robinhood Earn</b> 后端——面向美国合规用户的稳定币理财（宣传"up to 7% APY"），借款人是做市商/流动性提供者</td></tr>
+      <tr><td class="k">Uniswap</td><td class="n">$281M</td><td class="n">29%</td><td>含股票代币池与 Pons 毕业后永久锁定的 v4 池</td></tr>
+      <tr><td class="k">Lighter</td><td class="n">$92M</td><td class="n">9%</td><td>永续合约协议</td></tr>
+      <tr><td class="k">Fables / Arcus / Spark</td><td class="n">$67M</td><td class="n">7%</td><td>其他协议</td></tr>
+      <tr><td class="k">发射台类（NOXA 等）</td><td class="n">$5.2M</td><td class="n">&lt;1%</td><td><b>与 meme 交易直接相关的 TVL</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><span class="ic">◆</span><div>
+    <p><b>结论</b>："资金沉淀"主体是美国零售的稳定币理财存款（Robinhood Earn）+ 机构做市借贷 + Pons 机制性锁死的 LP，不是可轮动进 meme 的交易资金。Robinhood Earn（面向美国合规用户）与 Wallet meme 交易（面向非美用户）本质是两群完全不同的用户，TVL 上涨不能反驳 meme 在退潮。</p>
+  </div></div>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span>"Robinhood 自带流量"是误解</h2>
+  <ul>
+    <li>Robinhood 自家 App 用户的交易 ≈ 链上日交易的 1–2%（峰值），其余流量来自 GMGN/Axiom/pump.fun 前端、Uniswap、发射台等加密原生渠道。<span class="src">（CoinDesk Research 2026-09-04）</span></li>
+    <li>Robinhood Wallet 是非美（ex-US）产品；Lighter 永续合约对美/英/加/瑞/阿联酋/新加坡用户屏蔽。</li>
+    <li>无 dApp 商店、无常设资助计划（仅 Arbitrum Open House $1M 奖金）；第三方接入路径只有双边合作（Lighter/Morpho/Uniswap/Paxos）。</li>
+    <li>用户质量确实更"人"（机器人占比更低）：30 天内 Robinhood 210 万钱包 vs Solana 1,020 万；钱包中位数成交 $189 vs $7；前 1% 钱包占成交 62% vs 97.5%；机器人（&gt;1 万笔）占成交 16% vs 83%。<span class="src">（Bitquery 2026-09-03）</span></li>
+    <li>但另一份更细颗粒度的 Bitquery 投研（63.5M 笔交易/82.4 万钱包，2026-07-16 至 07-28）发现：<b>单一地址提交了全链 25.0% 的交易，前五名合计 70.2%</b>，链上集中度依然极高；约 84% 的每日发币（约 1.5 万枚/日）发出后再未有过交易。</li>
+  </ul>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span>"移植发射台到新链"的历史战绩：没有一家超过母链 20%</h2>
+  <div class="tw"><table>
+    <thead><tr><th>发射台</th><th>母链→新链</th><th>结果</th><th>来源</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Bags</td><td>Solana→Robinhood（07-11 beta）</td><td>Solana 仍占 ~91%，Robinhood ≈9%（约 7 周后）</td><td class="src">Meme Central；HokaNews</td></tr>
+      <tr><td class="k">Flap</td><td>BSC→Robinhood/X Layer/Monad</td><td>BSC 占 95% 手续费，三条新链合计 ≈5%</td><td class="src">TechFlow 2026-09-18</td></tr>
+      <tr><td class="k">Pools.trade</td><td>Robinhood 原生，08-05（Uniswap Labs 自营）</td><td>首日 ~50% 份额 → 08-31 日手续费 $38.6K vs Pons $4.89M（&lt;1%）</td><td class="src">The Defiant 2026-09-01</td></tr>
+      <tr><td class="k">Noxa / Pons / Long</td><td>Robinhood 原生、首批</td><td>全部赢家都是链原生+先到者；Noxa 07-11 因刷币暂停后 Pons 接管</td><td class="src">CoinGecko 2026-07-29</td></tr>
+      <tr><td class="k">pump.fun</td><td>Solana→ETH/Base/BNB/Robinhood</td><td><b>只做跨链交易，从未移植发币合约</b>，靠收购 Padre(2025-10)+Vyper(2026-02)，7 个月上线 EVM 交易</td><td class="src">The Block 2026-02-05；Crypto Briefing 2026-05-26</td></tr>
+      <tr><td class="k">Virtuals</td><td>Base→Solana</td><td>Solana 侧小（$17.3M 市值，$210K 日成交）</td><td class="src">Solana Compass</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lede"><b>含义</b>：这不只是"Robinhood Chain 的规律"，是整个行业的规律——赢家永远是"原生+早到者"，从没有例外。这条规律直接决定了下一节"下一轮会不会重演"的判断框架。</p>
+</section>
+
+<section id="s6">
+  <h2><span class="num">06</span>"EVM 整体对 meme 不友好"需要纠正</h2>
+  <p class="lede">准确的说法是"高 gas + 无零售分发的 EVM 链不友好"，不是 EVM 这个技术栈本身——Robinhood Chain 自己就是 EVM 链，BSC 也是 EVM 链，两者当周 meme 成交合计已经超过 Solana 之外的大头。真正该拆开看的是三层：</p>
+  <h3>第一层：纯做技术对比，Monad 恰恰是反例</h3>
+  <p>Monad 是专门为高频交易场景设计的并行 EVM 兼容 L1，主网宣传"10,000 TPS、接近零手续费"，其原生发射台 nad.fun 就是冲着复刻 pump.fun 玩法去的。这说明"EVM 链做不出低 gas、高频友好的 meme 基础设施"这个说法本身是错的，技术上完全做得到。</p>
+  <h3>第二层：技术做到了不等于抢到了份额</h3>
+  <p>nad.fun 实际数据（DefiLlama）：30 天手续费仅 $142,474，30 天协议收入 $59,312，30 天 DEX 成交 $6.54M，TVL 只有 $48 万，在发射台协议里按 TVL 排第 17 位，且最近一周环比再跌 17%。对比 pump.fun 一个平台 30 天手续费 $44.66M，是 nad.fun 的 300 多倍；连 Solana 上已经掉队的 Bags（30 天手续费 $1.75M）都是 nad.fun 的 12 倍。低 gas 费本身没有换来交易量，说明这条赛道的胜负手不是纯技术指标，而是零售分发入口、社区信任、机器人经济这些"非技术"因素——恰好呼应第四、五节的结论：Robinhood Chain 赢在有 Robinhood App/Wallet 这个分发入口，纯技术更优的 Monad 反而没能复制这个结果。</p>
+  <h3>第三层：真正被证伪的是"ETH 主网 + Base"这一类高 gas 或战略摇摆的 EVM 环境</h3>
+  <ul>
+    <li>截至 08-26 当周 meme 成交：Solana $5.20B（85%）、BSC $412M、Robinhood $389M、ETH $83M（0.9%）、Base $31M（0.5%）。<span class="src">（SolanaFloor 2026-08-26）</span></li>
+    <li>Base 内容币被 Armstrong 宣布失败："It didn't work. We pivoted earlier this year." ZORA -95%。<span class="src">（The Defiant 2026-07-13）</span></li>
+    <li>09-10 Solana 单日铸币 263,151 枚，历史纪录。<span class="src">（CoinReporter 2026-09-11）</span></li>
+  </ul>
+  <figure>
+    <img src="img/0bf2ebd14187.png" loading="lazy" alt="Robinhood PONS 占 Solana+PONS meme DEX 成交总和比例">
+    <figcaption>把 Solana 侧主要发射台（pump.fun + PumpSwap + LaunchLab + StonkFun）和 Robinhood 侧 PONS 的逐日 DEX 成交额加总对比。数据源：DefiLlama。</figcaption>
+  </figure>
+  <p>Robinhood/PONS 的份额<b>全程从未接近、更没有超过 50%</b>：最高单日是 9/4 的 29.6%（当天恰好是 Solana 侧成交骤降到 $366M 导致分母变小，不是 PONS 自己放量），其余多数时间在 5%–20% 区间波动，9/19 已回落到 5.99%。原因很直接：分母里的 PumpSwap（pump.fun 毕业代币的二级市场撮合）常年在 $600M–800M/日，比 PONS 全部体量还大出一个量级——这本质是"整条 Solana meme 生态 vs 单个 Robinhood 发射台"的不对称对比，不是两个旗鼓相当的对手在拉锯。</p>
+  <div class="note warn"><span class="ic">⚠ 需要澄清的一处混淆</span><div>
+    <p>另有引用称"09-08 起 pump.fun App 内 Solana 原生成交重新超过 Robinhood 代币"（KuCoin/Binance Square/Geo News 2026-09-09），这条指向的其实是一个<b>更窄的口径</b>——不是"整条 Solana 生态 vs 整条 Robinhood Chain"，而是 <b>pump.fun 手机 App 内部</b>，"Solana 原生代币"与"App 内搭载的 Robinhood 相关代币"两个子项交易量的对比：9 月 1 日之后 Robinhood 相关代币一直压过 Solana 原生代币，直到 9 月 8 日才反超回来。这个 App 内部的子项拆分，DefiLlama 目前只公开 pump.fun App 的总成交额、不拆分两个子项来源，需要专门的链上标签查询（付费数据源）才能独立复核，本报告没有验证。<b>请不要把"App 内部的代币来源切换"和上面"整条 Solana 生态 vs PONS 的份额趋势"混为一谈</b>——两个不同颗粒度的指标，方向也可能不一致。</p>
+  </div></div>
+  <ul>
+    <li>30 天（08-09~09-07）发射台<b>协议收入</b>份额：pump.fun 64.20%、Pons 28.21%、StonkFun 7.58%。<span class="src">（CoinGecko 2026-09-08）</span></li>
+    <li>30 天<b>毛手续费</b>：Pons $132.9M vs pump.fun $44.7M（≈3 倍）；<b>协议留存收入</b>：Pons $23.5M vs pump.fun $34.2M（pump.fun 更高，说明 Pons 的手续费大头分给了创作者/持有者，平台自留比例反而更低）。<span class="src">（DefiLlama 2026-09-19）</span></li>
+  </ul>
+  <div class="note"><span class="ic">◆</span><div>
+    <p><b>修正后的结论</b>：不是"EVM 天生做不好 meme"，而是"低 gas 只是入场券，没有零售分发入口 + 机器人经济容忍度，光技术领先没用"——这条结论同样适用于第十一节对 Arc 链的判断（Arc 的 USDC 定价机制更优，但同样缺零售入口），是本报告一以贯之的判断框架。</p>
+  </div></div>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span>9 月 29 日免 gas 补贴到期：细节全解</h2>
+  <div class="tw"><table>
+    <tbody>
+      <tr><td class="k">补贴期</td><td>2026-07-01（主网上线）至 2026-09-29，共 90 天</td></tr>
+      <tr><td class="k">补贴对象</td><td>通过 Robinhood Wallet 发出的交易，Robinhood 报销 ETH gas 成本</td></tr>
+      <tr><td class="k">补贴到期后</td><td>所有交易恢复正常收 ETH gas，不再报销</td></tr>
+      <tr><td class="k">补贴中途细节</td><td>Robinhood 曾下调补贴门槛至 $0.5（KuCoin 披露），说明官方自己已经在主动收窄补贴范围，为到期做铺垫</td></tr>
+      <tr><td class="k">为什么是硬指标</td><td>PONS 的高频试错模式建立在"发 20 个币才能中 1 个"的极低成功率上，前提是每次试错成本接近零。补贴撤走后每笔发币/swap 都要重新付费，"广撒网"策略的边际成本显著上升</td></tr>
+      <tr><td class="k">到期前预演</td><td>9/16 单日<b>网络 gas 费</b> $230K（注意不是链手续费——链手续费 9/19 是 $6.6M，见第二节），对应早 9 月单日峰值 $8M，跌 97%；若按 7 日均值口径则是 09-04 当周 $4M → 09-16 当周 $641K，跌 82%（两个百分比同出自 CoinDesk 09-19 报道的两种统计窗口，不是矛盾数字）。另外 Pons 单周交易量环比跌 37%，协议收入从 $10.7M 跌到 $5.8M——这些都发生在<b>补贴仍生效</b>的窗口里</td></tr>
+      <tr><td class="k">需要警惕的误读</td><td>不能把"补贴生效期内的自然冷却"当成"补贴到期后压力测试的答案"，两者是两回事，后者还没发生</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><span class="ic">◆</span><div>
+    <p><b>社区侧的独立佐证</b>：另一份 2026-09-11 的行业研究（币安 Alpha 495 个 MEME 项目长周期复盘）也将"Robinhood Chain Gas 补贴到期日 2026-09-29"列为"下一个结构性检验点"，与本报告判断一致，说明这不是孤证，是行业共识级别的观察点。</p>
+  </div></div>
+</section>
+
+<section id="s8">
+  <h2><span class="num">08</span>Solana 发射台现状（作为 PONS 的参照系）</h2>
+  <p class="lede">30 天手续费，DefiLlama 2026-09-19：</p>
+  <div class="tw"><table>
+    <thead><tr><th>平台</th><th class="n">30d 手续费</th><th class="n">30d 协议收入</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td class="k">pump.fun + PumpSwap</td><td class="n">$44.66M</td><td class="n">$34.18M</td><td>累计 $1.227B；Q3 已超 Q2</td></tr>
+      <tr><td class="k">StonkFun（08-03 上线）</td><td class="n">$13.07M</td><td class="n">$13.07M</td><td>Solana 第二；09-06 单日 $1.5M 超过 pump.fun</td></tr>
+      <tr><td class="k">Raydium LaunchLab / BONK.fun</td><td class="n">$3.6M / $3.5M</td><td class="n">$0.7M / $2.1M</td><td>Bonk Inc 上半年分到 $3.92M</td></tr>
+      <tr><td class="k">Bags</td><td class="n">$1.75M</td><td class="n">$0.87M</td><td>1 月曾占 33.5% 份额，现日手续费 $3.5K</td></tr>
+      <tr><td class="k">Graphite（LiveBONK）</td><td class="n">$1.4M</td><td class="n">$1.2M</td><td>—</td></tr>
+      <tr><td class="k">Jupiter Studio</td><td class="n">$86K</td><td class="n">$78K</td><td>边缘</td></tr>
+      <tr><td class="k">Believe / Heaven / Boop / Time.fun</td><td class="n">≈0</td><td class="n">≈0</td><td>死亡（Believe 创始人 04-22 被捕；Heaven 100% 回购模型归零）</td></tr>
+    </tbody>
+  </table></div>
+  <p>对照来看，pump.fun 单一平台 30 天手续费（$44.66M）已经接近 Pons 巅峰单日手续费的 10 倍量级，说明 Pons 目前的"全加密第 4"更多是<b>峰值脉冲</b>而非<b>稳态收入能力</b>，这是判断"是否阶段性叙事"的又一个佐证。</p>
+</section>
+
+<section id="s9">
+  <h2><span class="num">09</span>行业量化痛点（理解 PONS 所处的结构性环境）</h2>
+  <ul>
+    <li><b>毕业率</b>：Pons 约 1/16（6.25%），pump.fun 约 1/9（11%）（统计窗口 2026-08-04 至 09-02，Bitquery，方法一致）。差距部分归因于时间因素：Pons 8/12 才上线，币龄更短；Solana 的 bonding curve 有两年时间吸引"推币过线"的机器人，Pons 尚未积累同等基础设施。</li>
+    <li><b>毕业即悬崖</b>：73% 的币在迁移后 20 分钟内崩盘，60.26% 跌破迁移价 20%。<span class="src">（arXiv 2602.13480，2026-02-13）</span></li>
+    <li><b>捆绑/内幕</b>：28.13% 持有者是捆绑账户，控制 36.50% 供应；21.4% 迁移前交易是对敲。<span class="src">（同上）</span></li>
+    <li><b>跑路率</b>：98.6% 为拉高出货（Solidus Labs）；&gt;80% 一小时内跑路。<span class="src">（arXiv 2608.20271，2026-08-20）</span></li>
+    <li><b>留存崩塌</b>：仅 3% 用户曾赚 &gt;$1,000。<span class="src">（Solana Compass 2026-06-10）</span></li>
+  </ul>
+  <p class="lede">这些是整个"发射台"这个产品品类的通病，PONS 没有解决任何一个，只是换了个更热闹的载体重新演一遍。</p>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>股票配 meme：机制、三个案例、和一份数据反驳</h2>
+  <h3>10.1 机制精确复述</h3>
+  <p>股票代币（NVDAx、HIMS 链上映射代币等）在这套玩法里是<b>meme 交易对的计价资产</b>，不是叙事装饰。链路：想买某 meme，得先换成对应股票代币，池子形态是 <code>MEMETOKEN/股票代币</code> 而非 <code>MEMETOKEN/USDC</code>；每笔交易手续费以股票代币计价，分给创作者、持有者、平台回购。meme 的"美元价格"= "meme 相对股票代币的兑换比率" × "股票代币当时美元价"，所以 meme 价格天然带对应股票的 beta——这不是设计者刻意让 meme"蹭"股票热度，是计价资产选择本身决定的机械联动。</p>
+  <h3>10.2 真正驱动力不在交易者，在链和发行方的记账方式</h3>
+  <p>这套玩法起量的真实原因：<b>链上把每一笔 meme 交易，都记成了一笔"代币化股票成交"</b>。Robinhood Chain 和 BSC 都是这个记账口径。结果是 Solana 在"代币化股票现货成交额"里的份额，两周内（截至 8 月 27 日）从 71% 被打到 30%<span class="src">（Crypto Briefing 2026-09-07）</span>——不是 Solana 的代币化股票业务真的萎缩了，是 Robinhood Chain 和 BSC 把大量 meme 交易量"计入"了这个统计口径，制造了"代币化股票赛道在爆发"的错觉。BNB Chain 更直白，直接拿出 $400 万奖励 four.meme 之类平台做"4Stock"股票配对。</p>
+  <h3>10.3 案例一：BONER/HIMS 周末浮筹挤压（8月30日-9月1日）</h3>
+  <div class="tw"><table>
+    <thead><tr><th>时间点</th><th>价格/状态</th><th class="n">溢价</th></tr></thead>
+    <tbody>
+      <tr><td>周五纽交所收盘</td><td>$28.84（基准价）</td><td class="n">—</td></tr>
+      <tr><td>周日 21:46 UTC</td><td>开始拉升</td><td class="n">+3.1%</td></tr>
+      <tr><td>周日 23:36 UTC（峰值）</td><td>$61.15</td><td class="n dn">+112.0%</td></tr>
+      <tr><td>周一 00:47 UTC（二次冲高）</td><td>$55.61</td><td class="n">+92.8%</td></tr>
+      <tr><td>周一 00:43:30 UTC</td><td>发行方恢复增发，1000 枚/批，连续加铸 294 次</td><td class="n">—</td></tr>
+      <tr><td>周一 01:59 UTC（收敛）</td><td>$29.31</td><td class="n">+1.6%</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>持仓集中度</b>：周日晚，15,227 枚 HIMS 总流通量中，约 13,100 枚（86%）锁进 BONER/HIMS 池，主 HIMS/USDG 稳定币池只剩 92 枚——几乎全部股票代币库存都被路由到给 meme 计价，而不是留在正常交易池里。</p>
+  <p><b>机制解释</b>：任何"供给增发规则跟随现实股市开盘时间表"的包装资产，只要遇到"周末休市窗口"，就会像封闭式基金一样脱锚交易。攻击需要三个条件同时满足：①链上浮筹小（15,227 枚，约 44 万美元，相对 Hims &amp; Hers 现实中 2.25 亿股是九牛一毛）；②流动性池刻意直接对标股票代币而非稳定币，导致所有买盘压力机械转化为买股票代币的压力；③休市窗口内无法新增供给（周五 21:21 UTC 收盘到周一 00:00 UTC 开盘）。</p>
+  <p><b>获利/受害方</b>：真正的 Hims &amp; Hers 公司股价一动没动、一股没换手；获利的是 BONER 持有者（币价从约 $0.0024 涨到 $0.0147，翻了 6 倍多）和发行方（周一恢复交易后按净值铸出新代币、以溢价卖出）；亏钱的是周末在 $40-55 区间接盘、以为在买"折价股票敞口"的散户。<b>这不是黑天鹅，是可预谋、可复制的操纵手法</b>——只要重复"小盘子+直接对敲池+周末窗口"这三个条件，随时能再演一次。</p>
+  <h3>10.4 案例二：pump.fun 因为学这套玩法被苹果下架（9月10日-11日）</h3>
+  <p>9 月 10 日，pump.fun 上线 Custom Pairs 功能，支持 93 种计价资产（含 20 只美股）。9 月 11 日晚（美国东部时间），苹果在美国、印度 App Store 下架 pump.fun App，未发表任何官方声明，商店只显示"该应用在您的国家或地区目前不可用"。加拿大 iOS 仍可用；Android（Google Play）保持可用，超 50 万次下载。市场反应：PUMP 代币 24 小时内下跌 12%，跌至 $0.004 以下（低于 ICO 发行价），较历史高点回撤 58%。苹果没有确认下架和股票配对功能有直接关系，但时间点上的强关联，足以让任何想复制这套玩法的团队多想一步。</p>
+  <h3>10.5 案例三：AMC CEO 公开开炮，监管冲突升级（9月初起）</h3>
+  <p>AMC CEO Adam Aron 原话："We have no connection to this at all, and do not condone it in any way."，并用"contemptible""outrageous"这类很重的词，称已经在找证券律师研究法律选项。核心争议点：Robinhood 未经 AMC 同意就把 AMC 股票做成链上代币，散户可能根本分不清"链上代币化股票"和"通过 SPV 间接持有的合成敞口"之间的法律差异——买的人以为自己间接持有了公司股权，实际持有的可能只是一份对赌合约。OpenAI 此前也公开否认 Robinhood 代币代表其真实股权。这类纠纷被称为"股票市场的 Napster 时刻"<span class="src">（Fortune 2026-09-14）</span>，暗示这可能只是一系列版权/授权纠纷的开端。Robinhood 官方对 AMC 的这次指控<b>没有直接回应</b>。</p>
+  <h3>10.6 用数据反驳"股票配 meme 更安全/更有价值"</h3>
+  <p>Bitquery 对 2026 年 7 月 16-28 日、63.5M 笔交易、82.4 万个钱包的完整数据集分析（trading_rt 数据集）：</p>
+  <div class="tw"><table>
+    <thead><tr><th>资产类别</th><th class="n">盈利仓位占比</th><th class="n">中位数收益</th></tr></thead>
+    <tbody>
+      <tr><td class="k">真正的代币化股票</td><td class="n up">19.3%</td><td class="n">-4.7%</td></tr>
+      <tr><td class="k">普通 meme 币</td><td class="n up">51.1%</td><td class="n">-27.7%</td></tr>
+      <tr><td class="k">冒充上市公司代码的仿盘代币</td><td class="n">极低</td><td class="n dn">-52.4%（6.4 万钱包样本）</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>真代币化股票"中位数亏损看起来温和"（-4.7%），不是因为这个资产"稳"，而是大部分持有者根本没等到大幅波动的机会，就被平台价差和流动性问题磨掉了本金。</li>
+    <li>价格发现本身是坏的：链上 GameStop 代币化股票，同一天不同池子之间价格从 $59.17 飘到 $246.72，花了 48 小时、跨 8 个流动性池才收敛到 $21.40 附近。</li>
+    <li>另据 Bubblemaps/Bitget 披露的整体口径，<b>约六成</b>（63%）的 Robinhood Chain 交易者是亏钱的；不同信源给出的具体数字在 62%–63% 之间小幅浮动，差异大概率来自统计窗口或样本口径，不影响"多数人在亏钱"这个结论方向。</li>
+  </ul>
+  <div class="note"><span class="ic">◆</span><div>
+    <p><b>结论</b>：股票配 meme 不是给 meme 加了层保险，而是在 meme 原有的高波动之上，又叠加了一层"包装资产本身流动性稀薄、价格发现失灵、供给规则和现实股市脱节"的新风险。它看起来"高级"，实际上是风险更高、监管更敏感的 meme——这是糟糕的硬蹭，RWA 这条叙事路径需要重新找立足点，不是靠给 meme 挂个股票皮肤就能站住。</p>
+  </div></div>
+</section>
+
+<section id="s11">
+  <h2><span class="num">11</span>Arc 链：USDC 直接做 gas/池子，是不是更靠谱的方向？</h2>
+  <h3>11.1 机制</h3>
+  <p>Circle 的 Arc（2026-09-16 主网上线）是 EVM 链，USDC 作 gas，11 家许可制创世验证者（BlackRock、DTCC、Visa、Mastercard 等），计划 2027 年转 PoS。核心设计是"单一资产模型"：用户桥接进来的 USDC 既是持有资产，也是支付 gas 的代币，目标基础费约 $0.01/笔。这与传统 EVM 链的双资产模式（需同时持有 ETH 和交易代币）形成对比。交易对直接以 USDC 计价，避免了 ETH-USDC 的二级交易对复杂性。（注：Arc 把 USDC 标准化为两种小数位——原生 gas 资产用 18 位、ERC-20 代币用 6 位，会导致钱包显示余额出现"1 万亿倍过大"的技术瑕疵，属于实现细节，不影响核心机制判断）</p>
+  <h3>11.2 USDC 池子是不是更靠谱的下一轮方向</h3>
+  <p><b>结论要拆成两半看。</b> USDC 定价这个机制确实比股票配对扎实——USDC 是 Circle 能 7×24 小时按需增发/赎回的深度流动性资产，不存在"周末不能增发、被小盘子挤压脱锚"这种结构性漏洞，机制上直接堵死了 BONER/HIMS 那种玩法。但 Arc 这条链本身大概率接不住下一轮机会：验证者是 Visa、Mastercard、BlackRock 等 11 家有声誉包袱的许可制机构，没有零售分发入口，首日 82% 的发射台成交量到 9/19 已经跌了 80%。<b>机制是对的，载体不一定对</b>——真正值得盯的是第一个同时具备"稳定币定价"+"零售分发入口"的发射台或公链，这个组合现在还没人做到。</p>
+  <h3>11.3 支撑这个判断的数据——以及一个重要的数据口径打架，如实交代</h3>
+  <p><b>新闻/Dune 口径（首发口径，无法逐日验证）</b>：Arc 首日（09-16）：7.76M 笔交易，DEX 成交 $410.8M，铸币 97,025 枚，发射台占 DEX 成交 <b>82%</b>（$336.3M，其中单一发射台 Arguspad 就占 $202.35M，约半壁江山，其次 Minara.fun $36.41M、Tollylabs $19.65M、RadarDEX $13.11M）；到 09-19 回落到 24h DEX 成交 $81.8M（较首日 -80%），TVL $341.7M，最大发射台 Tolly 24h 手续费仅 $1,949。<span class="src">（Cryptopolitan 2026-09-17；Dune 看板 by adam_tehc，经 BeInCrypto/CryptoNews.net 转引）</span></p>
+  <div class="note warn"><span class="ic">⚠ 核实后发现</span><div>
+    <p>DefiLlama 严重漏统计 Arc 发射台数据，上面这组"82%/$410M→$81.8M"的数字来自 Dune，不是 DefiLlama，两边对不上。DefiLlama 的 <code>overview/dexs/Arc</code> 里，被单独追踪的发射台只有 9 个（Wonk Fun、SolonPad、Tolly、Peach Launchpad、ARK Launch、RadarDEX 等），加总后的单日成交额占全链 DEX 成交额的比例从未超过 1.3%，跟 82% 相差两个数量级；根本原因是首日成交量最大的两个发射台——Arguspad 和 Minara.fun——在 DefiLlama 的协议列表里完全搜不到（大概率是它们的 swap 走的是 Uniswap V3/V4 底层池子，成交额被记到 Uniswap 名下而不是发射台自己名下，这是协议级归因架构差异，PONS/pump.fun 用自己的 bonding curve 合约、成交额能干净归因到自己名下，属于不同架构）。</p>
+  </div></div>
+  <figure>
+    <img src="img/e8dd4e2184b5.png" loading="lazy" alt="Arc 链全链 DEX 日成交额 9/16-9/20">
+    <figcaption>注意：与 Dune 口径的"首日 $410.8M 到 $81.8M"不是同一数据源，量级对不上，此图仅供参考走势方向，不代表真实规模。数据源：DefiLlama overview/dexs/Arc。</figcaption>
+  </figure>
+  <p>DefiLlama 记录的全链 DEX 成交额从 09-17 的 $131.6M 一路回落到 09-20 的 $46.2M，跌幅约 65%，方向和"断崖式下跌"的叙事一致，但绝对值和 82% 的发射台份额都对不上 Dune 的数字。如果要把"$410M→$81.8M"这条曲线的中间几天（09-17、09-18）逐日补全，现在没有免费公开接口能做到，需要 Dune 付费账号或该分析师愿意公开具体 dashboard 链接才行——这一点本身也是本报告的一个发现：Arc 官方生态的数据基础设施还没跟上，连"这条链到底多热"这个最基本的问题，免费工具都给不出统一答案，从侧面印证了 11.2 节"Arc 缺零售分发、团队执行拖后腿"的判断。</p>
+  <p><b>为什么退得这么快——KuCoin 复盘的两个原因</b>：①团队执行问题：官方产品经理发了一张 CEO Jeremy Allaire 的狗配上 Arc 品牌的图，配文"The Duke of Arc has arrived"，这种"生硬直白的交易信号"式营销让散户反感；官方直播也因"外貌调侃"式互动损害了社区信任。②发射台严重过度饱和：上线前已有 50+ 发射台涌入，流动性被严重分流，"每个平台都想证明自己是龙头"，散户没有共识用哪个平台，资金无法有效集中。</p>
+  <p><b>结构性劣势</b>（KuCoin 另一篇分析）：验证者构成——Visa、Mastercard、BlackRock、DTCC、Circle 自己等 11 家受监管机构，对"链上投机狂欢"有天然的声誉风险顾虑；用户入口——走卡组织和资管渠道，不是像 Robinhood App 那样直连散户；经济机制——无原生代币发行、无回购机制、gas 用 USDC 支付、且是<b>封闭的公开内存池</b>，直接堵死了 Robinhood Chain 那套靠机器人抢跑刷量的经济模型，机器人在 Arc 上无利可图。</p>
+  <h3>11.4 Arc vs Robinhood Chain 对比表</h3>
+  <div class="tw"><table>
+    <thead><tr><th>维度</th><th>Robinhood Chain</th><th>Arc</th></tr></thead>
+    <tbody>
+      <tr><td class="k">计价资产设计</td><td>股票代币（有周末供给缺口漏洞）</td><td>USDC（无供给缺口，7×24 可增发）</td></tr>
+      <tr><td class="k">零售分发入口</td><td class="up">有（Robinhood App/Wallet）</td><td class="dn">无（走机构/卡组织渠道）</td></tr>
+      <tr><td class="k">验证者性质</td><td>Robinhood 单一排序器</td><td>11 家受监管机构联合验证</td></tr>
+      <tr><td class="k">内存池</td><td class="dn">公开，机器人可抢跑刷量</td><td class="up">封闭，机器人无利可图</td></tr>
+      <tr><td class="k">首日热度</td><td class="up">爆发且持续数周</td><td class="dn">爆发但数日内回落 80%</td></tr>
+      <tr><td class="k">对 meme 的态度</td><td>默许/纵容（是主要收入来源）</td><td>未表态，团队执行反而拖后腿</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><span class="ic">◆</span><div>
+    <p><b>结论</b>：现在 Arc 有"USDC 定价"这个好机制但没有零售入口，Robinhood Chain 有零售入口但用的是有缺陷的股票代币定价方式。这个组合目前还没人同时具备，谁先合体谁就是下一个 PONS 级别的候选——这是本报告给出的最具体、最可跟踪的下一轮信号。</p>
+  </div></div>
+</section>
+
+<section id="s12">
+  <h2><span class="num">12</span>数据打假清单</h2>
+  <div class="tw"><table>
+    <thead><tr><th>说法</th><th>为什么是误导</th><th>真实情况</th></tr></thead>
+    <tbody>
+      <tr><td>"Robinhood Chain 代币化股票赛道在爆发"</td><td>把 meme 交易量计入了"代币化股票成交额"统计口径</td><td>真实驱动是 meme 铸币/交易，不是股票代币交易本身，Solana 份额下滑是统计口径被稀释，不是业务萎缩</td></tr>
+      <tr><td>"TVL 涨到近 $10 亿说明资金真的留下了"</td><td>TVL 构成里 55% 是与 meme 无关的机构稳定币理财存款</td><td>meme 相关 TVL 只有约 $520 万，机构的钱和 meme 的钱不是一批资金池</td></tr>
+      <tr><td>"股票配对给 meme 提供了价值支撑/更安全"</td><td>忽略了包装资产本身流动性稀薄、价格发现失灵</td><td>真代币化股票胜率只有 19.3%，比纯 meme 的 51.1% 还低；仿盘股票代币中位数亏 -52.4%</td></tr>
+      <tr><td>"Robinhood 自带的散户流量给链带来了增量用户"</td><td>Robinhood 自家 App 用户交易只占链上日交易量的 1-2%（峰值）</td><td>主要流量来自 GMGN/Axiom/pump.fun 前端等加密原生用户，不是传统股票用户迁移过来的</td></tr>
+      <tr><td>"补贴到期前的手续费下跌就是压力测试的结果"</td><td>现在的下跌发生在补贴仍生效的窗口里，跟真实 gas 成本无关</td><td>目前看到的降温是热度自然冷却，9 月 29 日之后的真实成本冲击还没发生</td></tr>
+      <tr><td>"Arc 用 USDC 做池子，会是下一个 Robinhood Chain"</td><td>只看到机制优势，忽略了分发渠道和验证者构成</td><td>机制确实更扎实，但 Arc 首日热度已经回落 80%，没有零售分发入口和公开内存池</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s13">
+  <h2><span class="num">13</span>下一轮：这是阶段性叙事，重演的是"模式"不是"载体"</h2>
+  <div class="rules">
+    <div class="rule norm"><span class="tag">理由①</span><div class="body"><p><b>经济模型没有补贴就跑不动，而补贴是有限游戏。</b>Pons/发射台的高频试错模式吃的是接近零成本的发币/交易，9 月 29 日之后这个前提没了。除非 Robinhood 或者下一条新链愿意持续烧钱补贴，否则这个模式在同一条链上很难简单重启，它天然是"新链上线红利期"的产物，不是稳态生意。</p></div></div>
+    <div class="rule norm"><span class="tag">理由②</span><div class="body"><p><b>移植型发射台从没赢过原生玩家。</b>Bags、Flap、pump.fun 等尝试跨链移植，没有一个新链份额超过母链的 20%；反而是每条新链上"原生+早到"的团队赢了。即便下一条新公链再复制"免 gas+发射台"的打法，赢家大概率不是这一轮的赢家平台，而是又一批新面孔——押注载体本身风险很高，押注"模式会重演"这个规律，比押注具体某个代币或平台胜率更高。</p></div></div>
+    <div class="rule judge"><span class="tag">理由③</span><div class="body"><p><b>监管冲突在升级，不是在缓和。</b>AMC 已经在找律师，OpenAI 已经公开否认，这类纠纷通常的走向是"先有人起诉或被监管点名，行业才会被迫加护栏"，这个过程会显著拉长每一次"新叙事"的兑现窗口，也会让后来者更谨慎——对交易者而言意味着窗口期可能比这一轮更短。</p></div></div>
+    <div class="rule norm"><span class="tag">理由④</span><div class="body"><p><b>TVL 里沉淀的钱和 meme 交易的钱根本不是一群人。</b>机构稳定币理财占了 Robinhood Chain TVL 的一半以上，这部分钱设计上就不是拿来炒 meme 的，不能指望它在下一波行情里"轮动"进 meme。</p></div></div>
+  </div>
+  <h3>给下一轮的可操作信号清单</h3>
+  <div class="tw"><table>
+    <thead><tr><th>信号</th><th>触发条件</th><th>怎么用</th></tr></thead>
+    <tbody>
+      <tr><td class="k">A · 新公链补贴窗口</td><td>任何新公链宣布免 gas/交易补贴计划上线，且同期有发射台类应用官宣或抢跑</td><td>历史规律是补贴期内前 3-6 周是黄金窗口，之后进入本报告展示的这种衰减曲线，补贴公告本身就是入场倒计时的起点</td></tr>
+      <tr><td class="k">B · 周末浮筹挤压条件</td><td>"小盘子包装资产 + meme 池子直接对敲 + 临近周末或节假日休市"三者同时出现</td><td>这是 BONER/HIMS 这类挤压案例的复现条件，可以提前蹲，不是事后追；一旦看到某个新代币的池子直接对标一个链上流通量极小的 RWA 包装资产，就值得关注</td></tr>
+      <tr><td class="k">C · 监管开炮＝收紧信号</td><td>上市公司 CEO 公开开炮/威胁起诉、应用被应用商店下架</td><td>通常意味着这条特定赛道的监管窗口期已经进入收紧阶段，是撤而不是加仓的信号</td></tr>
+      <tr><td class="k">D · 稳定币定价+零售入口的组合</td><td>任何发射台或公链同时具备"USDC/稳定币直接定价"和"能触达零售用户的分发渠道"</td><td>现在这个组合还没人做到，谁先合体谁就是下一个 PONS 级别的候选，值得重点跟踪</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s14">
+  <h2><span class="num">14</span>来源清单</h2>
+  <ul style="font-size:13.5px;color:var(--muted)">
+    <li><b>本报告日线图表的原始数据</b>：<code>api.llama.fi/v2/historicalChainTvl/Robinhood Chain</code>、<code>api.llama.fi/overview/fees/Robinhood Chain</code>、<code>api.llama.fi/summary/fees/pons-v1</code>+<code>pons-v2</code>、<code>robinhoodchain.blockscout.com/api/v2/stats/charts/transactions</code>、<code>api.llama.fi/v2/historicalChainTvl/Arc</code>、<code>api.llama.fi/overview/dexs/Arc</code>、<code>api.llama.fi/overview/fees/Arc</code>，以及 pump.fun/PumpSwap/LaunchLab/StonkFun/PONS 各协议的 dailyVolume（2026-09-20 抓取）</li>
+    <li>DefiLlama：defillama.com/chain/robinhood-chain；/protocol/pons；/protocol/pump.fun；/protocol/stonkfun；/chain/arc；/protocols/Launchpad（2026-09-19 抓取）</li>
+    <li>CoinDesk：2026-09-03（memecoin app 手续费榜首）、2026-09-04（Robinhood 分发护城河研究）、2026-09-19（Robinhood Chain fees collapse 97% even as transactions stay near record highs）、2026-09-03（AMC CEO 批评）</li>
+    <li>The Defiant：2026-09-01（Pons 占发射台手续费 2/3）、2026-09-03（gas 82 倍）、2026-08-12（pump.fun 份额）、2026-07-13（Base 内容币）</li>
+    <li>Bitquery 投研：bitquery.io/investigations/robinhood-vs-solana-memecoins；/robinhood-chain-tokenized-stocks（63.5M 笔交易全量分析）</li>
+    <li>KuCoin：2026-09-11/09-17（收入 -83%、补贴到期）、Arc meme 市场崩溃复盘、Arc 不太可能复制 Robinhood 热潮分析</li>
+    <li>Crypto Briefing：2026-09-17（发射台成交 3 周低点）、2026-09-07（代币化股票份额两周内从 71% 跌到 30%）</li>
+    <li>crypto.news：2026-09-04（gas 补贴到期）</li>
+    <li>DeFiPrime：BONER/HIMS 周末浮筹挤压完整复盘</li>
+    <li>Protos / KuCoin：pump.fun 因 Custom Pairs 被苹果下架</li>
+    <li>Fortune 2026-09-14："股票市场的 Napster 时刻"（Robinhood-AMC 冲突分析）</li>
+    <li>Cryptopolitan 2026-09-17（Arc 首日数据）</li>
+    <li>CoinGecko：2026-09-08（发射台收入份额）、2026-07-29（Robinhood Chain 生态）</li>
+    <li>arXiv 2602.13480（MemeTrans，捆绑/迁移后崩盘）；arXiv 2608.20271（跑路率）；Solidus Labs</li>
+    <li>SolanaFloor 2026-08-26（Solana 85% meme 份额）</li>
+    <li>Robinhood Markets 2025 年报（2026-02-10 发布，investors.robinhood.com）；Wikipedia: Robinhood Markets</li>
+    <li>币安 Alpha 495 个项目长周期复盘（2026-09-11，独立佐证 9/29 是结构性检验点）</li>
+  </ul>
+</section>
+
+<footer>
+  <p>本文只做机制拆解与数据统计，<b>不构成投资建议</b>。加密资产波动极大、流动性风险高，历史数据不代表未来表现，请独立判断并自行承担交易风险。</p>
+  <p>产品大叔 ｜ Crypto PM · @Uncle_Onchain</p>
+</footer>
+
+</main>
+</div>
+
+</article>
 </div>
 <footer class="foot"><span>链上大叔研究台（Uncle Onchain）</span><a href="https://x.com/Uncle_Onchain">@Uncle_Onchain</a>
 <span>本站数据来源：DefiLlama · CoinMetrics · bitview.space · Binance · FRED · Farside · Yahoo · alternative.me · Hyperliquid · Deribit · CoinGecko（<a href="/methodology/">口径与规则</a>）</span>
@@ -45,19 +538,16 @@
 <p><b>怎么看</b>：先看顶部的综合研判 → 切换 L1~L4 看每层结论和依据 → 点任意指标卡，看它的全部历史、区间规则和历史上落在每个区间的比例。</p>
 <p>数据每天 新加坡时间 08:05（早档）、新加坡时间 16:30（晚档） 自动更新，解读日志写入即冻结、公开可查。每个指标都标了<a href="/methodology/#legend">证据等级</a>；拿不到真实数据的标「待接入」，不用近似值顶替。</p>
 <p>本站还在持续迭代，很多地方不完善。发现问题或有建议，欢迎在 X 上找 <a href="https://x.com/Uncle_Onchain" target="_blank" rel="noopener">@Uncle_Onchain</a>。</p>
-<p class="muted">本站只提供数据和过程记录，不构成投资建议。</p><div class="ucg-ft"><button type="button" class="btn ucg-ok">开始看</button><small>之后可在左侧栏「新手说明」再次打开</small></div></template><template id="ucg-update"><div class="ucg-v" data-v="2026.12.11.1"><h3>本次更新 · 2026.12.11.1</h3><p class="muted">发射台：回购对比升级为「发射台矩阵 V2.0」</p><ul class="cl"><li><span class="cltag cl-new">新功能</span>发射台一级页「回购对比」换成矩阵：单位市值日回购、手续费动量、回购收益率、日回购额、单位市值日发币数、象限六个视图；对比表带理论回购、兑现率、OI ÷ 市值、持币人、池子 ÷ 市值；逐币 30 日对照（理论 vs 实付回购 + 币价）。入选仍是趋势图前 12 名里自家币有回购的。</li><li><span class="cltag cl-new">新功能</span>四象限判定：空拉盘预警 / 趋势共振主升 / 基本面先行 · 黄金坑 / 冰点观望（手续费动量 × 币价 7 日涨跌，0 为界，初值未回测）。持币人数取 GeckoTerminal，OI 取 Hyperliquid 永续；没数据的写「待接入」，不估。</li></ul></div><div class="ucg-v" data-v="2026.12.08.1"><h3>本次更新 · 2026.12.08.1</h3><p class="muted">周期图：被跌破的「熊末→牛初」不再显示</p><ul class="cl"><li><span class="cltag cl-data">数据口径</span>「熊末→牛初」是后置确认的阶段：12-03 收盘跌破本轮最低收盘 58,525，说明底部没有确认。宏观页周期图里 8-27 至 12-02 那段不再显示为「熊末→牛初」，按它之前的状态（熊底区）显示，图下方「现在：熊底区」天数同步；2014 年同类一段同样处理。原始判定、解读日志、台账不改。</li><li><span class="cltag cl-improve">改进</span>周期图最新一天换了状态，当天就画出一截背景色。</li></ul></div><div class="ucg-v" data-v="2026.12.04.3"><h3>本次更新 · 2026.12.04.3</h3><p class="muted">龙头选币：新增「核心标的」决策台（首个标的 SOL）</p><ul class="cl"><li><span class="cltag cl-new">新功能</span>龙头选币默认打开「核心标的」：6 列总表 + 单币决策台（价格水位尺、3 档分批台阶、修正盈亏比、3 个独立信号桶、事件卡、证据抽屉、待办提醒）。资金费率、24h 清算、SOL ETF 净流、稳定币、非 Meme 收入、客户端占比全部自动读取，每小时刷新。原排行榜移到「海选排行榜」页签，切过去才加载。决策台是大叔自用实盘口径，直接给仓位动作。</li><li><span class="cltag cl-new">新功能</span>新增「数据状态」页（口径与规则下方）：哪里的数据没及时出、什么原因、去哪排查，出问题的排在最前；宏观指标过期会写明是源头没更新还是换算没跟上。</li></ul></div><div class="ucg-ft"><a class="btn ghost" href="/changelog/">查看全部更新日志 →</a><button type="button" class="btn ucg-ok">知道了</button></div></template><script type="application/json" id="ucg-meta">{"cur":"2026.12.11.1","vers":[{"v": "2026.12.11.1", "n": true}, {"v": "2026.12.08.1", "n": true}, {"v": "2026.12.06.1", "n": false}, {"v": "2026.12.05.2", "n": false}, {"v": "2026.12.05.1", "n": false}, {"v": "2026.12.04.3", "n": true}, {"v": "2026.12.04.2", "n": true}, {"v": "2026.12.04.1", "n": true}, {"v": "2026.12.01.3", "n": true}, {"v": "2026.12.01.2", "n": true}, {"v": "2026.12.01.1", "n": true}, {"v": "2026.11.30.4", "n": true}, {"v": "2026.11.30.3", "n": true}, {"v": "2026.11.30.2", "n": false}, {"v": "2026.11.30.1", "n": true}, {"v": "2026.11.29.4", "n": true}, {"v": "2026.11.29.3", "n": false}, {"v": "2026.11.29.2", "n": false}, {"v": "2026.11.29.1", "n": false}, {"v": "2026.11.26.1", "n": false}, {"v": "2026.11.23.1", "n": false}, {"v": "2026.11.22", "n": false}, {"v": "2026.11.17.1", "n": false}, {"v": "2026.11.16.6", "n": false}, {"v": "2026.11.16.5", "n": false}, {"v": "2026.11.16.4", "n": false}, {"v": "2026.11.16.3", "n": false}, {"v": "2026.11.16.2", "n": false}, {"v": "2026.11.16.1", "n": false}, {"v": "2026.11.15.9", "n": false}, {"v": "2026.11.15.8", "n": true}, {"v": "2026.11.15.7", "n": false}, {"v": "2026.11.15.5", "n": false}, {"v": "2026.11.15.4", "n": true}, {"v": "2026.11.15.3", "n": false}, {"v": "2026.11.15.3", "n": true}, {"v": "2026.11.15.2", "n": false}, {"v": "2026.11.15.1", "n": true}, {"v": "2026.11.14.12", "n": true}, {"v": "2026.11.14.11", "n": false}, {"v": "2026.11.14.10", "n": false}, {"v": "2026.11.14.9", "n": true}, {"v": "2026.11.14.8", "n": false}, {"v": "2026.11.14.7", "n": false}, {"v": "2026.11.14.6", "n": true}, {"v": "2026.11.14.5", "n": true}, {"v": "2026.11.14.4", "n": false}, {"v": "2026.11.14.3", "n": false}, {"v": "2026.11.14.2", "n": true}, {"v": "2026.11.14", "n": true}, {"v": "2026.11.13", "n": false}, {"v": "2026.11.13", "n": false}, {"v": "2026.11.11.1", "n": false}, {"v": "2026.11.11", "n": true}, {"v": "2026.11.10.1", "n": false}, {"v": "2026.11.10", "n": true}, {"v": "2026.11.09.2", "n": true}, {"v": "2026.11.09.1", "n": true}, {"v": "2026.11.09", "n": true}, {"v": "2026.11.08.2", "n": true}, {"v": "2026.11.08", "n": true}, {"v": "2026.11.06", "n": true}, {"v": "2026.11.03", "n": true}, {"v": "2026.11.02", "n": true}, {"v": "2026.10.29", "n": true}, {"v": "2026.10.26", "n": true}, {"v": "2026.10.22", "n": true}, {"v": "2026.10.11", "n": true}, {"v": "2026.10.08", "n": true}, {"v": "2026.10.05", "n": false}, {"v": "2026.10.04", "n": false}, {"v": "2026.10.02", "n": false}]}</script><script type="application/json" id="uc-gloss">{"terms": [{"w": ["MVRV"], "d": "市值 ÷ 已实现市值，也就是价格 ÷ 全网平均持币成本。1 以下 = 平均每个币都在浮亏。"}, {"w": ["TMMP", "真实市场均价"], "d": "真实市场均价：剔除长期不动的币后，活跃筹码的平均成本，常被当作牛熊分界的参考线。"}, {"w": ["CVDD"], "d": "累计币天销毁价值 ÷（币龄 × 600 万）。历史上价格从没收盘跌破过它，常被当作价格下限。"}, {"w": ["短期持有者成本", "短期持有者", "STH"], "d": "短期持有者（STH）= 持币不满 155 天的人；短期持有者成本 = 这批币的平均买入价。"}, {"w": ["长期持有者成本", "长期持有者", "LTH"], "d": "长期持有者（LTH）= 持币超过 155 天的人；长期持有者成本 = 这批币的平均买入价。"}, {"w": ["分龄成本", "持币成本"], "d": "按持币时长分组（1-3 月、3-6 月、6-12 月……）算出的每组平均买入价。"}, {"w": ["绿 / 黑比", "绿/黑比"], "d": "持有 6 个月到 10 年的币的平均成本 ÷ 10 年内全部币的平均成本。≥ 1 只在熊市够深时出现。"}, {"w": ["全网平均成本", "已实现价格"], "d": "已实现市值 ÷ 供应量 = 全网每个币最后一次移动时的价格的平均值。"}, {"w": ["交易子弹"], "d": "交易核心稳定币（USDT、USDC、FDUSD、USD1、TUSD、USDD）剔除 Tron 链之后的量，最贴近交易所和主流链上能直接买币的钱。"}, {"w": ["L1-B"], "d": "L1 里的「加密资金通道」：稳定币、现货 ETF、期货升水和资金轮动矩阵。只用来确认 L1，不单独预测方向。"}, {"w": ["存量换手"], "d": "ETF 在流入、链上稳定币在减少：钱从链上搬到 ETF，换的是通道不是人群，不是新钱进场。"}, {"w": ["NFCI"], "d": "芝加哥联储全国金融条件指数，0 以下 = 比历史平均宽松；13 周上升 = 收紧。"}, {"w": ["实际利率四态", "实际利率"], "d": "10 年期通胀保值国债收益率。按 13 周变化和水平分四态：急升、下行、高位平台、低位平台。"}, {"w": ["乐观度综合 z", "乐观度 z", "乐观度"], "d": "纳指 13 周涨跌、VIX（取负）、通胀预期 13 周变化三项各自标准化后取平均；> 0 = 比历史平均乐观。"}, {"w": ["资金费率"], "d": "永续合约多空之间定期互付的费用。正 = 多头付钱给空头，越高说明多头越拥挤。"}, {"w": ["未平仓合约"], "d": "还没平仓的合约名义价值总和，7 日变化看杠杆在堆积还是在出清。"}, {"w": ["山寨季指数"], "d": "市值前 50（剔除稳定币等）里 30 日涨幅跑赢 BTC 的币占比，本站自建口径。"}, {"w": ["发射台"], "d": "发新币的平台（如 pump.fun），本站按每天收的手续费比较它们的生意。"}, {"w": ["深度追踪"], "d": "本站用链上数据自己核算手续费和销毁的几个重点平台。"}, {"w": ["减半"], "d": "比特币每约四年一次的出块奖励减半，四年周期的时间锚点。"}, {"w": ["STH-MVRV"], "d": "价格 ÷ 短期持有者成本。1 = 最近约 5 个月买入的人整体不赚不亏。"}, {"w": ["+1σ 压力区", "压力区"], "d": "短期持有者成本 ×（过去 4 年 STH-MVRV 均值 + 1 个标准差），上下 2% 的区域。短期买家浮盈约 15%~20% 时集中兑现，历史上碰到后 30 天不被突破 63%（假线 42%）。"}, {"w": ["URPD", "筹码分布"], "d": "把全部 BTC 按「最后一次在链上移动时的价格」分档，看每个价位有多少币。"}, {"w": ["筹码集中度"], "d": "现价上下 5% 价格区间内的持币量占全部供应的比例。只和低波动同时看才有意义。"}, {"w": ["大波动预警"], "d": "30 天年化波动低于 40% 且筹码集中度不低于 12% 时亮：之后 30 天绝对涨跌更大，只说幅度，不说方向。"}, {"w": ["SOPR"], "d": "当天被卖出的币，卖价 ÷ 买价。STH-SOPR 只算短期持有者。「= 1 是多空分界」研究里已证伪。"}, {"w": ["资产币"], "d": "代表一份基金、国债、黄金、股票等现实资产的链上份额。它的规模是底层资产的规模，不是发行平台的价值。"}, {"w": ["平台币"], "d": "发行平台或协议自己的代币。平台币价格和平台上的资产规模不一定相关；有没有分到收入要看「持有人收入」。"}, {"w": ["持有人收入"], "d": "协议收入里真正分给代币持有人的部分（回购、分红、质押分成）。DefiLlama 口径。"}, {"w": ["协议收入"], "d": "用户付的手续费里，协议自己留下的部分（扣掉付给 LP、基金管理人等的）。"}], "tags": {"核心": "进入本层结论判定。", "辅助": "展示、帮助理解，不进判定。", "观察": "测过但没达到可用标准，只看不用。", "已验证": "自有数据实测，且过了噪声 / 稳健性检验。", "已验证·方向": "方向稳定，但样本小或幅度不稳。", "描述读数": "只描述当下所处的位置，不定参数。", "监控": "规模或口径还在变，先记录。", "观察项": "测过但没达到可用标准。", "假设": "机制推理，或只在部分周期成立。", "已证伪": "测过不成立；仍显示的是为了说明为什么不用。", "记录中": "自录数据不满 90 天，暂不给分位。", "rwa_tok_reg": "DefiLlama 给这个协议登记了代币。登记的不一定是平台币，平台币身份要研究层核对。", "rwa_tok_asset": "登记的代币其实是资产币（产品份额 / 黄金 / 质押凭证），不是平台币。", "rwa_tok_none": "DefiLlama 没登记代币。这不等于确认没有平台币，也不等于会空投。", "rwa_tradfi": "传统机构发行的基金 / ETF：收入是管理费，归发行机构，没有平台币可言。"}}</script>
+<p class="muted">本站只提供数据和过程记录，不构成投资建议。</p><div class="ucg-ft"><button type="button" class="btn ucg-ok">开始看</button><small>之后可在左侧栏「新手说明」再次打开</small></div></template><template id="ucg-update"><div class="ucg-v" data-v="2026.12.11.1"><h3>本次更新 · 2026.12.11.1</h3><p class="muted">发射台：回购对比升级为「发射台矩阵 V2.0」</p><ul class="cl"><li><span class="cltag cl-new">新功能</span>发射台一级页「回购对比」换成矩阵：单位市值日回购、手续费动量、回购收益率、日回购额、单位市值日发币数、象限六个视图；对比表带理论回购、兑现率、OI ÷ 市值、持币人、池子 ÷ 市值；逐币 30 日对照（理论 vs 实付回购 + 币价）。入选仍是趋势图前 12 名里自家币有回购的。</li><li><span class="cltag cl-new">新功能</span>四象限判定：空拉盘预警 / 趋势共振主升 / 基本面先行 · 黄金坑 / 冰点观望（手续费动量 × 币价 7 日涨跌，0 为界，初值未回测）。持币人数取 GeckoTerminal，OI 取 Hyperliquid 永续；没数据的写「待接入」，不估。</li></ul></div><div class="ucg-v" data-v="2026.12.08.1"><h3>本次更新 · 2026.12.08.1</h3><p class="muted">周期图：被跌破的「熊末→牛初」不再显示</p><ul class="cl"><li><span class="cltag cl-data">数据口径</span>「熊末→牛初」是后置确认的阶段：12-03 收盘跌破本轮最低收盘 58,525，说明底部没有确认。宏观页周期图里 8-27 至 12-02 那段不再显示为「熊末→牛初」，按它之前的状态（熊底区）显示，图下方「现在：熊底区」天数同步；2014 年同类一段同样处理。原始判定、解读日志、台账不改。</li><li><span class="cltag cl-improve">改进</span>周期图最新一天换了状态，当天就画出一截背景色。</li></ul></div><div class="ucg-v" data-v="2026.12.04.3"><h3>本次更新 · 2026.12.04.3</h3><p class="muted">龙头选币：新增「核心标的」决策台（首个标的 SOL）</p><ul class="cl"><li><span class="cltag cl-new">新功能</span>龙头选币默认打开「核心标的」：6 列总表 + 单币决策台（价格水位尺、3 档分批台阶、修正盈亏比、3 个独立信号桶、事件卡、证据抽屉、待办提醒）。资金费率、24h 清算、SOL ETF 净流、稳定币、非 Meme 收入、客户端占比全部自动读取，每小时刷新。原排行榜移到「海选排行榜」页签，切过去才加载。决策台是大叔自用实盘口径，直接给仓位动作。</li><li><span class="cltag cl-new">新功能</span>新增「数据状态」页（口径与规则下方）：哪里的数据没及时出、什么原因、去哪排查，出问题的排在最前；宏观指标过期会写明是源头没更新还是换算没跟上。</li></ul></div><div class="ucg-ft"><a class="btn ghost" href="/changelog/">查看全部更新日志 →</a><button type="button" class="btn ucg-ok">知道了</button></div></template><script type="application/json" id="ucg-meta">{"cur":"2026.12.11.2","vers":[{"v": "2026.12.11.2", "n": false}, {"v": "2026.12.11.1", "n": true}, {"v": "2026.12.08.1", "n": true}, {"v": "2026.12.06.1", "n": false}, {"v": "2026.12.05.2", "n": false}, {"v": "2026.12.05.1", "n": false}, {"v": "2026.12.04.3", "n": true}, {"v": "2026.12.04.2", "n": true}, {"v": "2026.12.04.1", "n": true}, {"v": "2026.12.01.3", "n": true}, {"v": "2026.12.01.2", "n": true}, {"v": "2026.12.01.1", "n": true}, {"v": "2026.11.30.4", "n": true}, {"v": "2026.11.30.3", "n": true}, {"v": "2026.11.30.2", "n": false}, {"v": "2026.11.30.1", "n": true}, {"v": "2026.11.29.4", "n": true}, {"v": "2026.11.29.3", "n": false}, {"v": "2026.11.29.2", "n": false}, {"v": "2026.11.29.1", "n": false}, {"v": "2026.11.26.1", "n": false}, {"v": "2026.11.23.1", "n": false}, {"v": "2026.11.22", "n": false}, {"v": "2026.11.17.1", "n": false}, {"v": "2026.11.16.6", "n": false}, {"v": "2026.11.16.5", "n": false}, {"v": "2026.11.16.4", "n": false}, {"v": "2026.11.16.3", "n": false}, {"v": "2026.11.16.2", "n": false}, {"v": "2026.11.16.1", "n": false}, {"v": "2026.11.15.9", "n": false}, {"v": "2026.11.15.8", "n": true}, {"v": "2026.11.15.7", "n": false}, {"v": "2026.11.15.5", "n": false}, {"v": "2026.11.15.4", "n": true}, {"v": "2026.11.15.3", "n": false}, {"v": "2026.11.15.3", "n": true}, {"v": "2026.11.15.2", "n": false}, {"v": "2026.11.15.1", "n": true}, {"v": "2026.11.14.12", "n": true}, {"v": "2026.11.14.11", "n": false}, {"v": "2026.11.14.10", "n": false}, {"v": "2026.11.14.9", "n": true}, {"v": "2026.11.14.8", "n": false}, {"v": "2026.11.14.7", "n": false}, {"v": "2026.11.14.6", "n": true}, {"v": "2026.11.14.5", "n": true}, {"v": "2026.11.14.4", "n": false}, {"v": "2026.11.14.3", "n": false}, {"v": "2026.11.14.2", "n": true}, {"v": "2026.11.14", "n": true}, {"v": "2026.11.13", "n": false}, {"v": "2026.11.13", "n": false}, {"v": "2026.11.11.1", "n": false}, {"v": "2026.11.11", "n": true}, {"v": "2026.11.10.1", "n": false}, {"v": "2026.11.10", "n": true}, {"v": "2026.11.09.2", "n": true}, {"v": "2026.11.09.1", "n": true}, {"v": "2026.11.09", "n": true}, {"v": "2026.11.08.2", "n": true}, {"v": "2026.11.08", "n": true}, {"v": "2026.11.06", "n": true}, {"v": "2026.11.03", "n": true}, {"v": "2026.11.02", "n": true}, {"v": "2026.10.29", "n": true}, {"v": "2026.10.26", "n": true}, {"v": "2026.10.22", "n": true}, {"v": "2026.10.11", "n": true}, {"v": "2026.10.08", "n": true}, {"v": "2026.10.05", "n": false}, {"v": "2026.10.04", "n": false}, {"v": "2026.10.02", "n": false}]}</script><script type="application/json" id="uc-gloss">{"terms": [{"w": ["MVRV"], "d": "市值 ÷ 已实现市值，也就是价格 ÷ 全网平均持币成本。1 以下 = 平均每个币都在浮亏。"}, {"w": ["TMMP", "真实市场均价"], "d": "真实市场均价：剔除长期不动的币后，活跃筹码的平均成本，常被当作牛熊分界的参考线。"}, {"w": ["CVDD"], "d": "累计币天销毁价值 ÷（币龄 × 600 万）。历史上价格从没收盘跌破过它，常被当作价格下限。"}, {"w": ["短期持有者成本", "短期持有者", "STH"], "d": "短期持有者（STH）= 持币不满 155 天的人；短期持有者成本 = 这批币的平均买入价。"}, {"w": ["长期持有者成本", "长期持有者", "LTH"], "d": "长期持有者（LTH）= 持币超过 155 天的人；长期持有者成本 = 这批币的平均买入价。"}, {"w": ["分龄成本", "持币成本"], "d": "按持币时长分组（1-3 月、3-6 月、6-12 月……）算出的每组平均买入价。"}, {"w": ["绿 / 黑比", "绿/黑比"], "d": "持有 6 个月到 10 年的币的平均成本 ÷ 10 年内全部币的平均成本。≥ 1 只在熊市够深时出现。"}, {"w": ["全网平均成本", "已实现价格"], "d": "已实现市值 ÷ 供应量 = 全网每个币最后一次移动时的价格的平均值。"}, {"w": ["交易子弹"], "d": "交易核心稳定币（USDT、USDC、FDUSD、USD1、TUSD、USDD）剔除 Tron 链之后的量，最贴近交易所和主流链上能直接买币的钱。"}, {"w": ["L1-B"], "d": "L1 里的「加密资金通道」：稳定币、现货 ETF、期货升水和资金轮动矩阵。只用来确认 L1，不单独预测方向。"}, {"w": ["存量换手"], "d": "ETF 在流入、链上稳定币在减少：钱从链上搬到 ETF，换的是通道不是人群，不是新钱进场。"}, {"w": ["NFCI"], "d": "芝加哥联储全国金融条件指数，0 以下 = 比历史平均宽松；13 周上升 = 收紧。"}, {"w": ["实际利率四态", "实际利率"], "d": "10 年期通胀保值国债收益率。按 13 周变化和水平分四态：急升、下行、高位平台、低位平台。"}, {"w": ["乐观度综合 z", "乐观度 z", "乐观度"], "d": "纳指 13 周涨跌、VIX（取负）、通胀预期 13 周变化三项各自标准化后取平均；> 0 = 比历史平均乐观。"}, {"w": ["资金费率"], "d": "永续合约多空之间定期互付的费用。正 = 多头付钱给空头，越高说明多头越拥挤。"}, {"w": ["未平仓合约"], "d": "还没平仓的合约名义价值总和，7 日变化看杠杆在堆积还是在出清。"}, {"w": ["山寨季指数"], "d": "市值前 50（剔除稳定币等）里 30 日涨幅跑赢 BTC 的币占比，本站自建口径。"}, {"w": ["发射台"], "d": "发新币的平台（如 pump.fun），本站按每天收的手续费比较它们的生意。"}, {"w": ["深度追踪"], "d": "本站用链上数据自己核算手续费和销毁的几个重点平台。"}, {"w": ["减半"], "d": "比特币每约四年一次的出块奖励减半，四年周期的时间锚点。"}, {"w": ["STH-MVRV"], "d": "价格 ÷ 短期持有者成本。1 = 最近约 5 个月买入的人整体不赚不亏。"}, {"w": ["+1σ 压力区", "压力区"], "d": "短期持有者成本 ×（过去 4 年 STH-MVRV 均值 + 1 个标准差），上下 2% 的区域。短期买家浮盈约 15%~20% 时集中兑现，历史上碰到后 30 天不被突破 63%（假线 42%）。"}, {"w": ["URPD", "筹码分布"], "d": "把全部 BTC 按「最后一次在链上移动时的价格」分档，看每个价位有多少币。"}, {"w": ["筹码集中度"], "d": "现价上下 5% 价格区间内的持币量占全部供应的比例。只和低波动同时看才有意义。"}, {"w": ["大波动预警"], "d": "30 天年化波动低于 40% 且筹码集中度不低于 12% 时亮：之后 30 天绝对涨跌更大，只说幅度，不说方向。"}, {"w": ["SOPR"], "d": "当天被卖出的币，卖价 ÷ 买价。STH-SOPR 只算短期持有者。「= 1 是多空分界」研究里已证伪。"}, {"w": ["资产币"], "d": "代表一份基金、国债、黄金、股票等现实资产的链上份额。它的规模是底层资产的规模，不是发行平台的价值。"}, {"w": ["平台币"], "d": "发行平台或协议自己的代币。平台币价格和平台上的资产规模不一定相关；有没有分到收入要看「持有人收入」。"}, {"w": ["持有人收入"], "d": "协议收入里真正分给代币持有人的部分（回购、分红、质押分成）。DefiLlama 口径。"}, {"w": ["协议收入"], "d": "用户付的手续费里，协议自己留下的部分（扣掉付给 LP、基金管理人等的）。"}], "tags": {"核心": "进入本层结论判定。", "辅助": "展示、帮助理解，不进判定。", "观察": "测过但没达到可用标准，只看不用。", "已验证": "自有数据实测，且过了噪声 / 稳健性检验。", "已验证·方向": "方向稳定，但样本小或幅度不稳。", "描述读数": "只描述当下所处的位置，不定参数。", "监控": "规模或口径还在变，先记录。", "观察项": "测过但没达到可用标准。", "假设": "机制推理，或只在部分周期成立。", "已证伪": "测过不成立；仍显示的是为了说明为什么不用。", "记录中": "自录数据不满 90 天，暂不给分位。", "rwa_tok_reg": "DefiLlama 给这个协议登记了代币。登记的不一定是平台币，平台币身份要研究层核对。", "rwa_tok_asset": "登记的代币其实是资产币（产品份额 / 黄金 / 质押凭证），不是平台币。", "rwa_tok_none": "DefiLlama 没登记代币。这不等于确认没有平台币，也不等于会空投。", "rwa_tradfi": "传统机构发行的基金 / ETF：收入是管理费，归发行机构，没有平台币可言。"}}</script>
 </main>
-<script src="/assets/ui.js?v=b788bf6c27"></script>
+<script src="/assets/ui.js?v=bcab4e5f3c"></script>
 
 
 <script>
 (function(){
-const f=document.getElementById('rf'),open=document.getElementById('rf-open');
-function fit(){try{const d=f.contentWindow.document;f.style.height=(d.documentElement.scrollHeight+4)+'px'}catch(e){}}
-function pick(){const t=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';
- const want=f.dataset[t];if(f.getAttribute('src')!==want){f.setAttribute('src',want)}if(open)open.href=want}
-f.addEventListener('load',()=>{fit();try{new ResizeObserver(fit).observe(f.contentWindow.document.body)}catch(e){};setTimeout(fit,800);setTimeout(fit,2500)});
-window.addEventListener('uc-theme',pick);window.addEventListener('resize',fit);pick();
+const o=document.getElementById('rf-open');if(!o)return;
+function pick(){o.href=document.documentElement.getAttribute('data-theme')==='light'?'raw.html':'raw-dark.html'}
+window.addEventListener('uc-theme',pick);pick();
 })();
 </script>
 </body>

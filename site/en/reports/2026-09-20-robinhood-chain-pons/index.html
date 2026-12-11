@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://uncleonchain.com/en/reports/2026-09-20-robinhood-chain-pons/">
 <link rel="alternate" hreflang="zh-CN" href="https://uncleonchain.com/reports/2026-09-20-robinhood-chain-pons/"><link rel="alternate" hreflang="en" href="https://uncleonchain.com/en/reports/2026-09-20-robinhood-chain-pons/"><link rel="alternate" hreflang="x-default" href="https://uncleonchain.com/reports/2026-09-20-robinhood-chain-pons/">
 <meta property="og:url" content="https://uncleonchain.com/en/reports/2026-09-20-robinhood-chain-pons/"><meta property="og:locale" content="en_US">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Robinhood Chain / PONS: Riding the RWA Narrative, or Actually Onto Something? · Web3 Research", "description": "The July–August surge was real, but the engine was a 90-day gas subsidy feeding a robot minting economy, not tokenized stocks. The real test starts when the subsidy expires on Sept 29.", "url": "https://uncleonchain.com/en/reports/2026-09-20-robinhood-chain-pons/", "mainEntityOfPage": "https://uncleonchain.com/en/reports/2026-09-20-robinhood-chain-pons/", "inLanguage": "en", "dateModified": "2026-11-29", "author": {"@type": "Organization", "name": "Uncle Onchain", "url": "https://uncleonchain.com/", "logo": "https://uncleonchain.com/assets/favicon-192.png", "sameAs": ["https://x.com/Uncle_Onchain"]}, "publisher": {"@type": "Organization", "name": "Uncle Onchain", "url": "https://uncleonchain.com/", "logo": "https://uncleonchain.com/assets/favicon-192.png", "sameAs": ["https://x.com/Uncle_Onchain"]}, "image": "https://uncleonchain.com/assets/og.png", "datePublished": "2026-09-20"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Robinhood Chain / PONS: Riding the RWA Narrative, or Actually Onto Something? · Web3 Research", "description": "The July–August surge was real, but the engine was a 90-day gas subsidy feeding a robot minting economy, not tokenized stocks. The real test starts when the subsidy expires on Sept 29.", "url": "https://uncleonchain.com/en/reports/2026-09-20-robinhood-chain-pons/", "mainEntityOfPage": "https://uncleonchain.com/en/reports/2026-09-20-robinhood-chain-pons/", "inLanguage": "en", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "Uncle Onchain", "url": "https://uncleonchain.com/", "logo": "https://uncleonchain.com/assets/favicon-192.png", "sameAs": ["https://x.com/Uncle_Onchain"]}, "publisher": {"@type": "Organization", "name": "Uncle Onchain", "url": "https://uncleonchain.com/", "logo": "https://uncleonchain.com/assets/favicon-192.png", "sameAs": ["https://x.com/Uncle_Onchain"]}, "image": "https://uncleonchain.com/assets/og.png", "datePublished": "2026-09-20"}</script>
 <meta property="og:title" content="Robinhood Chain / PONS: Riding the RWA Narrative, or Actually Onto Something? · Web3 Research · Uncle Onchain"><meta property="og:description" content="The July–August surge was real, but the engine was a 90-day gas subsidy feeding a robot minting economy, not tokenized stocks. The real test starts when the subsidy expires on Sept 29.">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Uncle Onchain">
 <meta property="og:image" content="https://uncleonchain.com/assets/og.png">
@@ -19,7 +19,133 @@
 <link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css?v=8d39b6f724">
-
+<style>#rbody{all:revert;display:block;color-scheme:light;border-radius:14px;overflow:clip;border:1px solid var(--line);margin:0 0 8px;font-size:16px;text-align:left}#rbody :where(:not(svg,svg *)){all:revert}#rbody :where(.shell)>*{min-width:0}html[data-theme=dark] #rbody{filter:invert(.93) hue-rotate(180deg)}html[data-theme=dark] #rbody img{filter:invert(1) hue-rotate(180deg) brightness(.92)}
+#rbody{
+  --paper:#F5F2EA; --surface:#FFFFFF; --surface-2:#FAF8F4; --surface-3:#F0ECE4;
+  --ink:#1C1A17; --ink-2:#43403A; --muted:#7B6558; --muted-2:#8A8477;
+  --hair:#ECE7E0; --hair-2:#DED6C8;
+  --blue:#15628F; --blue-wash:#E7EFF5;
+  --red:#C02128; --red-wash:#F8E9E9;
+  --gold:#8A6D1F; --gold-wash:#FBF5E4;
+  --shadow:0 1px 2px rgba(28,26,23,.05);
+  --serif:Georgia,"Songti SC","Noto Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){#rbody:not([data-theme="light"]){
+    --paper:#16140F; --surface:#1E1B15; --surface-2:#24211A; --surface-3:#2C2820;
+    --ink:#EDE8DD; --ink-2:#CFC8BA; --muted:#A29885; --muted-2:#8E8676;
+    --hair:#332E25; --hair-2:#453E32;
+    --blue:#6BA8D2; --blue-wash:#14232E;
+    --red:#E0705C; --red-wash:#2E1A18;
+    --gold:#CBA44C; --gold-wash:#2B2515;
+    --shadow:0 1px 2px rgba(0,0,0,.45);
+  }}
+#rbody[data-theme="dark"]{
+  --paper:#16140F; --surface:#1E1B15; --surface-2:#24211A; --surface-3:#2C2820;
+  --ink:#EDE8DD; --ink-2:#CFC8BA; --muted:#A29885; --muted-2:#8E8676;
+  --hair:#332E25; --hair-2:#453E32;
+  --blue:#6BA8D2; --blue-wash:#14232E;
+  --red:#E0705C; --red-wash:#2E1A18;
+  --gold:#CBA44C; --gold-wash:#2B2515;
+  --shadow:0 1px 2px rgba(0,0,0,.45);
+}
+#rbody *{box-sizing:border-box}
+#rbody{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased;margin:0}
+#rbody h1,#rbody h2,#rbody h3,#rbody h4{margin:0;font-family:var(--serif);font-weight:700;text-wrap:balance;line-height:1.3}
+#rbody p{margin:0 0 10px}
+#rbody code,#rbody .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#rbody .shell{max-width:1240px;margin:0 auto;padding:34px 24px 90px;
+  display:grid;grid-template-columns:220px minmax(0,1fr);gap:44px;align-items:start}
+@media (max-width:960px){#rbody .shell{grid-template-columns:1fr;gap:26px;padding:24px 16px 60px}}
+#rbody nav{position:sticky;top:20px;font-size:13.5px;display:flex;flex-direction:column;gap:2px}
+@media (max-width:960px){#rbody nav{position:static;background:var(--surface);border:1px solid var(--hair);
+  padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2px 14px}}
+#rbody nav .navhead{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--hair-2)}
+@media (max-width:960px){#rbody nav .navhead{grid-column:1/-1}}
+#rbody nav a{color:var(--muted);text-decoration:none;padding:3px 0;display:flex;gap:8px}
+#rbody nav a:hover{color:var(--blue)}
+#rbody nav a .n{font-family:var(--mono);font-size:11.5px;color:var(--muted-2);flex:none;width:20px}
+#rbody header.top{border-top:5px solid var(--blue);padding-top:18px;margin-bottom:34px}
+#rbody .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;color:var(--gold);
+  font-weight:600;margin-bottom:10px;text-transform:uppercase}
+#rbody header.top h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.01em;margin-bottom:12px}
+#rbody header.top .deck{color:var(--ink-2);font-size:16.5px;max-width:74ch}
+#rbody .facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px;padding-top:14px;
+  border-top:1px solid var(--hair)}
+#rbody .fact{display:flex;flex-direction:column}
+#rbody .fact .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+#rbody .fact .v{font-family:var(--mono);font-size:13.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+#rbody section{margin-bottom:42px;scroll-margin-top:22px}
+#rbody section > h2{font-size:23px;padding-bottom:9px;border-bottom:2px solid var(--ink);
+  margin-bottom:16px;display:flex;align-items:baseline;gap:12px}
+#rbody section > h2 .num{font-family:var(--mono);font-size:14px;color:var(--muted);font-weight:400;flex:none}
+#rbody h3{font-size:17px;margin:24px 0 10px}
+#rbody .lede{color:var(--ink-2);max-width:76ch;margin-bottom:14px}
+#rbody .rules{display:flex;flex-direction:column;gap:9px;margin:14px 0}
+#rbody .rule{display:flex;gap:13px;background:var(--surface);border:1px solid var(--hair);
+  border-left-width:3px;padding:12px 16px;box-shadow:var(--shadow)}
+#rbody .rule.iron{border-left-color:var(--red);background:var(--red-wash)}
+#rbody .rule.norm{border-left-color:var(--blue)}
+#rbody .rule.judge{border-left-color:var(--gold);background:var(--gold-wash)}
+#rbody .rule .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:3px 7px;
+  height:fit-content;margin-top:3px;flex:none;font-weight:600;border-radius:2px;white-space:nowrap;color:#fff}
+#rbody .rule.iron .tag{background:var(--red)}
+#rbody .rule.norm .tag{background:var(--blue)}
+#rbody .rule.judge .tag{background:var(--gold)}
+#rbody .rule .body{flex:1;min-width:0}
+#rbody .rule .body > b{color:var(--ink)}
+#rbody .rule .body p{margin:0}
+#rbody .rule .body p + p{margin-top:6px}
+#rbody .rule .sub{font-size:13.5px;color:var(--muted);margin-top:5px}
+#rbody .tw{overflow-x:auto;border:1px solid var(--hair);background:var(--surface);
+  margin:14px 0;box-shadow:var(--shadow)}
+#rbody table{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}
+#rbody th,#rbody td{text-align:left;padding:9px 13px;border-bottom:1px solid var(--hair);vertical-align:top}
+#rbody thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;background:var(--surface-2);border-bottom:1.5px solid var(--hair-2)}
+#rbody tbody tr:last-child td{border-bottom:0}
+#rbody td.n,#rbody th.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#rbody td.k{font-weight:600}
+#rbody .up{color:var(--blue);font-weight:600}
+#rbody .dn{color:var(--red);font-weight:600}
+#rbody .mid{color:var(--gold);font-weight:600}
+#rbody .note{display:flex;gap:12px;padding:13px 16px;background:var(--surface-2);
+  border-left:3px solid var(--hair-2);margin:14px 0;font-size:14.5px;color:var(--ink-2)}
+#rbody .note.warn{background:var(--red-wash);border-left-color:var(--red)}
+#rbody .note.open{background:var(--gold-wash);border-left-color:var(--gold)}
+#rbody .note .ic{flex:none;font-family:var(--mono);color:var(--muted);font-weight:700}
+#rbody .note.warn .ic{color:var(--red)}
+#rbody .note.open .ic{color:var(--gold)}
+#rbody .note b{color:var(--ink)}
+#rbody .note p{margin:0}
+#rbody .note p+p{margin-top:6px}
+#rbody .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:1px;
+  background:var(--hair);border:1px solid var(--hair);margin:14px 0}
+#rbody .stat{background:var(--surface);padding:13px 16px;display:flex;flex-direction:column;gap:2px}
+#rbody .stat .k{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#rbody .stat .v{font-family:var(--serif);font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+#rbody .stat .d{font-size:11.5px;color:var(--muted-2);margin-top:2px}
+#rbody figure{margin:18px 0;border:1px solid var(--hair);background:var(--surface);
+  padding:16px 16px 12px;box-shadow:var(--shadow)}
+#rbody figure img{width:100%;height:auto;display:block;border-radius:2px}
+#rbody figcaption{font-size:13px;color:var(--muted);margin-top:11px;padding-top:10px;border-top:1px solid var(--hair)}
+#rbody ul{margin:8px 0;padding-left:20px}
+#rbody li{margin:4px 0}
+#rbody ol{margin:8px 0;padding-left:20px}
+#rbody ol li{margin:4px 0}
+#rbody .kbd{font-family:var(--mono);font-size:12.5px;background:var(--surface-3);
+  padding:1.5px 6px;border-radius:3px;color:var(--ink)}
+#rbody footer{border-top:1px solid var(--hair-2);padding-top:18px;margin-top:10px;
+  font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+#rbody a{color:var(--blue)}
+#rbody a:focus-visible,#rbody button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#rbody .tldr{margin:14px 0}
+#rbody .src{color:var(--muted-2);font-size:12.5px}
+@media (prefers-reduced-motion:reduce){#rbody *{transition:none!important;animation:none!important}}
+@media(max-width:767px){#rbody table{display:block;overflow-x:auto;max-width:100%}#rbody,#rbody code,#rbody .mono{overflow-wrap:anywhere}#rbody :where(div){min-width:0}}</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4ab5991-72d0-4aa6-8670-4990dd3643b5" data-domains="uncleonchain.com"></script>
 </head>
 <body>
@@ -29,12 +155,379 @@
 <aside class="side">
 <a class="brand" href="/en/"><img class="av" src="/assets/avatar-96.png" alt="Uncle Onchain"><span><b>Uncle Onchain</b><i>UNCLE ONCHAIN · TERMINAL</i></span></a>
 <div class="tools"><span class="lang" role="tablist" aria-label="Language"><a href="/reports/2026-09-20-robinhood-chain-pons/" class="" hreflang="zh-CN" role="tab">中文</a><a href="/en/reports/2026-09-20-robinhood-chain-pons/" class="on" hreflang="en" role="tab">EN</a></span><button class="thm" type="button" aria-label="Toggle light / dark" title="Toggle light / dark"><svg class="ic moon" viewBox="0 0 16 16"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><svg class="ic sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg></button></div>
-<nav class="snav"><div class="sgrp">Terminal</div><a href="/en/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg>Overview</a><a href="/en/macro/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M1.5 10.5c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0c.9-1.8 1.9-2.6 2.9-2.2M1.5 5.5c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0"/></svg>Macro</a><a href="/en/launchpad/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3 14V8.5M8 14V2.5M13 14V6"/><path d="M1.5 14h13"/></svg>Launchpads</a><a href="/en/core/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>Leader Picks</a><a href="/en/alpha/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/><path d="M8 8l4.2-4.2"/></svg>Alpha Radar</a><div class="nsubs"><span class="nsubl">Sources</span><a href="/en/smart-money/" class="nsub">Smart Money</a><a href="/en/ai-agent/" class="nsub">AI Agent</a><a href="/en/rwa/" class="nsub">RWA</a></div><a href="/en/reports/" class="on"><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3 1.8h7l3 3v9.4H3z"/><path d="M10 1.8v3h3M5.5 11.5V9.5M8 11.5V7.5M10.5 11.5V8.5"/></svg>Web3 Research</a><a href="/en/journal/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3.5 1.8h9v12.4h-9z"/><path d="M6 5h4M6 8h4M6 11h2.5"/></svg>Journal</a><div class="sgrp">Records</div><a href="/en/methodology/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2 12.5 12.5 2l1.5 1.5L3.5 14H2z"/><path d="M9.5 5l1.5 1.5M7.5 7l1 1M5.5 9l1.5 1.5"/></svg>Methodology</a><a href="/en/status/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M1.5 8h3l1.8-4.5 3 9L11.2 8h3.3"/></svg>Data status</a><a href="/en/corrections/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>Corrections</a><a href="/en/about/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/></svg>About</a><button type="button" class="navbtn" data-guide><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/></svg>Guide</button><a href="/en/changelog/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3.5 1.8h9v12.4h-9z"/><path d="M6 5h4M6 8h4M6 11h2.5"/></svg>Changelog<span class="ver">v2026.12.11.1</span><i class="rdot" hidden></i></a></nav>
+<nav class="snav"><div class="sgrp">Terminal</div><a href="/en/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg>Overview</a><a href="/en/macro/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M1.5 10.5c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0c.9-1.8 1.9-2.6 2.9-2.2M1.5 5.5c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0"/></svg>Macro</a><a href="/en/launchpad/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3 14V8.5M8 14V2.5M13 14V6"/><path d="M1.5 14h13"/></svg>Launchpads</a><a href="/en/core/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>Leader Picks</a><a href="/en/alpha/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/><path d="M8 8l4.2-4.2"/></svg>Alpha Radar</a><div class="nsubs"><span class="nsubl">Sources</span><a href="/en/smart-money/" class="nsub">Smart Money</a><a href="/en/ai-agent/" class="nsub">AI Agent</a><a href="/en/rwa/" class="nsub">RWA</a></div><a href="/en/reports/" class="on"><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3 1.8h7l3 3v9.4H3z"/><path d="M10 1.8v3h3M5.5 11.5V9.5M8 11.5V7.5M10.5 11.5V8.5"/></svg>Web3 Research</a><a href="/en/journal/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3.5 1.8h9v12.4h-9z"/><path d="M6 5h4M6 8h4M6 11h2.5"/></svg>Journal</a><div class="sgrp">Records</div><a href="/en/methodology/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2 12.5 12.5 2l1.5 1.5L3.5 14H2z"/><path d="M9.5 5l1.5 1.5M7.5 7l1 1M5.5 9l1.5 1.5"/></svg>Methodology</a><a href="/en/status/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M1.5 8h3l1.8-4.5 3 9L11.2 8h3.3"/></svg>Data status</a><a href="/en/corrections/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>Corrections</a><a href="/en/about/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/></svg>About</a><button type="button" class="navbtn" data-guide><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/></svg>Guide</button><a href="/en/changelog/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3.5 1.8h9v12.4h-9z"/><path d="M6 5h4M6 8h4M6 11h2.5"/></svg>Changelog<span class="ver">v2026.12.11.2</span><i class="rdot" hidden></i></a></nav>
 <div class="sfoot"><div class="live"><i></i>Updated Dec 11, 4:26 AM ET</div>
 <a href="https://x.com/Uncle_Onchain" target="_blank" rel="noopener">𝕏 @Uncle_Onchain</a> <a class="sfb" href="#" data-feedback>✎ Feedback</a><p>Data and process notes only. Not investment advice.</p></div>
 </aside><label for="navtg" class="scrim"></label>
 <main class="main"><div class="mi">
-<nav class="crumbs" aria-label="breadcrumb"><a href="/en/reports/">Web3 Research</a><span class="sep">/</span><span class="cur" aria-current="page">Robinhood Chain / PONS: Riding the RWA Narrative, or Actually Onto Something?</span></nav><p class="tnote rtools"><a class="btn-dl" href="report.pdf" download="uncleonchain-2026-09-20-robinhood-chain-pons.en.pdf">Download PDF</a><a id="rf-open" href="raw.html" target="_blank" rel="noopener">Open full screen ↗</a></p><iframe id="rf" data-light="raw.html" data-dark="raw-dark.html" title="Robinhood Chain / PONS: Riding the RWA Narrative, or Actually Onto Something?" style="width:100%;border:1px solid var(--line);border-radius:14px;min-height:80vh;display:block;background:var(--card)"></iframe>
+<nav class="crumbs" aria-label="breadcrumb"><a href="/en/reports/">Web3 Research</a><span class="sep">/</span><span class="cur" aria-current="page">Robinhood Chain / PONS: Riding the RWA Narrative, or Actually Onto Something?</span></nav><p class="tnote rtools"><a class="btn-dl" href="report.pdf" download="uncleonchain-2026-09-20-robinhood-chain-pons.en.pdf">Download PDF</a><a id="rf-open" href="raw.html" target="_blank" rel="noopener">Open full screen ↗</a></p><article id="rbody" data-theme="light" lang="en">
+<div class="shell">
+<nav>
+  <span class="navhead">Contents</span>
+  <a href="#e0"><span class="n">00</span>TL;DR</a>
+  <a href="#e1"><span class="n">01</span>Background</a>
+  <a href="#e2"><span class="n">02</span>Heat curve, verified</a>
+  <a href="#e3"><span class="n">03</span>TVL breakdown</a>
+  <a href="#e4"><span class="n">04</span>The traffic myth</a>
+  <a href="#e5"><span class="n">05</span>Migration track record</a>
+  <a href="#e6"><span class="n">06</span>Rewriting "EVM can't do meme"</a>
+  <a href="#e7"><span class="n">07</span>Subsidy expiry</a>
+  <a href="#e8"><span class="n">08</span>Solana as baseline</a>
+  <a href="#e9"><span class="n">09</span>Industry pain points</a>
+  <a href="#e10"><span class="n">10</span>Stock-paired meme</a>
+  <a href="#e11"><span class="n">11</span>Arc chain</a>
+  <a href="#e12"><span class="n">12</span>Myth-busting table</a>
+  <a href="#e13"><span class="n">13</span>Signals for next round</a>
+  <a href="#e14"><span class="n">14</span>Sources</a>
+</nav>
+<main>
+
+<header class="top">
+  <p class="kicker">Weekend Special · Crypto Uncle's Research · 2026-09-20</p>
+  <h1>Robinhood Chain / PONS: Riding the RWA Narrative, or Actually Onto Something?</h1>
+  <p class="deck">Data as of 2026-09-19/09-20 unless noted; sourced inline, full list in section 14. The daily-line charts in sections 2, 6 and 11 are measured data (DefiLlama API + Robinhood Chain's own Blockscout, pulled 2026-09-20). This piece is mechanism analysis and data reporting only — <b>not investment advice</b>.</p>
+  <div class="facts">
+    <div class="fact"><span class="k">Subjects</span><span class="v">Robinhood Chain · PONS · Arc</span></div>
+    <div class="fact"><span class="k">Data as of</span><span class="v">2026-09-19 / 09-20</span></div>
+    <div class="fact"><span class="k">Key date</span><span class="v">09-29 gas subsidy expires</span></div>
+    <div class="fact"><span class="k">Byline</span><span class="v">Uncle Product ｜ @Uncle_Onchain</span></div>
+  </div>
+</header>
+
+<section id="e0">
+  <h2><span class="num">00</span>TL;DR</h2>
+  <div class="stats">
+    <div class="stat"><span class="k">TVL (9/19)</span><span class="v">$980M</span><span class="d">new high every day since 7/1</span></div>
+    <div class="stat"><span class="k">Chain fees</span><span class="v dn">−74%</span><span class="d">$25.1M (9/4) → $6.6M (9/19)</span></div>
+    <div class="stat"><span class="k">Network gas fee</span><span class="v dn">−97%</span><span class="d">$8M/day early Sept → $230K/day 9/16</span></div>
+    <div class="stat"><span class="k">PONS share peak</span><span class="v">29.6%</span><span class="d">of Solana+PONS meme volume, now 5.99% (9/19)</span></div>
+  </div>
+  <div class="rules">
+    <div class="rule iron"><span class="tag">Call 1</span><div class="body">
+      <p><b>The July–August blowup on Robinhood Chain was real, but the engine was a "zero-cost mint-and-trade bot economy," not tokenized stocks themselves.</b> 91% of daily activity ran through a single launchpad, PONS, and the bulk of on-chain fee revenue came from meme minting and trading, full stop.</p>
+    </div></div>
+    <div class="rule iron"><span class="tag">Call 2</span><div class="body">
+      <p><b>September 29 is the real dividing line.</b> The 90-day gas subsidy (counting from the July 1 mainnet launch) expires then; it covers transactions sent through the Robinhood Wallet. The 9/19 data already gives a preview of "what happens without the subsidy" — the network's own gas fee has crashed from a peak of $8M/day to $230K/day (−97%), while transaction count is down only 32%, meaning users haven't left, they're just spending far less per trade. But this is only the rehearsal <b>before</b> the subsidy is pulled; the real stress test comes <b>after</b>.</p>
+    </div></div>
+    <div class="rule norm"><span class="tag">Call 3</span><div class="body">
+      <p><b>"Stock-paired meme" is an accounting trick that turns idle tokenized-stock inventory into trading volume, not a product innovation.</b> Traders actually do worse in this corner than in plain meme: true tokenized stocks show a 19.3% win rate on positions, versus 51.1% for ordinary meme coins. Stock-paired meme pools are a bad, forced fit — the RWA narrative needs an actual foothold, not a stock skin bolted onto a meme coin.</p>
+    </div></div>
+    <div class="rule norm"><span class="tag">Call 4</span><div class="body">
+      <p><b>Arc's design — USDC as gas and as the pricing asset directly — is a genuine mechanical improvement</b>, closing off the "weekend float squeeze" exploit at the root. But Arc the chain itself probably can't capture the next wave — the mechanism is right, the vehicle isn't.</p>
+    </div></div>
+    <div class="rule judge"><span class="tag">Call 5</span><div class="body">
+      <p><b>This is an era-specific narrative, unlikely to be replayed on the same vehicle.</b> What repeats is the playbook — "new chain + gas subsidy + launchpad" — not the same chain or the same winners. The signal worth watching is the first launchpad or chain to combine stablecoin pricing with a genuine retail distribution channel — nobody has that combination yet.</p>
+    </div></div>
+  </div>
+</section>
+
+<section id="e1">
+  <h2><span class="num">01</span>Background: Robinhood, Robinhood Chain, PONS</h2>
+  <p><b>Robinhood Markets</b>: founded 2013 by Vladimir Tenev and Baiju Bhatt (Stanford classmates who'd previously built high-frequency trading systems), listed on Nasdaq in July 2021 (HOOD) raising about $2.1B at an initial valuation near $32B, now an S&P 500 component. Its core product is commission-free stock/options/crypto trading aimed at young retail (average customer age 35), and it was the central platform in the 2021 "meme stock" retail-mania episode. Per its latest disclosure (FY2025 report, released 2026-02-10): over 27 million funded customers, $324B in Total Platform Assets (+68% YoY); FY2025 revenue of $4.473B (roughly $4.5B on the official headline number), net income of $1.883B, total balance-sheet assets of $38.1B. The company has visibly leaned into crypto over the last two years — acquiring Bitstamp, listing tokenized stocks/ETFs in the EU, expanding into wealth management and private banking, and pushing into Southeast Asia. <span class="src">(Sources: Wikipedia; Robinhood investor relations, 2026-02-10)</span></p>
+  <p><b>Robinhood Chain</b>: an EVM L2 built on the Arbitrum Orbit (Nitro) stack, native Solidity/Vyper, ERC-4337, ETH as gas, currently run by a single Robinhood-operated sequencer (not yet decentralized — Robinhood controls block production), ~100ms block times, mainnet live July 1, 2026. It's built to host Robinhood's own tokenized stock/ETF trading plus a third-party launchpad ecosystem; graduated launchpad pools all land in Uniswap v3/v4. Zero SVM/Anchor code reuse, meaning any Solana team that wants to move over has to rewrite in Solidity + Uniswap v4 Hooks and get re-audited from scratch. <span class="src">(Sources: docs.robinhood.com/chain; Arbitrum blog)</span></p>
+  <p><b>PONS</b>: a launchpad on Robinhood Chain, running the same playbook as pump.fun — anyone mints a token, it trades along a bonding curve, and it graduates into a Uniswap pool once it clears a threshold. It became the dominant source of chain fees almost immediately after its late-July launch. On September 2, its single-day fees briefly hit $5.95M, ranking 4th across all of crypto; the same day it minted about 25,000 new tokens, for a cumulative 646,000 tokens and 167,000 creators. <span class="src">(Source: CoinDesk, 2026-09-03)</span></p>
+</section>
+
+<section id="e2">
+  <h2><span class="num">02</span>Robinhood Chain's heat curve: daily-line data, verified (7/1–9/19)</h2>
+  <p class="lede">This version pulls a daily time series straight from DefiLlama/Blockscout (from the July 1 mainnet launch to now), replacing an earlier draft's news-clipping approach — scattered dates, inconsistent metrics. It's more reliable, and along the way it corrects a detail that most coverage got slightly wrong — see the correction box below.</p>
+  <figure>
+    <img src="img/ca408816d2b8.png" loading="lazy" alt="Robinhood Chain TVL, daily, 7/1-9/19">
+    <figcaption>TVL climbed from $0 on 7/1 to $980M on 9/19, with none of the pullback seen in fees — 9/19 is still the all-time high of the series. Source: DefiLlama historicalChainTvl.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/6c2391cecc6f.png" loading="lazy" alt="Robinhood Chain fees vs PONS fees, daily">
+    <figcaption>The true peak for both chain fees and PONS fees was 9/4, not 9/2 as most coverage cites. Source: DefiLlama overview/fees.</figcaption>
+  </figure>
+  <div class="note warn"><span class="ic">⚠ Correction worth flagging</span><div>
+    <p>Most coverage (including an earlier draft of this piece) cites "September 2" as the fee peak. It isn't. DefiLlama's daily data puts the actual peak for both chain fees and PONS fees on <b>September 4</b> — $25.1M and $9.05M respectively — clearly above the September 2 readings of $19.5M / $5.96M. The likely explanation: the September 2 figure was reported (by CoinDesk, published 9/3) while the day's numbers were still climbing and hadn't settled; the true peak two days later never got the same follow-up coverage, so "9/2 was the peak" stuck as the widely-cited version even though it isn't the most accurate one.</p>
+    <p>The lesson: any claim about "when the peak happened" should be checked against the full, revisitable on-chain daily series — not the first headline that used a date.</p>
+  </div></div>
+  <p>After the peak, chain fees fell from $25.1M on 9/4 to $6.6M on 9/19, a drop of about <b>74%</b>. That's a different number from CoinDesk's narrower metric — the "network gas fee" generated specifically by Robinhood Wallet transactions. CoinDesk's own 09-19 piece actually gives two versions of this: a single-day peak comparison of roughly <b>$8M/day (early September) → $230K/day on 9/16 (−97%)</b>, and a 7-day-average comparison of <b>$4M/day (week of 9/04) → $641K/day (week of 9/16) (−82%)</b>. Both are correct; they're just different measurement windows, not a contradiction. DefiLlama's "chain fees" sum up every protocol's fees on the chain (including app-level fees like PONS's), while CoinDesk's "gas fee" is strictly the raw network transfer cost — different metrics, not interchangeable, but pointing the same direction: both are collapsing, and both of these collapses happened while the subsidy was still active.</p>
+  <div class="note"><span class="ic">◆</span><div>
+    <p>The same CoinDesk piece has a useful current-state snapshot backing up the "users haven't left" read: in the 24 hours through 9/19, apps built on the chain (mainly PONS and similar launchpads) still collected about $8M in fees and kept $1.5M of it as revenue, while the network's own gas take was only $230K. App-layer revenue dwarfs network-layer revenue — the same phenomenon as "users are still here, they're just spending far less per transaction," seen from a different angle. <span class="src">(Source: CoinDesk, 2026-09-19, "Robinhood Chain fees collapse 97% even as transactions stay near record highs")</span></p>
+  </div></div>
+  <figure>
+    <img src="img/6772aaca4f2e.png" loading="lazy" alt="Robinhood Chain daily transaction count">
+    <figcaption>Blockscout's API only covers the trailing 30 days, so 7/1–8/19 can't be reconstructed. Transaction count also peaked on 9/4 (14.0M), falling to 8.37M by 9/19 — about −40%, far smaller than the −74% fee decline. That gap is the clearest evidence users stuck around while their per-trade spend collapsed: this looks like natural cooling, not an exodus.</figcaption>
+  </figure>
+  <div class="note open"><span class="ic">◇</span><div>
+    <p><b>Data that couldn't be filled in</b> (stated plainly, no invented numbers): daily active addresses on Robinhood Chain, and daily mint/graduation counts for PONS, have no public time-series API we could find — only isolated news snapshots (e.g. 7/27: 12,384 new Pons tokens in a day, 73% of all new chain tokens; 8/31: 17,909 new Pons tokens; 9/1: Pons volume of $370.2M, 59% of all launchpad volume on the chain) that can't be strung into a continuous series.</p>
+  </div></div>
+  <p><b>The real stress test hasn't happened yet.</b> Every decline above occurred while the subsidy was still in effect. Once it expires on 9/29 and every transaction carries a real gas cost on top, that's an additional real-cost shock layered on top of activity that's already cooled.</p>
+</section>
+
+<section id="e3">
+  <h2><span class="num">03</span>TVL really is rising — but its composition has nothing to do with meme</h2>
+  <p>Daily TVL series (DefiLlama historicalChainTvl): 07-25 $325M → 08-31 $714M → 09-04 $838M → 09-07 $907M → 09-17 $929M → 09-19 $980M. TVL is up another 17% since the 09-04 fee peak.</p>
+  <p>Meanwhile every meme metric in the same window moved the other way: Pons daily fees fell from $9.05M (9/4) to $3.08M (9/19), −66% (DefiLlama, measured); the 7-day average network gas fee (CoinDesk's narrower metric, distinct from DefiLlama's chain-fee aggregate) fell from $4M/day (week of 9/04) to $641K/day (week of 9/16), −82% (see section 2 for the source); PONS's burn-adjusted market cap fell from $636M (9/5) to $477M (9/17), −25%.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Component</th><th class="n">Amount</th><th class="n">Share</th><th>Nature</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Morpho Blue</td><td class="n">$544M</td><td class="n">55%</td><td>Includes $456M+ in the Steakhouse USDG vault — the backend for <b>Robinhood Earn</b>, US-compliant retail stablecoin yield ("up to 7% APY"), borrowed against by market makers/liquidity providers</td></tr>
+      <tr><td class="k">Uniswap</td><td class="n">$281M</td><td class="n">29%</td><td>Stock-token pools plus permanently-locked v4 pools left behind by graduated Pons tokens</td></tr>
+      <tr><td class="k">Lighter</td><td class="n">$92M</td><td class="n">9%</td><td>Perpetuals protocol</td></tr>
+      <tr><td class="k">Fables / Arcus / Spark</td><td class="n">$67M</td><td class="n">7%</td><td>Other protocols</td></tr>
+      <tr><td class="k">Launchpad-related (Noxa, etc.)</td><td class="n">$5.2M</td><td class="n">&lt;1%</td><td><b>The only TVL directly tied to meme trading</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><span class="ic">◆</span><div>
+    <p><b>Bottom line</b>: the "capital that's staying" is overwhelmingly US retail stablecoin deposits (Robinhood Earn) plus institutional market-making credit plus LP value structurally locked by Pons graduations — not capital that can rotate into meme. Robinhood Earn (US-compliant users) and Wallet-based meme trading (ex-US users) are essentially two disjoint user bases. Rising TVL doesn't rebut the meme cooldown.</p>
+  </div></div>
+</section>
+
+<section id="e4">
+  <h2><span class="num">04</span>The "Robinhood brings its own users" myth</h2>
+  <ul>
+    <li>Trading from Robinhood's own app accounts for roughly 1–2% of daily on-chain transactions at peak; the rest comes through crypto-native rails — GMGN/Axiom/pump.fun front-ends, Uniswap, launchpads. <span class="src">(CoinDesk Research, 2026-09-04)</span></li>
+    <li>Robinhood Wallet is an ex-US product; Lighter perpetuals block users in the US/UK/Canada/Switzerland/UAE/Singapore.</li>
+    <li>No dApp store, no standing grant program (just a $1M Arbitrum Open House prize); third parties only get in through bilateral deals (Lighter, Morpho, Uniswap, Paxos).</li>
+    <li>User quality genuinely looks more "human" — lower bot share: 2.1M wallets active on Robinhood over 30 days vs. 10.2M on Solana; median wallet volume $189 vs. $7; top 1% of wallets account for 62% of volume vs. 97.5% on Solana; bots (>10,000 transactions) drive 16% of volume vs. 83%. <span class="src">(Bitquery, 2026-09-03)</span></li>
+    <li>But a separate, more granular Bitquery study (63.5M transactions / 824,000 wallets, 2026-07-16 to 07-28) found extreme concentration too: <b>a single address accounted for 25.0% of all chain transactions, the top five for 70.2%</b>; about 84% of daily-minted tokens (roughly 15,000/day) never trade again after launch.</li>
+  </ul>
+</section>
+
+<section id="e5">
+  <h2><span class="num">05</span>The track record of "porting a launchpad to a new chain": nobody has ever cleared 20% of the home chain</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Launchpad</th><th>Home → new chain</th><th>Outcome</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Bags</td><td>Solana→Robinhood (beta 07-11)</td><td>Solana still ~91%, Robinhood ≈9% (after ~7 weeks)</td><td class="src">Meme Central; HokaNews</td></tr>
+      <tr><td class="k">Flap</td><td>BSC→Robinhood/X Layer/Monad</td><td>BSC keeps 95% of fees; the three new chains combined ≈5%</td><td class="src">TechFlow, 2026-09-18</td></tr>
+      <tr><td class="k">Pools.trade</td><td>Native to Robinhood, launched 08-05 (Uniswap Labs' own)</td><td>~50% share on day one → by 08-31, daily fees of $38.6K vs. Pons's $4.89M (&lt;1%)</td><td class="src">The Defiant, 2026-09-01</td></tr>
+      <tr><td class="k">Noxa / Pons / Long</td><td>Native to Robinhood, first cohort</td><td>Every winner is native-plus-early; Noxa paused 07-11 after wash-mint abuse, Pons took over</td><td class="src">CoinGecko, 2026-07-29</td></tr>
+      <tr><td class="k">pump.fun</td><td>Solana→ETH/Base/BNB/Robinhood</td><td><b>Never actually ported the minting contract</b> — only cross-chain trading, via acquisitions of Padre (Oct '25) and Vyper (Feb '26); took 7 months to ship EVM trading</td><td class="src">The Block, 2026-02-05; Crypto Briefing, 2026-05-26</td></tr>
+      <tr><td class="k">Virtuals</td><td>Base→Solana</td><td>The Solana side stayed small ($17.3M market cap, $210K daily volume)</td><td class="src">Solana Compass</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lede"><b>Takeaway</b>: this isn't just a "Robinhood Chain" pattern — it's an industry-wide one. The winner is always native-plus-early, without exception. That rule is exactly what drives the "will it repeat" judgment in section 13.</p>
+</section>
+
+<section id="e6">
+  <h2><span class="num">06</span>Rewriting "EVM chains can't do meme"</h2>
+  <p class="lede">The accurate version is "high-gas EVM chains with no retail distribution can't do meme" — not the EVM stack itself. Robinhood Chain is an EVM chain, so is BSC, and the two of them combined now out-trade every meme venue except Solana in a given week. It's worth separating three layers here.</p>
+  <h3>Layer 1: on pure technical comparison, Monad is the counterexample</h3>
+  <p>Monad is a parallelized, EVM-compatible L1 purpose-built for high-frequency use cases, advertising "10,000 TPS, near-zero fees" at mainnet; its native launchpad, nad.fun, was explicitly built to clone pump.fun. That alone disproves the claim that "EVM chains can't build low-gas, high-frequency meme infrastructure" — technically, it's entirely doable.</p>
+  <h3>Layer 2: doing it technically doesn't mean capturing share</h3>
+  <p>nad.fun's actual numbers (DefiLlama): 30-day fees of just $142,474, 30-day protocol revenue of $59,312, 30-day DEX volume of $6.54M, TVL of only $480K — ranked 17th by TVL among launchpad protocols, and down another 17% week-over-week. By comparison, pump.fun alone posts $44.66M in 30-day fees — more than 300x nad.fun; even Bags, an already-fading Solana launchpad ($1.75M in 30-day fees), is still 12x nad.fun. Low gas alone didn't translate into volume, which tells you the deciding factor in this category isn't a technical spec (TPS, gas cost) — it's retail distribution, community trust, and tolerance for a bot-driven economy. That echoes sections 4 and 5: Robinhood Chain won because it has the Robinhood App/Wallet as a distribution channel; Monad, technically superior, didn't manage to replicate that outcome.</p>
+  <h3>Layer 3: what's genuinely disproven is high-gas or strategically-wavering EVM environments — think Ethereum mainnet and Base</h3>
+  <ul>
+    <li>Weekly meme volume through 08-26: Solana $5.20B (85%), BSC $412M, Robinhood $389M, Ethereum $83M (0.9%), Base $31M (0.5%). <span class="src">(SolanaFloor, 2026-08-26)</span></li>
+    <li>Base's content-coin push was declared a failure by Armstrong: "It didn't work. We pivoted earlier this year." ZORA is down 95%. <span class="src">(The Defiant, 2026-07-13)</span></li>
+    <li>Solana minted a record 263,151 tokens in a single day on 09-10. <span class="src">(CoinReporter, 2026-09-11)</span></li>
+  </ul>
+  <figure>
+    <img src="img/f1cdc400d29e.png" loading="lazy" alt="Robinhood(PONS) share of combined Solana+PONS meme DEX volume">
+    <figcaption>Daily DEX volume of Solana's main launchpads (pump.fun + PumpSwap + LaunchLab + StonkFun) summed against PONS on Robinhood. Source: DefiLlama.</figcaption>
+  </figure>
+  <p>Robinhood/PONS's share <b>never got close to, let alone above, 50%</b> across the whole window. The highest single day was 29.6% on 9/4 — and that was because Solana-side volume happened to crater to $366M that day, shrinking the denominator, not because PONS itself surged. Most of the time it sat in a 5%–20% band, and by 9/19 it was back down to 5.99%. The reason is simple: PumpSwap alone (the secondary market for graduated pump.fun tokens) routinely does $600M–800M a day — an order of magnitude bigger than all of PONS combined. This is fundamentally "an entire Solana meme ecosystem vs. a single Robinhood launchpad," not two evenly matched rivals slugging it out.</p>
+  <div class="note warn"><span class="ic">⚠ A mix-up worth untangling</span><div>
+    <p>A separate claim ("from 09-08, native Solana volume inside the pump.fun app overtook Robinhood-related tokens again," cited via KuCoin/Binance Square/Geo News, 2026-09-09) is actually about a <b>much narrower slice</b> — not "the whole Solana ecosystem vs. all of Robinhood Chain," but the split <b>inside the pump.fun mobile app itself</b> between its "native Solana token" volume and its "Robinhood-linked token" volume: after September 1, Robinhood-linked tokens outpaced native Solana tokens inside the app, until Solana native retook the lead on September 8. DefiLlama only publishes pump.fun's total app volume, not this internal split, so verifying it independently would need a paid on-chain tagging service — this piece hasn't done that. <b>Don't conflate this app-internal source-switch with the ecosystem-wide PONS-share chart above</b> — they're different granularities and can easily point in different directions.</p>
+  </div></div>
+  <ul>
+    <li>30-day (08-09~09-07) launchpad <b>protocol revenue</b> share: pump.fun 64.20%, Pons 28.21%, StonkFun 7.58%. <span class="src">(CoinGecko, 2026-09-08)</span></li>
+    <li>30-day <b>gross fees</b>: Pons $132.9M vs. pump.fun $44.7M (≈3x); <b>retained protocol revenue</b>: Pons $23.5M vs. pump.fun $34.2M — pump.fun keeps more, meaning Pons hands a larger share of its fee take to creators/holders and retains proportionally less. <span class="src">(DefiLlama, 2026-09-19)</span></li>
+  </ul>
+  <div class="note"><span class="ic">◆</span><div>
+    <p><b>Corrected framing</b>: it isn't that "EVM is inherently bad at meme" — it's that "low gas is just the entry ticket; without retail distribution and tolerance for a bot economy, technical superiority doesn't matter." The same framework applies to section 11's judgment on Arc (a better USDC-pricing mechanism, still missing retail distribution) — it's the consistent lens this whole report uses.</p>
+  </div></div>
+</section>
+
+<section id="e7">
+  <h2><span class="num">07</span>The September 29 gas-subsidy expiry, in full</h2>
+  <div class="tw"><table>
+    <tbody>
+      <tr><td class="k">Subsidy window</td><td>2026-07-01 (mainnet launch) to 2026-09-29, 90 days</td></tr>
+      <tr><td class="k">Who it covers</td><td>Transactions sent through the Robinhood Wallet; Robinhood reimburses the ETH gas cost</td></tr>
+      <tr><td class="k">After expiry</td><td>All transactions revert to paying normal ETH gas, no reimbursement</td></tr>
+      <tr><td class="k">Mid-window detail</td><td>Robinhood had already lowered the subsidy threshold to $0.5 (per KuCoin), signaling it was already actively narrowing the subsidy ahead of the deadline</td></tr>
+      <tr><td class="k">Why this is a hard metric</td><td>PONS's high-frequency trial-and-error model depends on "mint 20 tokens to land 1 winner" at near-zero cost per attempt. Once the subsidy is gone, every mint/swap costs real money again, and the marginal cost of "spray and pray" rises sharply</td></tr>
+      <tr><td class="k">The pre-expiry rehearsal</td><td>9/16 single-day <b>network gas fee</b> was $230K (not chain fees — those were $6.6M on 9/19, see section 2), down 97% from the early-September single-day peak of $8M; on a 7-day-average basis it's $4M (week of 09-04) → $641K (week of 09-16), −82%. Both percentages come from the same 09-19 CoinDesk piece using two different measurement windows — not a contradiction. Separately, Pons's weekly trading volume fell 37% week-over-week, and its protocol revenue fell from $10.7M to $5.8M — all of this while the <b>subsidy was still active</b></td></tr>
+      <tr><td class="k">A misread worth flagging</td><td>Don't mistake "the natural cooldown while the subsidy is still active" for "the answer to what happens after the subsidy is gone" — the latter hasn't happened yet</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><span class="ic">◆</span><div>
+    <p><b>Independent corroboration</b>: a separate 2026-09-11 industry study (Binance Alpha's long-run review of 495 MEME projects) also flags "Robinhood Chain's gas subsidy expiring 2026-09-29" as the next structural checkpoint — the same conclusion as this report, arrived at independently, which suggests it's an industry-consensus observation rather than a one-off view.</p>
+  </div></div>
+</section>
+
+<section id="e8">
+  <h2><span class="num">08</span>Solana's launchpad landscape, as PONS's benchmark</h2>
+  <p class="lede">30-day fees, DefiLlama, 2026-09-19:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Platform</th><th class="n">30d fees</th><th class="n">30d protocol revenue</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="k">pump.fun + PumpSwap</td><td class="n">$44.66M</td><td class="n">$34.18M</td><td>$1.227B cumulative; Q3 already exceeds Q2</td></tr>
+      <tr><td class="k">StonkFun (launched 08-03)</td><td class="n">$13.07M</td><td class="n">$13.07M</td><td>#2 on Solana; hit $1.5M in a single day on 09-06, briefly topping pump.fun</td></tr>
+      <tr><td class="k">Raydium LaunchLab / BONK.fun</td><td class="n">$3.6M / $3.5M</td><td class="n">$0.7M / $2.1M</td><td>Bonk Inc. took home $3.92M in H1</td></tr>
+      <tr><td class="k">Bags</td><td class="n">$1.75M</td><td class="n">$0.87M</td><td>Once had 33.5% share in January; now down to $3.5K in daily fees</td></tr>
+      <tr><td class="k">Graphite (LiveBONK)</td><td class="n">$1.4M</td><td class="n">$1.2M</td><td>—</td></tr>
+      <tr><td class="k">Jupiter Studio</td><td class="n">$86K</td><td class="n">$78K</td><td>Marginal</td></tr>
+      <tr><td class="k">Believe / Heaven / Boop / Time.fun</td><td class="n">≈0</td><td class="n">≈0</td><td>Effectively dead (Believe's founder arrested 04-22; Heaven's 100%-buyback model went to zero)</td></tr>
+    </tbody>
+  </table></div>
+  <p>For scale: pump.fun's 30-day fees alone ($44.66M) are already roughly 10x Pons's single-day peak. That says Pons's current "#4 across all of crypto" is closer to a <b>spike</b> than a demonstration of <b>steady-state revenue power</b> — another data point for the "era-specific narrative" read.</p>
+</section>
+
+<section id="e9">
+  <h2><span class="num">09</span>Structural pain points across the launchpad category (PONS's environment)</h2>
+  <ul>
+    <li><b>Graduation rate</b>: about 1-in-16 (6.25%) for Pons vs. about 1-in-9 (11%) for pump.fun (measured 2026-08-04 to 09-02, Bitquery, same methodology for both). Part of the gap is age — Pons only launched 08-12 and its tokens are simply younger; Solana's bonding curves have had two years to build up the bot infrastructure that pushes tokens over the graduation line, and Pons hasn't caught up yet.</li>
+    <li><b>Graduation is a cliff</b>: 73% of tokens crash within 20 minutes of migrating; 60.26% fall more than 20% below their migration price. <span class="src">(arXiv 2602.13480, 2026-02-13)</span></li>
+    <li><b>Bundling and insiders</b>: 28.13% of holders are bundled accounts controlling 36.50% of supply; 21.4% of pre-migration trades are wash trades. <span class="src">(same source)</span></li>
+    <li><b>Rug rate</b>: 98.6% are pump-and-dumps (Solidus Labs); &gt;80% rug within an hour. <span class="src">(arXiv 2608.20271, 2026-08-20)</span></li>
+    <li><b>Retention collapse</b>: only 3% of users have ever made more than $1,000. <span class="src">(Solana Compass, 2026-06-10)</span></li>
+  </ul>
+  <p class="lede">These are chronic, category-wide launchpad problems. PONS hasn't solved a single one — it's just re-running the same show on a louder stage.</p>
+</section>
+
+<section id="e10">
+  <h2><span class="num">10</span>Stock-paired meme: the mechanism, three cases, and a data rebuttal</h2>
+  <h3>10.1 The mechanism, precisely</h3>
+  <p>Stock tokens (NVDAx, an on-chain HIMS wrapper, etc.) function here as the <b>pricing asset for a meme trading pair</b>, not decoration. The path: to buy a given meme, you first swap into its paired stock token — the pool is <code>MEMETOKEN/stock-token</code>, not <code>MEMETOKEN/USDC</code>; every trade's fee is denominated in the stock token and split among creators, holders, and platform buybacks. A meme's "dollar price" is literally "its exchange rate against the stock token" times "the stock token's dollar price at that moment" — so the meme inherits the stock's beta by construction, not because anyone deliberately wanted the meme to ride the stock's hype. It's a mechanical consequence of the pricing-asset choice.</p>
+  <h3>10.2 The real driver isn't traders — it's how the chain and issuers book the trades</h3>
+  <p>What actually drove this playbook's volume: <b>every meme trade on the chain gets booked as a "tokenized-stock trade."</b> Both Robinhood Chain and BSC use this accounting convention. The result: Solana's share of "tokenized-stock spot volume" fell from 71% to 30% within two weeks (through August 27) <span class="src">(Crypto Briefing, 2026-09-07)</span> — not because Solana's actual tokenized-stock business shrank, but because Robinhood Chain and BSC were counting huge volumes of meme trading under that label, manufacturing the illusion that "tokenized stocks are exploding." BNB Chain went further, putting up a $4 million reward pool to get platforms like four.meme running "4Stock" pairings.</p>
+  <h3>10.3 Case one: the BONER/HIMS weekend float squeeze (Aug 30–Sept 1)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Timestamp</th><th>Price / state</th><th class="n">Premium</th></tr></thead>
+    <tbody>
+      <tr><td>Friday NYSE close</td><td>$28.84 (baseline)</td><td class="n">—</td></tr>
+      <tr><td>Sunday 21:46 UTC</td><td>Ramp begins</td><td class="n">+3.1%</td></tr>
+      <tr><td>Sunday 23:36 UTC (peak)</td><td>$61.15</td><td class="n dn">+112.0%</td></tr>
+      <tr><td>Monday 00:47 UTC (second spike)</td><td>$55.61</td><td class="n">+92.8%</td></tr>
+      <tr><td>Monday 00:43:30 UTC</td><td>Issuer resumes minting, 1,000 tokens/batch, 294 consecutive batches</td><td class="n">—</td></tr>
+      <tr><td>Monday 01:59 UTC (convergence)</td><td>$29.31</td><td class="n">+1.6%</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Position concentration</b>: on Sunday night, of 15,227 HIMS tokens in circulation, about 13,100 (86%) were locked inside the BONER/HIMS pool, leaving only 92 in the main HIMS/USDG stablecoin pool — nearly the entire float had been routed into pricing a meme coin instead of sitting in a normal trading pool.</p>
+  <p><b>Why it worked</b>: any wrapped asset whose supply-issuance rules follow real-world market hours becomes a closed-end-fund-style dislocation the moment a weekend closes trading. Three conditions have to line up: ① a small on-chain float (15,227 tokens, roughly $440K — a rounding error against Hims & Hers's actual 225 million real-world shares); ② a liquidity pool deliberately paired directly against the stock token rather than a stablecoin, so every dollar of buy pressure mechanically becomes buy pressure on the stock token; ③ a closed window where supply can't expand (Friday 21:21 UTC close to Monday 00:00 UTC open).</p>
+  <p><b>Who won, who lost</b>: the real Hims & Hers stock never moved and not a single real share changed hands. Winners were BONER holders (the token ran from about $0.0024 to $0.0147, better than 6x) and the issuer (who minted new tokens at NAV and sold them at a premium once trading resumed Monday). Losers were retail buyers who bought in the $40–55 range over the weekend thinking they were getting discounted stock exposure. <b>This isn't a black swan — it's a repeatable, premeditated manipulation.</b> Line up "small float + directly-paired pool + weekend window" again, and it plays out the same way.</p>
+  <h3>10.4 Case two: pump.fun got pulled from the App Store for copying this playbook (Sept 10–11)</h3>
+  <p>On September 10, pump.fun shipped a "Custom Pairs" feature supporting 93 pricing assets, including 20 US stocks. On the evening of September 11 (US Eastern time), Apple pulled the pump.fun app from the US and India App Stores with no official statement — the store simply shows "this app is not available in your country or region." It stayed available on Canadian iOS and on Android (Google Play, over 500,000 downloads). PUMP's token fell 12% within 24 hours, dropping below its ICO price and 58% off its all-time high. Apple never confirmed a link between the removal and the stock-pairing feature, but the timing alone is a strong enough correlation that anyone thinking of copying the playbook should think twice — it sits right at the edge of platform risk.</p>
+  <h3>10.5 Case three: AMC's CEO goes public, regulatory friction escalates (early September)</h3>
+  <p>AMC's CEO Adam Aron, in his own words: "We have no connection to this at all, and do not condone it in any way" — calling it "contemptible" and "outrageous," and saying AMC is already consulting securities lawyers about legal options. The core dispute: Robinhood tokenized AMC stock without AMC's consent, and retail buyers may not understand the legal gap between "an on-chain tokenized stock" and "a synthetic exposure held indirectly through an SPV" (Robinhood's own explanation for a prior, similar dispute with OpenAI) — buyers think they hold indirect equity; what they may actually hold is a settlement contract. OpenAI had previously and publicly denied that Robinhood's tokens represent real equity in it. This category of dispute has been called stock trading's "Napster moment" <span class="src">(Fortune, 2026-09-14)</span>, hinting it may be the opening act of a broader wave of licensing disputes. Robinhood has not directly responded to AMC's allegation.</p>
+  <h3>10.6 The data rebuttal to "stock-pairing makes meme safer or more legitimate"</h3>
+  <p>Bitquery's full-dataset analysis (trading_rt) of July 16–28, 2026 — 63.5M transactions, 824,000 wallets:</p>
+  <div class="tw"><table>
+    <thead><tr><th>Asset class</th><th class="n">Share of profitable positions</th><th class="n">Median return</th></tr></thead>
+    <tbody>
+      <tr><td class="k">True tokenized stocks</td><td class="n up">19.3%</td><td class="n">-4.7%</td></tr>
+      <tr><td class="k">Ordinary meme coins</td><td class="n up">51.1%</td><td class="n">-27.7%</td></tr>
+      <tr><td class="k">Fake tokens impersonating listed tickers</td><td class="n">very low</td><td class="n dn">-52.4% (n=64,000 wallets)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>The "mild-looking" −4.7% median loss on true tokenized stocks doesn't reflect a "safer" asset — it mostly reflects the fact that most holders never even got to experience real price swings before platform spreads and thin liquidity quietly ground their capital down.</li>
+    <li>Price discovery itself is broken: a tokenized GameStop share traded between $59.17 and $246.72 across different pools on the same day, taking 48 hours and eight liquidity pools to converge near $21.40.</li>
+    <li>Per a broader figure disclosed by Bubblemaps/Bitget, <b>roughly six in ten</b> (63%) Robinhood Chain traders are underwater; different sources put the specific figure between 62% and 63%, a gap likely explained by measurement window or sample differences rather than any real disagreement about "most people here are losing money."</li>
+  </ul>
+  <div class="note"><span class="ic">◆</span><div>
+    <p><b>Bottom line</b>: stock-pairing doesn't add a layer of insurance to meme coins — it stacks a new set of risks (a thinly-liquid wrapper, broken price discovery, supply rules disconnected from the real market) on top of meme's existing volatility. It looks more "sophisticated," but it's actually a riskier, more regulator-sensitive version of meme. It's a bad, forced fit; the RWA narrative needs an actual foothold, not a stock skin on a meme coin.</p>
+  </div></div>
+</section>
+
+<section id="e11">
+  <h2><span class="num">11</span>Arc: is USDC-as-gas/USDC-as-pricing-asset the more sensible direction?</h2>
+  <h3>11.1 The mechanism</h3>
+  <p>Circle's Arc (mainnet 2026-09-16) is an EVM chain with USDC as gas, run at genesis by 11 permissioned validators (BlackRock, DTCC, Visa, Mastercard, and others), planning a move to PoS in 2027. Its core design is a "single-asset model": the USDC a user bridges in is both the asset they hold and the token they spend on fees, targeting a base fee near $0.01 per transaction — a contrast to the usual two-asset EVM model (holding both ETH and a trading token). Trading pairs are priced directly in USDC, sidestepping the complexity of an ETH-USDC secondary pair. (Note: Arc standardizes USDC into two decimal representations — 18 decimals as the native gas asset, 6 as an ERC-20 — which causes a cosmetic bug where wallets can display balances a trillion times too large; that's an implementation detail, not something that changes the core mechanism.)</p>
+  <h3>11.2 Is a USDC pool actually the more sensible next-round bet?</h3>
+  <p><b>This splits into two separate judgments.</b> USDC pricing genuinely is a sturdier mechanism than stock-pairing — USDC is a deep, liquid asset Circle can mint or redeem on demand 24/7, so there's no structural gap where "supply can't expand over the weekend, a small pool gets squeezed off its peg." It closes off the BONER/HIMS playbook at the mechanism level. But Arc the chain itself probably can't capture the next wave: its validators are 11 reputationally-cautious, permissioned institutions — Visa, Mastercard, BlackRock among them — with no retail distribution channel, and its first-day launchpad volume had already fallen 80% by 9/19. <b>The mechanism is right; the vehicle isn't</b> — what's actually worth tracking is the first launchpad or chain to combine "stablecoin pricing" with "a real retail distribution channel." Nobody has that combination yet.</p>
+  <h3>11.3 The data behind this call — and a genuine data-source conflict, disclosed honestly</h3>
+  <p><b>The news/Dune version (the first-reported figures, not independently verifiable day-by-day)</b>: on Arc's first day (09-16) — 7.76M transactions, $410.8M in DEX volume, 97,025 tokens minted, with launchpads accounting for <b>82%</b> of DEX volume ($336.3M; a single launchpad, Arguspad, took $202.35M of that — roughly half — followed by Minara.fun at $36.41M, Tollylabs at $19.65M, and RadarDEX at $13.11M). By 09-19, 24h DEX volume had fallen to $81.8M (−80% from day one), TVL sat at $341.7M, and the largest launchpad, Tolly, was down to just $1,949 in 24h fees. <span class="src">(Cryptopolitan, 2026-09-17; Dune dashboard by adam_tehc, via BeInCrypto/CryptoNews.net)</span></p>
+  <div class="note warn"><span class="ic">⚠ What checking this turned up</span><div>
+    <p>DefiLlama is badly undercounting Arc's launchpad activity — the "82% / $410M → $81.8M" figures above come from Dune, not DefiLlama, and the two don't reconcile. DefiLlama's <code>overview/dexs/Arc</code> only individually tracks nine launchpads (Wonk Fun, SolonPad, Tolly, Peach Launchpad, ARK Launch, RadarDEX, and a few others), and their combined single-day volume never exceeds 1.3% of total chain DEX volume — two orders of magnitude off the 82% figure. The likely cause: the two biggest first-day launchpads, Arguspad and Minara.fun, don't appear in DefiLlama's protocol list at all, probably because their swaps route through underlying Uniswap V3/V4 pools, so the volume gets attributed to Uniswap rather than to the launchpad itself — a difference in protocol-level attribution architecture. PONS and pump.fun, by contrast, run their own bonding-curve contracts, so their volume attributes cleanly to themselves; it's a different architecture entirely.</p>
+  </div></div>
+  <figure>
+    <img src="img/edfec2579ccb.png" loading="lazy" alt="Arc chain total DEX daily volume, 9/16-9/20">
+    <figcaption>Note: this does not match the Dune-sourced "first day $410.8M to $81.8M" figure above — different data source, different order of magnitude. This chart is directional only, not a measure of true scale. Source: DefiLlama overview/dexs/Arc.</figcaption>
+  </figure>
+  <p>DefiLlama's own recorded chain-wide DEX volume fell from $131.6M on 09-17 to $46.2M on 09-20, about −65% — the direction matches the "cliff-drop" narrative, but neither the absolute numbers nor the 82% launchpad-share figure reconcile with Dune's. Filling in the missing middle days (09-17, 09-18) of the "$410M→$81.8M" curve isn't possible with any free public API right now — it would require a paid Dune account, or the analyst publishing the underlying dashboard link. That gap is itself a finding: Arc's own data infrastructure hasn't caught up yet — even the basic question of "how hot is this chain, really" can't get a consistent free-tool answer, which further supports the 11.2 read that Arc lacks retail distribution and has struggled on execution.</p>
+  <p><b>Why it cooled so fast — KuCoin's two explanations</b>: ① execution missteps — an official product manager posted a meme of CEO Jeremy Allaire's dog branded as Arc with the caption "The Duke of Arc has arrived," a bluntly promotional style that turned retail off, and an official livestream that damaged community trust through appearance-mocking banter rather than building it; ② severe launchpad oversaturation — more than 50 launchpads piled in before launch, fragmenting liquidity, with every platform trying to claim it was the leader and every community trying to pump its own token, leaving retail with no consensus on which platform to use and capital unable to concentrate anywhere.</p>
+  <p><b>Structural disadvantages</b> (per a separate KuCoin analysis): its validator set — Visa, Mastercard, BlackRock, DTCC, Circle itself, and other regulated institutions — carries a built-in reputational aversion to "on-chain speculative mania"; its user entry point runs through card networks and asset managers rather than a Robinhood-App-style direct line to retail; and its economic design has no native token, no buyback mechanism, USDC-denominated gas, and a <b>closed public mempool</b> — that last point matters most, since it shuts down the bot-driven, front-running economy that powers Robinhood Chain, leaving bots with no edge to exploit on Arc.</p>
+  <h3>11.4 Arc vs. Robinhood Chain</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Dimension</th><th>Robinhood Chain</th><th>Arc</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Pricing-asset design</td><td>Stock tokens (weekend supply-gap exploit)</td><td>USDC (no supply gap, mintable 24/7)</td></tr>
+      <tr><td class="k">Retail distribution</td><td class="up">Yes (Robinhood App/Wallet)</td><td class="dn">No (institutional/card-network channels)</td></tr>
+      <tr><td class="k">Validator makeup</td><td>Single Robinhood-run sequencer</td><td>11 regulated institutions, jointly validating</td></tr>
+      <tr><td class="k">Mempool</td><td class="dn">Public — bots can front-run</td><td class="up">Closed — no edge for bots</td></tr>
+      <tr><td class="k">First-week heat</td><td class="up">Exploded, sustained for weeks</td><td class="dn">Exploded, then fell 80% within days</td></tr>
+      <tr><td class="k">Stance on meme</td><td>Tolerated / enabled — it's the main revenue driver</td><td>No stated stance; execution has been the actual drag</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><span class="ic">◆</span><div>
+    <p><b>Bottom line</b>: right now Arc has the better mechanism (USDC pricing) but no retail entry point; Robinhood Chain has the retail entry point but a flawed pricing mechanism (stock tokens). Nobody currently has both. Whoever combines them first is a strong candidate to be the next PONS-scale breakout — the single most concrete, trackable signal this report can offer for the next round.</p>
+  </div></div>
+</section>
+
+<section id="e12">
+  <h2><span class="num">12</span>Myth-busting table</h2>
+  <div class="tw"><table>
+    <thead><tr><th>The claim</th><th>Why it's misleading</th><th>What's actually true</th></tr></thead>
+    <tbody>
+      <tr><td>"Robinhood Chain's tokenized-stock sector is exploding"</td><td>It's counting meme trading volume inside the "tokenized stock volume" metric</td><td>The real driver is meme minting/trading, not tokenized-stock trading itself; Solana's apparent share decline reflects a diluted metric, not a shrinking business</td></tr>
+      <tr><td>"TVL near $1B proves capital is genuinely sticking around"</td><td>55% of that TVL is institutional stablecoin yield deposits with no connection to meme</td><td>Meme-related TVL is only about $5.2M — the institutional money and the meme money aren't the same pool</td></tr>
+      <tr><td>"Stock-pairing gives meme a value backstop / makes it safer"</td><td>It ignores that the wrapped asset itself is thinly liquid with broken price discovery</td><td>True tokenized stocks have only a 19.3% win rate, worse than plain meme's 51.1%; fake stock-lookalike tokens post a median loss of −52.4%</td></tr>
+      <tr><td>"Robinhood's own retail flow brought incremental users to the chain"</td><td>Robinhood's own app accounts for only 1–2% of daily on-chain volume at peak</td><td>The dominant traffic comes from crypto-native front-ends like GMGN/Axiom/pump.fun, not migrated traditional stock traders</td></tr>
+      <tr><td>"The fee decline before the subsidy expires is the stress test playing out"</td><td>The decline so far has happened while the subsidy is still active — unrelated to real gas costs</td><td>What's visible now is a natural cooldown; the real cost shock only arrives after September 29</td></tr>
+      <tr><td>"Arc pricing in USDC makes it the next Robinhood Chain"</td><td>It only credits the mechanism advantage while ignoring distribution and validator composition</td><td>The mechanism really is sturdier, but Arc's first-day heat has already fallen 80%, with no retail channel and no open mempool</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="e13">
+  <h2><span class="num">13</span>What repeats next round is the "pattern," not the "vehicle"</h2>
+  <div class="rules">
+    <div class="rule norm"><span class="tag">Reason 1</span><div class="body"><p><b>The economic model doesn't run without a subsidy, and subsidies are a finite game.</b> Pons's high-frequency trial-and-error model runs on near-zero-cost minting/trading, and that premise disappears after September 29. Unless Robinhood — or the next new chain — is willing to keep burning cash on subsidies, this exact model is hard to simply restart on the same chain; it's inherently a product of the "new-chain launch honeymoon," not a steady-state business.</p></div></div>
+    <div class="rule norm"><span class="tag">Reason 2</span><div class="body"><p><b>Ported launchpads have never beaten native ones.</b> Bags, Flap, pump.fun, and others have all tried cross-chain migration; none has ever exceeded 20% of its home chain's share, while the native-and-early teams keep winning on every new chain. Even if the next new chain replays the "gas subsidy + launchpad" playbook, the eventual winner is very unlikely to be this round's winning platform — probably a fresh face instead. Betting on a specific vehicle is high-risk; betting that the pattern itself repeats has a much better hit rate than betting on any specific token or platform.</p></div></div>
+    <div class="rule judge"><span class="tag">Reason 3</span><div class="body"><p><b>Regulatory friction is escalating, not cooling off.</b> AMC is already lawyering up, OpenAI has already gone public with its denial — this kind of dispute typically plays out as "someone sues or gets called out by a regulator, and only then does the industry get forced to add guardrails," a process that meaningfully lengthens the payoff window on every subsequent "new narrative" and makes later entrants more cautious. For traders, that likely means the window this time is shorter than last time.</p></div></div>
+    <div class="rule norm"><span class="tag">Reason 4</span><div class="body"><p><b>The money sitting in TVL and the money trading meme are not the same people.</b> Institutional stablecoin yield accounts for more than half of Robinhood Chain's TVL, and by design that capital was never earmarked for meme speculation — don't expect it to "rotate" into meme on the next wave.</p></div></div>
+  </div>
+  <h3>Actionable signals for next time</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Signal</th><th>Trigger</th><th>How to use it</th></tr></thead>
+    <tbody>
+      <tr><td class="k">A · New-chain subsidy window</td><td>Any new chain announces a free-gas/trading subsidy program, with a launchpad app launching or front-running around the same time</td><td>Historically, the first 3–6 weeks of a subsidy window are the golden window, after which it follows the same decay curve shown in this report; the subsidy announcement itself is the start of the countdown to enter</td></tr>
+      <tr><td class="k">B · Weekend float-squeeze setup</td><td>"Small-float wrapped asset + a meme pool paired directly against it + an approaching weekend or holiday market closure" — all three at once</td><td>This is exactly the setup that produced BONER/HIMS; it can be anticipated in advance rather than chased after the fact — the moment a new token's pool pairs directly against a thin-float RWA wrapper, it's worth watching</td></tr>
+      <tr><td class="k">C · Regulatory pushback = tightening signal</td><td>A public company's CEO goes public with criticism/legal threats, or an app gets pulled from an app store</td><td>Usually signals that this specific sub-sector's regulatory window is entering a tightening phase — a signal to reduce exposure, not add to it</td></tr>
+      <tr><td class="k">D · Stablecoin pricing + retail entry, combined</td><td>Any launchpad or chain that combines "USDC/stablecoin-native pricing" with "a distribution channel that actually reaches retail"</td><td>Nobody has this combination yet; whoever gets there first is a strong candidate for the next PONS-scale breakout, worth tracking closely</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="e14">
+  <h2><span class="num">14</span>Sources</h2>
+  <ul style="font-size:13.5px;color:var(--muted)">
+    <li><b>Raw data behind this report's charts</b>: <code>api.llama.fi/v2/historicalChainTvl/Robinhood Chain</code>, <code>api.llama.fi/overview/fees/Robinhood Chain</code>, <code>api.llama.fi/summary/fees/pons-v1</code>+<code>pons-v2</code>, <code>robinhoodchain.blockscout.com/api/v2/stats/charts/transactions</code>, <code>api.llama.fi/v2/historicalChainTvl/Arc</code>, <code>api.llama.fi/overview/dexs/Arc</code>, <code>api.llama.fi/overview/fees/Arc</code>, plus dailyVolume for pump.fun/PumpSwap/LaunchLab/StonkFun/PONS (pulled 2026-09-20)</li>
+    <li>DefiLlama: defillama.com/chain/robinhood-chain; /protocol/pons; /protocol/pump.fun; /protocol/stonkfun; /chain/arc; /protocols/Launchpad (pulled 2026-09-19)</li>
+    <li>CoinDesk: 2026-09-03 (top memecoin-app fees), 2026-09-04 (Robinhood distribution-moat research), 2026-09-19 ("Robinhood Chain fees collapse 97% even as transactions stay near record highs"), 2026-09-03 (AMC CEO criticism)</li>
+    <li>The Defiant: 2026-09-01 (Pons ~2/3 of launchpad fees), 2026-09-03 (gas up 82x), 2026-08-12 (pump.fun share), 2026-07-13 (Base content coins)</li>
+    <li>Bitquery research: bitquery.io/investigations/robinhood-vs-solana-memecoins; /robinhood-chain-tokenized-stocks (full 63.5M-transaction analysis)</li>
+    <li>KuCoin: 2026-09-11/09-17 (revenue −83%, subsidy expiry), Arc meme-market-crash review, "why Arc probably can't repeat Robinhood's run"</li>
+    <li>Crypto Briefing: 2026-09-17 (launchpad volume at a 3-week low), 2026-09-07 (tokenized-stock share falling from 71% to 30% in two weeks)</li>
+    <li>crypto.news: 2026-09-04 (gas subsidy expiry)</li>
+    <li>DeFiPrime: full writeup of the BONER/HIMS weekend float squeeze</li>
+    <li>Protos / KuCoin: pump.fun pulled by Apple over Custom Pairs</li>
+    <li>Fortune, 2026-09-14: "stock market's Napster moment" (Robinhood-AMC dispute)</li>
+    <li>Cryptopolitan, 2026-09-17 (Arc first-day data)</li>
+    <li>CoinGecko: 2026-09-08 (launchpad revenue share), 2026-07-29 (Robinhood Chain ecosystem)</li>
+    <li>arXiv 2602.13480 (MemeTrans, bundling/post-migration crashes); arXiv 2608.20271 (rug rates); Solidus Labs</li>
+    <li>SolanaFloor, 2026-08-26 (Solana's 85% meme share)</li>
+    <li>Robinhood Markets FY2025 report (released 2026-02-10, investors.robinhood.com); Wikipedia: Robinhood Markets</li>
+    <li>Binance Alpha's 495-project long-run review (2026-09-11, independent corroboration that 9/29 is a structural checkpoint)</li>
+  </ul>
+</section>
+
+<footer>
+  <p>This piece is mechanism analysis and data reporting only — <b>not investment advice</b>. Crypto assets are extremely volatile with high liquidity risk; past performance doesn't predict future results. Make your own judgment and bear your own trading risk.</p>
+  <p>Uncle Product ｜ Crypto PM · @Uncle_Onchain</p>
+</footer>
+
+</main>
+</div>
+
+</article>
 </div>
 <footer class="foot"><span>Uncle Onchain</span><a href="https://x.com/Uncle_Onchain">@Uncle_Onchain</a>
 <span>Data sources: DefiLlama · CoinMetrics · bitview.space · Binance · FRED · Farside · Yahoo · alternative.me · Hyperliquid · Deribit · CoinGecko (<a href="/en/methodology/">methodology</a>)</span>
@@ -45,19 +538,16 @@
 <p><b>How to use it</b>: start with the overall read at the top → switch between L1–L4 for each layer's verdict and evidence → click any metric card for its full history, zone rules and how often each zone occurred historically.</p>
 <p>Data refreshes daily at 7:05 PM ET (Early run) and 3:30 AM ET (Late run); each daily log is frozen once written. Every metric carries an <a href="/en/methodology/#legend">evidence grade</a>; anything we can't source for real is marked "Pending" rather than filled with a proxy.</p>
 <p>This site is a work in progress. Spotted a problem or have an idea? Find us on X at <a href="https://x.com/Uncle_Onchain" target="_blank" rel="noopener">@Uncle_Onchain</a>.</p>
-<p class="muted">Data and process records only. Not investment advice.</p><div class="ucg-ft"><button type="button" class="btn ucg-ok">Start exploring</button><small>Reopen anytime from “Guide” in the sidebar</small></div></template><template id="ucg-update"><div class="ucg-v" data-v="2026.12.11.1"><h3>What’s new · 2026.12.11.1</h3><p class="muted">Launchpads: buyback comparison upgraded to Launchpad Matrix V2.0</p><ul class="cl"><li><span class="cltag cl-new">New</span>The launchpad page&#x27;s buyback comparison is now a matrix: daily buyback / market cap, fee momentum, buyback yield, daily buyback, launches per market cap and a quadrant view; the table adds rule-based buyback, fulfilment, OI / market cap, holders and LP / market cap; plus a 30-day token-by-token view (rule-based vs paid buyback, price). Selection is unchanged: own-token buybacks among the top 12 in the trend chart.</li><li><span class="cltag cl-new">New</span>Quadrant readings: pump without fees / trend resonance / fundamentals first · golden pit / frozen (fee momentum × 7-day price change, split at 0, initial thresholds, not backtested). Holders from GeckoTerminal, OI from Hyperliquid perps; missing data says pending, never estimated.</li></ul></div><div class="ucg-v" data-v="2026.12.08.1"><h3>What’s new · 2026.12.08.1</h3><p class="muted">Cycle chart: a broken &#x27;late bear → early bull&#x27; is no longer drawn</p><ul class="cl"><li><span class="cltag cl-data">Data</span>&#x27;Late bear → early bull&#x27; is confirmed after the fact. The Dec 3 close broke the cycle-low close of 58,525, so the bottom was never confirmed: on the macro-page cycle chart Aug 27 – Dec 2 is now drawn as the state before it (bottom zone), the day count follows, and the same 2014 stretch is treated alike. Original verdicts, logs and ledgers are untouched.</li><li><span class="cltag cl-improve">Improved</span>When the latest day changes state, the cycle chart now draws its background that same day.</li></ul></div><div class="ucg-v" data-v="2026.12.04.3"><h3>What’s new · 2026.12.04.3</h3><p class="muted">Leader picks: new Core assets desk (SOL first)</p><ul class="cl"><li><span class="cltag cl-new">New</span>Leader picks opens on Core assets: a 6-column table plus a per-asset desk (price ladder, 3 scaling steps, adjusted odds, 3 signal buckets, event card, evidence drawer, to-do reminders). Funding, 24h liquidations, SOL ETF flows, stablecoins, non-meme revenue and client share are read automatically every hour. The old board moved to a lazy-loaded tab. The desk is the owner&#x27;s own trading view, with direct position actions.</li><li><span class="cltag cl-new">New</span>New Data status page: what is late, why, and where to look; stale macro indicators say whether the source or the calculation is behind.</li></ul></div><div class="ucg-ft"><a class="btn ghost" href="/en/changelog/">Full changelog →</a><button type="button" class="btn ucg-ok">Got it</button></div></template><script type="application/json" id="ucg-meta">{"cur":"2026.12.11.1","vers":[{"v": "2026.12.11.1", "n": true}, {"v": "2026.12.08.1", "n": true}, {"v": "2026.12.06.1", "n": false}, {"v": "2026.12.05.2", "n": false}, {"v": "2026.12.05.1", "n": false}, {"v": "2026.12.04.3", "n": true}, {"v": "2026.12.04.2", "n": true}, {"v": "2026.12.04.1", "n": true}, {"v": "2026.12.01.3", "n": true}, {"v": "2026.12.01.2", "n": true}, {"v": "2026.12.01.1", "n": true}, {"v": "2026.11.30.4", "n": true}, {"v": "2026.11.30.3", "n": true}, {"v": "2026.11.30.2", "n": false}, {"v": "2026.11.30.1", "n": true}, {"v": "2026.11.29.4", "n": true}, {"v": "2026.11.29.3", "n": false}, {"v": "2026.11.29.2", "n": false}, {"v": "2026.11.29.1", "n": false}, {"v": "2026.11.26.1", "n": false}, {"v": "2026.11.23.1", "n": false}, {"v": "2026.11.22", "n": false}, {"v": "2026.11.17.1", "n": false}, {"v": "2026.11.16.6", "n": false}, {"v": "2026.11.16.5", "n": false}, {"v": "2026.11.16.4", "n": false}, {"v": "2026.11.16.3", "n": false}, {"v": "2026.11.16.2", "n": false}, {"v": "2026.11.16.1", "n": false}, {"v": "2026.11.15.9", "n": false}, {"v": "2026.11.15.8", "n": true}, {"v": "2026.11.15.7", "n": false}, {"v": "2026.11.15.5", "n": false}, {"v": "2026.11.15.4", "n": true}, {"v": "2026.11.15.3", "n": false}, {"v": "2026.11.15.3", "n": true}, {"v": "2026.11.15.2", "n": false}, {"v": "2026.11.15.1", "n": true}, {"v": "2026.11.14.12", "n": true}, {"v": "2026.11.14.11", "n": false}, {"v": "2026.11.14.10", "n": false}, {"v": "2026.11.14.9", "n": true}, {"v": "2026.11.14.8", "n": false}, {"v": "2026.11.14.7", "n": false}, {"v": "2026.11.14.6", "n": true}, {"v": "2026.11.14.5", "n": true}, {"v": "2026.11.14.4", "n": false}, {"v": "2026.11.14.3", "n": false}, {"v": "2026.11.14.2", "n": true}, {"v": "2026.11.14", "n": true}, {"v": "2026.11.13", "n": false}, {"v": "2026.11.13", "n": false}, {"v": "2026.11.11.1", "n": false}, {"v": "2026.11.11", "n": true}, {"v": "2026.11.10.1", "n": false}, {"v": "2026.11.10", "n": true}, {"v": "2026.11.09.2", "n": true}, {"v": "2026.11.09.1", "n": true}, {"v": "2026.11.09", "n": true}, {"v": "2026.11.08.2", "n": true}, {"v": "2026.11.08", "n": true}, {"v": "2026.11.06", "n": true}, {"v": "2026.11.03", "n": true}, {"v": "2026.11.02", "n": true}, {"v": "2026.10.29", "n": true}, {"v": "2026.10.26", "n": true}, {"v": "2026.10.22", "n": true}, {"v": "2026.10.11", "n": true}, {"v": "2026.10.08", "n": true}, {"v": "2026.10.05", "n": false}, {"v": "2026.10.04", "n": false}, {"v": "2026.10.02", "n": false}]}</script><script type="application/json" id="uc-gloss">{"terms": [{"w": ["MVRV"], "d": "Market cap ÷ realized cap, i.e. price ÷ the network-wide average cost. Below 1 = the average coin is under water."}, {"w": ["TMMP", "True Market Mean"], "d": "True Market Mean: the average cost of actively traded coins, excluding long-dormant supply; often used as a bull/bear reference line."}, {"w": ["CVDD"], "d": "Cumulative value-days destroyed ÷ (age × 6 million). Price has never closed below it, so it is read as a floor."}, {"w": ["STH cost", "STH"], "d": "Short-term holders (STH) hold coins for under 155 days; STH cost is the average buy price of those coins."}, {"w": ["LTH cost", "LTH"], "d": "Long-term holders (LTH) hold coins for over 155 days; LTH cost is their average buy price."}, {"w": ["age-band cost"], "d": "The average buy price of each holding-age group (1–3 months, 3–6 months, 6–12 months…)."}, {"w": ["green / black ratio", "Green / black ratio"], "d": "Average cost of coins held 6 months–10 years ÷ average cost of all coins moved within 10 years. ≥ 1 only appears in deep bear markets."}, {"w": ["Realized price"], "d": "Realized cap ÷ supply = the average price at which every coin last moved."}, {"w": ["trading bullets", "Trading bullets"], "d": "Trading-core stablecoins (USDT, USDC, FDUSD, USD1, TUSD, USDD) excluding Tron — the closest proxy for money ready to buy on exchanges."}, {"w": ["L1-B"], "d": "L1's crypto funding channels: stablecoins, spot ETFs, futures basis and the rotation matrix. They only confirm L1 and never predict direction on their own."}, {"w": ["switching channels"], "d": "ETF inflows while on-chain stablecoins shrink: money moves from on-chain into ETFs — a change of pipe, not new money."}, {"w": ["NFCI"], "d": "Chicago Fed National Financial Conditions Index; below 0 = looser than average; rising over 13 weeks = tightening."}, {"w": ["real-yield states", "real yield"], "d": "The 10-year TIPS yield, split into four states by its 13-week change and level: surging, falling, high plateau, low plateau."}, {"w": ["optimism z", "Optimism composite z"], "d": "The average of standardized Nasdaq 13-week change, −VIX and the 13-week change in breakeven inflation; > 0 = more optimistic than average."}, {"w": ["funding rate", "funding"], "d": "The periodic payment between longs and shorts on perpetual futures. Positive = longs pay shorts; higher = more crowded longs."}, {"w": ["open interest"], "d": "The notional value of contracts still open; its 7-day change shows leverage building or flushing."}, {"w": ["Altseason index", "altseason index"], "d": "Share of the top-50 coins (ex stablecoins etc.) beating BTC over 30 days; this site's own construction."}, {"w": ["launchpad", "Launchpads"], "d": "Token-launch platforms (e.g. pump.fun); this site compares them by daily fees."}, {"w": ["deep-tracked"], "d": "Platforms whose fees and burns this site reconciles from its own on-chain data."}, {"w": ["halving"], "d": "Bitcoin's block-reward cut roughly every four years — the time anchor of the four-year cycle."}, {"w": ["STH-MVRV"], "d": "Price ÷ STH cost. 1 = buyers of roughly the last five months break even."}, {"w": ["+1σ pressure zone", "pressure zone"], "d": "STH cost × (4-year mean of STH-MVRV + 1 standard deviation), as a ±2% zone. Short-term buyers tend to take profit around +15–20%; after a touch it held for 30 days 63% of the time (placebo 42%)."}, {"w": ["URPD", "supply distribution"], "d": "All BTC bucketed by the price at which each coin last moved on-chain — how many coins sit at each price."}, {"w": ["supply concentration"], "d": "Share of all supply within ±5% of the current price. Only meaningful together with low volatility."}, {"w": ["large-move warning"], "d": "On when 30-day volatility is below 40% and supply concentration is at least 12%: the next 30 days tend to see bigger absolute moves. Magnitude only, not direction."}, {"w": ["SOPR"], "d": "For coins spent that day, sell price ÷ buy price; STH-SOPR covers short-term holders only. 'SOPR = 1 is the bull/bear line' failed testing."}, {"w": ["asset token"], "d": "An onchain share of a fund, treasury, gold, stock or other real-world asset. Its size is the underlying asset's size, not the issuing platform's value."}, {"w": ["platform token"], "d": "The issuing platform's or protocol's own token. Its price need not track assets on the platform; whether it earns anything shows in holder revenue."}, {"w": ["holder revenue"], "d": "The part of protocol revenue actually passed to token holders (buybacks, distributions, staking share). DefiLlama definition."}, {"w": ["protocol revenue"], "d": "The part of user-paid fees the protocol keeps after paying LPs, fund managers and others."}], "tags": {"核心": "Feeds the layer verdict.", "辅助": "Shown for context; not part of the verdict.", "观察": "Tested but not good enough; watch only.", "已验证": "Measured on our own data and passed noise / robustness checks.", "已验证·方向": "Direction is stable, but samples are few or magnitudes unstable.", "描述读数": "Describes where things stand; sets no parameters.", "监控": "Size or definition is still changing; recorded for now.", "观察项": "Tested but not usable.", "假设": "Reasoned mechanism, or holds only in some cycles.", "已证伪": "Tested and failed; shown only to explain why it is not used.", "记录中": "Self-recorded for fewer than 90 days; no percentiles yet.", "rwa_tok_reg": "DefiLlama lists a token for this protocol; it is not necessarily a platform token — identity is checked in research.", "rwa_tok_asset": "The listed token is an asset token (product share / gold / staking receipt), not a platform token.", "rwa_tok_none": "No token listed on DefiLlama. Not a confirmation of no platform token, nor of an airdrop.", "rwa_tradfi": "A fund / ETF from a traditional institution: revenue is management fees to the issuer; no platform token."}}</script>
+<p class="muted">Data and process records only. Not investment advice.</p><div class="ucg-ft"><button type="button" class="btn ucg-ok">Start exploring</button><small>Reopen anytime from “Guide” in the sidebar</small></div></template><template id="ucg-update"><div class="ucg-v" data-v="2026.12.11.1"><h3>What’s new · 2026.12.11.1</h3><p class="muted">Launchpads: buyback comparison upgraded to Launchpad Matrix V2.0</p><ul class="cl"><li><span class="cltag cl-new">New</span>The launchpad page&#x27;s buyback comparison is now a matrix: daily buyback / market cap, fee momentum, buyback yield, daily buyback, launches per market cap and a quadrant view; the table adds rule-based buyback, fulfilment, OI / market cap, holders and LP / market cap; plus a 30-day token-by-token view (rule-based vs paid buyback, price). Selection is unchanged: own-token buybacks among the top 12 in the trend chart.</li><li><span class="cltag cl-new">New</span>Quadrant readings: pump without fees / trend resonance / fundamentals first · golden pit / frozen (fee momentum × 7-day price change, split at 0, initial thresholds, not backtested). Holders from GeckoTerminal, OI from Hyperliquid perps; missing data says pending, never estimated.</li></ul></div><div class="ucg-v" data-v="2026.12.08.1"><h3>What’s new · 2026.12.08.1</h3><p class="muted">Cycle chart: a broken &#x27;late bear → early bull&#x27; is no longer drawn</p><ul class="cl"><li><span class="cltag cl-data">Data</span>&#x27;Late bear → early bull&#x27; is confirmed after the fact. The Dec 3 close broke the cycle-low close of 58,525, so the bottom was never confirmed: on the macro-page cycle chart Aug 27 – Dec 2 is now drawn as the state before it (bottom zone), the day count follows, and the same 2014 stretch is treated alike. Original verdicts, logs and ledgers are untouched.</li><li><span class="cltag cl-improve">Improved</span>When the latest day changes state, the cycle chart now draws its background that same day.</li></ul></div><div class="ucg-v" data-v="2026.12.04.3"><h3>What’s new · 2026.12.04.3</h3><p class="muted">Leader picks: new Core assets desk (SOL first)</p><ul class="cl"><li><span class="cltag cl-new">New</span>Leader picks opens on Core assets: a 6-column table plus a per-asset desk (price ladder, 3 scaling steps, adjusted odds, 3 signal buckets, event card, evidence drawer, to-do reminders). Funding, 24h liquidations, SOL ETF flows, stablecoins, non-meme revenue and client share are read automatically every hour. The old board moved to a lazy-loaded tab. The desk is the owner&#x27;s own trading view, with direct position actions.</li><li><span class="cltag cl-new">New</span>New Data status page: what is late, why, and where to look; stale macro indicators say whether the source or the calculation is behind.</li></ul></div><div class="ucg-ft"><a class="btn ghost" href="/en/changelog/">Full changelog →</a><button type="button" class="btn ucg-ok">Got it</button></div></template><script type="application/json" id="ucg-meta">{"cur":"2026.12.11.2","vers":[{"v": "2026.12.11.2", "n": false}, {"v": "2026.12.11.1", "n": true}, {"v": "2026.12.08.1", "n": true}, {"v": "2026.12.06.1", "n": false}, {"v": "2026.12.05.2", "n": false}, {"v": "2026.12.05.1", "n": false}, {"v": "2026.12.04.3", "n": true}, {"v": "2026.12.04.2", "n": true}, {"v": "2026.12.04.1", "n": true}, {"v": "2026.12.01.3", "n": true}, {"v": "2026.12.01.2", "n": true}, {"v": "2026.12.01.1", "n": true}, {"v": "2026.11.30.4", "n": true}, {"v": "2026.11.30.3", "n": true}, {"v": "2026.11.30.2", "n": false}, {"v": "2026.11.30.1", "n": true}, {"v": "2026.11.29.4", "n": true}, {"v": "2026.11.29.3", "n": false}, {"v": "2026.11.29.2", "n": false}, {"v": "2026.11.29.1", "n": false}, {"v": "2026.11.26.1", "n": false}, {"v": "2026.11.23.1", "n": false}, {"v": "2026.11.22", "n": false}, {"v": "2026.11.17.1", "n": false}, {"v": "2026.11.16.6", "n": false}, {"v": "2026.11.16.5", "n": false}, {"v": "2026.11.16.4", "n": false}, {"v": "2026.11.16.3", "n": false}, {"v": "2026.11.16.2", "n": false}, {"v": "2026.11.16.1", "n": false}, {"v": "2026.11.15.9", "n": false}, {"v": "2026.11.15.8", "n": true}, {"v": "2026.11.15.7", "n": false}, {"v": "2026.11.15.5", "n": false}, {"v": "2026.11.15.4", "n": true}, {"v": "2026.11.15.3", "n": false}, {"v": "2026.11.15.3", "n": true}, {"v": "2026.11.15.2", "n": false}, {"v": "2026.11.15.1", "n": true}, {"v": "2026.11.14.12", "n": true}, {"v": "2026.11.14.11", "n": false}, {"v": "2026.11.14.10", "n": false}, {"v": "2026.11.14.9", "n": true}, {"v": "2026.11.14.8", "n": false}, {"v": "2026.11.14.7", "n": false}, {"v": "2026.11.14.6", "n": true}, {"v": "2026.11.14.5", "n": true}, {"v": "2026.11.14.4", "n": false}, {"v": "2026.11.14.3", "n": false}, {"v": "2026.11.14.2", "n": true}, {"v": "2026.11.14", "n": true}, {"v": "2026.11.13", "n": false}, {"v": "2026.11.13", "n": false}, {"v": "2026.11.11.1", "n": false}, {"v": "2026.11.11", "n": true}, {"v": "2026.11.10.1", "n": false}, {"v": "2026.11.10", "n": true}, {"v": "2026.11.09.2", "n": true}, {"v": "2026.11.09.1", "n": true}, {"v": "2026.11.09", "n": true}, {"v": "2026.11.08.2", "n": true}, {"v": "2026.11.08", "n": true}, {"v": "2026.11.06", "n": true}, {"v": "2026.11.03", "n": true}, {"v": "2026.11.02", "n": true}, {"v": "2026.10.29", "n": true}, {"v": "2026.10.26", "n": true}, {"v": "2026.10.22", "n": true}, {"v": "2026.10.11", "n": true}, {"v": "2026.10.08", "n": true}, {"v": "2026.10.05", "n": false}, {"v": "2026.10.04", "n": false}, {"v": "2026.10.02", "n": false}]}</script><script type="application/json" id="uc-gloss">{"terms": [{"w": ["MVRV"], "d": "Market cap ÷ realized cap, i.e. price ÷ the network-wide average cost. Below 1 = the average coin is under water."}, {"w": ["TMMP", "True Market Mean"], "d": "True Market Mean: the average cost of actively traded coins, excluding long-dormant supply; often used as a bull/bear reference line."}, {"w": ["CVDD"], "d": "Cumulative value-days destroyed ÷ (age × 6 million). Price has never closed below it, so it is read as a floor."}, {"w": ["STH cost", "STH"], "d": "Short-term holders (STH) hold coins for under 155 days; STH cost is the average buy price of those coins."}, {"w": ["LTH cost", "LTH"], "d": "Long-term holders (LTH) hold coins for over 155 days; LTH cost is their average buy price."}, {"w": ["age-band cost"], "d": "The average buy price of each holding-age group (1–3 months, 3–6 months, 6–12 months…)."}, {"w": ["green / black ratio", "Green / black ratio"], "d": "Average cost of coins held 6 months–10 years ÷ average cost of all coins moved within 10 years. ≥ 1 only appears in deep bear markets."}, {"w": ["Realized price"], "d": "Realized cap ÷ supply = the average price at which every coin last moved."}, {"w": ["trading bullets", "Trading bullets"], "d": "Trading-core stablecoins (USDT, USDC, FDUSD, USD1, TUSD, USDD) excluding Tron — the closest proxy for money ready to buy on exchanges."}, {"w": ["L1-B"], "d": "L1's crypto funding channels: stablecoins, spot ETFs, futures basis and the rotation matrix. They only confirm L1 and never predict direction on their own."}, {"w": ["switching channels"], "d": "ETF inflows while on-chain stablecoins shrink: money moves from on-chain into ETFs — a change of pipe, not new money."}, {"w": ["NFCI"], "d": "Chicago Fed National Financial Conditions Index; below 0 = looser than average; rising over 13 weeks = tightening."}, {"w": ["real-yield states", "real yield"], "d": "The 10-year TIPS yield, split into four states by its 13-week change and level: surging, falling, high plateau, low plateau."}, {"w": ["optimism z", "Optimism composite z"], "d": "The average of standardized Nasdaq 13-week change, −VIX and the 13-week change in breakeven inflation; > 0 = more optimistic than average."}, {"w": ["funding rate", "funding"], "d": "The periodic payment between longs and shorts on perpetual futures. Positive = longs pay shorts; higher = more crowded longs."}, {"w": ["open interest"], "d": "The notional value of contracts still open; its 7-day change shows leverage building or flushing."}, {"w": ["Altseason index", "altseason index"], "d": "Share of the top-50 coins (ex stablecoins etc.) beating BTC over 30 days; this site's own construction."}, {"w": ["launchpad", "Launchpads"], "d": "Token-launch platforms (e.g. pump.fun); this site compares them by daily fees."}, {"w": ["deep-tracked"], "d": "Platforms whose fees and burns this site reconciles from its own on-chain data."}, {"w": ["halving"], "d": "Bitcoin's block-reward cut roughly every four years — the time anchor of the four-year cycle."}, {"w": ["STH-MVRV"], "d": "Price ÷ STH cost. 1 = buyers of roughly the last five months break even."}, {"w": ["+1σ pressure zone", "pressure zone"], "d": "STH cost × (4-year mean of STH-MVRV + 1 standard deviation), as a ±2% zone. Short-term buyers tend to take profit around +15–20%; after a touch it held for 30 days 63% of the time (placebo 42%)."}, {"w": ["URPD", "supply distribution"], "d": "All BTC bucketed by the price at which each coin last moved on-chain — how many coins sit at each price."}, {"w": ["supply concentration"], "d": "Share of all supply within ±5% of the current price. Only meaningful together with low volatility."}, {"w": ["large-move warning"], "d": "On when 30-day volatility is below 40% and supply concentration is at least 12%: the next 30 days tend to see bigger absolute moves. Magnitude only, not direction."}, {"w": ["SOPR"], "d": "For coins spent that day, sell price ÷ buy price; STH-SOPR covers short-term holders only. 'SOPR = 1 is the bull/bear line' failed testing."}, {"w": ["asset token"], "d": "An onchain share of a fund, treasury, gold, stock or other real-world asset. Its size is the underlying asset's size, not the issuing platform's value."}, {"w": ["platform token"], "d": "The issuing platform's or protocol's own token. Its price need not track assets on the platform; whether it earns anything shows in holder revenue."}, {"w": ["holder revenue"], "d": "The part of protocol revenue actually passed to token holders (buybacks, distributions, staking share). DefiLlama definition."}, {"w": ["protocol revenue"], "d": "The part of user-paid fees the protocol keeps after paying LPs, fund managers and others."}], "tags": {"核心": "Feeds the layer verdict.", "辅助": "Shown for context; not part of the verdict.", "观察": "Tested but not good enough; watch only.", "已验证": "Measured on our own data and passed noise / robustness checks.", "已验证·方向": "Direction is stable, but samples are few or magnitudes unstable.", "描述读数": "Describes where things stand; sets no parameters.", "监控": "Size or definition is still changing; recorded for now.", "观察项": "Tested but not usable.", "假设": "Reasoned mechanism, or holds only in some cycles.", "已证伪": "Tested and failed; shown only to explain why it is not used.", "记录中": "Self-recorded for fewer than 90 days; no percentiles yet.", "rwa_tok_reg": "DefiLlama lists a token for this protocol; it is not necessarily a platform token — identity is checked in research.", "rwa_tok_asset": "The listed token is an asset token (product share / gold / staking receipt), not a platform token.", "rwa_tok_none": "No token listed on DefiLlama. Not a confirmation of no platform token, nor of an airdrop.", "rwa_tradfi": "A fund / ETF from a traditional institution: revenue is management fees to the issuer; no platform token."}}</script>
 </main>
-<script src="/assets/ui.js?v=b788bf6c27"></script>
+<script src="/assets/ui.js?v=bcab4e5f3c"></script>
 
 
 <script>
 (function(){
-const f=document.getElementById('rf'),open=document.getElementById('rf-open');
-function fit(){try{const d=f.contentWindow.document;f.style.height=(d.documentElement.scrollHeight+4)+'px'}catch(e){}}
-function pick(){const t=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';
- const want=f.dataset[t];if(f.getAttribute('src')!==want){f.setAttribute('src',want)}if(open)open.href=want}
-f.addEventListener('load',()=>{fit();try{new ResizeObserver(fit).observe(f.contentWindow.document.body)}catch(e){};setTimeout(fit,800);setTimeout(fit,2500)});
-window.addEventListener('uc-theme',pick);window.addEventListener('resize',fit);pick();
+const o=document.getElementById('rf-open');if(!o)return;
+function pick(){o.href=document.documentElement.getAttribute('data-theme')==='light'?'raw.html':'raw-dark.html'}
+window.addEventListener('uc-theme',pick);pick();
 })();
 </script>
 </body>

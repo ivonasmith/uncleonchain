@@ -22,6 +22,7 @@
 | S6 | 首页 / 宏观页 description 用当天结论句（含「不追高、风险预算打七折」） | 搜索摘要像操作建议，且天天变 | ✅ 11-15：首页 / 宏观 / 日志 / 周月复盘改成描述页面内容 |
 | S7 | 没有主动推送收录（IndexNow） | 新页收录慢 | ✅ 11-15：`pipeline/indexnow.py`，daily.yml 定时运行推送当天变化的页面 |
 | S8 | 正文提到指标 / 币名没有自动站内链接 | 权重传不到数据页 | 待做 |
+| S9 | 研报详情页正文在 iframe 里（且 src 由 JS 设置），详情页 HTML 没有正文；raw.html / report.pdf 可被单独收录 | 研报正文收录不到详情页 | ✅ 12-11：`出网站.report_inline` 把报告 body 写进 `<article id="rbody">`，CSS 加 `#rbody` 前缀隔离，深色整块反色；base64 图片拆到 `img/`；`_headers` 给 raw*.html、report.pdf 加 `X-Robots-Tag: noindex`；`seo_check` 加「研报正文少于 500 字」检查 |
 
 ## 1. 基建（统一由一个会话做，其它会话不要动这些函数的结构）
 
