@@ -1313,9 +1313,10 @@ Chart.prototype.draw=function(){
  const pct=c.stack&&this.mode==='pct';
  let stk=null,tot=null;
  if(c.stack){tot=idx.map(i=>vis.reduce((a,s)=>a+(j.s[s.k][i]||0),0));stk=[];let base=idx.map(()=>0);
-  vis.forEach(s=>{const top=idx.map((i,n)=>{const v=j.s[s.k][i]||0;return base[n]+(pct?(tot[n]?v/tot[n]*100:0):v)});stk.push({lo:base,hi:top});base=top})}
+  const ord=vis.map((_,k)=>k);if(c.topFirst)ord.reverse();
+  ord.forEach(k=>{const s=vis[k];const top=idx.map((i,n)=>{const v=j.s[s.k][i]||0;return base[n]+(pct?(tot[n]?v/tot[n]*100:0):v)});stk[k]={lo:base,hi:top};base=top})}
  let lo=Infinity,hi=-Infinity;const all=[];
- if(c.stack){(stk.length?stk[stk.length-1].hi:[]).forEach(v=>{hi=Math.max(hi,v)});lo=0;if(pct)hi=100}
+ if(c.stack){stk.forEach(q=>q.hi.forEach(v=>{hi=Math.max(hi,v)}));lo=0;if(pct)hi=100}
  else{const cf=c.clipFrom?T0(c.clipFrom):null;vis.forEach(s=>idx.forEach(i=>{const v=j.s[s.k][i];if(v!=null&&isFinite(v)&&(!c.log||v>0)){all.push(v)}}));
   if(c.clip&&cf){const inw=[];vis.forEach(s=>idx.forEach(i=>{const v=j.s[s.k][i];if(T0(D[i])>=cf&&v!=null&&isFinite(v))inw.push(v)}));
    if(inw.length>200){inw.sort((a,b)=>a-b);c._lo=q(inw,.005);c._hi=q(inw,.995)}else{c._lo=c._hi=null}}}
@@ -1458,10 +1459,12 @@ Chart.prototype.draw=function(){
  this.plot.querySelectorAll('svg').forEach(x=>x.remove());this.plot.insertBefore(svg,this.tip);
  // 图例（在图下方）：值跟最新一天；可开关的线点一下切换
  this.leg.innerHTML='';const li=idx[idx.length-1];
+ const legItems=[];
  if(ser.length>1||c.stack)ser.forEach(s=>{const sp=document.createElement(c.toggle?'button':'span'),i=document.createElement('i');i.className=c.stack?'box':'';i.style.background=col(s);
   if(c.toggle){sp.type='button';sp.className='lg'+(self.off[s.k]?' off':'');sp.setAttribute('aria-pressed',self.off[s.k]?'false':'true');sp.onclick=()=>{self.off[s.k]=self.off[s.k]?0:1;self.draw()}}
   sp.appendChild(i);sp.appendChild(document.createTextNode(s.n+' '));if(c.novals){this.leg.appendChild(sp);return}const b=document.createElement('b');let v=null;for(let k=idx.length-1;k>=0&&v==null;k--)v=j.s[s.k][idx[k]];
-  b.textContent=v==null?'—':(c.stack&&pct?((tot[tot.length-1]?v/tot[tot.length-1]*100:0).toFixed(1)+'%'):F[c.fmt](v));sp.appendChild(b);this.leg.appendChild(sp)});
+  b.textContent=v==null?'—':(c.stack&&pct?((tot[tot.length-1]?v/tot[tot.length-1]*100:0).toFixed(1)+'%'):F[c.fmt](v));sp.appendChild(b);if(c.sort)legItems.push({sp:sp,v:v});else this.leg.appendChild(sp)});
+ if(c.sort){legItems.sort((a,b)=>(b.v==null?-Infinity:b.v)-(a.v==null?-Infinity:a.v));legItems.forEach(x=>this.leg.appendChild(x.sp))}
  const tsv=idx.map(i=>T0(D[i]));
  const bd=this.btc;let bts=null;if(bd&&bd.s.v)bts=bd.d.map(T0);
  function btcAt(t){if(!bts)return null;let a=0,b=bts.length-1;if(t<bts[0])return null;while(b-a>1){const m=(a+b)>>1;if(bts[m]<=t)a=m;else b=m}const k=bts[b]<=t?b:a;return bd.s.v[k]}
@@ -1469,10 +1472,13 @@ Chart.prototype.draw=function(){
  this.show=n=>{if(n==null||n<0){xh.setAttribute('visibility','hidden');dots.forEach(d=>d.setAttribute('visibility','hidden'));self.tip.style.display='none';return}
   const i=idx[n],x=X(tsv[n]);xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('visibility','visible');
   self.tip.innerHTML='';const hd=document.createElement('div');hd.className='td';hd.textContent=D[i]+' UTC'+(c.weekly?(ZH?' · 本周五读数':' · Friday reading'):'');self.tip.appendChild(hd);
+  const tipRows=[];
   vis.forEach((s,k)=>{const v=j.s[s.k][i];const yv=c.stack?stk[k].hi[n]:v;
    if(yv!=null&&isFinite(yv)&&(!c.log||yv>0)){dots[k].setAttribute('cx',x);dots[k].setAttribute('cy',c.stack?Y(yv):YC(yv));dots[k].setAttribute('visibility','visible')}else dots[k].setAttribute('visibility','hidden');
    const r=document.createElement('div');r.className='tr';const ii=document.createElement('i');ii.style.background=col(s);const sp=document.createElement('span');sp.textContent=s.n;
-   const b=document.createElement('b');b.textContent=v==null?'—':F[c.fmt](v)+(c.stack&&tot[n]?'  '+(v/tot[n]*100).toFixed(1)+'%':'');r.append(ii,sp,b);self.tip.appendChild(r)});
+   const b=document.createElement('b');b.textContent=v==null?'—':F[c.fmt](v)+(c.stack&&tot[n]?'  '+(v/tot[n]*100).toFixed(1)+'%':'');r.append(ii,sp,b);tipRows.push({r:r,v:v})});
+  if(c.sort)tipRows.sort((a,b)=>(b.v==null?-Infinity:b.v)-(a.v==null?-Infinity:a.v));
+  tipRows.forEach(x=>self.tip.appendChild(x.r));
   if(c.stack){const r=document.createElement('div');r.className='tr';const sp=document.createElement('span');sp.textContent=ZH?'合计':'Total';
    const b=document.createElement('b');b.textContent=usd(tot[n]);r.append(document.createElement('i'),sp,b);self.tip.appendChild(r)}
   if(c.zone&&vis.length){const v=j.s[vis[0].k][i];if(v!=null){const z=c.zone.find(q=>q.ub==null||v<q.ub);if(z){const r=document.createElement('div');r.className='tr';
