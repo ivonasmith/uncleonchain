@@ -4340,6 +4340,9 @@ def bb_quad(xm, yp, ful=None):
 
 def bb_launch_series(slug):
     """逐日发币数（工厂合约当天新铸整数供应量的币，下限）：平台质量.json 里该平台的工厂 → data/onchain/<链>.json 逐日。没有工厂记录（Solana 等）返回 None。"""
+    sol = (((G.get("SOLL") or {}).get(slug)) or {}).get("逐日")
+    if sol:
+        return dict(sol)
     fs = (((G.get("PQ") or {}).get(slug) or {}).get("发币") or {}).get("工厂") or []
     out = {}
     for f in fs:
@@ -8211,6 +8214,7 @@ def main():
     G["VALS"] = load(os.path.join(DATA, "估值序列.json"), {}) or {}
     G["BURNDAY"] = load(os.path.join(DATA, "销毁逐日.json"), {}) or {}
     G["BBD"] = ((load(os.path.join(DATA, "onchain", "回购维度.json"), {}) or {}).get("平台")) or {}   # 持币人数 + OI（拉回购维度.py）
+    G["SOLL"] = ((load(os.path.join(DATA, "onchain", "Solana发币.json"), {}) or {}).get("平台")) or {}   # Solana 逐日发币（拉Solana发币.py）
     G["PQ"] = ((load(os.path.join(DATA, "onchain", "平台质量.json"), {}) or {}).get("平台")) or {}
     G["BBH"] = load(os.path.join(DATA, "onchain", "回购日度.json"), {}) or {}   # 平台币日线 + 链上回购逐日（拉回购.py）
     fixes = load(os.path.join(DATA, "销毁修正记录.json"), []) or []
