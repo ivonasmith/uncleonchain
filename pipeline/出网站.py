@@ -4162,7 +4162,14 @@ def bb_amount_series(slug, h):
     _, bt, bu = _bb_daily(slug)
     if len(bu) >= 3:
         return bu, T("链上销毁", "on-chain burns")
-    return (dict(h), T("DefiLlama 给持币人", "DefiLlama to-holders")) if h else ({}, "")
+    if not h:
+        return {}, ""
+    out = dict(h)
+    sym = VAL_SYM.get(slug)       # DefiLlama 给持币人常晚一天：拉估值.py 的逐日「当日回购额」重叠的日子逐日一致，缺的最新一天用它补
+    for x in ((((G.get("VALS") or {}).get("代币") or {}).get(sym) or {}).get("序列") or []) if sym else []:
+        if x.get("日期") not in out and x.get("当日回购额"):
+            out[x["日期"]] = x["当日回购额"]
+    return out, T("DefiLlama 给持币人", "DefiLlama to-holders")
 
 
 def _bb_daily(slug):
@@ -4542,7 +4549,7 @@ def bb_compare_section(matrix):
                 if lines:
                     cfg["lines"] = lines
                 inner = chart_div(cfg)
-                if cut:
+                if cut and cut < max(lastd):
                     inner += f'<p class="tnote">{T(f"截至 {cut}（有的平台当天数据还没出）", f"Up to {cut} (some platforms have not reported the latest day)")}</p>'
                 if t == "l":
                     miss = "、".join(m["tk"]["符号"] for m in rows if not m["S"]["l"])
