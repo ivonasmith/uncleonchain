@@ -28,7 +28,7 @@ def step(name, args=(), timeout=None):
         return True
     t = time.time()
     try:
-        r = subprocess.run([PY, os.path.join(BASE, name), *args], cwd=BASE, timeout=timeout)
+        r = subprocess.run([PY, "-u", os.path.join(BASE, name), *args], cwd=BASE, timeout=timeout)   # -u：被杀时日志也留得下来（12-10 第二段 18 分钟零输出，没法定位）
         ok = r.returncode == 0
     except subprocess.TimeoutExpired:
         ok = False
@@ -67,7 +67,9 @@ def main():
         step("拉回购维度.py", timeout=6 * 60)    # 回购对比补充维度：持币人数（GeckoTerminal）+ Hyperliquid OI → data/onchain/回购维度.json
         step("拉Solana发币.py", timeout=10 * 60)  # Solana 平台逐日发币数（Alchemy）→ data/onchain/Solana发币.json
         step("发射台预警.py")                     # 起量预警（首次 / 二次起量、币价异动）→ data/发射台预警.json，冻结事件只追加
-    if do_slow:   # 慢步骤：每步自带限时，整段在 workflow 里还有总限时；挂了只缺链上这一块
+    if do_slow and os.environ.get("LP_SKIP_SLOW"):
+        print("── 慢步骤（链上扫描 / 线索 / 名录）按 LP_SKIP_SLOW 跳过，沿用仓库里上次的结果\n")
+    elif do_slow:   # 慢步骤：每步自带限时，整段在 workflow 里还有总限时；挂了只缺链上这一块
         step("拉链上新台.py", timeout=25 * 60)   # 链上自动发现新发射台（Robinhood / BSC / Base / Arc）
         step("拉新台线索.py", timeout=12 * 60)   # Solana 前端拆分 + GeckoTerminal 目录 + DEX Screener 自称 + 候选补身份
         step("发射台名录.py", timeout=10 * 60)   # 名录：DefiLlama 介绍 + 抓官网简介 / X / logo（data/onchain/档案.json、logo/）

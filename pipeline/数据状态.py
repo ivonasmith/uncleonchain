@@ -9,7 +9,7 @@
 
 口径：后端一律 UTC。「应有数据日」= UTC 昨天（昨天 0 点收盘的完整日）。
   交易用的模块（trading=True）全部到昨天 → ready_for_trading = true。
-  发射台三份（backfill=true）不影响 ready_for_trading，但没到昨天时 pm / retry 会再跑一遍补缺口；跑完还缺的进 stale，workflow 据此开告警 issue。
+  各板块（backfill=true）不影响 ready_for_trading，但没到昨天时 pm / retry 会再跑一遍补缺口；跑完还缺的进 stale，workflow 据此派 heal 档自愈（一天最多 3 次，不发邮件）。
   am 档（UTC 00:05）时 Coin Metrics / DefiLlama 多半还没出昨天的数，L2 / L3 晚一天是正常的，pm 档补齐。
 """
 import json, os, sys, datetime as dt
@@ -48,10 +48,10 @@ def modules(today):
         "leg": {"name": "涨跌腿", "data_date": _d(leg.get("asof")), "trading": True},
         "macro": {"name": "宏观 L1 + 解读日志", "data_date": log_d, "trading": True},
         "cal": {"name": "事件日历", "data_date": None, "updated_utc": cal.get("generated_utc"), "trading": True},
-        "core": {"name": "核心选币", "data_date": _d(core.get("last_complete_day")), "updated_utc": core.get("generated")},
-        "alpha": {"name": "Alpha 雷达", "data_date": _d(alpha.get("asof")), "updated_utc": alpha.get("generated")},
-        "aiagent": {"name": "AI Agent", "data_date": _d(aia.get("asof")), "updated_utc": aia.get("generated")},
-        "rwa": {"name": "RWA", "data_date": _d(rwa.get("asof_llama")), "updated_utc": rwa.get("generated")},
+        "core": {"name": "核心选币", "data_date": _d(core.get("last_complete_day")), "updated_utc": core.get("generated"), "backfill": True},
+        "alpha": {"name": "Alpha 雷达", "data_date": _d(alpha.get("asof")), "updated_utc": alpha.get("generated"), "backfill": True},
+        "aiagent": {"name": "AI Agent", "data_date": _d(aia.get("asof")), "updated_utc": aia.get("generated"), "backfill": True},
+        "rwa": {"name": "RWA", "data_date": _d(rwa.get("asof_llama")), "updated_utc": rwa.get("generated"), "backfill": True},
     }
     # 发射台三份数据：不进交易取数，但缺了要补跑（12-11 前补跑只看 trading 模块，发射台预警停在 12-09 没人补）
     lm, lw, ld = _j("发射台矩阵.json"), _j("发射台预警.json"), _j("平台深度.json")
@@ -71,6 +71,7 @@ def guard(slot, now):
     """am：今天 am 跑过就跳过；pm：今天 pm 跑过且交易数据齐了就跳过；retry：只在交易数据没齐时跑；auto = 兜底定时（按钟点归档）。"""
     if slot == "auto":
         slot = "am" if now.hour < 8 else "pm"
+    lp_only = False
     st = _j("refresh_status.json")
     today = now.date().isoformat()
     done = (st.get("done") or {}).get(today, [])
@@ -81,10 +82,15 @@ def guard(slot, now):
         run = "am" not in done
     elif slot == "pm":
         run = not ("pm" in done and ready and filled)
+    elif slot == "heal":   # 自愈：pm / retry 跑完还缺，就只补缺的那几块，一天最多 3 次（超了不再补，留在 stale 里）
+        tries = len([x for x in done if str(x).startswith("heal")])
+        stale = [k for k, x in m.items() if (x.get("trading") or x.get("backfill")) and not x["fresh"]]
+        run = bool(stale) and tries < 3
+        lp_only = bool(stale) and all(k.startswith("lp_") for k in stale)
     else:  # retry：交易数据没齐，或发射台有缺口，都再跑一遍
         run = not (ready and filled)
         slot = "pm"
-    return run, slot, ready
+    return run, slot, ready, lp_only
 
 
 def write(slot, outcomes, run_url, started, now):
@@ -93,7 +99,9 @@ def write(slot, outcomes, run_url, started, now):
     done = {k: v for k, v in (st.get("done") or {}).items() if k >= (now.date() - dt.timedelta(days=7)).isoformat()}
     today = now.date().isoformat()
     done.setdefault(today, [])
-    if slot not in done[today]:
+    if slot == "heal":
+        done[today].append(f"heal{len([x for x in done[today] if str(x).startswith('heal')]) + 1}")
+    elif slot not in done[today]:
         done[today].append(slot)
     ready = all(x["fresh"] for x in m.values() if x.get("trading"))
     out = {
@@ -120,12 +128,12 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     a = sys.argv[1:]
     if "--guard" in a:
-        run, slot, ready = guard(a[a.index("--guard") + 1], now)
-        print(f"run={'yes' if run else 'no'}\nslot={slot}\nready={'yes' if ready else 'no'}")
+        run, slot, ready, lp_only = guard(a[a.index("--guard") + 1], now)
+        print(f"run={'yes' if run else 'no'}\nslot={slot}\nready={'yes' if ready else 'no'}\nlp_only={'yes' if lp_only else 'no'}")
         go = os.environ.get("GITHUB_OUTPUT")
         if go:
             with open(go, "a") as f:
-                f.write(f"run={'yes' if run else 'no'}\nslot={slot}\n")
+                f.write(f"run={'yes' if run else 'no'}\nslot={slot}\nlp_only={'yes' if lp_only else 'no'}\n")
         return
     if "--write" in a:
         slot = a[a.index("--write") + 1]

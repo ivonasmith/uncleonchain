@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       slot:
-        description: "am / pm / retry / auto（auto = 按钟点）；force = 不管跑没跑过都跑"
+        description: "am / pm / retry / heal / auto（auto = 按钟点）；heal = 自愈补缺口（只补缺的，一天最多 3 次）；force = 不管跑没跑过都跑"
         default: auto
         required: false
   schedule:
@@ -25,7 +25,6 @@ on:
 permissions:
   contents: write
   actions: write
-  issues: write
 
 concurrency:
   group: refresh
@@ -37,10 +36,11 @@ env:
 jobs:
   guard:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     outputs:
       run: ${{ steps.g.outputs.run }}
       slot: ${{ steps.g.outputs.slot }}
+      lp_only: ${{ steps.g.outputs.lp_only }}
       started: ${{ steps.t.outputs.started }}
     steps:
       - uses: actions/checkout@v4
@@ -51,6 +51,8 @@ jobs:
       - id: g
         run: |
           S="${{ github.event.inputs.slot || 'auto' }}"
+          # heal：上游（DefiLlama / Coin Metrics）有时晚出数，先等 10 分钟再判断，免得立刻重跑还是缺
+          [ "$S" = "heal" ] && sleep 600
           if [ "$S" = "force" ]; then
             H=$(date -u +%H); [ "$H" -lt 8 ] && SL=am || SL=pm
             echo "run=yes" >> "$GITHUB_OUTPUT"; echo "slot=$SL" >> "$GITHUB_OUTPUT"; echo "强制跑 $SL"
@@ -67,7 +69,7 @@ jobs:
   # ---------------- 采集：互不依赖的并行跑，各自打包产物交给 publish ----------------
   btc:   # L2 → L3 → L4（L4 读本次的 l2_latest）
     needs: guard
-    if: needs.guard.outputs.run == 'yes'
+    if: needs.guard.outputs.run == 'yes' && needs.guard.outputs.lp_only != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -109,7 +111,7 @@ jobs:
 
   legcore:   # 涨跌腿 → 核心选币（核心的等权篮子读本次的 leg_latest）
     needs: guard
-    if: needs.guard.outputs.run == 'yes'
+    if: needs.guard.outputs.run == 'yes' && needs.guard.outputs.lp_only != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
@@ -150,7 +152,7 @@ jobs:
 
   side:   # 事件日历 + AI Agent + RWA（都很快，放一起）
     needs: guard
-    if: needs.guard.outputs.run == 'yes'
+    if: needs.guard.outputs.run == 'yes' && needs.guard.outputs.lp_only != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -187,7 +189,7 @@ jobs:
 
   alpha:   # Grok 自动补证最长 55 分钟，只在 am 档跑（不卡 pm 档的交易取数）
     needs: guard
-    if: needs.guard.outputs.run == 'yes'
+    if: needs.guard.outputs.run == 'yes' && needs.guard.outputs.lp_only != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -415,33 +417,16 @@ jobs:
         run: |
           python3 pipeline/数据状态.py
           python3 -c "import json;d=json.load(open('data/refresh_status.json'));print('ready_for_trading =',d['ready_for_trading'],'未到：',d['not_ready'])" || true
-      - name: 数据过期告警（pm / retry 档跑完还缺数据就开 / 更新一条 issue，GitHub 邮件通知；全齐了自动关）
-        if: always() && needs.guard.outputs.slot == 'pm'
+      - name: 自愈（pm / retry / heal 档跑完仍缺数据 → 隔 10 分钟再叫一次只补缺口的 heal 档，一天最多 3 次；不发邮件）
+        if: always() && (needs.guard.outputs.slot == 'pm' || needs.guard.outputs.slot == 'heal')
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 - <<'PY' > /tmp/stale.txt
-          import json
-          d = json.load(open("data/refresh_status.json"))
-          st = d.get("stale") or []
-          print(",".join(f"{k}（{d['modules'][k].get('data_date') or '无'}）" for k in st))
-          PY
-          STALE=$(cat /tmp/stale.txt)
-          T="数据过期告警"
-          N=$(gh api "repos/${{ github.repository }}/issues?state=open&labels=data-stale&per_page=1" -q '.[0].number' 2>/dev/null || true)
-          if [ -n "$STALE" ]; then
-            BODY="应有数据日 $(python3 -c "import json;print(json.load(open('data/refresh_status.json'))['expected_data_date'])")，跑完 pm 档仍缺：$STALE
-          运行：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            if [ -n "$N" ] && [ "$N" != "null" ]; then
-              gh api -X POST "repos/${{ github.repository }}/issues/$N/comments" -f body="$BODY" >/dev/null
-            else
-              gh api -X POST "repos/${{ github.repository }}/issues" -f title="$T" -f body="$BODY" -f "labels[]=data-stale" >/dev/null
-            fi
-          elif [ -n "$N" ] && [ "$N" != "null" ]; then
-            gh api -X POST "repos/${{ github.repository }}/issues/$N/comments" -f body="已补齐，自动关闭。" >/dev/null
-            gh api -X PATCH "repos/${{ github.repository }}/issues/$N" -f state=closed >/dev/null
-          fi
+          git pull -q --rebase origin main || true
+          STALE=$(python3 -c "import json;print(','.join(json.load(open('data/refresh_status.json')).get('stale') or []))")
+          echo "仍缺：${STALE:-无}"
+          if [ -n "$STALE" ]; then gh workflow run refresh.yml --ref main -f slot=heal || echo "heal 派发失败"; fi
       - name: IndexNow（pm 档；失败不影响）
         if: needs.guard.outputs.slot == 'pm'
         continue-on-error: true

@@ -51,7 +51,9 @@ jobs:
           fi
 
       - name: 跑日更（拉数 → 看板 → 宏观 → 解读日志 → 网站）
+        timeout-minutes: 40      # 12-11：推代码触发的这条 28 次失败（跑了整套含链上扫描，没限时被杀）；加限时，推送触发时跳过慢的链上扫描
         env:
+          LP_SKIP_SLOW: ${{ github.event_name == 'push' && '1' || '' }}
           LP_DATA: ${{ github.workspace }}/data
           LP_OUT: ${{ github.workspace }}/build
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
