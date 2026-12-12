@@ -1,118 +1,116 @@
 {
  "schema": 1,
  "note": "UTC。expected_data_date = 昨天（UTC 0 点收盘的完整日）。ready_for_trading = 交易用模块（trading=true）全部到 expected_data_date。",
- "generated_utc": "2026-12-11T17:20:17Z",
- "slot": "heal",
- "started_utc": "2026-12-11T16:13:44Z",
- "run_url": "https://github.com/ivonasmith/uncleonchain/actions/runs/48822505292",
- "expected_data_date": "2026-12-10",
+ "generated_utc": "2026-12-12T00:46:26Z",
+ "slot": "am",
+ "started_utc": "2026-12-12T00:05:43Z",
+ "run_url": "https://github.com/ivonasmith/uncleonchain/actions/runs/48903113415",
+ "expected_data_date": "2026-12-11",
  "ready_for_trading": true,
  "not_ready": [],
- "stale": [],
+ "stale": [
+  "aiagent"
+ ],
  "modules": {
   "l2": {
    "name": "L2 周期",
-   "data_date": "2026-12-10",
-   "updated_utc": "2026-12-11 08:31",
+   "data_date": "2026-12-11",
+   "updated_utc": "2026-12-12 00:06",
    "trading": true,
    "fresh": true
   },
   "l3": {
    "name": "L3 筹码",
-   "data_date": "2026-12-10",
-   "updated_utc": "2026-12-11 08:32",
+   "data_date": "2026-12-11",
+   "updated_utc": "2026-12-12 00:06",
    "trading": true,
    "fresh": true
   },
   "l4": {
    "name": "L4 情绪",
-   "data_date": "2026-12-10",
-   "updated_utc": "2026-12-11 08:32",
+   "data_date": "2026-12-11",
+   "updated_utc": "2026-12-12 00:06",
    "trading": true,
    "stale_source": false,
    "fresh": true
   },
   "leg": {
    "name": "涨跌腿",
-   "data_date": "2026-12-10",
+   "data_date": "2026-12-11",
    "trading": true,
    "fresh": true
   },
   "macro": {
    "name": "宏观 L1 + 解读日志",
-   "data_date": "2026-12-10",
+   "data_date": "2026-12-11",
    "trading": true,
    "fresh": true
   },
   "cal": {
    "name": "事件日历",
    "data_date": null,
-   "updated_utc": "2026-12-11 08:32",
+   "updated_utc": "2026-12-12 00:08",
    "trading": true,
    "fresh": true
   },
   "core": {
    "name": "核心选币",
-   "data_date": "2026-12-10",
-   "updated_utc": "2026-12-11 08:37 UTC",
+   "data_date": "2026-12-11",
+   "updated_utc": "2026-12-12 00:12 UTC",
    "backfill": true,
    "fresh": true
   },
   "alpha": {
    "name": "Alpha 雷达",
-   "data_date": "2026-12-10",
-   "updated_utc": "2026-12-11T08:31:13+00:00",
+   "data_date": "2026-12-11",
+   "updated_utc": "2026-12-12T00:05:55+00:00",
    "backfill": true,
    "fresh": true
   },
   "aiagent": {
    "name": "AI Agent",
    "data_date": "2026-12-10",
-   "updated_utc": "2026-12-11T08:32:35Z",
+   "updated_utc": "2026-12-12T00:08:03Z",
    "backfill": true,
-   "fresh": true
+   "fresh": false
   },
   "rwa": {
    "name": "RWA",
-   "data_date": "2026-12-10",
-   "updated_utc": "2026-12-11T08:32:58+00:00",
+   "data_date": "2026-12-11",
+   "updated_utc": "2026-12-12T00:08:41+00:00",
    "backfill": true,
    "fresh": true
   },
   "lp_matrix": {
    "name": "发射台矩阵",
-   "data_date": "2026-12-10",
-   "updated_utc": "2026-12-11T16:24:36+00:00",
+   "data_date": "2026-12-11",
+   "updated_utc": "2026-12-12T00:06:14+00:00",
    "backfill": true,
    "fresh": true
   },
   "lp_deep": {
    "name": "发射台平台深度",
-   "data_date": "2026-12-10",
-   "updated_utc": "2026-12-11T16:28:22+00:00",
+   "data_date": "2026-12-11",
+   "updated_utc": "2026-12-12T00:10:11+00:00",
    "backfill": true,
    "fresh": true
   },
   "lp_alert": {
    "name": "发射台预警",
-   "data_date": "2026-12-10",
-   "updated_utc": "2026-12-11T17:17:04+00:00",
+   "data_date": "2026-12-11",
+   "updated_utc": "2026-12-12T00:44:54+00:00",
    "backfill": true,
    "fresh": true
   }
  },
  "steps": {
-  "btc": "skipped",
-  "legcore": "skipped",
-  "side": "skipped",
-  "alpha": "skipped",
+  "btc": "success",
+  "legcore": "success",
+  "side": "success",
+  "alpha": "success",
   "launchpad": "success"
  },
  "done": {
-  "2026-12-04": [
-   "am",
-   "pm"
-  ],
   "2026-12-05": [
    "pm"
   ],
@@ -137,6 +135,9 @@
    "am",
    "pm",
    "heal1"
+  ],
+  "2026-12-12": [
+   "am"
   ]
  }
 }
