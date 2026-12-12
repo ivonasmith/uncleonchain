@@ -4487,6 +4487,40 @@ def bb_quadrant_svg(rows, hi=None):
     return s + "</svg>"
 
 
+def bb_rule_dialog(rows):
+    """回购对比 ⓘ 弹窗（ivona 12-12）：各币回购规则表（读 config/launchpad_capture.json）+ 公式 + 象限判定阈值 + 缺数处理。"""
+    rr = ""
+    for m in rows:
+        rl = m["rule"]
+        if rl:
+            rr += (f'<tr><td class="l"><b>{esc(m["tk"]["符号"])}</b></td><td class="l">{esc(rl["费用"])}</td><td>{rl["留存"]:.0%}</td><td>{rl["回购比例"]:.0%}</td><td><b>{m["cap"]:.1%}</b></td>'
+                   f'<td class="l">{esc(rl["执行"])}</td><td>{esc(rl["核验"])}</td></tr>')
+        else:
+            rr += f'<tr><td class="l"><b>{esc(m["tk"]["符号"])}</b></td><td class="l muted" colspan="6">{T("还没登记回购规则，理论回购和兑现率待接入，只显示实付", "No buyback rule on file: rule-based buyback and fulfilment pending, paid only")}</td></tr>'
+    li = lambda zh, en: f"<li>{T(zh, en)}</li>"  # noqa: E731
+    return (f'<dialog class="uc-dlg" id="dlg-bbrule" aria-labelledby="dlg-bbrule-t"><div class="dh"><h3 id="dlg-bbrule-t">{T("公式、规则与判定阈值", "Formulas, rules and thresholds")}</h3>'
+            f'<button type="button" data-close aria-label="{T("关闭", "Close")}">×</button></div><div class="db">'
+            f'<p><b>{T("理论 vs 实付", "Rule-based vs paid")}</b>{CN}{T("理论 = 按平台公开规则算出的应回购额；实付 = 链上销毁，或 DefiLlama 平台自报的「给持币人」。两边分开算，缺数写「待接入」，不当 0。", "Rule-based = what the platform’s published rule says should be bought back; paid = on-chain burns or DefiLlama self-reported “to holders”. Kept apart; missing data reads pending, never 0.")}</p>'
+            f'<ul style="line-height:1.8;padding-left:18px">'
+            + li("理论日回购额 = 当日总手续费 × 协议留存 × 回购比例（捕获率 = 留存 × 回购比例）", "Rule-based daily buyback = daily fees × retained share × buyback share (capture = retained × buyback)")
+            + li("年化回购率 = 每天「回购额 ÷ 当天市值」× 365，近 30 日取均值；实付、理论同口径", "Annualized rate = daily buyback ÷ that day’s market cap × 365, 30-day average; paid and rule-based use the same basis")
+            + li("兑现率 = 近 30 日实付 ÷ 理论；低于 50% 在读数后追加「兑现率偏低」", "Fulfilment = 30d paid ÷ rule-based; under 50% appends “low fulfilment” to the reading")
+            + li("手续费动量 = 近 7 日日均手续费 ÷ 近 28 日日均；大于 1 = 升温，等于 1 = 和近 28 日一样热", "Fee momentum = 7d avg fees ÷ 28d avg; above 1 = heating up, 1 = same pace as the last 28 days")
+            + li("回购收益率 = 近 30 日年化回购额 ÷ 市值；回购市盈率 = 1 ÷ 收益率", "Yield = 30d annualized buyback ÷ market cap; buyback P/E = 1 ÷ yield")
+            + li("池子 ÷ 市值 = DexScreener 最深池流动性 ÷ 市值；OI ÷ 市值 = Hyperliquid 永续未平仓 × 标记价 ÷ 市值", "LP / cap = deepest DexScreener pool liquidity ÷ market cap; OI / cap = Hyperliquid perp open interest × mark price ÷ market cap")
+            + f'</ul><div class="tw"><table><thead><tr><th class="l">{T("平台币", "Token")}</th><th class="l">{T("费用", "Fee")}</th><th>{T("协议留存", "Retained")}</th><th>{T("回购比例", "Buyback")}</th><th>{T("捕获率", "Capture")}</th>'
+            f'<th class="l">{T("执行方式", "Execution")}</th><th>{T("规则核验", "Check")}</th></tr></thead><tbody>{rr}</tbody></table></div>'
+            f'<p class="tnote">{T("规则来自大叔研究稿，站里没有独立核验；「估算」「未知」的币，兑现率仅供参考。", "Rules come from the author’s research and are not independently verified; fulfilment for “estimated” / “unknown” tokens is indicative only.")}</p>'
+            f'<p style="margin-top:12px"><b>{T("读数标签（象限，以 0 为界，初值未回测）", "Reading tags (quadrants split at 0; initial thresholds, not backtested)")}</b></p>'
+            f'<div class="tw"><table><thead><tr><th class="l">{T("读数", "Reading")}</th><th class="l">{T("条件", "Condition")}</th></tr></thead><tbody>'
+            f'<tr><td class="l"><b>{T("空拉盘预警", "Pump without fees")}</b></td><td class="l">{T("币价 7 日涨，手续费动量 ≤ 0%（手续费没跟上）", "7d price up while fee momentum ≤ 0% (fees not following)")}</td></tr>'
+            f'<tr><td class="l"><b>{T("趋势共振主升", "Fees and price rising together")}</b></td><td class="l">{T("币价 7 日涨，手续费动量 > 0%", "7d price up and fee momentum > 0%")}</td></tr>'
+            f'<tr><td class="l"><b>{T("基本面先行 · 黄金坑", "Fundamentals first · golden pit")}</b></td><td class="l">{T("币价 7 日没涨，手续费动量 > 0%", "7d price not up and fee momentum > 0%")}</td></tr>'
+            f'<tr><td class="l"><b>{T("冰点观望", "Frozen")}</b></td><td class="l">{T("币价 7 日没涨，手续费动量 ≤ 0%", "7d price not up and fee momentum ≤ 0%")}</td></tr>'
+            f'</tbody></table></div><p class="tnote">{T("缺币价或动量时读数写「—」，不判断。只描述位置，不是买卖建议。", "Reads “—” when price or momentum is missing. A description of position, not advice.")}</p>'
+            f'</div></dialog>')
+
+
 def bb_compare_section(matrix):
     """发射台一级页「回购对比」（大叔 12-10 换成《发射台矩阵 V2.0》）：趋势图前 LP_TOP_N 名里自家币有回购的平台。
     上：一张卡五个标签（单位市值日回购 / 手续费动量 / 回购收益率 / 日回购额 / 象限）；中：横向对比表；下：逐币 30 日对照（理论 vs 实付回购 + 币价 + 四张读数）。"""
@@ -4619,7 +4653,8 @@ w.querySelectorAll('.bb-toks button').forEach(function(b){b.addEventListener('cl
              "Basis: paid buyback = burned tokens × daily close, or DefiLlama self-reported “to holders”; rule-based = daily fees × retained share × buyback share (rules from the author’s research, not independently verified); "
              "fulfilment = 30d paid ÷ rule-based; fee momentum = 7d avg ÷ 28d avg; yield = 30d annualized buyback ÷ mkt cap, P/E = 1 ÷ yield; reward/risk from 30d daily highs and lows; pool depth = deepest DexScreener pool ÷ mkt cap. "
              "Holders = GeckoTerminal token info; OI = Hyperliquid perps (open interest × mark price; “no perp” = not listed there, not zero; other venues not wired); launches = factory mints. Where a source is missing the cell says pending — never estimated. Readings, not advice.")
-    return (f'<h2 id="buyback">{T("回购对比", "Buyback comparison")} <span class="sub">{T(f"趋势图前 {LP_TOP_N} 名里，自家币有回购的 {len(rows)} 个：{names}", f"of the top {LP_TOP_N} in the trend chart, {len(rows)} have own-token buybacks: {names}")}</span></h2>'
+    return (f'<h2 id="buyback">{T("回购对比", "Buyback comparison")} <span class="sub">{T(f"趋势图前 {LP_TOP_N} 名里，自家币有回购的 {len(rows)} 个：{names}", f"of the top {LP_TOP_N} in the trend chart, {len(rows)} have own-token buybacks: {names}")}</span> '
+            f'<button type="button" class="info" data-dlg="dlg-bbrule" aria-label="{T("公式、规则与判定阈值", "Formulas, rules and thresholds")}">i</button></h2>{bb_rule_dialog(rows)}'
             f'<div class="card" id="bbcard" style="padding:14px 18px"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px">'
             f'<div class="tabs-bar bb-panes">{bar}</div><div class="tabs-bar bb-toks" style="justify-content:flex-end">{tbar}</div></div>{body}{info}</div>'
             f'{table}'
