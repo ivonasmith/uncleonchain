@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T00:46:26+00:00",
+ "generated": "2026-12-12T09:00:30+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -28,7 +28,7 @@
   {
    "board": "core",
    "name": "龙头选币",
-   "tasks": 4,
+   "tasks": 3,
    "issues": 0
   },
   {
@@ -222,15 +222,15 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:9591",
-     "name": "Candles",
+     "key": "g:parent#metric",
+     "name": "Metric V1",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
     },
     {
-     "key": "g:parent#metric",
-     "name": "Metric V1",
+     "key": "g:9591",
+     "name": "Candles",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -264,8 +264,8 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:2977",
-     "name": "Merkl",
+     "key": "g:6432",
+     "name": "OnRe",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -278,8 +278,8 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:6432",
-     "name": "OnRe",
+     "key": "g:2977",
+     "name": "Merkl",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -506,18 +506,6 @@
    "note": null
   },
   {
-   "board": "core",
-   "id": "core:leaders:SOL:MACRO_OLD",
-   "title": "SOL 决策台：宏观 L1 当天读数「数据不足」，决策台沿用 2026-12-01 的「中性·警戒」（0.5x）；原因和排查入口见 /status/",
-   "who": "大叔",
-   "pri": 1,
-   "deliver": null,
-   "ref": "/core/#leaders/SOL",
-   "items": null,
-   "n": null,
-   "note": null
-  },
-  {
    "board": "aiagent",
    "id": "aiagent:pkg:A1-服务层真实性",
    "title": "A1 服务层真实性",
@@ -735,24 +723,24 @@
      "name": "Pons V2"
     },
     {
-     "slug": "stonkfun",
-     "name": "StonkFun"
-    },
-    {
      "slug": "launchlab",
      "name": "LaunchLab"
+    },
+    {
+     "slug": "stonkfun",
+     "name": "StonkFun"
     },
     {
      "slug": "bonk.fun-launchpad",
      "name": "BONK.fun Launchpad"
     },
     {
-     "slug": "ascend-launchpad",
-     "name": "Ascend Launchpad"
-    },
-    {
      "slug": "meteora-dynamic-bonding-curve",
      "name": "Meteora Dynamic Bonding Curve"
+    },
+    {
+     "slug": "ascend-launchpad",
+     "name": "Ascend Launchpad"
     },
     {
      "slug": "binance-alpha",
@@ -775,20 +763,20 @@
      "name": "four.meme"
     },
     {
-     "slug": "pons-v1",
-     "name": "Pons V1"
-    },
-    {
      "slug": "bags",
      "name": "Bags"
     },
     {
-     "slug": "noxa-fun",
-     "name": "NOXA Fun"
+     "slug": "pons-v1",
+     "name": "Pons V1"
     },
     {
      "slug": "stockereum",
      "name": "Stockereum"
+    },
+    {
+     "slug": "noxa-fun",
+     "name": "NOXA Fun"
     },
     {
      "slug": "metaplex",
@@ -807,16 +795,16 @@
      "name": "GlazeCorp Launchpad"
     },
     {
-     "slug": "argus-world",
-     "name": "Argus World"
-    },
-    {
      "slug": "rise.rich",
      "name": "Rise.rich"
     },
     {
      "slug": "pools",
      "name": "Pools"
+    },
+    {
+     "slug": "argus-world",
+     "name": "Argus World"
     }
    ],
    "n": 25,
@@ -917,8 +905,8 @@
    "deliver": "alpha/research/<同名>.en.md（Claude 接进网站）",
    "ref": null,
    "items": [
-    "Alpha标的筛选研究体系.md",
     "研究进度.md",
+    "Alpha标的筛选研究体系.md",
     "交易所上币回报研究.md",
     "案例库.md"
    ],
@@ -1633,11 +1621,11 @@
    "deliver": "alpha/review/codex_2026-12-12_checks.json"
   },
   {
-   "key": "alpha:g:9591",
+   "key": "alpha:g:parent#metric",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Candles",
+   "name": "Metric V1",
    "missing": [
     "M",
     "A",
@@ -1657,11 +1645,11 @@
    "deliver": "alpha/review/codex_2026-12-12_checks.json"
   },
   {
-   "key": "alpha:g:parent#metric",
+   "key": "alpha:g:9591",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Metric V1",
+   "name": "Candles",
    "missing": [
     "M",
     "A",
@@ -1777,11 +1765,11 @@
    "deliver": "alpha/review/codex_2026-12-12_checks.json"
   },
   {
-   "key": "alpha:g:2977",
+   "key": "alpha:g:6432",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Merkl",
+   "name": "OnRe",
    "missing": [
     "M",
     "A",
@@ -1825,11 +1813,11 @@
    "deliver": "alpha/review/codex_2026-12-12_checks.json"
   },
   {
-   "key": "alpha:g:6432",
+   "key": "alpha:g:2977",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "OnRe",
+   "name": "Merkl",
    "missing": [
     "M",
     "A",
@@ -2200,6 +2188,33 @@
    "deliver": "alpha/review/codex_2026-12-12_checks.json"
   },
   {
+   "key": "alpha:g:8866",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "evidence",
+   "name": "Loan Meme",
+   "missing": [
+    "M",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "独立关联地址/自成交及去补贴留存审计未完成。",
+    "未独立重放全部费用与支付，适配器方法可能更新。",
+    "官方计划不等于代币已发行或用户已获得权益；当前链上代币状态/分配需另核。",
+    "官方原始表态日期 U，不用页面读取日期代替。"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "partial",
+   "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
+   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+  },
+  {
    "key": "alpha:g:parent#hyperdash",
    "board": "alpha",
    "priority": 2,
@@ -2244,33 +2259,6 @@
     "独立关联地址/自成交及去补贴留存审计未完成。",
     "未独立重放全部费用与支付，适配器方法可能更新。",
     "当前官方自身 token/积分/空投立场及适用日期 U。",
-    "官方原始表态日期 U，不用页面读取日期代替。"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "partial",
-   "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
-  },
-  {
-   "key": "alpha:g:8866",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "evidence",
-   "name": "Loan Meme",
-   "missing": [
-    "M",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "独立关联地址/自成交及去补贴留存审计未完成。",
-    "未独立重放全部费用与支付，适配器方法可能更新。",
-    "官方计划不等于代币已发行或用户已获得权益；当前链上代币状态/分配需另核。",
     "官方原始表态日期 U，不用页面读取日期代替。"
    ],
    "source_refs": [
