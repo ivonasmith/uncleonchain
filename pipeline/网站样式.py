@@ -1142,7 +1142,7 @@ document.querySelectorAll('[data-feedback]').forEach(a=>{const zh=document.docum
   else if(/^share\w*\(/.test(t.getAttribute('onclick')||''))tk('share_image',{page:pg});
   else if(t.tagName==='A'&&/^https:\/\/(x|twitter)\.com\/Uncle_Onchain\/?$/i.test(t.href))tk('x_click',{page:pg})},true);
  // 报告 / 日志 / 文章读到底（滚到 90%）记一次
- if(/\/(reports|journal|macro|rotation|narrative)\/[^/]+\/$/.test(pg)&&document.querySelector('#rf,.article')){let done=false;
+ if(/\/(reports|journal|macro|rotation|narrative)\/[^/]+\/$/.test(pg)&&document.querySelector('#rf,#rbody,.article')){let done=false;
   const chk=()=>{if(done)return;const h=document.documentElement.scrollHeight;if(h<innerHeight*1.5)return;
    if(scrollY+innerHeight>=h*0.9){done=true;tk('read_end',{page:pg})}};
   window.addEventListener('scroll',chk,{passive:true})}

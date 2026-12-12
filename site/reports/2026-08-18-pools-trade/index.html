@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://uncleonchain.com/reports/2026-08-18-pools-trade/">
 <link rel="alternate" hreflang="zh-CN" href="https://uncleonchain.com/reports/2026-08-18-pools-trade/"><link rel="alternate" hreflang="en" href="https://uncleonchain.com/en/reports/2026-08-18-pools-trade/"><link rel="alternate" hreflang="x-default" href="https://uncleonchain.com/reports/2026-08-18-pools-trade/">
 <meta property="og:url" content="https://uncleonchain.com/reports/2026-08-18-pools-trade/"><meta property="og:locale" content="zh_CN">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "2,263 场众筹，55 场毕业，无人赚钱：pools.trade 拆解报告 · Web3研报", "description": "Uniswap 在 Robinhood Chain 亲自下场做发射台的 14 天：毕业率 2.43%（55 / 2,263），单笔出价中位数 $20，已毕业代币的参与者相对清算价平均浮亏 71%。", "url": "https://uncleonchain.com/reports/2026-08-18-pools-trade/", "mainEntityOfPage": "https://uncleonchain.com/reports/2026-08-18-pools-trade/", "inLanguage": "zh-CN", "dateModified": "2026-11-29", "author": {"@type": "Organization", "name": "链上大叔研究台", "url": "https://uncleonchain.com/", "logo": "https://uncleonchain.com/assets/favicon-192.png", "sameAs": ["https://x.com/Uncle_Onchain"]}, "publisher": {"@type": "Organization", "name": "链上大叔研究台", "url": "https://uncleonchain.com/", "logo": "https://uncleonchain.com/assets/favicon-192.png", "sameAs": ["https://x.com/Uncle_Onchain"]}, "image": "https://uncleonchain.com/assets/og.png", "datePublished": "2026-08-18"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "2,263 场众筹，55 场毕业，无人赚钱：pools.trade 拆解报告 · Web3研报", "description": "Uniswap 在 Robinhood Chain 亲自下场做发射台的 14 天：毕业率 2.43%（55 / 2,263），单笔出价中位数 $20，已毕业代币的参与者相对清算价平均浮亏 71%。", "url": "https://uncleonchain.com/reports/2026-08-18-pools-trade/", "mainEntityOfPage": "https://uncleonchain.com/reports/2026-08-18-pools-trade/", "inLanguage": "zh-CN", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "链上大叔研究台", "url": "https://uncleonchain.com/", "logo": "https://uncleonchain.com/assets/favicon-192.png", "sameAs": ["https://x.com/Uncle_Onchain"]}, "publisher": {"@type": "Organization", "name": "链上大叔研究台", "url": "https://uncleonchain.com/", "logo": "https://uncleonchain.com/assets/favicon-192.png", "sameAs": ["https://x.com/Uncle_Onchain"]}, "image": "https://uncleonchain.com/assets/og.png", "datePublished": "2026-08-18"}</script>
 <meta property="og:title" content="2,263 场众筹，55 场毕业，无人赚钱：pools.trade 拆解报告 · Web3研报 · 链上大叔研究台"><meta property="og:description" content="Uniswap 在 Robinhood Chain 亲自下场做发射台的 14 天：毕业率 2.43%（55 / 2,263），单笔出价中位数 $20，已毕业代币的参与者相对清算价平均浮亏 71%。">
 <meta property="og:type" content="article"><meta property="og:site_name" content="链上大叔研究台">
 <meta property="og:image" content="https://uncleonchain.com/assets/og.png">
@@ -19,7 +19,222 @@
 <link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css?v=1666ea8879">
-
+<style>#rbody{all:revert;display:block;position:relative;color-scheme:light;border-radius:14px;overflow:clip;border:1px solid var(--line);margin:0 0 8px;font-size:16px;text-align:left}#rbody :where(:not(svg,svg *)){all:revert}#rbody :where(.shell)>*{min-width:0}html[data-theme=dark] #rbody{color-scheme:dark}html[data-theme=dark] #rbody img{filter:brightness(.9)}
+#rbody{--ink:#1c1a17;--mut:#5c544a;--faint:#7d756a;--acc:#15628f;--warn:#c02128;--line:#ece7e0;--bg:#fff;--soft:#faf8f5;color-scheme:light}
+#rbody *{box-sizing:border-box}
+#rbody{scroll-behavior:smooth}
+#rbody{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif}
+#rbody .wrap{max-width:920px;margin:0 auto;padding:60px 28px 120px}
+#rbody h1{font-family:Georgia,"Songti SC",serif;font-size:42px;line-height:1.12;letter-spacing:-.01em;margin:0 0 10px}
+#rbody h2{font-family:Georgia,"Songti SC",serif;font-size:27px;margin:64px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+#rbody h3{font-size:18px;margin:32px 0 8px}
+#rbody h4{font-size:15px;margin:22px 0 6px;color:var(--mut)}
+#rbody p{margin:10px 0}
+#rbody .lede{font-size:18px;color:var(--mut);margin:0 0 26px;max-width:70ch}
+#rbody nav.toc{background:var(--soft);border-radius:12px;padding:16px 20px;margin:28px 0 8px;font-size:14.5px;columns:2;column-gap:32px}
+#rbody nav.toc a{display:block;color:var(--acc);text-decoration:none;padding:3px 0}
+#rbody nav.toc a:hover{text-decoration:underline}
+#rbody table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+#rbody th,#rbody td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+#rbody th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:600}
+#rbody td.n,#rbody th.n{text-align:right;font-variant-numeric:tabular-nums}
+#rbody tr.hl td{background:#fdf8ee}
+#rbody code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.8px;background:var(--soft);padding:1px 5px;border-radius:4px;word-break:break-all}
+#rbody .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
+#rbody .kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+#rbody .kpi2 b{display:block;font-family:Georgia,serif;font-size:23px;line-height:1.2}
+#rbody .kpi2 span{font-size:11.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+#rbody .kpi em{display:block;font-style:normal;font-size:12.5px;color:var(--mut);margin-top:4px}
+#rbody .flag{border-left:3px solid var(--warn);background:#fbeeee;padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0}
+#rbody .flag b{color:var(--warn)}
+#rbody .note{border-left:3px solid var(--acc);background:var(--soft);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0}
+#rbody ul,#rbody ol{margin:10px 0;padding-left:22px}
+#rbody li{margin:6px 0}
+#rbody small,#rbody .src{color:var(--faint);font-size:13px}
+#rbody a{color:var(--acc)}
+#rbody .pill{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mut);border:1px solid var(--line);margin-left:6px;vertical-align:2px}
+#rbody figure{margin:22px 0}
+#rbody figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+#rbody .steps{counter-reset:s;list-style:none;padding:0}
+#rbody .steps li{counter-increment:s;position:relative;padding-left:38px;margin:14px 0}
+#rbody .steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+@media(max-width:680px){#rbody .kpi2{grid-template-columns:1fr 1fr}
+#rbody .kpis{grid-template-columns:1fr 1fr}
+#rbody nav.toc{columns:1}}
+#rbody .rh{position:relative;background:linear-gradient(135deg,#edf2f5 0%,#f8f3e8 100%);border:1px solid #e6e8e8;border-radius:14px;padding:30px 34px 28px 40px;overflow:hidden;margin:0 0 30px;break-inside:avoid}
+#rbody .rh::before,#rbody .rl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#326574,#8a6d1f 55%,#bb2827)}
+#rbody .rh .tag{display:inline-block;border-radius:0;font-size:12px;font-weight:700;letter-spacing:1.5px;color:#6b551a;background:#fbf9f3;border:1px solid #e0d6c0;padding:6px 12px;line-height:1.4}
+#rbody .rh h1{font-family:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC","Noto Serif SC",serif;font-size:clamp(28px,5.6vw,42px);line-height:1.22;color:#1c1a17;margin:22px 0 12px;font-weight:700;letter-spacing:-.3px;text-wrap:balance;border:0;padding:0}
+#rbody .rh .sub{font-family:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC","Noto Serif SC",serif;font-style:italic;font-size:18px;line-height:1.6;color:#3a352e;margin:0 0 20px}
+#rbody .rh .chips{display:flex;flex-wrap:wrap;gap:10px}
+#rbody .rh .chip{display:inline-block;font-size:13px;padding:7px 13px;border:1px solid #d9d2c8;background:#fff;color:#3a352e;line-height:1.3;border-radius:0;font-weight:400}
+#rbody .rh .chip.gold{background:#f6f0e0;border-color:#e6dcc0;color:#6b551a}
+#rbody .rh .chip.blue{background:#eaf2f7;border-color:#bcd3e0;color:#15628f}
+#rbody .rh .src{font-size:13px;line-height:1.7;color:#7d756a;margin:18px 0 0;padding:0;border:0}
+#rbody .rl{position:relative;background:linear-gradient(135deg,#ebf1f4,#f3f2ef);border:1px solid #dde4e8;border-radius:14px;padding:22px 28px 22px 36px;overflow:hidden;margin:0 0 26px;font-size:17px;line-height:1.75;color:#1c1a17;break-inside:avoid}
+#rbody .rl::before{background:#15628f}
+@media(max-width:640px){#rbody .rh{padding:22px 18px 20px 24px}
+#rbody .rl{padding:18px 16px 18px 22px}}
+#rbody .kpi2{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:24px 0}
+#rbody .kpi2 div{background:#fff;padding:14px 16px}
+#rbody .kpi2 b{display:block;font-family:Georgia,serif;font-size:25px;line-height:1.15;color:var(--ink)}
+#rbody .kpi2 span{font-size:12px;color:var(--faint);display:block;margin-top:3px}
+#rbody figure{margin:22px 0;padding:0}
+#rbody figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.55}
+#rbody .fix{background:#fbeeee;border-left:3px solid var(--warn);padding:12px 16px;margin:18px 0;border-radius:0 6px 6px 0;font-size:14.5px}
+#rbody .fix b{color:var(--warn)}
+#rbody .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:700px){#rbody .two{grid-template-columns:1fr}}
+#rbody .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:20px;background:var(--soft);border:1px solid var(--line);color:var(--mut);vertical-align:middle;margin-left:6px}
+#rbody .tag.g{background:#eef4f8;border-color:#c9dce8;color:var(--acc)}
+#rbody .tag.r{background:#fbeeee;border-color:#f1cccd;color:var(--warn)}
+#rbody td.n,#rbody th.n{text-align:right;font-variant-numeric:tabular-nums}
+#rbody .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+#rbody ol.path{counter-reset:s;list-style:none;padding:0}
+#rbody ol.path li{position:relative;padding:0 0 0 42px;margin:16px 0}
+#rbody ol.path li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--soft);border:1px solid var(--line);text-align:center;line-height:25px;font-size:13px;color:var(--mut)}
+#rbody .shot{width:100%;border:1px solid #d9d2c8;border-radius:8px;display:block;background:#111}
+#rbody .story{background:var(--soft);border-radius:10px;padding:24px 28px;margin:26px 0}
+#rbody .story p{margin:12px 0}
+#rbody .story p:first-child{margin-top:0}
+#rbody .story p:last-child{margin-bottom:0}
+#rbody .dialog{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:18px 0}
+#rbody .dialog p{margin:9px 0;font-size:15.5px;line-height:1.6}
+#rbody .who{display:inline-block;min-width:3.6em;color:var(--acc);font-weight:600}
+#rbody .dialog .who.b{color:var(--mut)}
+#rbody .op{border-left:3px solid var(--acc);padding:2px 0 2px 18px;margin:26px 0 14px}
+#rbody .op p{margin:6px 0;font-size:16.5px}
+#rbody .op b{color:var(--acc)}
+#rbody .verdict{background:var(--soft);border-radius:8px;padding:14px 18px;margin:14px 0;font-size:15px}
+#rbody .scroll{overflow-x:auto}
+#rbody .scroll table{min-width:820px;font-size:13.5px}
+#rbody .quote{font-style:normal;color:var(--mut);background:var(--soft);padding:2px 7px;border-radius:4px;display:inline}
+#rbody table{border-top:1.5px solid #3a352e;border-bottom:1.5px solid #3a352e}
+#rbody thead th{border-bottom:1px solid #a39a8e;padding-top:11px;padding-bottom:8px}
+#rbody tbody tr:nth-child(even){background:#faf8f5}
+#rbody tbody tr:last-child td{border-bottom:none}
+#rbody th,#rbody td{border-bottom:1px solid #f1ece5}
+@media print{#rbody table{page-break-inside:avoid}
+#rbody thead{display:table-header-group}}
+html[data-theme=dark] #rbody{--ink:#dddad6;--mut:#b1a89e;--faint:#948c81;--acc:#67b9e9;--warn:#e2575d;--line:#2b2722;--bg:#111111;--soft:#1b1813;color-scheme:light}
+html[data-theme=dark] #rbody *{box-sizing:border-box}
+html[data-theme=dark] #rbody{scroll-behavior:smooth}
+html[data-theme=dark] #rbody{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Helvetica,Arial,sans-serif}
+html[data-theme=dark] #rbody .wrap{max-width:920px;margin:0 auto;padding:60px 28px 120px}
+html[data-theme=dark] #rbody h1{font-family:Georgia,"Songti SC",serif;font-size:42px;line-height:1.12;letter-spacing:-.01em;margin:0 0 10px}
+html[data-theme=dark] #rbody h2{font-family:Georgia,"Songti SC",serif;font-size:27px;margin:64px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+html[data-theme=dark] #rbody h3{font-size:18px;margin:32px 0 8px}
+html[data-theme=dark] #rbody h4{font-size:15px;margin:22px 0 6px;color:var(--mut)}
+html[data-theme=dark] #rbody p{margin:10px 0}
+html[data-theme=dark] #rbody .lede{font-size:18px;color:var(--mut);margin:0 0 26px;max-width:70ch}
+html[data-theme=dark] #rbody nav.toc{background:var(--soft);border-radius:12px;padding:16px 20px;margin:28px 0 8px;font-size:14.5px;columns:2;column-gap:32px}
+html[data-theme=dark] #rbody nav.toc a{display:block;color:var(--acc);text-decoration:none;padding:3px 0}
+html[data-theme=dark] #rbody nav.toc a:hover{text-decoration:underline}
+html[data-theme=dark] #rbody table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+html[data-theme=dark] #rbody th,html[data-theme=dark] #rbody td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+html[data-theme=dark] #rbody th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:600}
+html[data-theme=dark] #rbody td.n,html[data-theme=dark] #rbody th.n{text-align:right;font-variant-numeric:tabular-nums}
+html[data-theme=dark] #rbody tr.hl td{background:#231c0f}
+html[data-theme=dark] #rbody code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.8px;background:var(--soft);padding:1px 5px;border-radius:4px;word-break:break-all}
+html[data-theme=dark] #rbody .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
+html[data-theme=dark] #rbody .kpi{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+html[data-theme=dark] #rbody .kpi2 b{display:block;font-family:Georgia,serif;font-size:23px;line-height:1.2}
+html[data-theme=dark] #rbody .kpi2 span{font-size:11.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+html[data-theme=dark] #rbody .kpi em{display:block;font-style:normal;font-size:12.5px;color:var(--mut);margin-top:4px}
+html[data-theme=dark] #rbody .flag{border-left:3px solid var(--warn);background:#221212;padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0}
+html[data-theme=dark] #rbody .flag b{color:var(--warn)}
+html[data-theme=dark] #rbody .note{border-left:3px solid var(--acc);background:var(--soft);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0}
+html[data-theme=dark] #rbody ul,html[data-theme=dark] #rbody ol{margin:10px 0;padding-left:22px}
+html[data-theme=dark] #rbody li{margin:6px 0}
+html[data-theme=dark] #rbody small,html[data-theme=dark] #rbody .src{color:var(--faint);font-size:13px}
+html[data-theme=dark] #rbody a{color:var(--acc)}
+html[data-theme=dark] #rbody .pill{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mut);border:1px solid var(--line);margin-left:6px;vertical-align:2px}
+html[data-theme=dark] #rbody figure{margin:22px 0}
+html[data-theme=dark] #rbody figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+html[data-theme=dark] #rbody .steps{counter-reset:s;list-style:none;padding:0}
+html[data-theme=dark] #rbody .steps li{counter-increment:s;position:relative;padding-left:38px;margin:14px 0}
+html[data-theme=dark] #rbody .steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#111111;font-size:13px;display:flex;align-items:center;justify-content:center}
+@media(max-width:680px){html[data-theme=dark] #rbody .kpi2{grid-template-columns:1fr 1fr}
+html[data-theme=dark] #rbody .kpis{grid-template-columns:1fr 1fr}
+html[data-theme=dark] #rbody nav.toc{columns:1}}
+html[data-theme=dark] #rbody .rh{position:relative;background:linear-gradient(135deg,#191e21 0%,#262116 100%);border:1px solid #252626;border-radius:14px;padding:30px 34px 28px 40px;overflow:hidden;margin:0 0 30px;break-inside:avoid}
+html[data-theme=dark] #rbody .rh::before,html[data-theme=dark] #rbody .rl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#84baca,#dec06d 55%,#dd5c5b)}
+html[data-theme=dark] #rbody .rh .tag{display:inline-block;border-radius:0;font-size:12px;font-weight:700;letter-spacing:1.5px;color:#e2ca89;background:#1d1b12;border:1px solid #443d30;padding:6px 12px;line-height:1.4}
+html[data-theme=dark] #rbody .rh h1{font-family:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC","Noto Serif SC",serif;font-size:clamp(28px,5.6vw,42px);line-height:1.22;color:#dddad6;margin:22px 0 12px;font-weight:700;letter-spacing:-.3px;text-wrap:balance;border:0;padding:0}
+html[data-theme=dark] #rbody .rh .sub{font-family:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC","Noto Serif SC",serif;font-style:italic;font-size:18px;line-height:1.6;color:#c9c3bb;margin:0 0 20px}
+html[data-theme=dark] #rbody .rh .chips{display:flex;flex-wrap:wrap;gap:10px}
+html[data-theme=dark] #rbody .rh .chip{display:inline-block;font-size:13px;padding:7px 13px;border:1px solid #3e3a34;background:#111111;color:#c9c3bb;line-height:1.3;border-radius:0;font-weight:400}
+html[data-theme=dark] #rbody .rh .chip.gold{background:#2b2619;border-color:#433d2b;color:#e2ca89}
+html[data-theme=dark] #rbody .rh .chip.blue{background:#171f24;border-color:#313e46;color:#67b9e9}
+html[data-theme=dark] #rbody .rh .src{font-size:13px;line-height:1.7;color:#948c81;margin:18px 0 0;padding:0;border:0}
+html[data-theme=dark] #rbody .rl{position:relative;background:linear-gradient(135deg,#1a2023,#1f1e1b);border:1px solid #262b2e;border-radius:14px;padding:22px 28px 22px 36px;overflow:hidden;margin:0 0 26px;font-size:17px;line-height:1.75;color:#dddad6;break-inside:avoid}
+html[data-theme=dark] #rbody .rl::before{background:#67b9e9}
+@media(max-width:640px){html[data-theme=dark] #rbody .rh{padding:22px 18px 20px 24px}
+html[data-theme=dark] #rbody .rl{padding:18px 16px 18px 22px}}
+html[data-theme=dark] #rbody .kpi2{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:24px 0}
+html[data-theme=dark] #rbody .kpi2 div{background:#111111;padding:14px 16px}
+html[data-theme=dark] #rbody .kpi2 b{display:block;font-family:Georgia,serif;font-size:25px;line-height:1.15;color:var(--ink)}
+html[data-theme=dark] #rbody .kpi2 span{font-size:12px;color:var(--faint);display:block;margin-top:3px}
+html[data-theme=dark] #rbody figure{margin:22px 0;padding:0}
+html[data-theme=dark] #rbody figcaption{font-size:12.5px;color:var(--faint);margin-top:8px;line-height:1.55}
+html[data-theme=dark] #rbody .fix{background:#221212;border-left:3px solid var(--warn);padding:12px 16px;margin:18px 0;border-radius:0 6px 6px 0;font-size:14.5px}
+html[data-theme=dark] #rbody .fix b{color:var(--warn)}
+html[data-theme=dark] #rbody .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:700px){html[data-theme=dark] #rbody .two{grid-template-columns:1fr}}
+html[data-theme=dark] #rbody .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:20px;background:var(--soft);border:1px solid var(--line);color:var(--mut);vertical-align:middle;margin-left:6px}
+html[data-theme=dark] #rbody .tag.g{background:#151c21;border-color:#28353c;color:var(--acc)}
+html[data-theme=dark] #rbody .tag.r{background:#221212;border-color:#3a2021;color:var(--warn)}
+html[data-theme=dark] #rbody td.n,html[data-theme=dark] #rbody th.n{text-align:right;font-variant-numeric:tabular-nums}
+html[data-theme=dark] #rbody .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+html[data-theme=dark] #rbody ol.path{counter-reset:s;list-style:none;padding:0}
+html[data-theme=dark] #rbody ol.path li{position:relative;padding:0 0 0 42px;margin:16px 0}
+html[data-theme=dark] #rbody ol.path li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--soft);border:1px solid var(--line);text-align:center;line-height:25px;font-size:13px;color:var(--mut)}
+html[data-theme=dark] #rbody .shot{width:100%;border:1px solid #3e3a34;border-radius:8px;display:block;background:#e1e1e1}
+html[data-theme=dark] #rbody .story{background:var(--soft);border-radius:10px;padding:24px 28px;margin:26px 0}
+html[data-theme=dark] #rbody .story p{margin:12px 0}
+html[data-theme=dark] #rbody .story p:first-child{margin-top:0}
+html[data-theme=dark] #rbody .story p:last-child{margin-bottom:0}
+html[data-theme=dark] #rbody .dialog{background:#111111;border:1px solid var(--line);border-radius:8px;padding:16px 20px;margin:18px 0}
+html[data-theme=dark] #rbody .dialog p{margin:9px 0;font-size:15.5px;line-height:1.6}
+html[data-theme=dark] #rbody .who{display:inline-block;min-width:3.6em;color:var(--acc);font-weight:600}
+html[data-theme=dark] #rbody .dialog .who.b{color:var(--mut)}
+html[data-theme=dark] #rbody .op{border-left:3px solid var(--acc);padding:2px 0 2px 18px;margin:26px 0 14px}
+html[data-theme=dark] #rbody .op p{margin:6px 0;font-size:16.5px}
+html[data-theme=dark] #rbody .op b{color:var(--acc)}
+html[data-theme=dark] #rbody .verdict{background:var(--soft);border-radius:8px;padding:14px 18px;margin:14px 0;font-size:15px}
+html[data-theme=dark] #rbody .scroll{overflow-x:auto}
+html[data-theme=dark] #rbody .scroll table{min-width:820px;font-size:13.5px}
+html[data-theme=dark] #rbody .quote{font-style:normal;color:var(--mut);background:var(--soft);padding:2px 7px;border-radius:4px;display:inline}
+html[data-theme=dark] #rbody table{border-top:1.5px solid #c9c3bb;border-bottom:1.5px solid #c9c3bb}
+html[data-theme=dark] #rbody thead th{border-bottom:1px solid #756c5f;padding-top:11px;padding-bottom:8px}
+html[data-theme=dark] #rbody tbody tr:nth-child(even){background:#1b1813}
+html[data-theme=dark] #rbody tbody tr:last-child td{border-bottom:none}
+html[data-theme=dark] #rbody th,html[data-theme=dark] #rbody td{border-bottom:1px solid #27231d}
+@media print{html[data-theme=dark] #rbody table{page-break-inside:avoid}
+html[data-theme=dark] #rbody thead{display:table-header-group}}
+html[data-theme=dark] #rbody [fill="#faf8f5"]{fill:#1b1813}
+html[data-theme=dark] #rbody [stroke="#ece7e0"]{stroke:#2b2722}
+html[data-theme=dark] #rbody [fill="#5c544a"]{fill:#b1a89e}
+html[data-theme=dark] #rbody [stroke="#15628f"]{stroke:#67b9e9}
+html[data-theme=dark] #rbody [stroke="#c02128"]{stroke:#e2575d}
+html[data-theme=dark] #rbody [fill="#c02128"]{fill:#e2575d}
+html[data-theme=dark] #rbody [fill="#15628f"]{fill:#67b9e9}
+html[data-theme=dark] #rbody [fill="#eef4f8"]{fill:#151c21}
+html[data-theme=dark] #rbody [stroke="#c9dce8"]{stroke:#28353c}
+html[data-theme=dark] #rbody [fill="#1c1a17"]{fill:#dddad6}
+html[data-theme=dark] #rbody [stroke="#7d756a"]{stroke:#948c81}
+html[data-theme=dark] #rbody [fill="#fbeeee"]{fill:#221212}
+html[data-theme=dark] #rbody [stroke="#f1cccd"]{stroke:#3a2021}
+html[data-theme=dark] #rbody [stroke="#d9d2c8"]{stroke:#3e3a34}
+html[data-theme=dark] #rbody [fill="#fdfaec"]{fill:#24210f}
+html[data-theme=dark] #rbody [stroke="#e8dba0"]{stroke:#59512f}
+html[data-theme=dark] #rbody [stroke="#0b6b5a"]{stroke:#86f3df}
+html[data-theme=dark] #rbody [fill="#0b6b5a"]{fill:#86f3df}
+html[data-theme=dark] #rbody [fill="#9fc3d8"]{fill:#3c505c}
+html[data-theme=dark] #rbody [fill="#8a6d1f"]{fill:#dec06d}
+html[data-theme=dark] #rbody [fill="#7d756a"]{fill:#948c81}
+html[data-theme=dark] #rbody [fill="#8a5a22"]{fill:#dba96e}
+@media(max-width:767px){#rbody table{display:block;overflow-x:auto;max-width:100%}#rbody,#rbody code,#rbody .mono{overflow-wrap:anywhere}#rbody :where(div){min-width:0}}</style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a4ab5991-72d0-4aa6-8670-4990dd3643b5" data-domains="uncleonchain.com"></script>
 </head>
 <body>
@@ -29,12 +244,581 @@
 <aside class="side">
 <a class="brand" href="/"><img class="av" src="/assets/avatar-96.png" alt="链上大叔"><span><b>链上大叔研究台</b><i>UNCLE ONCHAIN · TERMINAL</i></span></a>
 <div class="tools"><span class="lang" role="tablist" aria-label="Language"><a href="/reports/2026-08-18-pools-trade/" class="on" hreflang="zh-CN" role="tab">中文</a><a href="/en/reports/2026-08-18-pools-trade/" class="" hreflang="en" role="tab">EN</a></span><button class="thm" type="button" aria-label="切换浅色 / 深色" title="切换浅色 / 深色"><svg class="ic moon" viewBox="0 0 16 16"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><svg class="ic sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg></button></div>
-<nav class="snav"><div class="sgrp">Terminal</div><a href="/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg>终端总览</a><a href="/macro/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M1.5 10.5c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0c.9-1.8 1.9-2.6 2.9-2.2M1.5 5.5c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0"/></svg>宏观仪表盘</a><a href="/launchpad/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3 14V8.5M8 14V2.5M13 14V6"/><path d="M1.5 14h13"/></svg>发射台矩阵</a><a href="/core/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>龙头选币</a><a href="/alpha/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/><path d="M8 8l4.2-4.2"/></svg>Alpha 雷达</a><div class="nsubs"><span class="nsubl">选币来源</span><a href="/smart-money/" class="nsub">聪明钱</a><a href="/ai-agent/" class="nsub">AI Agent</a><a href="/rwa/" class="nsub">RWA</a></div><a href="/reports/" class="on"><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3 1.8h7l3 3v9.4H3z"/><path d="M10 1.8v3h3M5.5 11.5V9.5M8 11.5V7.5M10.5 11.5V8.5"/></svg>Web3研报</a><a href="/journal/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3.5 1.8h9v12.4h-9z"/><path d="M6 5h4M6 8h4M6 11h2.5"/></svg>解读日志</a><div class="sgrp">Records</div><a href="/methodology/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2 12.5 12.5 2l1.5 1.5L3.5 14H2z"/><path d="M9.5 5l1.5 1.5M7.5 7l1 1M5.5 9l1.5 1.5"/></svg>口径与规则</a><a href="/status/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M1.5 8h3l1.8-4.5 3 9L11.2 8h3.3"/></svg>数据状态</a><a href="/corrections/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>更正记录</a><a href="/about/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/></svg>关于</a><button type="button" class="navbtn" data-guide><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/></svg>新手说明</button><a href="/changelog/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3.5 1.8h9v12.4h-9z"/><path d="M6 5h4M6 8h4M6 11h2.5"/></svg>更新日志<span class="ver">v2026.12.11.1</span><i class="rdot" hidden></i></a></nav>
+<nav class="snav"><div class="sgrp">Terminal</div><a href="/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg>终端总览</a><a href="/macro/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M1.5 10.5c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0c.9-1.8 1.9-2.6 2.9-2.2M1.5 5.5c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0"/></svg>宏观仪表盘</a><a href="/launchpad/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3 14V8.5M8 14V2.5M13 14V6"/><path d="M1.5 14h13"/></svg>发射台矩阵</a><a href="/core/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>龙头选币</a><a href="/alpha/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/><path d="M8 8l4.2-4.2"/></svg>Alpha 雷达</a><div class="nsubs"><span class="nsubl">选币来源</span><a href="/smart-money/" class="nsub">聪明钱</a><a href="/ai-agent/" class="nsub">AI Agent</a><a href="/rwa/" class="nsub">RWA</a></div><a href="/reports/" class="on"><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3 1.8h7l3 3v9.4H3z"/><path d="M10 1.8v3h3M5.5 11.5V9.5M8 11.5V7.5M10.5 11.5V8.5"/></svg>Web3研报</a><a href="/journal/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3.5 1.8h9v12.4h-9z"/><path d="M6 5h4M6 8h4M6 11h2.5"/></svg>解读日志</a><div class="sgrp">Records</div><a href="/methodology/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2 12.5 12.5 2l1.5 1.5L3.5 14H2z"/><path d="M9.5 5l1.5 1.5M7.5 7l1 1M5.5 9l1.5 1.5"/></svg>口径与规则</a><a href="/status/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M1.5 8h3l1.8-4.5 3 9L11.2 8h3.3"/></svg>数据状态</a><a href="/corrections/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>更正记录</a><a href="/about/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/></svg>关于</a><button type="button" class="navbtn" data-guide><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/></svg>新手说明</button><a href="/changelog/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3.5 1.8h9v12.4h-9z"/><path d="M6 5h4M6 8h4M6 11h2.5"/></svg>更新日志<span class="ver">v2026.12.12.1</span><i class="rdot" hidden></i></a></nav>
 <div class="sfoot"><div class="live"><i></i>数据更新 新加坡时间 12-12 08:45</div>
 <a href="https://x.com/Uncle_Onchain" target="_blank" rel="noopener">𝕏 @Uncle_Onchain</a> <a class="sfb" href="#" data-feedback>✎ 反馈 / 纠错</a><p>本站只给数据和过程记录，不构成任何投资建议；不对任何交易结果负责。</p></div>
 </aside><label for="navtg" class="scrim"></label>
 <main class="main"><div class="mi">
-<nav class="crumbs" aria-label="breadcrumb"><a href="/reports/">Web3研报</a><span class="sep">/</span><span class="cur" aria-current="page">2,263 场众筹，55 场毕业，无人赚钱：pools.trade 拆解报告</span></nav><p class="tnote rtools"><a class="btn-dl" href="report.pdf" download="uncleonchain-2026-08-18-pools-trade.pdf">下载 PDF</a><a id="rf-open" href="raw.html" target="_blank" rel="noopener">在新窗口全屏阅读 ↗</a></p><iframe id="rf" data-light="raw.html" data-dark="raw-dark.html" title="2,263 场众筹，55 场毕业，无人赚钱：pools.trade 拆解报告" style="width:100%;border:1px solid var(--line);border-radius:14px;min-height:80vh;display:block;background:var(--card)"></iframe>
+<nav class="crumbs" aria-label="breadcrumb"><a href="/reports/">Web3研报</a><span class="sep">/</span><span class="cur" aria-current="page">2,263 场众筹，55 场毕业，无人赚钱：pools.trade 拆解报告</span></nav><p class="tnote rtools"><a class="btn-dl" href="report.pdf" download="uncleonchain-2026-08-18-pools-trade.pdf">下载 PDF</a><a id="rf-open" href="raw.html" target="_blank" rel="noopener">在新窗口全屏阅读 ↗</a></p><article id="rbody" data-theme="light" lang="zh-CN"><div class="wrap">
+<header class="rh"><span class="tag">产品拆机 · 第 01 期</span><h1>2,263 场众筹，55 场毕业，无人赚钱</h1><p class="sub">pools.trade 拆解报告 —— Uniswap 亲自下场做发射台的 14 天</p><div class="chips"><span class="chip">链上大叔 · 流动性到 Alpha</span><span class="chip gold">产品拆机 · 第 01 期</span><span class="chip blue">数据截至 2026-08-18</span></div></header>
+<div class="rl">Uniswap 在 Robinhood Chain 上的发币与交易平台，上线 14 天（2026-08-05 → 08-18）。本报告以链上数据、已验证合约源码、前端 JS 包与官方白皮书为一手依据，拆解它的机制设计、实际运作与产品得失。所有关键参数均可回溯到交易哈希、合约地址或源码行。</div>
+
+<div class="kpi2">
+<div><b>2.43%</b><span>Crowd Launch 毕业率（55 / 2,263，全量链上扫描）</span></div>
+<div><b>−98.3%</b><span>Crowd Launch 日发币量衰减（8/5 → 8/16）</span></div>
+<div><b>0.2899%</b><span>每笔交易实际总费率（LP 0.25% + 协议 0.04%）</span></div>
+<div><b>$20</b><span>全平台单笔出价中位数（门槛需约 $5,000）</span></div>
+<div><b>−71%</b><span>已毕业代币参与者相对清算价的平均浮亏（5/5 全亏）</span></div>
+<div><b>13.55 ETH</b><span>两个费用金库累计沉淀（约 $25.7K）</span></div>
+</div>
+
+<nav class="toc">
+<b>目录</b>
+<a href="#s0">0. 缘起：那笔谁都拿不走的 SOL</a>
+<a href="#s1">1. 需求来源：Uniswap 到底要解决什么</a>
+<a href="#s2">2. 机制设计：完整规则与链上参数</a>
+<a href="#s3">3. 用户路径：三类角色的真实旅程</a>
+<a href="#s4">4. 实际运作：14 天的数据事实</a>
+<a href="#s5">5. 竞品对比</a>
+<a href="#s6">6. 风险与机会</a>
+<a href="#s7">7. 我的四个判断</a>
+<a href="#s8">8. 结论：三层试验的判定</a>
+<a href="#s9">附录：参数表、口径说明、方法论</a>
+</nav>
+
+<h2 id="s0">0. 缘起：那笔谁都拿不走的 SOL</h2>
+<div class="story">
+<p>设计 IDO 募资模块时，我算出了一个不太舒服的结论。</p>
+<p>规则很简单：单场上限 100 SOL，单地址 5 SOL，募到的钱直接去 bonding curve 上买入，然后<b>按买完之后的最新价</b>给所有人发币。这样每个人的成本都等于开盘价，谁也别想靠价差套利——按均价发的话，拿到筹码立刻卖出就是无风险利润。</p>
+<p>代价是会剩下一笔筹码，从来没进过任何人的口袋。所以当所有人一起卖的时候，他们收回的 SOL 一定少于投进去的 100 SOL，差额永远留在池子里。平台没拿，用户没拿，项目方也拿不走。</p>
+<div class="dialog">
+<p><span class="who">我</span>那笔收不回来的 SOL，在服务谁？</p>
+<p><span class="who b">技术</span>撑着池子深度，盘子不容易被砸穿。</p>
+<p><span class="who">我</span>所以受益的是盘子，不是人。而且真到归零那天它会被换走，换走它的是最后卖出的那批人，不是当初出钱的人。</p>
+<p><span class="who b">技术</span>照这么说，长期受益的是公链，和跑得快的那批人。</p>
+</div>
+<p>一堆散户凑钱，给一条公链的池子做了永久捐赠，顺便补贴了跑得快的人。</p>
+<p>我想知道别人怎么处理这件事，于是找到了 pools.trade——Uniswap 亲自下场，在一条新链上，流动性明确写着永久锁定。第一个答案在 §2.9：这不是设计缺陷，是一条可以精确画出来的曲线。第二个答案在 §7.4。</p>
+</div>
+<p class="note">阅读方式：第 1–6 章是机制拆解与链上数据，尽量只写能被交易哈希证实的东西；第 7 章是我作为产品经理的四个判断，不想看观点可以直接跳到第 8 章。</p>
+
+<h2 id="s1">1. 需求来源：Uniswap 到底要解决什么</h2>
+
+<h3>1.1 明面上的问题：bonding curve 的三个结构性缺陷</h3>
+<p>CCA 白皮书（<span class="mono">whitepaper_cca.pdf</span>，2025-11，作者含 Hayden Adams、Ciamac Moallemi）把目标写得很直白，只有两条：<b>价格发现</b>——"在不确定和信息不对称下，确定一个公平、可信的市场价格"；<b>流动性引导</b>——"确保形成足够资本以支撑活跃、稳定的交易，同时价格与最新信息挂钩"。</p>
+<p>它对现有方案的批评构成了需求来源。对 pump.fun 式的 bonding curve：<span class="quote">"其核心脆弱性在于一次性执行：买家提交的交易立即针对当前 AMM 状态执行，使结果高度依赖交易时序、内存池排序与执行延迟，从而暴露于抢跑和三明治等 MEV 攻击。"</span>对传统的统一价格 / 荷兰式拍卖：<span class="quote">"由于清算价取决于总需求，出价者缺乏早期出价的激励，导致参与集中在最后一刻，在链上环境中形成狙击。"</span></p>
+<p>把这两条批评拼起来，就得到 CCA 的设计约束：<b>（a）不能一次性成交</b>，否则拼手速；<b>（b）不能只在结束时结算</b>，否则拼最后一秒。答案就是"连续清算"——把供应切成几万个区块逐步释放，每个区块用统一价成交一小片，并给早进场的钱一个价格上的好处。</p>
+
+<h3>1.2 暗面上的需求：一条新链的冷启动与发行入口</h3>
+<p>只看白皮书会低估这个产品。Robinhood Chain 是 2026 年新上线的 Arbitrum Orbit 链（chainId 4663，约 100ms 出块）。对 Uniswap 来说，pools.trade 同时解决了几个更商业的问题：</p>
+<table>
+<thead><tr><th style="width:22%">需求方</th><th>要什么</th><th>pools.trade 怎么给</th></tr></thead>
+<tbody>
+<tr><td>Uniswap 协议</td><td>成为新链上的默认 AMM，锁定资产发行的第一入口与第一笔交易</td><td>所有代币毕业后必须迁移进 Uniswap v4 池（PoolManager <span class="mono">0x8366a3…</span>），LP 永久锁定，无法被搬走</td></tr>
+<tr><td>Uniswap 前端 / 钱包 / API</td><td>订单流与分发位</td><td>发币、认购、二级交易全在 pools.trade 内完成；代币自动出现在 Uniswap 生态的聚合与列表里</td></tr>
+<tr><td>Robinhood Chain</td><td>TVL、地址数、日活交易</td><td>上线首日创建 10,506 个代币（DeFiLlama 口径，同期 Pons 7,210）</td></tr>
+<tr><td>项目发行方</td><td>零成本发币 + 一笔启动资金 + 可持续的手续费收入</td><td>无平台费；Crowd 成功即拿到募集的 ETH；可开启创始人费长期抽成</td></tr>
+<tr><td>散户买方</td><td>不被狙击、能买到、失败能退钱</td><td>统一清算价、4 小时窗口、未毕业全额退款</td></tr>
+</tbody>
+</table>
+<p class="note">注：官方博客（blog.uniswap.org，2026-08-05）反复强调的"<b>no launchpad fees</b>"只对发行环节成立。链上实测每个 pools.trade 的 v4 池都带 <span class="mono">protocolFee = 1638800</span>（买卖双向各 400 pips = 0.04%），由 <span class="mono">V4FeeAdapter 0x6d0009…</span> 统一设置、归集到 TokenJar <span class="mono">0x2aC03e…</span>。交易环节 Uniswap 是收费的（详见 §2.8）。</p>
+
+<h3>1.3 目标用户画像</h3>
+<p>从机制门槛倒推，这个产品实际服务六类人，其中只有前两类真正被照顾到：</p>
+<table>
+<thead><tr><th style="width:24%">画像</th><th>核心诉求</th><th>机制适配度</th></tr></thead>
+<tbody>
+<tr><td>有社区的项目方</td><td>公平发行 + 一次性募资</td><td><span class="tag g">高</span>只要能拉到 ≥$5K 的 ETH 认购即可毕业</td></tr>
+<tr><td>Crypto 原生早期参与者</td><td>拿到低于清算价的成本</td><td><span class="tag g">高</span>越早进场均价越低（§4.5 量化）</td></tr>
+<tr><td>量化 / 脚本玩家</td><td>规则化套利</td><td><span class="tag g">高</span>但优势从"手速"变成"算得准 + 钱够多"</td></tr>
+<tr><td>传统股票用户（Robinhood 客群）</td><td>看得懂、买得到</td><td><span class="tag r">低</span>4 小时窗口、maxPrice 不可见、需自签退款（§3.4）</td></tr>
+<tr><td>无流量的匿名发币者</td><td>发了就有人买</td><td><span class="tag r">极低</span>97.6% 的场次募不到 $5K</td></tr>
+<tr><td>RWA / 合规资产发行方</td><td>可审计的价格发现</td><td><span class="tag r">禁止</span>前端免责声明明确："禁止将 Pools 用于 meme coin 以外的资产"</td></tr>
+</tbody>
+</table>
+<h2 id="s2">2. 机制设计：完整规则与链上参数</h2>
+
+<h3>2.1 两条产品线</h3>
+<p>pools.trade 只有两种发币模式，在创建弹窗里二选一。二者共用同一套代币工厂（<span class="mono">TokenFactory 0x000000e2…</span>）和同一个 LiquidityLauncher（<span class="mono">0x0000FffFBE8e…</span> v3.2.0），区别在于"价格怎么定"。</p>
+<table>
+<thead><tr><th style="width:20%"></th><th>Instant Launch（即时）</th><th>Crowd Launch（众筹，CCA）</th></tr></thead>
+<tbody>
+<tr><td>定价方式</td><td>经典 bonding curve，立即可买卖</td><td>连续清算拍卖，4 小时窗口后才能交易</td></tr>
+<tr><td>起始估值</td><td>固定 <span class="mono">initialTick = 198,050</span> → 2.507 ETH FDV ≈ <b>$4,760</b></td><td>底价 FDV ≈ 0.53 ETH ≈ <b>$1,000</b>（按创建时 ETH 价折算）</td></tr>
+<tr><td>总供应</td><td>1,000,000,000 枚（全部进曲线）</td><td>1,000,000,000 枚，其中 <b>500,000,000 拍卖</b>、500,000,000 预留做 LP</td></tr>
+<tr><td>门槛</td><td>无</td><td>募集 ≥ 5× 底价 FDV（实测 2.6405 ETH ≈ $5,000，对应 $10K 毕业 FDV），否则全额退款</td></tr>
+<tr><td>失败可能</td><td>不存在"失败"，只有没人买</td><td>存在：未达标即退款，代币成为无池僵尸币</td></tr>
+<tr><td>抗狙击</td><td>无（创建者与买家同区块竞争）</td><td>有：逐块统一价 + 早进场价格优势</td></tr>
+<tr><td>实际使用量（8/16 单日）</td><td><b>746</b> 个</td><td><b>23</b> 个</td></tr>
+</tbody>
+</table>
+
+<h3>2.2 Instant Launch：参数已全部固化在合约里</h3>
+<p>两个策略合约分别对应"开启创始人费"和"关闭创始人费"，均已验证源码：<span class="mono">0x23f82095…</span>（fee ON，带 FeeSplitter <span class="mono">0xeFF166AA…</span>）与 <span class="mono">0xad44D55E…</span>（fee OFF）。硬编码常量：<span class="mono">TOTAL_SUPPLY = 1e9e18</span>、<span class="mono">LP_FEE = 2500</span>（0.25%）、<span class="mono">TICK_SPACING = 25</span>、<span class="mono">MIN_LAUNCH_TICK = −160,100</span>、<span class="mono">MAX_INITIAL_TICK = 251,325</span>。</p>
+<p>创建者可以在同一笔交易里买入（<span class="mono">distributeWithNative</span>），这就是官方所说的"创建者在代币发射的同一区块买入"的抗狙击设计——本质是<b>把第一枪的权利留给创建者自己</b>，而不是消除狙击。实例：NODEBOX 创建交易 <span class="mono">0x68a09148…</span> 在一个 multicall 里完成建币 + 0.1 ETH 自购。</p>
+
+<h3>2.3 Crowd Launch 的时间结构：4 个小时分成了 13 步</h3>
+<p>这是最容易被误解的地方。窗口长度 <b>144,000 区块 ≈ 4 小时</b>（100ms 出块）。供应释放进度存在链上一段 SSTORE2 数据里（Robincat 的指针 <span class="mono">0x6123b3a5…</span>），解码后是 13 组 <span class="mono">(uint24 mps, uint40 blockDelta)</span>，mps 之和恰好等于 <span class="mono">1e7</span>（100%）。</p>
+<figure><svg viewBox="0 0 760 300" width="100%" style="max-width:760px;font-family:-apple-system,Segoe UI,sans-serif" role="img" aria-label="13步释放曲线"><rect x="58" y="18" width="684" height="240" fill="#faf8f5"/><line x1="58" y1="258.0" x2="742" y2="258.0" stroke="#ece7e0"/><text x="50" y="262.0" text-anchor="end" font-size="11" fill="#5c544a">0%</text><line x1="58" y1="198.0" x2="742" y2="198.0" stroke="#ece7e0"/><text x="50" y="202.0" text-anchor="end" font-size="11" fill="#5c544a">25%</text><line x1="58" y1="138.0" x2="742" y2="138.0" stroke="#ece7e0"/><text x="50" y="142.0" text-anchor="end" font-size="11" fill="#5c544a">50%</text><line x1="58" y1="78.0" x2="742" y2="78.0" stroke="#ece7e0"/><text x="50" y="82.0" text-anchor="end" font-size="11" fill="#5c544a">75%</text><line x1="58" y1="18.0" x2="742" y2="18.0" stroke="#ece7e0"/><text x="50" y="22.0" text-anchor="end" font-size="11" fill="#5c544a">100%</text><text x="58.0" y="276" text-anchor="middle" font-size="11" fill="#5c544a">0min</text><text x="229.0" y="276" text-anchor="middle" font-size="11" fill="#5c544a">60min</text><text x="400.0" y="276" text-anchor="middle" font-size="11" fill="#5c544a">120min</text><text x="571.0" y="276" text-anchor="middle" font-size="11" fill="#5c544a">180min</text><text x="742.0" y="276" text-anchor="middle" font-size="11" fill="#5c544a">240min</text><path d="M58.0,258.0 L144.24575,244.055424 L211.672,230.087544 L273.44575,216.042144 L331.81375,202.18128000000002 L387.76875,188.04528 L441.88075,174.101472 L494.50124999999997,160.010256 L545.87725,145.99272000000002 L596.1940000000001,132.00996 L645.5845,118.03504800000002 L694.1532500000001,104.047248 L741.9952499999999,90.02702399999998 L742.0,18.0" fill="none" stroke="#15628f" stroke-width="2.5"/><line x1="741.9952499999999" y1="90.024" x2="742.0" y2="18.0" stroke="#c02128" stroke-width="3"/><circle cx="742.0" cy="18.0" r="4" fill="#c02128"/><text x="736.0" y="10.0" text-anchor="end" font-size="12" font-weight="600" fill="#c02128">最后 1 个区块释放 30.01%</text><text x="390.5" y="166.8" font-size="12" fill="#15628f">前 12 步 · 每步约 5.8% · 共 69.99%</text><text x="58" y="14" font-size="11" fill="#5c544a">累计释放比例（mps/1e7）</text></svg><figcaption>13 步供应释放曲线。前 12 步各释放约 5.8% 且节奏加速，最后一个区块一次性释放 30.01%。数据来自 Robincat 拍卖 pointer 指向的 SSTORE2 字节码解码。</figcaption></figure>
+<table>
+<thead><tr><th>步</th><th class="n">mps</th><th class="n">占供应</th><th class="n">持续区块</th><th class="n">约合时长</th><th class="n">累计释放</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="n">32</td><td class="n">5.81%</td><td class="n">18,157</td><td class="n">30.3 min</td><td class="n">5.81%</td></tr>
+<tr><td>2</td><td class="n">41</td><td class="n">5.82%</td><td class="n">14,195</td><td class="n">23.7 min</td><td class="n">11.63%</td></tr>
+<tr><td>3–11</td><td class="n">45 → 57</td><td class="n">各 ≈5.83%</td><td class="n">13,005 → 10,225</td><td class="n">21.7 → 17.0 min</td><td class="n">64.16%</td></tr>
+<tr><td>12</td><td class="n">58</td><td class="n">5.84%</td><td class="n">10,072</td><td class="n">16.8 min</td><td class="n">69.99%</td></tr>
+<tr><td><b>13</b></td><td class="n"><b>3,001,126</b></td><td class="n"><b>30.01%</b></td><td class="n"><b>1</b></td><td class="n"><b>0.1 秒</b></td><td class="n">100.00%</td></tr>
+</tbody>
+</table>
+<p>前 12 步每步释放约 5.8%，每步的持续区块数<b>递减</b>（18,157 → 10,072），意味着<b>单位时间的供应释放速度是加速的</b>。而最后一个区块一次性释放剩下的 <b>30.01%</b>（约 1.5 亿枚）。</p>
+<p class="note">这个"末尾一次性 30%"的设计有明确用途：它保证了拍卖到最后一刻仍有大量筹码可成交，使得任何在窗口内提交的订单都还有被填满的机会；同时它让最终清算价不可能因为"最后没货"而虚高。但它的副作用是——最后一个区块的成交量占全场三成，谁的订单在那一刻还活着（maxPrice 高于清算价），谁就吃下这一大块。</p>
+
+<h3>2.4 清算价的形成：三条不变量</h3>
+<p>核心逻辑在 <span class="mono">ContinuousClearingAuction.sol</span> 的 <span class="mono">_checkpointAtBlock()</span> 与 <span class="mono">_iterateOverTicksAndFindClearingPrice()</span>。可以归纳为三条不变量：</p>
+<ol>
+<li><b>逐块统一价</b>：同一个区块里所有成交的买家价格完全一样，不存在排序优势。区块内的顺序对成交价没有影响。</li>
+<li><b>只涨不跌（ratchet）</b>：源码注释写明 <span class="quote">"The new clearing price can never be lower than the current clearing price"</span>。清算价是一个单调不减的棘轮。撤单不会把价格拉回去。</li>
+<li><b>按 tick 向上取整</b>：价格只能落在 <span class="mono">tickSpacing</span> 的整数倍上，Robincat 的 <span class="mono">tickSpacing = 底价的 1%</span>，所以价格阶梯是 1% 一级。</li>
+</ol>
+<p>每个区块的定价公式（已用真实数据验证）：</p>
+<table>
+<thead><tr><th style="width:34%">量</th><th>公式</th></tr></thead>
+<tbody>
+<tr><td>剩余进度系数 <span class="mono">f</span></td><td><span class="mono">f = (1e7 − cumulativeMps) / 1e7</span></td></tr>
+<tr><td>清算价 <span class="mono">P</span></td><td><span class="mono">P = max( P_prev , ceil_tick( D_eff × f / S_remaining ) )</span></td></tr>
+<tr><td>本块募集</td><td><span class="mono">raised_block = D_eff × deltaMps / 1e7</span></td></tr>
+<tr><td>本块成交代币</td><td><span class="mono">tokens_block = raised_block / P</span>，未卖出的供应结转到下一块</td></tr>
+</tbody>
+</table>
+<p class="note"><b>价格是逐块变化的，不是逐阶段变化的。</b>每个区块都会生成一个 checkpoint 并重新计算清算价；13 步释放表只决定"这个区块放出多少供应"——每一步的 mps 是<b>每区块的释放速率</b>（第 1 步每块 32 mps，第 12 步每块 58 mps，最后一块 3,001,126 mps）。所以一场 4 小时的众筹在逻辑上有 144,000 个清算价，阶段切换只改变放货速度、不改变定价频率。</p>
+<p>其中 <span class="mono">D_eff</span> 是<b>所有 maxPrice 严格高于当前清算价</b>的订单的"有效金额"之和。合约用一个逆价格累加器 <span class="mono">cumulativeMpsPerPrice += (deltaMps << 192) / clearingPrice</span> 记录历史，使任何订单退出时都能 O(1) 算出应得代币——这是它能在 4 小时、144,000 个区块里保持 gas 恒定的关键。</p>
+
+<h3>2.5 预算归一化：为什么订单"总是被打满"</h3>
+<p>前端在下单提示里写着 <span class="quote">"Your budget for this launch window, always fully filled."</span> 这句话在合约层面是准确的，机制藏在一个容易被忽略的归一化步骤里。</p>
+<p>关键在 <span class="mono">BidLib.toEffectiveAmount()</span>：</p>
+<p class="mono" style="background:var(--soft);padding:12px 14px;border-radius:6px">effectiveAmount = amountQ96 × 1e7 / (1e7 − bid.startCumulativeMps)</p>
+<p>订单进入需求池时，金额先被"<b>按提交时刻剩余的发行进度归一化</b>"。在 50% 进度时提交 1 ETH，进入需求池的有效金额是 2 ETH。于是每个区块该订单实际花掉：</p>
+<p class="mono" style="background:var(--soft);padding:12px 14px;border-radius:6px">spend_per_block = amount × deltaMps / (1e7 − startCumulativeMps)</p>
+<p>把剩余所有区块的 <span class="mono">deltaMps</span> 加起来正好等于 <span class="mono">1e7 − startCumulativeMps</span>，所以<b>累计花费恰好等于全部预算</b>。源码注释自己也说明了这一步的目的：<span class="quote">"an important normalization step to ensure that we can calculate the currencyRaised … using the original supply schedule"</span>。</p>
+<p>预算花不完只有两种情况：</p>
+<table>
+<thead><tr><th style="width:26%">情形</th><th>后果</th><th>实测</th></tr></thead>
+<tbody>
+<tr><td><b>被超越</b>：清算价涨到 ≥ 你的 maxPrice</td><td>该订单立即停止成交，未花完的部分可退</td><td>模拟：一个 maxPrice = 20 ETH FDV 的机器人在一场最终冲到 340× 底价的拍卖里，只花掉预算的 <b>1.8%</b>，98.2% 退回</td></tr>
+<tr><td><b>提前售罄</b>：5 亿枚全部卖光</td><td>合约拒绝新订单（<span class="mono">AuctionSoldOut</span>），存量订单停止成交</td><td>SnowOn 卖光了全部 5 亿枚，<span class="mono">remainingSupply = 0</span></td></tr>
+</tbody>
+</table>
+<p><b>因此，早进场的真正优势不是"能花掉更多钱"，而是"买到的都是便宜筹码"</b>——你的预算被摊到了清算价还很低的那些区块上。量化结果见 §4.5。</p>
+
+<h3>2.6 maxPrice：用户填不了，但它决定生死</h3>
+<p>合约层面 <span class="mono">submitBid(maxPriceQ96, amount, …)</span> 的 maxPrice 完全自由（上限 <span class="mono">MAX_BID_PRICE = 2.0859e39</span>，即约 25,000 ETH FDV 的换算上界）；但 pools.trade 前端<b>从不暴露这个输入框</b>，只在提示里写一句 <span class="quote">"Your order stays active up to a 25,000 ETH fully diluted valuation."</span> 也就是说，普通用户下单等于默认接受"任何价格都买"。</p>
+<p><b>这个默认上限高到几乎不可能被触发。</b>25,000 ETH 的全流通估值按 ETH $1,900 折算约等于 <b>$4,750 万</b>；而 pools.trade 上线以来<b>最高的一次清算价只到 493.87 ETH FDV</b>（Absolute Goat，约 $93.8 万，见 §4.2），两者相差 50 倍。换句话说，默认订单在实践中就是一张<b>无限价委托</b>：它不会因为"价格涨太高"而停止成交，只会一路买到预算用尽或供应卖光。这解释了为什么 SnowOn 那场 306 笔出价里有 <b>225 笔</b>的价格上限都压在同一个数值上。</p>
+<p>链上可以清楚看到三个 maxPrice 簇（INCEL 与 Robincat 实测）：</p>
+<table>
+<thead><tr><th style="width:26%">簇</th><th class="n">maxPrice</th><th>来源判断</th></tr></thead>
+<tbody>
+<tr><td>前端默认</td><td class="n">25,000 ETH FDV（≈47,000× 底价）</td><td>普通用户；SnowOn 306 笔中有 <b>225 笔</b>属于此簇</td></tr>
+<tr><td>脚本 A</td><td class="n">约 20 ETH FDV（38× 底价）</td><td>同一地址 <span class="mono">0xDCf60e2B…</span> 反复用 0.000010 / 0.114286 / 0.057143 / 0.028571 ETH 四个固定金额，在 Robincat、HC、INCEL 三场都出现</td></tr>
+<tr><td>脚本 B</td><td class="n">贴着底价上方几十个 tick</td><td>只想吃底价筹码，一旦价格起来立刻被超越</td></tr>
+</tbody>
+</table>
+<figure><img class="shot" alt="pools.trade 下单面板" src="img/86599396f8e2.jpg" loading="lazy"><figcaption>实际下单面板（2026-08-18 抓取）：只有金额、快捷额度和"Up to 1.0% of supply"，没有任何价格上限输入。用户在这里做的是一个无限价委托。</figcaption></figure>
+<p class="note">产品视角的问题：maxPrice 是这个机制里<b>唯一的风险控制旋钮</b>，前端把它藏了。散户拿不到"我最多接受多少估值"的表达能力，而脚本方拿得到——这实际上给了脚本方一个不对称的工具（虽然代价是可能完全买不到）。</p>
+
+<h3>2.7 毕业、迁移、退款、僵尸币</h3>
+<ol class="path">
+<li><b>达标判定</b>：<span class="mono">currencyRaised ≥ requiredCurrencyRaised</span>。实测门槛恒为底价 FDV 的 5 倍（Robincat 2.640532 ETH、HC 2.657584 ETH、SnowOn 2.652057 ETH），对应前端显示的"$10K FDV 毕业线"。</li>
+<li><b>迁移</b>：达标后由 LBPStrategy（<span class="mono">0x05d55239…</span>）把募集到的 ETH 与预留的 5 亿枚代币注入一个 Uniswap v4 池（fee 2500、tickSpacing 50、无 hook），LP 头寸的接收者是 FeeSplitter，<b>不是创建者</b>——这就是"流动性永久锁定"的实现方式。</li>
+<li><b>失败即退款</b>：合约层面是<b>拉取式</b>（用户自己调 <span class="mono">exitBid</span>），前端文案写的是"automatically refunded"，略有夸大。但实测 Robincat 的 13 笔全部已退、拍卖合约 ETH 余额为 0，其中 5 笔是<b>创建者自己发 aggregate3 批量帮买家退</b>的。资金安全，体验上仍需用户签一笔交易。</li>
+<li><b>僵尸币</b>：失败场次的代币<b>在拍卖开始前就已铸造存在</b>，只是没有池子、流通量为 0。要把预留的 5 亿枚烧掉需要有人主动调 <span class="mono">migrate()</span>，走到 catch 分支销毁到 <span class="mono">0xdEaD</span>。上线以来 2,985 场众筹里只出现过 <b>2 次</b> <span class="mono">MigrationFailed</span>——说明绝大多数失败场次根本没人去清算，链上留下了几千个永久悬空的空代币。</li>
+</ol>
+
+<h3>2.8 费用全景：三个数字与一个口径差</h3>
+<p>用户最容易被绕进去的地方。链上事实：</p>
+<figure><svg viewBox="0 0 760 250" width="100%" style="max-width:760px;font-family:-apple-system,Segoe UI,sans-serif" role="img" aria-label="费用分账"><rect x="0" y="0" width="760" height="250" fill="#faf8f5" rx="4"/><rect x="20" y="90" width="150" height="62" fill="#eef4f8" stroke="#c9dce8" rx="4"/><text x="95.0" y="110" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1a17">一笔买入 100 ETH</text><text x="95.0" y="128" text-anchor="middle" font-size="11" fill="#5c544a">总付出手续费</text><text x="95.0" y="144" text-anchor="middle" font-size="11" fill="#5c544a">≈ 0.2899 ETH</text><path d="M170,121 L206,121" stroke="#7d756a" stroke-width="1.5"/><rect x="210" y="30" width="150" height="62" fill="#fbeeee" stroke="#f1cccd" rx="4"/><text x="285.0" y="50" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1a17">v4 协议费 0.04%</text><text x="285.0" y="68" text-anchor="middle" font-size="11" fill="#5c544a">0.0400 ETH</text><text x="285.0" y="84" text-anchor="middle" font-size="11" fill="#5c544a">→ TokenJar（Uniswap）</text><rect x="210" y="150" width="150" height="62" fill="#faf8f5" stroke="#d9d2c8" rx="4"/><text x="285.0" y="170" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1a17">LP 费 0.25%</text><text x="285.0" y="188" text-anchor="middle" font-size="11" fill="#5c544a">0.2499 ETH</text><text x="285.0" y="204" text-anchor="middle" font-size="11" fill="#5c544a">（在 ETH 侧计提）</text><path d="M170,110 L206,66" stroke="#7d756a" stroke-width="1.5"/><path d="M170,132 L206,178" stroke="#7d756a" stroke-width="1.5"/><path d="M360,181 L396,181" stroke="#7d756a" stroke-width="1.5"/><rect x="400" y="120" width="170" height="62" fill="#fdfaec" stroke="#e8dba0" rx="4"/><text x="485.0" y="140" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1a17">创始人金库 40%</text><text x="485.0" y="158" text-anchor="middle" font-size="11" fill="#5c544a">0.1000 ETH = 10 bps</text><text x="485.0" y="174" text-anchor="middle" font-size="11" fill="#5c544a">可随时 claim（ETH）</text><rect x="400" y="196" width="170" height="44" fill="#faf8f5" stroke="#d9d2c8" rx="4"/><text x="485.0" y="216" text-anchor="middle" font-size="12" font-weight="600" fill="#1c1a17">复投 60% → 0.1499 ETH</text><text x="485.0" y="234" text-anchor="middle" font-size="11" fill="#5c544a">进锁定 LP，永不可取</text><path d="M360,175 L396,151" stroke="#7d756a" stroke-width="1.5"/><path d="M360,190 L396,214" stroke="#7d756a" stroke-width="1.5"/><text x="590" y="140" font-size="11" fill="#5c544a">卖出时手续费在代币侧计提，</text><text x="590" y="156" font-size="11" fill="#5c544a">创始人分得 0 —— 所以</text><text x="590" y="172" font-size="11" font-weight="600" fill="#c02128">买卖各半时 ≈ 5 bps</text><text x="590" y="188" font-size="11" fill="#5c544a">这就是官方口径的由来</text><text x="20" y="24" font-size="12" font-weight="600" fill="#1c1a17">费用分账（链上 collectFees 实测：ETH 侧恰好 40.00% / 60.00%）</text></svg><figcaption>一笔 100 ETH 买入的费用流向。ETH 侧 40%/60% 的分账已由三笔真实 collectFees 交易的内部转账验证。</figcaption></figure>
+<p><b>（1）真实总费率是 0.2899%，不是 0.25%。</b>每个 pools.trade 的 v4 池 slot0 里 <span class="mono">lpFee = 2500</span>、<span class="mono">protocolFee = 1638800</span>。1638800 = (400 &lt;&lt; 12) | 400，即买卖双向各 400 pips。v4 的费用是串联的：<span class="mono">400 + 2500 × (1e6 − 400) / 1e6 = 2,899 pips ≈ 0.2899%</span>。已在 NODEBOX、MYTHICAL、FRONG 三个池上分别读到相同配置。</p>
+<figure><img class="shot" alt="创建代币表单中的创始人费说明" src="img/c2c6c2b6779e.jpg" loading="lazy"><figcaption>创建代币时的前端表单：创始人费写作"Receive 5bps of the 25bps LP fee on each buy. Paid in ETH."。而创始人设置页的另一处文案写的是"40% of the ETH side"——两处都对，只是口径不同。</figcaption></figure>
+<p><b>（2）创始人费"5bps"与链上"40%"其实是同一件事。</b>FeeSplitter <span class="mono">0xeFF166AA…</span> 的构造参数写死了两个受益人：创始人金库 <span class="mono">0xd35E9CA7…</span> 占 <b>4000/10000</b>、复投合约 <span class="mono">0xf9526Dd3…</span> 占 <b>6000/10000</b>。三笔真实 <span class="mono">collectFees</span> 交易的内部转账验证了这个比例精确成立：</p>
+<table>
+<thead><tr><th>collectFees 交易哈希</th><th class="n">ETH 侧总额</th><th class="n">→ 创始人金库</th><th class="n">→ 复投</th><th class="n">占比</th></tr></thead>
+<tbody>
+<tr><td class="mono" style="word-break:break-all;line-height:1.45">0xc50b75ab3708fcd0a7f20bebc8499c44<wbr>ddd5ca429586656245a61e04eb23fcfb</td><td class="n">0.000635707</td><td class="n">0.000254283</td><td class="n">0.000381424</td><td class="n">40.00 / 60.00</td></tr>
+<tr><td class="mono" style="word-break:break-all;line-height:1.45">0x9c61a371a93fd045cd8bfe191c5e64e4<wbr>9e8d70d9654edda8301bd81e06999e41</td><td class="n">0.000236261</td><td class="n">0.000094504</td><td class="n">0.000141756</td><td class="n">40.00 / 60.00</td></tr>
+<tr><td class="mono" style="word-break:break-all;line-height:1.45">0x320705a07ea728ee4e560fab131fc003<wbr>5639f9b103b850287f5610d283ce4af4</td><td class="n">0.000002797</td><td class="n">0.000001119</td><td class="n">0.000001678</td><td class="n">40.00 / 60.00</td></tr>
+</tbody></table>
+<p>同一批交易里<b>代币侧 100% 进复投</b>，创始人分不到代币。而 Uniswap v4 的手续费是"收进来的那一侧"计价：买入（ETH → 代币）时费用记在 ETH 侧，卖出时记在代币侧。所以：</p>
+<ul>
+<li>每一笔<b>买入</b>，创始人拿到该笔金额的 <span class="mono">0.25% × 40% = 10 bps</span>；</li>
+<li>每一笔<b>卖出</b>，创始人拿 <b>0</b>；</li>
+<li>买卖各半时，平均下来就是总成交额的 <b>5 bps</b> —— 这正是前端 <span class="quote">"Receive 5bps of the 25bps LP fee on each buy"</span> 和博客 <span class="quote">"0.05% of the 25bps fee"</span> 的来源。</li>
+</ul>
+<p>前端另一处文案其实已经写对了：创始人设置页的 <span class="quote">"Receiving 40% of the ETH side of the 25bps LP fee"</span>。两个数字都不假，只是口径不同：<b>5bps 是"假设买卖对半"的平均值，10bps 是每笔买入的真实值</b>。实盘偏向卖出时会低于 5bps——FRONG 的历史数据是 62.1% 卖单，创始人的实际抽成约为总成交额的 <b>3.8 bps</b>。</p>
+<div class="verdict"><b>创始人金库的提取是 100% 归受益人的。</b>两笔 <span class="mono">claim</span> 交易的内部转账显示，金库把该地址累计的份额一次性全额转出，中间没有任何再分成：<br>
+<span class="mono" style="word-break:break-all">0x9497933c88bc3e2d4c79f4ed24c9627b<wbr>536b1499fcc0ab838c998d65a78d826e</span> → 0.005384245 ETH 全额转给 <span class="mono">0x5628Df44eDA23B433C3797011952345BefEC8979</span><br>
+<span class="mono" style="word-break:break-all">0xb1665172fe52aa44a39f41f056fc6af2<wbr>066f54b2e72c760802410b50e1b92667</span> → 0.006770342 ETH 全额转给 <span class="mono">0xA2F84275242e387C516dd53EB79C1799132c8AeD</span><br>
+因此"40% 分给创始人金库、金库份额 100% 可领"这条链路是完整闭合的。有些资料把"0.05% ÷ 0.25% = 20%"当作创始人的分账比例，那是两个不同口径相除得到的巧合值，与链上执行的 40/60 不是同一件事。</div>
+<p><b>（3）复投的 60% 永远拿不回来。</b>前端明确写着 <span class="quote">"Protocol-held. Added to this token's liquidity — not part of your earnings and not claimable."</span> 截至 2026-08-18，两个金库的沉淀分别是：创始人金库 <b>6.554929 ETH</b> 未领取（23,475 笔交易），复投合约 <b>6.993135 ETH</b>（70 笔）。合计约 13.55 ETH ≈ $25.7K —— 这就是整个平台 14 天为创作者与池子累积的全部费用规模。</p>
+
+<h3>2.9 "永久锁定流动性"的另一面：集体退出时的数学</h3>
+<p>Crowd Launch 迁移后的 LP 是一个<b>单区间头寸</b> <span class="mono">[−84900, +88750]</span>，上界价格约为清算价的 7,147 倍。这意味着池子里的 ETH 只有在价格上涨时才会被换出去；而如果所有买家都卖回，要取回当初注入的 ETH，价格必须跌到极深：</p>
+<figure><svg viewBox="0 0 880 320" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif"><rect width="880" height="320" fill="#faf8f5"/><line x1="58" y1="272.0" x2="822" y2="272.0" stroke="#ece7e0"/><text x="51" y="276.0" font-size="10" fill="#5c544a" text-anchor="end">0%</text><text x="829" y="276.0" font-size="10" fill="#c02128">0%</text><line x1="58" y1="210.5" x2="822" y2="210.5" stroke="#ece7e0"/><text x="51" y="214.5" font-size="10" fill="#5c544a" text-anchor="end">25%</text><text x="829" y="214.5" font-size="10" fill="#c02128">25%</text><line x1="58" y1="149.0" x2="822" y2="149.0" stroke="#ece7e0"/><text x="51" y="153.0" font-size="10" fill="#5c544a" text-anchor="end">50%</text><text x="829" y="153.0" font-size="10" fill="#c02128">50%</text><line x1="58" y1="87.5" x2="822" y2="87.5" stroke="#ece7e0"/><text x="51" y="91.5" font-size="10" fill="#5c544a" text-anchor="end">75%</text><text x="829" y="91.5" font-size="10" fill="#c02128">75%</text><line x1="58" y1="26.0" x2="822" y2="26.0" stroke="#ece7e0"/><text x="51" y="30.0" font-size="10" fill="#5c544a" text-anchor="end">100%</text><text x="829" y="30.0" font-size="10" fill="#c02128">100%</text><polyline points="58.0,26.0 65.6,30.8 73.3,35.6 80.9,40.1 88.6,44.6 96.2,48.9 103.8,53.1 111.5,57.1 119.1,61.1 126.8,64.9 134.4,68.7 142.0,72.3 149.7,75.9 157.3,79.3 165.0,82.7 172.6,86.0 180.2,89.2 187.9,92.3 195.5,95.3 203.2,98.3 210.8,101.2 218.4,104.0 226.1,106.7 233.7,109.4 241.4,112.0 249.0,114.6 256.6,117.0 264.3,119.5 271.9,121.9 279.6,124.2 287.2,126.4 294.8,128.7 302.5,130.8 310.1,132.9 317.8,135.0 325.4,137.0 333.0,139.0 340.7,140.9 348.3,142.8 356.0,144.7 363.6,146.5 371.2,148.3 378.9,150.0 386.5,151.7 394.2,153.4 401.8,155.0 409.4,156.6 417.1,158.2 424.7,159.7 432.4,161.2 440.0,162.7 447.6,164.1 455.3,165.5 462.9,166.9 470.6,168.3 478.2,169.6 485.8,170.9 493.5,172.2 501.1,173.5 508.8,174.7 516.4,175.9 524.0,177.1 531.7,178.3 539.3,179.4 547.0,180.5 554.6,181.6 562.2,182.7 569.9,183.8 577.5,184.8 585.2,185.9 592.8,186.9 600.4,187.9 608.1,188.8 615.7,189.8 623.4,190.7 631.0,191.7 638.6,192.6 646.3,193.5 653.9,194.4 661.6,195.2 669.2,196.1 676.8,196.9 684.5,197.7 692.1,198.5 699.8,199.3 707.4,200.1 715.0,200.9 722.7,201.7 730.3,202.4 738.0,203.1 745.6,203.9 753.2,204.6 760.9,205.3 768.5,206.0 776.2,206.6 783.8,207.3 791.4,208.0 799.1,208.6 806.7,209.3 814.4,209.9 822.0,210.5" fill="none" stroke="#c02128" stroke-width="2.2"/><polyline points="58.0,272.0 65.6,269.6 73.3,267.2 80.9,264.8 88.6,262.5 96.2,260.3 103.8,258.1 111.5,255.9 119.1,253.8 126.8,251.7 134.4,249.6 142.0,247.6 149.7,245.6 157.3,243.7 165.0,241.8 172.6,239.9 180.2,238.1 187.9,236.3 195.5,234.5 203.2,232.7 210.8,231.0 218.4,229.3 226.1,227.6 233.7,226.0 241.4,224.4 249.0,222.8 256.6,221.2 264.3,219.7 271.9,218.2 279.6,216.7 287.2,215.2 294.8,213.8 302.5,212.4 310.1,211.0 317.8,209.6 325.4,208.2 333.0,206.9 340.7,205.6 348.3,204.3 356.0,203.0 363.6,201.7 371.2,200.5 378.9,199.2 386.5,198.0 394.2,196.8 401.8,195.7 409.4,194.5 417.1,193.3 424.7,192.2 432.4,191.1 440.0,190.0 447.6,188.9 455.3,187.8 462.9,186.8 470.6,185.7 478.2,184.7 485.8,183.7 493.5,182.7 501.1,181.7 508.8,180.7 516.4,179.8 524.0,178.8 531.7,177.9 539.3,176.9 547.0,176.0 554.6,175.1 562.2,174.2 569.9,173.3 577.5,172.4 585.2,171.6 592.8,170.7 600.4,169.9 608.1,169.0 615.7,168.2 623.4,167.4 631.0,166.6 638.6,165.8 646.3,165.0 653.9,164.2 661.6,163.4 669.2,162.7 676.8,161.9 684.5,161.2 692.1,160.4 699.8,159.7 707.4,159.0 715.0,158.3 722.7,157.6 730.3,156.9 738.0,156.2 745.6,155.5 753.2,154.8 760.9,154.1 768.5,153.5 776.2,152.8 783.8,152.2 791.4,151.5 799.1,150.9 806.7,150.2 814.4,149.6 822.0,149.0" fill="none" stroke="#15628f" stroke-width="2.6"/><line x1="58" y1="149.0" x2="822" y2="149.0" stroke="#15628f" stroke-dasharray="4 4" opacity=".55"/><text x="455.3" y="141.0" font-size="11.5" fill="#15628f">上限 50%：卖光也只能取回一半</text><circle cx="249.0" cy="222.8" r="3.2" fill="#15628f"/><text x="249.0" y="238.8" font-size="10" fill="#15628f" text-anchor="middle">20%</text><circle cx="440.0" cy="190.0" r="3.2" fill="#15628f"/><text x="440.0" y="206.0" font-size="10" fill="#15628f" text-anchor="middle">33%</text><circle cx="631.0" cy="166.6" r="3.2" fill="#15628f"/><text x="631.0" y="182.6" font-size="10" fill="#15628f" text-anchor="middle">43%</text><circle cx="822.0" cy="149.0" r="3.2" fill="#15628f"/><text x="822.0" y="165.0" font-size="10" fill="#15628f" text-anchor="middle">50%</text><circle cx="249.0" cy="114.6" r="3.2" fill="#c02128"/><text x="243.0" y="106.6" font-size="10" fill="#c02128" text-anchor="end">−36%</text><circle cx="440.0" cy="162.7" r="3.2" fill="#c02128"/><text x="434.0" y="154.7" font-size="10" fill="#c02128" text-anchor="end">−56%</text><circle cx="822.0" cy="210.5" r="3.2" fill="#c02128"/><text x="816.0" y="202.5" font-size="10" fill="#c02128" text-anchor="end">−75%</text><text x="58.0" y="290.0" font-size="10" fill="#5c544a" text-anchor="middle">0%</text><text x="249.0" y="290.0" font-size="10" fill="#5c544a" text-anchor="middle">25%</text><text x="440.0" y="290.0" font-size="10" fill="#5c544a" text-anchor="middle">50%</text><text x="631.0" y="290.0" font-size="10" fill="#5c544a" text-anchor="middle">75%</text><text x="822.0" y="290.0" font-size="10" fill="#5c544a" text-anchor="middle">100%</text><text x="58" y="15" font-size="11" fill="#15628f">■ 参与者集体取回的资金比例（左轴）</text><text x="318" y="15" font-size="11" fill="#c02128">■ 代币价格相对清算价（右轴）</text><text x="440" y="312" font-size="10.5" fill="#5c544a" text-anchor="middle">横轴：参与者卖出手中代币的比例（手持 5 亿枚，池内储备 5 亿枚）</text></svg><figcaption>参与者集体卖出时能取回的资金比例（蓝线，左轴）与代币价格相对清算价（红线，右轴）。蓝线的上限是 50%。</figcaption></figure>
+<p>毕业时的供应结构是固定的：<b>5 亿枚卖给出价者，5 亿枚连同募到的全部 ETH 一起进入那个不可撤的头寸</b>（<span class="mono">reservedTokenAmountForLP</span> = 500,000,000，未售出的部分烧向 <span class="mono">0xdEaD</span>）。也就是说，参与者手里的代币数量恰好等于池内的代币储备。</p>
+<p>在恒定乘积下，卖出量为池内储备的 <i>s</i> 倍时，能取回的资金比例是 <i>s</i>/(1+<i>s</i>)，价格则跌到 1/(1+<i>s</i>)²：</p>
+<table><thead><tr><th>参与者卖出手中代币</th><th>卖出数量</th><th>集体取回资金</th><th>价格相对清算价</th><th>等于下跌</th></tr></thead><tbody>
+<tr><td>25%</td><td>1.25 亿枚</td><td>20.0%</td><td>64.0%</td><td>−36.0%</td></tr>
+<tr><td>50%</td><td>2.5 亿枚</td><td>33.3%</td><td>44.4%</td><td>−55.6%</td></tr>
+<tr><td>75%</td><td>3.75 亿枚</td><td>42.9%</td><td>32.7%</td><td>−67.3%</td></tr>
+<tr><td><b>100%（全部砸出）</b></td><td><b>5 亿枚</b></td><td><b>50.0%</b></td><td><b>25.0%</b></td><td><b>−75.0%</b></td></tr>
+</tbody></table>
+<p>关键结论是那条上限：<b>即使每一个参与者把手里的每一枚代币都砸进池子，集体最多也只能取回一半的资金，且价格会停在清算价的 25%。</b>另一半永久留在头寸里——不是"很难取回"，是在流通量约束下取不到。想取回 90% 需要卖出池内储备的 9 倍代币，那些代币不存在。</p>
+<p class="note">口径：pools.trade 用的是 v4 单区间头寸而非全区间恒定乘积，区间 [−84900, +88750] 覆盖约 3.5×10⁷ 倍的价格跨度。在参与者可达的卖压范围内，其行为与恒定乘积几乎一致（区间下界的存在会让实际取回比例略高于 50%，量级在 1–2 个百分点）。</p>
+<p>用 SnowOn 的真实数据落地：募集 81.05 ETH 全部进池，参与者持有 5 亿枚。<b>即使这 188 个地址集体清仓，最多能换回约 40.5 ETH，另外约 40.5 ETH 永久停留在头寸里。</b>此外复投的 LP 费（全平台 14 天已沉淀 6.99 ETH）是完全独立的另一笔，前端明写 "not claimable"，任何人任何路径都取不出。</p>
+<p>这不是"阴招"，它是 AMM 恒定乘积的固有性质，任何锁定 LP 的发行方式都一样。但它的分配后果值得点明：<b>锁定流动性把"退出成本"从项目方转移给了买家集体</b>。项目方拿走了募集的 ETH（Crowd 模式下是全部募集额），而池子里那部分 ETH 属于 LP 头寸、归协议托管、永久不可撤出；买家想集体离场，只能沿着这条曲线互相踩踏。这也解释了 §4.3 里 SnowOn 参与者普遍浮亏的结构性原因。</p>
+<h2 id="s3">3. 用户路径：三类角色的真实旅程</h2>
+
+<h3>3.1 发行方：6 步，全程免费，但把定价权交给了合约</h3>
+<ol class="path">
+<li><b>连钱包 → Launch a token</b>。弹窗二选一，默认选中 Crowd Launch。</li>
+<li><b>填元数据</b>：名称、符号、图片、社交链接。代币由 <span class="mono">TokenFactory</span> 铸造（UERC20，18 位小数）。</li>
+<li><b>选择是否开启创始人费</b>。开启即把 LP 头寸接收者指向带金库的 FeeSplitter（<span class="mono">0xeFF166AA…</span>），并可指定收款地址；前端注明 <span class="quote">"Fee recipient can be updated any time"</span>。</li>
+<li><b>确认</b>。创建者<b>不需要出一分钱本金</b>——Crowd 模式下没有创建者自购环节，底价、供应、时长、毕业线全部由合约固化，发行方无法调整。</li>
+<li><b>4 小时窗口</b>：唯一能做的事是拉人。发行方在这 4 小时里没有任何机制杠杆（不能加时、不能降低门槛、不能自己补单——补单也要花真金白银且会抬高所有人的成本）。</li>
+<li><b>结算</b>：达标则募集的 ETH 全额到账（<span class="mono">fundsRecipient</span> 走 LBPStrategy 迁移路径）；未达标则一切归零，代币变僵尸。</li>
+</ol>
+<p><b>实例：一次失败的发行（HC "heaven cloud"）。</b>相关地址如下，均可在 Blockscout 上直接查证：</p>
+<table>
+<thead><tr><th style="width:24%">项</th><th>地址 / 交易哈希</th></tr></thead>
+<tbody>
+<tr><td>代币合约</td><td><span class="mono" style="word-break:break-all">0x2a36de09912D6380382a0404961D6994aC2890BA</span></td></tr>
+<tr><td>拍卖合约</td><td><span class="mono" style="word-break:break-all">0xB94aa16a6fBAB31b0dd46341876924aa2CD66B0d</span></td></tr>
+<tr><td>创建交易</td><td><span class="mono" style="word-break:break-all">0x594bfdebf85a95cd259bad411e971d4d6b85d5024a8b211747a0ca47607efb76</span></td></tr>
+<tr><td>创建者 / 费用接收地址</td><td><span class="mono" style="word-break:break-all">0xaF4B74C17aE0F01E9df9fb1e15Aa1b29E6dC4723</span></td></tr>
+<tr><td>退款交易</td><td><span class="mono" style="word-break:break-all">0x2b6033b2bf06d82d50764786581d33a941087edc6bdf8df39c5efc03ad5f90c4</span></td></tr>
+</tbody></table>
+<p>全场共 5 笔出价、合计 <b>0.186524 ETH</b>，门槛 2.657584 ETH，完成度 <b>7.0%</b>，清算价始终停在底价（前端显示 <span class="quote">"Price never moved off its floor"</span>），最终全额退款（退款交易 <span class="mono">0x2b6033b2…</span>）。5 笔里有 4 笔来自同一个在多场拍卖反复出现的脚本地址 <span class="mono" style="word-break:break-all">0xDCf60e2BBbD4B3f6263f4cc6500175bFb8B532A8</span>，金额组合与 Robincat、INCEL 完全一致——<b>即"有人出价"并不等于"有真实需求"</b>。</p>
+
+<h3>3.2 参与者：5 步，但有三个隐形门槛</h3>
+<ol class="path">
+<li><b>找到正在进行的 Crowd Launch</b>。这是第一个门槛：首页默认列表是全部代币，进行中的众筹要点 <b>Near graduation</b> 标签，或用右上 <span class="mono">All tokens ▾ → Crowd Launch</span> 筛选。URL 参数不生效，只能点。同时在线通常只有 3–4 场。</li>
+</ol><figure><img class="shot" alt="Crowd Launch 筛选后的列表" src="img/df529820c622.jpg" loading="lazy"><figcaption>把筛选器切到 Crowd Launch 之后的全部结果（2026-08-18 19:0x）：<b>整个平台正在进行的众筹只有 2 场</b>，各 2 个持币地址，都还卡在 $1.0K 的底价 FDV。而这个筛选器藏在标着"All tokens"的下拉里，五个一级标签（Trending / New / Top / Near graduation / Linked X）没有一个是"正在众筹"。</figcaption></figure><ol class="path" start="2">
+<li><b>进入代币页</b>，先被一个"How Crowd Launches work"弹窗挡住，点 Continue 才能用下单面板。</li>
+<li><b>下单</b>：只能填金额（有 $25 / $100 / $500 快捷键），看到的是"You receive / Up to X% of supply"。<b>maxPrice 不可见</b>（第二个门槛）。旁边的 Supply calculator 只是一个纯除法估算器（订单额 ÷ 毕业 FDV），前端自己也标注 <span class="quote">"Numbers provided are estimates only."</span></li>
+<li><b>等 4 小时</b>。这期间清算价可能已经涨到你完全不想买的位置，而你没有主动降低风险的手段（可以退出订单，但已成交部分不可逆）。</li>
+<li><b>结算</b>：毕业则去 portfolio 领币；未毕业则去领退款——需要<b>自己签一笔交易</b>（第三个门槛，前端文案称"automatically refunded"）。</li>
+</ol>
+
+<h3>3.3 二级交易者：真正的流量在这里</h3>
+<p>平台 14 天累计有意义的成交几乎全部来自 Instant Launch 出来的少数几个代币的二级交易，而不是众筹。以 2026-08-18 的前端读数：FRONG FDV $4.2M / 24h 成交 $1.0M / 持币 13,175；swappy $1.5M / $394.9K；MYTHIC AGENT $1.4M / $147.9K。而全部已毕业的 Crowd Launch 代币里，最好的 SnowOn 只有 24h $6.5K。</p>
+
+<h3>3.4 前端表述与合约实现的差异清单</h3>
+<p>逐条比对前端 i18n 全字典（776 条 <span class="mono">rhcca.*</span> 文案）、官方博客与已验证合约后，仍然成立的差异如下（创始人费的"5bps vs 40%"已在 §2.8 解释为口径差，不计入）：</p>
+<table>
+<thead><tr><th style="width:30%">前端 / 官方表述</th><th>合约实际</th><th style="width:14%">性质</th></tr></thead>
+<tbody>
+<tr><td><span class="quote">"No launchpad fees"</span></td><td>发行端确实免费；但每个池带 0.04% 双向协议费，归 Uniswap 的 TokenJar</td><td><span class="tag r">口径遗漏</span></td></tr>
+<tr><td><span class="quote">"automatically refunded"</span></td><td>拉取式，需用户签 <span class="mono">exitBid</span>；实测有创建者代为批量退款</td><td><span class="tag r">表述夸大</span></td></tr>
+<tr><td>没有任何"进行中众筹"的一级入口</td><td>合约层完全公开可查</td><td><span class="tag r">信息架构缺陷</span></td></tr>
+<tr><td>maxPrice 不可填、只在 tooltip 提一句 25,000 ETH FDV 上限</td><td><span class="mono">submitBid</span> 的一等参数，决定是否被超越</td><td><span class="tag r">能力未开放</span></td></tr>
+<tr><td><span class="quote">"always fully filled"</span></td><td><b>准确</b>（见 §2.5 的归一化机制），除被超越或售罄</td><td><span class="tag g">一致</span></td></tr>
+<tr><td><span class="quote">"Liquidity locked forever"</span></td><td><b>准确</b>，LP 头寸归 FeeSplitter / 协议托管，创建者拿不到</td><td><span class="tag g">一致</span></td></tr>
+<tr><td><span class="quote">"TWAP bids prevent bundling"</span></td><td><b>准确</b>，逐块统一价确实消除了同区块排序优势</td><td><span class="tag g">一致</span></td></tr>
+</tbody>
+</table>
+<p class="note">补一句容易被忽略的免责声明：<span class="quote">"Any use of Pools for an asset other than a meme coin is prohibited. CCA is available for other types of assets, subject to other applicable terms and conditions."</span> 即 pools.trade 这个前端被明确限定在 meme 场景，而 CCA 这套拍卖机制被留给了别的（合规）资产类别。这句话基本上把产品的战略意图写在了脸上。</p>
+
+<h2 id="s4">4. 实际运作：14 天的数据事实</h2>
+
+<h3>4.1 大盘：Instant 腰斩，Crowd 归零</h3>
+<figure><svg viewBox="0 0 760 300" width="100%" style="max-width:760px;font-family:-apple-system,Segoe UI,sans-serif" role="img" aria-label="日发币趋势"><rect x="58" y="20" width="642" height="238" fill="#faf8f5"/><line x1="58" y1="258.0" x2="700" y2="258.0" stroke="#ece7e0"/><text x="50" y="262.0" text-anchor="end" font-size="11" fill="#15628f">0</text><line x1="58" y1="198.5" x2="700" y2="198.5" stroke="#ece7e0"/><text x="50" y="202.5" text-anchor="end" font-size="11" fill="#15628f">1000</text><line x1="58" y1="139.0" x2="700" y2="139.0" stroke="#ece7e0"/><text x="50" y="143.0" text-anchor="end" font-size="11" fill="#15628f">2000</text><line x1="58" y1="79.5" x2="700" y2="79.5" stroke="#ece7e0"/><text x="50" y="83.5" text-anchor="end" font-size="11" fill="#15628f">3000</text><line x1="58" y1="20.0" x2="700" y2="20.0" stroke="#ece7e0"/><text x="50" y="24.0" text-anchor="end" font-size="11" fill="#15628f">4000</text><text x="58.0" y="276" text-anchor="middle" font-size="11" fill="#5c544a">8/5</text><text x="218.5" y="276" text-anchor="middle" font-size="11" fill="#5c544a">8/8</text><text x="379.0" y="276" text-anchor="middle" font-size="11" fill="#5c544a">8/10</text><text x="539.5" y="276" text-anchor="middle" font-size="11" fill="#5c544a">8/12</text><text x="700.0" y="276" text-anchor="middle" font-size="11" fill="#5c544a">8/16</text><path d="M58.0,30.650499999999994 L218.5,107.28650000000002 L379.0,161.13400000000001 L539.5,181.06650000000002 L700.0,213.613" fill="none" stroke="#15628f" stroke-width="2.5"/><path d="M58.0,36.97733333333335 L218.5,233.724 L379.0,243.244 L539.5,247.68666666666667 L700.0,254.35066666666665" fill="none" stroke="#c02128" stroke-width="2.5" stroke-dasharray="5 3"/><circle cx="58.0" cy="30.650499999999994" r="3" fill="#15628f"/><circle cx="218.5" cy="107.28650000000002" r="3" fill="#15628f"/><circle cx="379.0" cy="161.13400000000001" r="3" fill="#15628f"/><circle cx="539.5" cy="181.06650000000002" r="3" fill="#15628f"/><circle cx="700.0" cy="213.613" r="3" fill="#15628f"/><circle cx="58.0" cy="36.97733333333335" r="3" fill="#c02128"/><circle cx="218.5" cy="233.724" r="3" fill="#c02128"/><circle cx="379.0" cy="243.244" r="3" fill="#c02128"/><circle cx="539.5" cy="247.68666666666667" r="3" fill="#c02128"/><circle cx="700.0" cy="254.35066666666665" r="3" fill="#c02128"/><text x="708.0" y="217.613" font-size="11" fill="#15628f">Instant 746</text><text x="708.0" y="258.35066666666665" font-size="11" fill="#c02128">Crowd 23</text><text x="58" y="14" font-size="11" fill="#5c544a">每日新建代币数（链上统计，UTC 17:00 对齐）· Instant −80%，Crowd −98.3%</text></svg><figcaption>每日新建代币数（链上统计，UTC 17:00 对齐窗口）。注意两条线用了不同的纵轴刻度：Instant 左轴满量程 4,000，Crowd 折算至满量程 1,500，以便观察斜率差异。</figcaption></figure>
+<table>
+<thead><tr><th>窗口（UTC 17:00 对齐）</th><th class="n">Instant</th><th class="n">Crowd</th><th class="n">合计</th><th class="n">相对首日</th></tr></thead>
+<tbody>
+<tr><td>8/5 → 8/6（首日）</td><td class="n">3,821</td><td class="n">1,393</td><td class="n">5,214</td><td class="n">100%</td></tr>
+<tr><td>8/8 → 8/9</td><td class="n">2,533</td><td class="n">153</td><td class="n">2,686</td><td class="n">51.5%</td></tr>
+<tr><td>8/10 → 8/11</td><td class="n">1,628</td><td class="n">93</td><td class="n">1,721</td><td class="n">33.0%</td></tr>
+<tr><td>8/12 → 8/13</td><td class="n">1,293</td><td class="n">65</td><td class="n">1,358</td><td class="n">26.0%</td></tr>
+<tr><td>8/16 → 8/17</td><td class="n">746</td><td class="n">23</td><td class="n">769</td><td class="n">14.7%</td></tr>
+</tbody>
+</table>
+<p>两条线的衰减速度完全不同：Instant Launch 掉了 <b>80%</b>，属于典型的发币平台热度回落；Crowd Launch 掉了 <b>98.3%</b>，从每天 1,393 场到 23 场，等于<b>被市场判了死刑</b>。发币者用脚投票选择了"立即可交易"。</p>
+<p class="note">首日 1,393 场 Crowd 里有大量试探性创建（零成本），不能当作真实需求；但即便如此，从 1,393 → 23 的斜率仍远陡于 Instant，说明衰减来自机制本身而非整体热度。</p>
+
+<h3>4.2 毕业率：2.43%，且毕业不等于成功</h3>
+<p>这一节的数字来自一次全量扫描：把 pools.trade 上线以来（区块 27,788,000 至 39,666,441）LBPStrategy 的全部 <span class="mono">InitializerCreated</span> 与 <span class="mono">Migrated</span> 事件取出，再按迁移配置把"pools.trade 前端发起的众筹"与"第三方集成发起的众筹"分开——判别条件是预留 5 亿枚做 LP、剩余代币接收者为 <span class="mono">0xdEaD</span>、池参数 fee 2500 / tickSpacing 50。</p>
+<div class="kpi2">
+<div><b>2,263</b><span>pools.trade 形态的众筹总场次</span></div>
+<div><b>55</b><span>成功毕业并建池（2.43%）</span></div>
+<div><b>916 ETH</b><span>毕业场次募集合计 ≈ $1.74M</span></div>
+<div><b>6.17 ETH</b><span>毕业场次募集额中位数（约 $11.7K）</span></div>
+</div>
+<p class="note">口径说明：前端列表页只展示其中约 11 个已毕业代币，其余需要搜索或直链才能访问，因此以前端列表为口径的统计会显著低估毕业数量。本节所有数字均来自链上事件全量扫描。</p>
+<p>毕业场次的募集额分布极度不均：≥50 ETH 的 6 场、10–50 ETH 的 18 场、5–10 ETH 的 8 场、刚过门槛（2.6–5 ETH）的 16 场。募集额最高的不是外界讨论最多的 SnowOn，而是 <b>Absolute Goat（GOAT）146.21 ETH</b>。</p>
+
+<p><b>但毕业之后的表现，比毕业率更值得看。</b>把每一场的最终清算价换算成 FDV，与 2026-08-18 的二级市场 FDV 对照：</p>
+<figure><svg viewBox="0 0 740 300" width="100%" style="max-width:740px;font-family:-apple-system,Segoe UI,sans-serif" role="img" aria-label="毕业后表现"><line x1="90" y1="256.0" x2="714" y2="256.0" stroke="#ece7e0"/><text x="82" y="260.0" text-anchor="end" font-size="11" fill="#5c544a">$0K</text><line x1="90" y1="199.0" x2="714" y2="199.0" stroke="#ece7e0"/><text x="82" y="203.0" text-anchor="end" font-size="11" fill="#5c544a">$250K</text><line x1="90" y1="142.0" x2="714" y2="142.0" stroke="#ece7e0"/><text x="82" y="146.0" text-anchor="end" font-size="11" fill="#5c544a">$500K</text><line x1="90" y1="85.0" x2="714" y2="85.0" stroke="#ece7e0"/><text x="82" y="89.0" text-anchor="end" font-size="11" fill="#5c544a">$750K</text><line x1="90" y1="28.0" x2="714" y2="28.0" stroke="#ece7e0"/><text x="82" y="32.0" text-anchor="end" font-size="11" fill="#5c544a">$1000K</text><rect x="107.968" y="42.04480000000001" width="42.432" height="213.9552" rx="2" fill="#15628f"/><rect x="154.4" y="223.64679999999998" width="42.432" height="32.353200000000015" rx="2" fill="#c02128"/><text x="129.184" y="36.04480000000001" text-anchor="middle" font-size="11" fill="#5c544a">938</text><text x="175.616" y="217.64679999999998" text-anchor="middle" font-size="11" fill="#c02128">142</text><text x="152.4" y="273" text-anchor="middle" font-size="12" fill="#5c544a">GOAT</text><text x="152.4" y="289" text-anchor="middle" font-size="11" font-weight="600" fill="#c02128">-85%</text><rect x="232.76799999999997" y="130.44039999999998" width="42.432" height="125.55960000000002" rx="2" fill="#15628f"/><rect x="279.2" y="206.8204" width="42.432" height="49.17959999999999" rx="2" fill="#c02128"/><text x="253.98399999999998" y="124.44039999999998" text-anchor="middle" font-size="11" fill="#5c544a">551</text><text x="300.416" y="200.8204" text-anchor="middle" font-size="11" fill="#c02128">216</text><text x="277.2" y="273" text-anchor="middle" font-size="12" fill="#5c544a">FROGE</text><text x="277.2" y="289" text-anchor="middle" font-size="11" font-weight="600" fill="#c02128">-61%</text><rect x="357.568" y="127.6816" width="42.432" height="128.3184" rx="2" fill="#15628f"/><rect x="404.0" y="242.6164" width="42.432" height="13.383600000000001" rx="2" fill="#c02128"/><text x="378.784" y="121.6816" text-anchor="middle" font-size="11" fill="#5c544a">563</text><text x="425.216" y="236.6164" text-anchor="middle" font-size="11" fill="#c02128">59</text><text x="402.0" y="273" text-anchor="middle" font-size="12" fill="#5c544a">CORNYBOB</text><text x="402.0" y="289" text-anchor="middle" font-size="11" font-weight="600" fill="#c02128">-90%</text><rect x="482.36799999999994" y="175.2196" width="42.432" height="80.78039999999999" rx="2" fill="#15628f"/><rect x="528.8" y="215.4844" width="42.432" height="40.515600000000006" rx="2" fill="#c02128"/><text x="503.58399999999995" y="169.2196" text-anchor="middle" font-size="11" fill="#5c544a">354</text><text x="550.016" y="209.4844" text-anchor="middle" font-size="11" fill="#c02128">178</text><text x="526.8" y="273" text-anchor="middle" font-size="12" fill="#5c544a">SNOW</text><text x="526.8" y="289" text-anchor="middle" font-size="11" font-weight="600" fill="#c02128">-50%</text><rect x="607.168" y="202.7164" width="42.432" height="53.28360000000001" rx="2" fill="#15628f"/><rect x="653.6" y="240.6328" width="42.432" height="15.367199999999997" rx="2" fill="#c02128"/><text x="628.384" y="196.7164" text-anchor="middle" font-size="11" fill="#5c544a">234</text><text x="674.816" y="234.6328" text-anchor="middle" font-size="11" fill="#c02128">67</text><text x="651.6" y="273" text-anchor="middle" font-size="12" fill="#5c544a">GLORP</text><text x="651.6" y="289" text-anchor="middle" font-size="11" font-weight="600" fill="#c02128">-71%</text><rect x="90" y="10" width="10" height="10" fill="#15628f"/><text x="105" y="19" font-size="11" fill="#5c544a">拍卖最终清算 FDV</text><rect x="260" y="10" width="10" height="10" fill="#c02128"/><text x="275" y="19" font-size="11" fill="#5c544a">2026-08-18 二级市场 FDV</text></svg><figcaption>五个可查到当前价格的毕业代币，最终清算 FDV 与当前二级市场 FDV 对照（ETH 按 $1,900 折算）。清算价是拍卖里所有参与者的实际成交价，因此柱高之差就是参与者的账面盈亏。</figcaption></figure>
+<table>
+<thead><tr><th>代币</th><th class="n">募集</th><th class="n">清算 FDV</th><th class="n">清算价 / 底价</th><th class="n">当前 FDV</th><th class="n">参与者盈亏</th></tr></thead>
+<tbody>
+<tr><td>Absolute Goat (GOAT)</td><td class="n">146.21 ETH</td><td class="n">≈ $938K</td><td class="n">942.5×</td><td class="n">$141.9K</td><td class="n"><b>−85%</b></td></tr>
+<tr><td>SnowOn (SNOW)</td><td class="n">81.05 ETH</td><td class="n">≈ $354K</td><td class="n">351.6×</td><td class="n">$177.7K</td><td class="n"><b>−50%</b></td></tr>
+<tr><td>FROGE</td><td class="n">70.03 ETH</td><td class="n">≈ $551K</td><td class="n">552.9×</td><td class="n">$215.7K</td><td class="n"><b>−61%</b></td></tr>
+<tr><td>Corny on the Bob</td><td class="n">56.35 ETH</td><td class="n">≈ $563K</td><td class="n">560.3×</td><td class="n">$58.7K</td><td class="n"><b>−90%</b></td></tr>
+<tr><td>Glorp</td><td class="n">50.17 ETH</td><td class="n">≈ $234K</td><td class="n">234.6×</td><td class="n">$67.4K</td><td class="n"><b>−71%</b></td></tr>
+</tbody>
+</table>
+<p><b>五个样本，五个亏损，平均 −71%。</b>这不是选择性取样——这是募集额前 6 名里所有能在前端查到当前价格的全部标的。结合 §4.3 的清算价路径可以给出机制层面的解释：4 小时窗口里的需求把清算价推到底价的 150–940 倍，而窗口结束后没有任何新增买盘能支撑这个价格。<b>CCA 发现的不是"公平价格"，而是"打新博弈的出清价格"。</b></p>
+<p class="note">同期第三方集成通过同一套 CCA 工厂发起了 722 场众筹，65.3% 触发了迁移。这个数字看起来漂亮但<b>不可与 2.43% 比较</b>：抽样 150 场后发现，其中约 3/4 的"毕业"场次募集额低于 0.1 个计价单位（23% 甚至低于 0.001），说明这些集成方把毕业门槛设成了接近 0——迁移对它们是必然事件而非达标事件。这批场次的计价货币也并非稳定币或 RWA，而是 ETH 与其他 meme 代币（TIRED、Bark、ROBINHOODS、STONKBROKER、FRONG）。</p>
+
+<h3>4.3 样本解剖：SnowOn（SNOW）的四小时</h3>
+<p>募集额第二高的毕业场次，也是清算价路径记录最完整的一场，值得逐项看清楚。拍卖 <span class="mono">0x9c6ef3E1…</span>，代币 <span class="mono">0xb851CeBc…</span>。</p>
+<div class="kpi2">
+<div><b>81.05 ETH</b><span>募集额 ≈ $154K，是门槛的 30.6 倍</span></div>
+<div><b>351.6×</b><span>最终清算价 / 底价，FDV 186.5 ETH ≈ $354K</span></div>
+<div><b>306 笔 / 188 地址</b><span>出价总额 126.23 ETH，其中 64.2% 实际成交</span></div>
+<div><b>−50%</b><span>当前 FDV $177.7K vs 清算 FDV $354K</span></div>
+</div>
+<figure><svg viewBox="0 0 760 320" width="100%" style="max-width:760px;font-family:-apple-system,Segoe UI,sans-serif" role="img" aria-label="SNOW清算价路径"><rect x="62" y="20" width="680" height="258" fill="#faf8f5"/><line x1="62" y1="278.0" x2="742" y2="278.0" stroke="#ece7e0"/><text x="54" y="282.0" text-anchor="end" font-size="11" fill="#5c544a">0x</text><line x1="62" y1="210.10526315789474" x2="742" y2="210.10526315789474" stroke="#ece7e0"/><text x="54" y="214.10526315789474" text-anchor="end" font-size="11" fill="#5c544a">100x</text><line x1="62" y1="142.21052631578948" x2="742" y2="142.21052631578948" stroke="#ece7e0"/><text x="54" y="146.21052631578948" text-anchor="end" font-size="11" fill="#5c544a">200x</text><line x1="62" y1="74.31578947368422" x2="742" y2="74.31578947368422" stroke="#ece7e0"/><text x="54" y="78.31578947368422" text-anchor="end" font-size="11" fill="#5c544a">300x</text><text x="62.0" y="296" text-anchor="middle" font-size="11" fill="#5c544a">0min</text><text x="232.0" y="296" text-anchor="middle" font-size="11" fill="#5c544a">60min</text><text x="402.0" y="296" text-anchor="middle" font-size="11" fill="#5c544a">120min</text><text x="572.0" y="296" text-anchor="middle" font-size="11" fill="#5c544a">180min</text><text x="742.0" y="296" text-anchor="middle" font-size="11" fill="#5c544a">240min</text><line x1="62" y1="274.60526315789474" x2="742" y2="274.60526315789474" stroke="#0b6b5a" stroke-dasharray="4 3"/><text x="738" y="268.60526315789474" text-anchor="end" font-size="11" fill="#0b6b5a">毕业线 ≈ 5x 底价 FDV</text><path d="M62.0,277.32105263157894 L80.41666666666667,251.11368421052632 L96.56666666666666,242.76263157894738 L122.35000000000001,239.57157894736844 L161.73333333333335,226.12842105263158 L230.3,210.6484210526316 L236.53333333333333,182.4721052631579 L247.3,140.85263157894738 L257.2166666666667,82.66684210526316 L268.55,53.94736842105263 L337.1166666666666,49.12684210526314 L513.35,47.49736842105264 L651.6166666666667,39.62157894736839 L742.0,39.28210526315789" fill="none" stroke="#c02128" stroke-width="2.5"/><circle cx="80.41666666666667" cy="251.11368421052632" r="3.5" fill="#c02128"/><circle cx="268.55" cy="53.94736842105263" r="3.5" fill="#c02128"/><circle cx="742.0" cy="39.28210526315789" r="3.5" fill="#c02128"/><text x="84.66666666666667" y="241.11368421052632" font-size="11" fill="#5c544a">6.5min 已 39.6x</text><text x="274.5" y="43.94736842105263" font-size="11" fill="#5c544a">73min 冲到 330x（此时仅释放 16.75% 供应）</text><text x="738.0" y="27.282105263157888" text-anchor="end" font-size="11" font-weight="600" fill="#c02128">终值 351.6x = FDV 186.5 ETH</text><text x="62" y="14" font-size="11" fill="#5c544a">清算价（倍数，相对底价）· SnowOn 实测 346 个 checkpoint</text></svg><figcaption>SnowOn 拍卖的真实清算价路径（346 个 CheckpointUpdated 事件）。价格在前 73 分钟就走完了 94% 的涨幅，此时供应仅释放 16.75%。</figcaption></figure>
+<p>几个必须点出的事实：</p>
+<ul>
+<li><b>价格在前 73 分钟就走完了 94% 的路。</b>清算价在 t+6.5min 已达底价的 39.6 倍，t+72.9min 达 330 倍——而此时供应只释放了 <b>16.75%</b>。剩下 167 分钟、83% 的供应，价格只从 330× 爬到 351.6×。这完全符合机制预期：需求集中在早期，价格被早期需求一次性定死，后段变成"按已定价格分货"。</li>
+<li><b>85% 的订单在前半场进场</b>（时间四分位分布 147 / 112 / 28 / 19 笔）。这说明"早进场有价格优势"的激励<b>确实起作用了</b>——白皮书想解决的"参与集中在最后一刻"的问题，在这个样本里被解决了。这是 CCA 机制设计上最扎实的一分。</li>
+<li><b>但价格发现的质量是另一回事。</b>清算价定在 $354K FDV，二级市场现在是 $177.7K，24h 成交仅 $6.5K，447 个持币地址。所有参与者集体浮亏约一半——而这是 5 个可比样本里表现<b>最好</b>的一个。机制成功地"发现"了一个市场并不认可的价格——因为 4 小时窗口里的需求，主要来自打新博弈而非估值判断。</li>
+<li><b>5 亿枚全部卖光</b>（<span class="mono">totalCleared = 500,000,000</span>，<span class="mono">remainingSupply = 0</span>），出价 126.23 ETH 中有 45.18 ETH 因被超越或售罄而退回。</li>
+</ul>
+
+<h3>4.4 失败样本：两场对照</h3>
+<table>
+<thead><tr><th></th><th>HC（heaven cloud）</th><th>Robincat</th></tr></thead>
+<tbody>
+<tr><td>拍卖合约</td><td><span class="mono" style="word-break:break-all">0xB94aa16a6fBAB31b0dd46341876924aa2CD66B0d</span></td><td><span class="mono" style="word-break:break-all">0xf38BF5441eC52aDEeb9EA141ba1c42f17E0918fe</span></td></tr>
+<tr><td class="n">门槛</td><td class="n">2.657584 ETH</td><td class="n">2.640532 ETH</td></tr>
+<tr><td class="n">实际募集</td><td class="n">0.186524 ETH（7.0%）</td><td class="n">0.876883 ETH（33.2%）</td></tr>
+<tr><td class="n">出价笔数</td><td class="n">5</td><td class="n">13</td></tr>
+<tr><td class="n">最终清算价</td><td class="n">停在底价（1.000×）</td><td class="n">3.350× 底价</td></tr>
+<tr><td>脚本参与</td><td>4/5 笔来自 <span class="mono" style="word-break:break-all">0xDCf60e2BBbD4B3f6263f4cc6500175bFb8B532A8</span></td><td>4/13 笔来自同一地址，同样的四个固定金额</td></tr>
+<tr><td>清算结果</td><td>全额退款</td><td>13 笔全退，合约余额 0；其中 5 笔由创建者批量代退</td></tr>
+</tbody>
+</table>
+<figure><img class="shot" alt="正在失败的众筹进度" src="img/711d3b623455.jpg" loading="lazy"><figcaption>一场正在失败的众筹（Grok Bot，2026-08-18 抓取，距结束 1h28m）：进度条 $1.0K / $10K FDV，全场只有 2 笔订单、$1.90 和 $0.19，来自同一个钱包。这不是个例，而是 §4.2 那个 2.4% 毕业率的日常形态。</figcaption></figure>
+<p>Robincat 这一场的记录足够完整，可以用 §2.4–2.5 的定价规则把 13 笔真实订单逐块复算一遍。复算得到的清算价路径与链上 <span class="mono">CheckpointUpdated</span> 事件几乎逐点一致：</p>
+<table>
+<thead><tr><th class="n">已释放供应</th><th class="n">链上实际清算价</th><th class="n">按规则复算</th></tr></thead>
+<tbody>
+<tr><td class="n">0.271%</td><td class="n">1.000×</td><td class="n">1.000×</td></tr>
+<tr><td class="n">0.394%</td><td class="n">1.483×</td><td class="n">1.490×</td></tr>
+<tr><td class="n">0.556%</td><td class="n">1.699×</td><td class="n">1.700×</td></tr>
+<tr><td class="n">1.075%</td><td class="n">1.972×</td><td class="n">1.980×</td></tr>
+<tr><td class="n">2.258%</td><td class="n">2.527×</td><td class="n">2.530×</td></tr>
+<tr><td class="n">4.699%</td><td class="n">3.138×</td><td class="n">3.140×</td></tr>
+<tr><td class="n">100%</td><td class="n">3.350×</td><td class="n">3.350×</td></tr>
+</tbody>
+</table>
+<p>募集额同样吻合：链上 <b>0.876883 ETH</b>，复算 <b>0.876645 ETH</b>，差额 0.000238 ETH 来自最后那笔"贴着清算价"的部分成交。值得注意的是，<b>前 12 笔订单的预算合计恰好等于 0.876645 ETH</b>——每一笔都把预算花到了 100%，与 §2.5 的归一化机制完全对应。第 13 笔的价格上限恰好等于当时的清算价，因此几乎没有成交，最终通过 <span class="mono">exitPartiallyFilledBid</span> 退出。</p>
+
+<h3>4.5 情景模拟：早进场到底值多少钱</h3>
+<p>用已验证的模型跑对照实验（底价与 tick 用 Robincat 的真实参数，供应 5 亿枚，所有订单都用前端默认的高 maxPrice）：</p>
+<figure><svg viewBox="0 0 560 260" width="100%" style="max-width:560px;font-family:-apple-system,Segoe UI,sans-serif" role="img" aria-label="早晚进场对比"><line x1="58" y1="208.0" x2="542" y2="208.0" stroke="#ece7e0"/><text x="50" y="212.0" text-anchor="end" font-size="11" fill="#5c544a">0M</text><line x1="58" y1="161.0" x2="542" y2="161.0" stroke="#ece7e0"/><text x="50" y="165.0" text-anchor="end" font-size="11" fill="#5c544a">50M</text><line x1="58" y1="114.0" x2="542" y2="114.0" stroke="#ece7e0"/><text x="50" y="118.0" text-anchor="end" font-size="11" fill="#5c544a">100M</text><line x1="58" y1="67.0" x2="542" y2="67.0" stroke="#ece7e0"/><text x="50" y="71.0" text-anchor="end" font-size="11" fill="#5c544a">150M</text><line x1="58" y1="20.0" x2="542" y2="20.0" stroke="#ece7e0"/><text x="50" y="24.0" text-anchor="end" font-size="11" fill="#5c544a">200M</text><rect x="88.25" y="40.64240000000001" width="60.5" height="167.3576" fill="#15628f" rx="2"/><text x="118.5" y="34.64240000000001" text-anchor="middle" font-size="11" font-weight="600" fill="#5c544a">178M</text><text x="118.5" y="226" text-anchor="middle" font-size="11" fill="#5c544a">进场 0%</text><text x="118.5" y="242" text-anchor="middle" font-size="10" fill="#c02128">均价 50%</text><rect x="209.25" y="86.89979999999998" width="60.5" height="121.10020000000002" fill="#9fc3d8" rx="2"/><text x="239.5" y="80.89979999999998" text-anchor="middle" font-size="11" font-weight="600" fill="#5c544a">129M</text><text x="239.5" y="226" text-anchor="middle" font-size="11" fill="#5c544a">进场 25%</text><text x="239.5" y="242" text-anchor="middle" font-size="10" fill="#c02128">均价 70%</text><rect x="330.25" y="110.87920000000001" width="60.5" height="97.12079999999999" fill="#9fc3d8" rx="2"/><text x="360.5" y="104.87920000000001" text-anchor="middle" font-size="11" font-weight="600" fill="#5c544a">103M</text><text x="360.5" y="226" text-anchor="middle" font-size="11" fill="#5c544a">进场 50%</text><text x="360.5" y="242" text-anchor="middle" font-size="10" fill="#c02128">均价 87%</text><rect x="451.25" y="123.682" width="60.5" height="84.318" fill="#9fc3d8" rx="2"/><text x="481.5" y="117.682" text-anchor="middle" font-size="11" font-weight="600" fill="#5c544a">90M</text><text x="481.5" y="226" text-anchor="middle" font-size="11" fill="#5c544a">进场 75%</text><text x="481.5" y="242" text-anchor="middle" font-size="10" fill="#c02128">均价 100%</text><text x="58" y="14" font-size="11" fill="#5c544a">同样 1 ETH 预算、同样打满，不同进场时点获得的代币数（模拟）</text></svg><figcaption>情景 A：四个订单各 1 ETH、maxPrice 均为前端默认值，仅进场时点不同。全部花掉 100% 预算，差别体现在平均成交价上（红字为均价占最终清算价的比例）。</figcaption></figure>
+<table>
+<thead><tr><th>情景</th><th class="n">进场进度</th><th class="n">预算</th><th class="n">花掉</th><th class="n">获得代币</th><th class="n">平均成交 FDV</th><th class="n">相对最终清算价</th></tr></thead>
+<tbody>
+<tr><td rowspan="4">A 四人各 1 ETH<br><span class="tag">最终清算 21.1×</span></td><td class="n">0%</td><td class="n">1 ETH</td><td class="n">100%</td><td class="n">178.04M</td><td class="n">5.62 ETH</td><td class="n">50.4%</td></tr>
+<tr><td class="n">25%</td><td class="n">1 ETH</td><td class="n">100%</td><td class="n">128.83M</td><td class="n">7.76 ETH</td><td class="n">69.6%</td></tr>
+<tr><td class="n">50%</td><td class="n">1 ETH</td><td class="n">100%</td><td class="n">103.32M</td><td class="n">9.68 ETH</td><td class="n">86.8%</td></tr>
+<tr><td class="n">75%</td><td class="n">1 ETH</td><td class="n">100%</td><td class="n">89.70M</td><td class="n">11.15 ETH</td><td class="n">100.0%</td></tr>
+<tr><td rowspan="2">B 20 笔 ×0.5 ETH<br><span class="tag">最终清算 44.1×</span></td><td class="n">首笔 0%</td><td class="n">0.5 ETH</td><td class="n">100%</td><td class="n">37.75M</td><td class="n">13.24 ETH</td><td class="n">56.9%</td></tr>
+<tr><td class="n">末笔 47.5%</td><td class="n">0.5 ETH</td><td class="n">100%</td><td class="n">21.48M</td><td class="n">23.27 ETH</td><td class="n">100.0%</td></tr>
+<tr><td rowspan="2">C 60 笔 ×2 ETH（SnowOn 量级）<br><span class="tag">最终清算 520.9×</span></td><td class="n">首笔 0%</td><td class="n">2 ETH</td><td class="n">100%</td><td class="n">13.98M</td><td class="n">143.10 ETH</td><td class="n">52.0%</td></tr>
+<tr><td class="n">末笔 44.2%</td><td class="n">2 ETH</td><td class="n">100%</td><td class="n">7.27M</td><td class="n">275.10 ETH</td><td class="n">100.0%</td></tr>
+<tr><td>D 低 maxPrice 被超越<br><span class="tag">最终清算 340×</span></td><td class="n">0%</td><td class="n">0.114 ETH</td><td class="n"><b>1.8%</b></td><td class="n">0.26M</td><td class="n">8.15 ETH</td><td class="n">2.4%</td></tr>
+</tbody>
+</table>
+<p>三条可直接用于操盘的结论：</p>
+<ol>
+<li><b>早进场的收益上限稳定在约 2 倍</b>。在三种需求强度下，第一笔与最后一笔的获币比都落在 1.76×–1.98×，平均成交价约为最终清算价的 <b>50%–57%</b>。这个"两倍"不是运气，而是机制的结构性上限——早期资金摊到了整条上升路径上。</li>
+<li><b>需求越猛，早进场越值钱</b>，但所有人的绝对成本都被推高：情景 C 里 120 ETH 的需求把清算价顶到 520.9× 底价（FDV ≈ $523K），首笔的均价也已是 143 ETH FDV。打新的收益要靠二级接盘，而 §4.3 说明二级往往接不住。</li>
+<li><b>低 maxPrice 是一把双刃剑</b>：情景 D 的机器人成功把均价压到最终清算价的 2.4%（极便宜），代价是只买到 0.26M 枚、98.2% 的钱被退回。这正是那个脚本地址 <span class="mono">0xDCf60e2B…</span> 的策略——用极低的价格上限扫底价筹码，在冷场里能吃满，在热场里几乎空手。</li>
+</ol>
+
+<h3>4.6 二级市场结构：极度集中</h3>
+<figure><svg viewBox="0 0 700 260" width="100%" style="max-width:700px;font-family:-apple-system,Segoe UI,sans-serif" role="img" aria-label="毕业币对比"><text x="82" y="39" text-anchor="end" font-size="11" fill="#5c544a">SnowOn</text><rect x="90" y="24" width="545.75" height="11" fill="#15628f" rx="2"/><rect x="90" y="38" width="503.54230769230776" height="11" fill="#8a6d1f" rx="2"/><text x="641.75" y="34" font-size="10" fill="#5c544a">$240.5K</text><text x="599.5423076923078" y="48" font-size="10" fill="#5c544a">$221.9K</text><text x="82" y="75" text-anchor="end" font-size="11" fill="#5c544a">MOMO</text><rect x="90" y="60" width="109.60384615384615" height="11" fill="#15628f" rx="2"/><rect x="90" y="74" width="93.71923076923076" height="11" fill="#8a6d1f" rx="2"/><text x="205.60384615384615" y="70" font-size="10" fill="#5c544a">$48.3K</text><text x="189.71923076923076" y="84" font-size="10" fill="#5c544a">$41.3K</text><text x="82" y="111" text-anchor="end" font-size="11" fill="#5c544a">Test Token</text><rect x="90" y="96" width="83.05384615384617" height="11" fill="#15628f" rx="2"/><rect x="90" y="110" width="53.553846153846166" height="11" fill="#8a6d1f" rx="2"/><text x="179.05384615384617" y="106" font-size="10" fill="#5c544a">$36.6K</text><text x="149.55384615384617" y="120" font-size="10" fill="#5c544a">$23.6K</text><text x="82" y="147" text-anchor="end" font-size="11" fill="#5c544a">SamSage</text><rect x="90" y="132" width="73.52307692307693" height="11" fill="#15628f" rx="2"/><rect x="90" y="146" width="44.70384615384614" height="11" fill="#8a6d1f" rx="2"/><text x="169.52307692307693" y="142" font-size="10" fill="#5c544a">$32.4K</text><text x="140.70384615384614" y="156" font-size="10" fill="#5c544a">$19.7K</text><text x="82" y="183" text-anchor="end" font-size="11" fill="#5c544a">Quick Token</text><rect x="90" y="168" width="25.41538461538461" height="11" fill="#15628f" rx="2"/><rect x="90" y="182" width="25.642307692307696" height="11" fill="#8a6d1f" rx="2"/><text x="121.41538461538461" y="178" font-size="10" fill="#5c544a">$11.2K</text><text x="121.6423076923077" y="192" font-size="10" fill="#5c544a">$11.3K</text><text x="82" y="219" text-anchor="end" font-size="11" fill="#5c544a">HOODLINGS</text><rect x="90" y="204" width="12.707692307692312" height="11" fill="#15628f" rx="2"/><rect x="90" y="218" width="10.66538461538461" height="11" fill="#8a6d1f" rx="2"/><text x="108.70769230769231" y="214" font-size="10" fill="#5c544a">$5.6K</text><text x="106.66538461538461" y="228" font-size="10" fill="#5c544a">$4.7K</text><rect x="90" y="238" width="10" height="10" fill="#15628f"/><text x="105" y="247" font-size="11" fill="#5c544a">累计认购 committed</text><rect x="240" y="238" width="10" height="10" fill="#8a6d1f"/><text x="255" y="247" font-size="11" fill="#5c544a">当前池内流动性 liquidity</text><text x="10" y="16" font-size="11" fill="#5c544a">已毕业 Crowd Launch 代币：认购额 vs 池内流动性（2026-08-18 前端读数）</text></svg><figcaption>已毕业 Crowd Launch 代币的累计认购额与当前池内流动性（2026-08-18 前端读数）。池内流动性约等于认购额，因为募集的 ETH 与预留的 5 亿枚一起注入了单区间头寸。</figcaption></figure>
+<p>已毕业的众筹代币，认购额与最终池内流动性的关系很清楚：<b>池子拿到的流动性大约等于认购额的 0.9–1.0 倍</b>（SnowOn $240.5K 认购 / $221.9K 流动性），因为募集的 ETH 与预留的 5 亿枚一起注入了单区间头寸。但这些池子几乎没有成交。</p>
+<p>链上全链（含非 pools.trade 池）最近 1 小时 <b>33,795 笔</b> swap 分布在 <b>1,005 个池</b>里，前 10 个池占 <b>42.1%</b>、前 3 个占 <b>23.9%</b>，而 <b>463 个池（46%）</b>整小时成交 ≤2 笔。头部效应比一般发币平台更极端。</p>
+<p>再看当红代币的衰减：FRONG 在上线首日的媒体快照是 FDV <b>$12.1M</b>、24h 成交 <b>$20.6M</b>、累计 $60.96M、12,206 个买入钱包（The Defiant, 2026-08-05）；到 8/18 是 FDV <b>$4.2M</b>、24h <b>$1.0M</b>、持币 13,175。<b>估值 −65%、日成交 −95%，而持币地址几乎没变</b>——典型的"人还在、钱不动了"。另外 FRONG 的池子只持有 7,171 万枚（占供应 7.2%），说明筹码高度分散在链上钱包里而非池内。</p>
+<h3>4.7 转化漏斗与参与者结构</h3>
+<p>把 2,263 场众筹与全时段 <span class="mono">BidSubmitted</span> 事件（17,855 笔，剔除 1 场以非 ETH 计价的异常场次后为 17,836 笔）做关联，可以画出这个产品真正的转化漏斗：</p>
+<figure><svg viewBox="0 0 740 320" width="100%" style="max-width:740px;font-family:-apple-system,Segoe UI,sans-serif" role="img" aria-label="转化漏斗"><text x="238" y="43" text-anchor="end" font-size="13" fill="#5c544a">发行的众筹场次</text><rect x="250" y="26" width="410.0" height="26" rx="3" fill="#15628f" opacity="1.0"/><text x="668.0" y="44" font-size="13" font-weight="600" fill="#5c544a">2,263 <tspan font-weight="400" fill="#7d756a">100%</tspan></text><text x="238" y="90" text-anchor="end" font-size="13" fill="#5c544a">拿到 ≥1 笔出价</text><rect x="250" y="73" width="383.9082028941175" height="26" rx="3" fill="#15628f" opacity="0.89"/><text x="641.9082028941175" y="91" font-size="13" font-weight="600" fill="#5c544a">2,008 <tspan font-weight="400" fill="#7d756a">88.7%</tspan></text><text x="238" y="137" text-anchor="end" font-size="13" fill="#5c544a">有 ≥2 个不同地址出价</text><rect x="250" y="120" width="303.15094418503026" height="26" rx="3" fill="#15628f" opacity="0.78"/><text x="561.1509441850303" y="138" font-size="13" font-weight="600" fill="#5c544a">1,307 <tspan font-weight="400" fill="#7d756a">57.8%</tspan></text><text x="238" y="184" text-anchor="end" font-size="13" fill="#5c544a">有 ≥5 笔出价</text><rect x="250" y="167" width="172.52515074183438" height="26" rx="3" fill="#15628f" opacity="0.6699999999999999"/><text x="430.5251507418344" y="185" font-size="13" font-weight="600" fill="#5c544a">469 <tspan font-weight="400" fill="#7d756a">20.7%</tspan></text><text x="238" y="231" text-anchor="end" font-size="13" fill="#5c544a">出价总额达到毕业门槛</text><rect x="250" y="214" width="50.366393527704915" height="26" rx="3" fill="#c02128" opacity="0.56"/><text x="308.36639352770493" y="232" font-size="13" font-weight="600" fill="#5c544a">50 <tspan font-weight="400" fill="#7d756a">2.2%</tspan></text><text x="238" y="278" text-anchor="end" font-size="13" fill="#5c544a">实际毕业并建池</text><rect x="250" y="261" width="53.07705663710027" height="26" rx="3" fill="#c02128" opacity="0.44999999999999996"/><text x="311.07705663710027" y="279" font-size="13" font-weight="600" fill="#5c544a">55 <tspan font-weight="400" fill="#7d756a">2.43%</tspan></text><text x="238" y="330" text-anchor="end" font-size="11" fill="#7d756a">口径：pools.trade 形态的 Crowd Launch，上线以来全量</text></svg><figcaption>pools.trade 形态众筹的全量转化漏斗。柱长按平方根压缩以便观察尾部。"出价总额达到门槛"与"实际毕业"两个口径略有差异，因为毕业判定用的是实际成交额（<span class="mono">currencyRaised</span>），而出价总额里包含被超越或售罄后退回的部分。</figcaption></figure>
+<p>三个断点值得注意：</p>
+<ol>
+<li><b>88.7% 的场次拿到了至少一笔出价</b>——这说明"没人看见"不是主要死因，链上有足够的扫场脚本保证几乎每场都有人下单。</li>
+<li><b>从"有出价"到"有 5 笔出价"掉了 3/4</b>（2,008 → 469）。有出价场次的出价笔数中位数只有 <b>2 笔</b>，34.0% 的场次只有 1 笔。真正的死因是<b>凑不齐人</b>。</li>
+<li><b>从"有 5 笔出价"到"达到门槛"再掉 89%</b>（469 → 50）。凑到人也凑不到钱：全平台众筹的<b>单笔出价中位数只有 0.0105 ETH ≈ $20</b>，而门槛需要约 2.65 ETH ≈ $5,000，等于需要 250 个中位数订单。</li>
+</ol>
+<p>换句话说，$10K 的毕业门槛对一个没有社区的项目来说，需要凑齐几百个散户；而 §4.1 显示日发币量在两周内掉了 98.3%，意味着愿意进场凑人的散户正在快速离开。<b>这是一个分母在扩大、分子在缩小的漏斗。</b></p>
+
+<h4>参与者是谁：5,268 个地址，但结构极度倾斜</h4>
+<figure><svg viewBox="0 0 740 290" width="100%" style="max-width:740px;font-family:-apple-system,Segoe UI,sans-serif" role="img" aria-label="地址聚类"><line x1="110" y1="246.0" x2="714" y2="246.0" stroke="#ece7e0"/><text x="102" y="250.0" text-anchor="end" font-size="11" fill="#5c544a">0%</text><line x1="110" y1="192.0" x2="714" y2="192.0" stroke="#ece7e0"/><text x="102" y="196.0" text-anchor="end" font-size="11" fill="#5c544a">10%</text><line x1="110" y1="138.0" x2="714" y2="138.0" stroke="#ece7e0"/><text x="102" y="142.0" text-anchor="end" font-size="11" fill="#5c544a">20%</text><line x1="110" y1="84.0" x2="714" y2="84.0" stroke="#ece7e0"/><text x="102" y="88.0" text-anchor="end" font-size="11" fill="#5c544a">30%</text><line x1="110" y1="30.0" x2="714" y2="30.0" stroke="#ece7e0"/><text x="102" y="34.0" text-anchor="end" font-size="11" fill="#5c544a">40%</text><rect x="132.16000000000003" y="100.74000000000001" width="36.239999999999995" height="145.26" rx="2" fill="#15628f"/><rect x="172.4" y="41.34" width="36.239999999999995" height="204.66" rx="2" fill="#8a6d1f"/><text x="150.28" y="94.74000000000001" text-anchor="middle" font-size="11" fill="#5c544a">26.9</text><text x="190.52" y="35.34" text-anchor="middle" font-size="11" fill="#8a5a22">37.9</text><text x="170.4" y="263" text-anchor="middle" font-size="12" fill="#5c544a">只参与 1 场</text><text x="170.4" y="279" text-anchor="middle" font-size="11" fill="#7d756a">3,394 个地址</text><rect x="252.95999999999998" y="98.04000000000002" width="36.239999999999995" height="147.95999999999998" rx="2" fill="#15628f"/><rect x="293.2" y="47.81999999999999" width="36.239999999999995" height="198.18" rx="2" fill="#8a6d1f"/><text x="271.08" y="92.04000000000002" text-anchor="middle" font-size="11" fill="#5c544a">27.4</text><text x="311.32" y="41.81999999999999" text-anchor="middle" font-size="11" fill="#8a5a22">36.7</text><text x="291.2" y="263" text-anchor="middle" font-size="12" fill="#5c544a">2–4 场</text><text x="291.2" y="279" text-anchor="middle" font-size="11" fill="#7d756a">1,445 个地址</text><rect x="373.76" y="169.32" width="36.239999999999995" height="76.68" rx="2" fill="#15628f"/><rect x="414.0" y="186.6" width="36.239999999999995" height="59.400000000000006" rx="2" fill="#8a6d1f"/><text x="391.88" y="163.32" text-anchor="middle" font-size="11" fill="#5c544a">14.2</text><text x="432.12" y="180.6" text-anchor="middle" font-size="11" fill="#8a5a22">11.0</text><text x="412.0" y="263" text-anchor="middle" font-size="12" fill="#5c544a">5–9 场</text><text x="412.0" y="279" text-anchor="middle" font-size="11" fill="#7d756a">316 个地址</text><rect x="494.55999999999995" y="180.66" width="36.239999999999995" height="65.34" rx="2" fill="#15628f"/><rect x="534.8" y="187.14" width="36.239999999999995" height="58.860000000000014" rx="2" fill="#8a6d1f"/><text x="512.68" y="174.66" text-anchor="middle" font-size="11" fill="#5c544a">12.1</text><text x="552.92" y="181.14" text-anchor="middle" font-size="11" fill="#8a5a22">10.9</text><text x="532.8" y="263" text-anchor="middle" font-size="12" fill="#5c544a">10–49 场</text><text x="532.8" y="279" text-anchor="middle" font-size="11" fill="#7d756a">99 个地址</text><rect x="615.36" y="141.77999999999997" width="36.239999999999995" height="104.22000000000003" rx="2" fill="#15628f"/><rect x="655.6" y="227.1" width="36.239999999999995" height="18.900000000000006" rx="2" fill="#8a6d1f"/><text x="633.48" y="135.77999999999997" text-anchor="middle" font-size="11" fill="#5c544a">19.3</text><text x="673.72" y="221.1" text-anchor="middle" font-size="11" fill="#8a5a22">3.5</text><text x="653.6" y="263" text-anchor="middle" font-size="12" fill="#5c544a">50 场以上</text><text x="653.6" y="279" text-anchor="middle" font-size="11" fill="#7d756a">14 个地址</text><rect x="110" y="10" width="10" height="10" fill="#15628f"/><text x="125" y="19" font-size="11" fill="#5c544a">占全部出价笔数</text><rect x="260" y="10" width="10" height="10" fill="#8a6d1f"/><text x="275" y="19" font-size="11" fill="#5c544a">占全部出价金额</text></svg><figcaption>按"参与过多少场众筹"给出价地址分组，比较各组占全部出价笔数与全部出价金额的份额。金额口径已剔除以非 ETH 计价的异常场次。</figcaption></figure>
+<p>全部出价来自 <b>5,268 个独立地址</b>、合计 <b>1,321 ETH</b>（≈$2.5M，14 天）。结构上有一个很清晰的分裂：</p>
+<ul>
+<li><b>64.4% 的地址只参与过 1 场</b>，但贡献了 <b>37.9% 的金额</b>——这是真实散户，来一次、下一单、结束。</li>
+<li><b>14 个地址（0.3%）参与了 50 场以上</b>，贡献 <b>19.3% 的出价笔数</b>，却只占 <b>3.5% 的金额</b>——高频、极小额，典型的自动化扫场。</li>
+</ul>
+<table>
+<thead><tr><th style="width:34%">地址</th><th class="n">参与场次</th><th class="n">出价笔数</th><th class="n">累计 ETH</th><th>行为特征</th></tr></thead>
+<tbody>
+<tr><td><span class="mono" style="word-break:break-all">0xefea6039fed264e9a1d3319d7d814a79b1a633a1</span></td><td class="n">1,499</td><td class="n">1,513</td><td class="n">12.22</td><td>覆盖了全部场次的 <b>66%</b>，几乎每场固定撒 0.008 ETH</td></tr>
+<tr><td><span class="mono" style="word-break:break-all">0xc835721c699235b7a5dfdcb122b143f6d55bceb4</span></td><td class="n">197</td><td class="n">520</td><td class="n">0.015</td><td>金额低到 0.00001 ETH，属于探测 / 占位</td></tr>
+<tr><td><span class="mono" style="word-break:break-all">0xf511e1c9ebf4bb1577e91ee07b5d1fc07bde87f9</span></td><td class="n">146</td><td class="n">151</td><td class="n">2.02</td><td>金额随场次微调（0.0130–0.0131），像按 FDV 反算的脚本</td></tr>
+<tr><td><span class="mono" style="word-break:break-all">0x107f1d453b2945bcd476c3cf3c1b378f4f6ecdb9</span></td><td class="n">127</td><td class="n">127</td><td class="n">6.35</td><td>每场恰好 0.05 ETH，一场一单</td></tr>
+<tr><td><span class="mono" style="word-break:break-all">0xdcf60e2bbbd4b3f6263f4cc6500175bfb8b532a8</span></td><td class="n">124</td><td class="n">316</td><td class="n">9.97</td><td>固定四金额组合 0.00001 / 0.028571 / 0.057143 / 0.114286，价格上限压在 20 ETH FDV</td></tr>
+<tr><td><span class="mono" style="word-break:break-all">0xd835a42e7a4a8693a326cd7e03c53ca1dd101cfa</span></td><td class="n">108</td><td class="n">108</td><td class="n">2.63</td><td>只用 0.02 与 0.03 两个金额</td></tr>
+<tr><td><span class="mono" style="word-break:break-all">0x9d6154be6a1bd36bea03747c553838a47a808912</span></td><td class="n">92</td><td class="n">96</td><td class="n">0.30</td><td>0.0026 附近微调</td></tr>
+<tr><td><span class="mono" style="word-break:break-all">0xb1a3a02a64392d23a7782aa65bbb70487e728575</span></td><td class="n">80</td><td class="n">89</td><td class="n">0.49</td><td>0.0052 附近微调</td></tr>
+</tbody></table>
+<p>表中第五个地址就是在 Robincat、HC、INCEL 三场里被反复观察到的那一个，链上确认它扫过 <b>124 场</b>。它和第二个地址合计覆盖了 <b>188 场</b>（占有出价场次的 9.4%），其中 <b>64 场的全部出价都来自它们</b>——也就是说 <b>3.2% 的众筹场次从头到尾没有任何真实散户参与</b>，前端显示的"已有人出价"完全是脚本。</p>
+<div class="fix"><b>一个意外发现：发币方与出价方是同一批地址。</b>表中排名第一与第二的两个出价地址，同时是第三方集成众筹配置里的 LP 头寸接收者（<span class="mono">positionRecipient</span>）——前者 42 场、后者 35 场。同一个运营方既批量发币、又批量在别人的场子里撒小额订单。这解释了为什么"88.7% 的场次都有出价"却只有 2.43% 能毕业：<b>相当一部分"参与"是发行侧自己制造的。</b></div>
+
+<h2 id="s5">5. 竞品对比</h2>
+<div class="scroll"><table>
+<thead><tr><th style="width:15%"></th><th>Crowd Launch（CCA）</th><th>Instant Launch</th><th>Pons（同链竞品）</th><th>经典 bonding curve 平台</th><th>传统 LBP / IDO</th></tr></thead>
+<tbody>
+<tr><td>定价机制</td><td>连续清算拍卖，逐块统一价，144,000 块</td><td>bonding curve，即时成交</td><td>bonding curve + v4 hook</td><td>bonding curve，一次性执行</td><td>荷兰式降价 / 固定价白名单</td></tr>
+<tr><td>抗狙击</td><td><b>结构性解决</b>：同块同价，排序无优势</td><td>无，仅"创建者同块首买"</td><td>依赖 hook 实现，未公开细节</td><td>无，拼 gas 与内存池位置</td><td>末段集中出价，仍可狙击</td></tr>
+<tr><td>参与门槛</td><td>高：需等 4 小时、看不到 maxPrice、需理解清算价</td><td>低：与买现货无异</td><td>低</td><td>低</td><td>中：常需白名单 / KYC</td></tr>
+<tr><td>失败保护</td><td><b>有</b>：未达 $10K FDV 全额退款</td><td>无此概念</td><td>无</td><td>无</td><td>有（多数设最低募集额）</td></tr>
+<tr><td>流动性归属</td><td>永久锁定，协议托管，创建者不可撤</td><td>同样永久锁定</td><td>锁定（口径未公开）</td><td>多为锁定或自动加池</td><td>常由项目方掌握，可撤</td></tr>
+<tr><td>费率</td><td colspan="2">发行 0 费；交易 0.2899%（LP 0.25% + 协议 0.04%）</td><td>未公开验证</td><td>官方博客口径"其他平台约 1%"</td><td>常含 2%–5% 募资抽成</td></tr>
+<tr><td>创作者收入</td><td colspan="2">可选：每笔买入的 10 bps（= LP 费 ETH 侧的 40%）</td><td>有（口径未公开）</td><td>部分平台有</td><td>无（靠代币份额）</td></tr>
+<tr><td>实测采用度</td><td><b>8/16 单日 23 场，毕业率 2.43%</b></td><td><b>8/16 单日 746 场</b></td><td>首日 7,210 个代币（DeFiLlama）；PONS 同周 −49%</td><td>—</td><td>—</td></tr>
+</tbody>
+</table></div>
+<p>横向看下来，CCA 在<b>机制维度上确实优于所有对手</b>：它是唯一同时做到"消除同块排序优势 + 给早期资金正向激励 + 失败可退款 + 流动性不可撤"的方案。但在<b>采用度维度上它输给了自己的同门 Instant Launch，比例是 1 : 32</b>。这组对比是整份报告最重要的一句话：<b>机制的优越性没有转化为使用意愿</b>。</p>
+<p class="note">同链的 Pons 值得一提：它在 pools.trade 上线前一周就升级到了 v4 hook，并且早在 6 天前就被收录进 Uniswap 自己的发币平台聚合器——也就是说 Uniswap 一边给竞品导流，一边自建了 pools.trade。首日 pools.trade 10,506 个代币 vs Pons 7,210 个，Uniswap 用"零费用 + 官方品牌"赢了首日流量；但两周后双方都在快速降温（PONS 代币同周 −49%）。这更像整个赛道的退潮，而不是某一家的失败。</p>
+
+<h2 id="s6">6. 风险与机会</h2>
+
+<h3>6.1 机制层风险</h3>
+<table>
+<thead><tr><th style="width:26%">风险</th><th>机理</th><th>严重度</th></tr></thead>
+<tbody>
+<tr><td><b>清算价与市场价系统性脱节</b></td><td>4 小时窗口内的需求以打新博弈为主，清算价由早期集中需求定死（SnowOn 73 分钟走完 94% 的涨幅）。二级市场随后重新定价，5 个可比对的毕业代币现价全部低于清算价，平均 −71%</td><td><span class="tag r">高</span></td></tr>
+<tr><td><b>集体退出的沉没成本</b></td><td>单区间锁定 LP，买家要取回一半 ETH 需价格跌 74%（§2.9）。项目方拿走全部募集额，退出成本由买家集体承担</td><td><span class="tag r">高</span></td></tr>
+<tr><td><b>"科学家"没有消失，只是换了形态</b></td><td>抗狙击消除的是"跑得快"的优势，但机制把优势转给了"算得准、钱够多、懂规则"的一方：早进场固定 2× 收益、低 maxPrice 扫底价、末块 30% 的集中收割窗口，都是可编程的策略。链上已能识别到跨场次复用固定金额组合的脚本地址</td><td><span class="tag r">中高</span></td></tr>
+<tr><td><b>末块 30% 的集中度</b></td><td>最后一个区块成交全场三成供应，价格却由此前 4 小时决定。任何在那一刻仍活着的大额订单都能一次吃下巨量筹码</td><td><span class="tag r">中</span></td></tr>
+<tr><td><b>僵尸币堆积</b></td><td>失败场次的代币已铸造但无池、流通量 0，需人工调 <span class="mono">migrate()</span> 才销毁；全时段仅 2 次 <span class="mono">MigrationFailed</span>，意味着数千个空代币永久悬空</td><td><span class="tag">低（脏数据）</span></td></tr>
+<tr><td><b>LP 锁定 ≠ 代币安全</b></td><td>锁定只保证池子不会被撤；不阻止团队用拍卖中买到的筹码砸盘，也不阻止毕业后立刻分发抛压</td><td><span class="tag r">中</span></td></tr>
+</tbody>
+</table>
+
+<h3>6.2 产品层风险：这是 Crowd Launch 真正失败的地方</h3>
+<ol>
+<li><b>把复杂度全部留给了用户，却没给对应的控制权。</b>用户要理解逐块统一价、清算价棘轮、13 步释放、有效金额归一化——但唯一的风险旋钮 maxPrice 被前端藏起来了。复杂度与控制权不匹配是最典型的产品设计缺陷。</li>
+<li><b>没有一级入口。</b>一个以"众筹"为卖点的产品，首页找不到"正在众筹"的列表，要靠 Near graduation 标签或下拉筛选，URL 参数还不生效。同时在线只有 3–4 场，却连这 3–4 场都不好找。</li>
+<li><b>4 小时的等待与"随时可交易"的用户直觉冲突。</b>这是 meme 场景的致命摩擦：meme 的核心是即时性与叙事窗口，而 CCA 强制插入 4 小时冷静期。发币者用脚投票的 1:32 比例就是这个冲突的定量结果。</li>
+<li><b>文案与实现的偏差消耗信任</b>（§3.4）。尤其"automatically refunded"和"no launchpad fees"，都是用户会亲自撞到的点。</li>
+</ol>
+
+<h3>6.3 商业层风险：费用规模撑不起任何叙事</h3>
+<p>14 天下来，两个费用金库合计沉淀 <b>13.55 ETH ≈ $25.7K</b>（创始人金库 6.554929 ETH 未领 + 复投池 6.993135 ETH），全链协议费累计 <span class="mono">protocolFeesAccrued(ETH) = 0.0433 ETH</span>。即使按最好的一天线性外推，这个体量对 Uniswap 而言可以忽略。<b>所以 pools.trade 的商业目标不可能是手续费收入</b>，只能是战略占位：抢下新链的资产发行入口与默认 AMM 位置。以此标准衡量，它已经拿到了想要的东西（所有毕业代币的池子都是 Uniswap v4 池），代价是一个使用率极低的众筹产品。</p>
+
+<h3>6.4 机会</h3>
+<ul>
+<li><b>CCA 的正确战场不是 meme。</b>白皮书的两个目标（价格发现、流动性引导）和免责声明里那句"CCA is available for other types of assets"已经指明了方向：需要可审计、抗操纵定价的资产——RWA、代币化股票、基金份额、需要合规发行的新资产。在这些场景里，"4 小时窗口 + 统一价 + 失败退款"从缺点变成优点。<b>但要说清楚：目前链上还看不到这类用例。</b>同一套工厂已被第三方集成方发起 722 场众筹，抽样显示它们的计价货币仍是 ETH 或其他 meme 代币（TIRED、Bark、ROBINHOODS 等），且多数把毕业门槛设成接近 0。工厂被复用了，但复用者仍然在发 meme。</li>
+<li><b>产品侧有明确的低成本修复项</b>：开放 maxPrice（哪怕只给三档预设：保守 / 中性 / 不限价）、把"正在众筹"做成一级入口、把退款改成迁移时批量推送（创建者已经在手动这么做了）、在下单前展示"若清算价涨到 X 你将得到 Y"的敏感度表而不是纯除法估算器。</li>
+<li><b>早进场 2× 的结构性优势是可持续的策略空间</b>。对操盘方来说，CCA 场次里最确定的收益不来自"预测终值"，而来自"在冷场里用低 maxPrice 扫底价筹码 + 在热场里第一时间进场"。这两个策略都不需要预测能力，只需要监控能力。</li>
+<li><b>把 Crowd 与 Instant 缝起来</b>：目前二者完全割裂。更合理的形态是"Instant 先跑，达到某个真实成交量阈值后再触发一次 CCA 增发"，让 CCA 服务于已经被验证的需求，而不是给零需求的新币做冷启动。</li>
+</ul>
+
+<h2 id="s7">7. 我的四个判断</h2>
+<p>前六章是机制与数据。这一章是我作为产品经理的判断，与事实部分分开摆放。</p>
+
+<h3>7.1 把手续费砍到 0.25%，砍错了地方</h3>
+<p>对 MEME 发射台来说，1% 的交易费本来就是合适的比例。早年土狗盘 3% 的燃烧税玩家都能接受，因为 MEME 玩家真正关心的从来不是费率，而是这个币还有没有波动和上涨预期——7 天走完 100 倍的品类，后期单日翻倍或腰斩都是常态，费率差个 0.7% 完全落在噪声里。费率太低的直接后果是平台没收入、创作者没动力，没人愿意为这个币去拉流量做传播。</p>
+<p>用这个平台最好的代币算一笔账（FRONG，8/18 前端读数：日成交约 $1.0M）：</p>
+<table>
+<thead><tr><th>费率方案</th><th class="n">日费用池</th><th class="n">创作者日收入</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>pools.trade 实际（0.2899%）</td><td class="n">$2,899</td><td class="n">≈ $379</td><td>创作者只在买单侧拿 10 bps，FRONG 历史买单占比 37.9%</td></tr>
+<tr><td>对照：1% 费率</td><td class="n">$10,000</td><td class="n">—</td><td>官方博客把"其他平台约 1%"当作被自己击败的对手</td></tr>
+</tbody>
+</table>
+<p>整个平台 14 天为创作者与池子累积的费用总额只有 <b>13.55 ETH ≈ $25.7K</b>。低费率没有换来任何一方的好处：平台放弃了收入（它本来也不打算收），创作者拿到的钱少到支撑不起任何推广预算，而买家省下的手续费在一个日内波动 30% 的资产上没有意义。这是把现货交易的价值观（低费率、高资本效率）搬到了一个不以费率做决策的市场里——Uniswap 最擅长的那件事，在这里不是竞争力。</p>
+<p>话要说全：低费率确实降低了做市与高频套利的成本，对二级流动性质量有实际帮助，FRONG 的池深在同量级 meme 里算厚。但发射台的瓶颈从来不在二级摩擦，而在有没有人愿意帮你把币推出去。0.25% 解决的是后者不需要的问题。</p>
+
+<h3>7.2 关于 Uniswap 自己下场做发射台</h3>
+<p>商业世界里这不算什么问题。但时间线值得摆出来：据 The Defiant（2026-08-06），同链竞品 Pons 在 pools.trade 上线前一周升级到 v4 hook，并在上线前 <b>6 天</b>被收录进 Uniswap 自己的发射台聚合器；6 天后 pools.trade 以"零平台费 + 官方品牌"上线，首日建币数 <b>10,506 vs 7,210</b> 反超。</p>
+<p>这个动作在传统互联网有个中性的名字叫平台自营：同一个主体既提供分发渠道，又在渠道上销售自己的产品。它不违法，也不违反任何加密行业规范；它的成本是消耗一部分"中立基础设施"的溢价，而这份溢价正是 Uniswap 作为聚合层的信用来源。</p>
+<p>更值得关注的是结果：Crowd Launch 的日发币量 14 天掉了 <b>98.3%</b>，毕业率 <b>2.43%</b>，同门的 Instant Launch 以 <b>32:1</b> 胜出。自营的一个客观后果是，失败也变成了公开可查的数据。</p>
+<p>另一面同样要承认：Uniswap 交付的公共品是真实的——v4 池、协议托管的永久锁定 LP、全部开源可验证的合约、零发行费。多数发射台的"锁定"只是口头承诺。就基础设施质量而言，它下场之后交付的东西确实比同赛道高一档。</p>
+
+<h3>7.3 免责声明才是这个产品最诚实的一段文案</h3>
+<p>这个平台也许并不是为 MEME 准备的。白皮书说要把 CCA 用到 RWA 与股票代币化的发行上，但 pools.trade 在首次风险提示弹窗里写着：<span class="quote">"Any use of Pools for an asset other than a meme coin is prohibited. CCA is available for other types of assets, subject to other applicable terms and conditions."</span>——Pools 这个前端<b>禁止</b>用于非 meme 资产，而 CCA 这套机制"可用于其他类型的资产，需遵守其他适用条款"。翻译过来就是：meme 走这个前端，正经资产走另一套合同。</p>
+<p>三条证据指向同一个方向：</p>
+<ol>
+<li><b>白皮书通篇没有 meme。</b>它的两个目标是"价格发现"与"流动性引导"，作者阵容是 Hayden Adams 与 Ciamac Moallemi（哥大金融工程教授）。这个组合不会为了 meme 币写论文。</li>
+<li><b>免责声明把边界划得很清楚</b>，见上。</li>
+<li><b>工厂已经在被外部复用</b>：上线以来有 <b>722 场</b>众筹使用非 pools.trade 默认配置（自定义供应量、fee 3000 / 10000、自定义 LP 接收者），走的是同一套 CCA 合约而不是 pools.trade 前端。不过要如实说明：这 722 场目前仍然全是 meme 场景（计价货币为 ETH 或 TIRED、Bark、ROBINHOODS 等 meme 代币），并没有出现 RWA 或代币化股票的用例。所以"CCA 留给正经资产"目前只是白皮书与条款上的意图，还没有链上证据。</li>
+</ol>
+<p>所以这不过是 pools.trade 产品首秀的一场压力测试。而这场压力测试的账单是散户付的：2,263 场众筹里 55 场毕业，其余 2,208 场的参与资金在 4 小时窗口里被真实占用（虽然可退，而且要自己签一笔交易去取）；募集额最高的 5 个毕业代币，参与者现在全部浮亏，平均 −71%。Uniswap 用两周时间、几千个 meme 币，拿到了一个可以移植到严肃资产上的定价引擎的压力测试报告——对整个 Web3 世界来说，散户们用真金白银买来的 ETH，又一次参与了一场公开的社会实验。</p>
+<p>但公道话也要说：它把话提前说了。这份免责声明其实是整个产品最诚实的一段文案——它在你下第一笔单之前就告诉你，这里跑的不是成熟产品，是一个被明确限定在 meme 场景的实验。绝大多数发射台连这句话都不写。</p>
+
+<h3>7.4 如果 Crowd 真做成了，最大的赢家是谁</h3>
+<p>是 ETH。因为池子不可退，只要这种模式流行起来，就会有源源不断的 ETH 被锁定。而众所周知大部分代币最终都会归零，除了 BTC 和少量主流币——铁打的比特币，流水的山寨币，这从一开始就是负和博弈。币圈确实是黑暗森林。</p>
+<p>可验证的部分先摆出来：SnowOn 募集的 <b>81.05 ETH 100% 进入了一个不可撤的单区间 LP 头寸</b>（链上 <span class="mono">fundsRecipient</span> = LBPStrategy、<span class="mono">positionRecipient</span> = FeeSplitter，创建者拿不到 LP），当前池内流动性 $221.9K。要把这笔 ETH 换回来，代币价格必须往下走，而且有一个硬上限：参与者手里的 5 亿枚恰好等于池内储备，全部砸出最多换回约一半（约 40.5 ETH），价格同时跌到清算价的 25%（§2.9）。</p>
+<p>但"永久锁定"这件事要拆成两层看，结论会更准确：</p>
+<table>
+<thead><tr><th style="width:30%">部分</th><th>到底锁死了什么</th></tr></thead>
+<tbody>
+<tr><td>募集进池的 ETH 本金</td><td><b>不是永久销毁，而是永久重新分配。</b>代币归零的过程恰好就是池内 ETH 被换出的过程——ETH 一定会回到市场，但它回到的是<b>先离场的人</b>手里，而不是最初出资人手里。池子只是那台把后进场者的钱转移给先离场者的机器。</td></tr>
+<tr><td>复投的 60% LP 费</td><td><b>这部分是真的永久锁死。</b>前端明写"not part of your earnings and not claimable"，14 天已沉淀 6.993135 ETH，只会越来越大，且没有任何人有权取出。</td></tr>
+<tr><td>4 bp 协议费</td><td>归 Uniswap 的 TokenJar，可支配。</td></tr>
+</tbody>
+</table>
+<p>所以更准确的说法是：<b>赢家是"最早离场的那批人 + Uniswap 的协议费"</b>；真正被永久烧掉的只有复投的那 60%，而它恰好是唯一一笔"所有人都出了、所有人都拿不回"的钱——这是这套机制里最纯粹的公共品，也是最纯粹的沉没成本。</p>
+<p>至于"铁打的比特币，流水的山寨币"，14 天的数据不反驳这句话：<b>2,263 场众筹发行，55 场毕业（2.43%），5 个可比对的毕业代币现价全部低于清算价、平均 −71%</b>，最好的那个日成交只剩 $6.5K。负和博弈这个描述在会计意义上是准确的——手续费、协议费、复投锁定的部分都是从参与者的本金里净流出的，没有任何外部现金流进来。</p>
+<p>唯一能替它说句话的地方：相比"项目方随时能撤池跑路"的旧世界，永久锁定至少把归零的路径变成了一条公开、连续、所有人都能提前算出来的曲线。它没有消除损失，但把损失变成了可计算的东西——而可计算，是这个行业少有的进步。</p>
+
+<h2 id="s8">8. 结论：三层试验的判定</h2>
+<table>
+<thead><tr><th style="width:16%">层次</th><th>要验证什么</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td><b>技术试验</b></td><td>能否在链上实现一个逐块清算、gas 恒定、可退款、不可撤流动性的拍卖</td><td><span class="tag g">成功</span>144,000 个区块的连续清算稳定运行，逆价格累加器让退出成本 O(1)，13 步释放表精确求和到 1e7，模型可逐点复现链上清算价。工程质量很高。</td></tr>
+<tr><td><b>产品试验</b></td><td>meme 发行者与散户是否愿意用这套机制</td><td><span class="tag r">失败（Crowd）</span>日发币 −98.3%，毕业率 2.43%（55/2,263），单笔出价中位数仅 $20；同门 Instant Launch 以 32:1 胜出。更关键的是毕业之后：5 个可比对的毕业代币<b>全部跌破清算价，平均 −71%</b>。机制的优越性没有转化为使用意愿，因为它解决的问题（狙击、公平分配）对 meme 用户的优先级低于"立刻能买卖"。</td></tr>
+<tr><td><b>商业试验</b></td><td>能否形成有意义的收入或战略资产</td><td><span class="tag">未验证</span>14 天费用沉淀仅 $25.7K，收入不成立；但战略占位达成（新链默认 AMM + 发行入口）。真正的商业价值要看 CCA 能否移植到非 meme 资产。</td></tr>
+</tbody>
+</table>
+<p>一句话总结：<b>pools.trade 是一个技术上很漂亮、产品上错配了场景的试验。</b>它用一套本该服务于严肃资产定价的拍卖机制，去解决 meme 币的公平发行问题——而 meme 市场并不真的想要公平，它想要速度和叙事。反过来说，这套机制真正的价值大概率不在 pools.trade 这个前端上，而在 CCA 工厂本身：Uniswap 花两周时间、用几千个 meme 币做压力测试，验证了一个可以用来发行更严肃资产的定价引擎。从这个角度看，这不是社会实验，而是一次<b>用 meme 流量为代价的基础设施验证</b>——而且它成功了。</p>
+
+<h2 id="s9">附录</h2>
+
+<h3>A. 关键参数与地址</h3>
+<table>
+<thead><tr><th style="width:30%">项</th><th>值</th></tr></thead>
+<tbody>
+<tr><td>链</td><td>Robinhood Chain（Arbitrum Orbit），chainId 4663，约 100ms 出块 → 864,000 块/日</td></tr>
+<tr><td>RPC / 浏览器</td><td class="mono">rpc.mainnet.chain.robinhood.com · robinhoodchain.blockscout.com</td></tr>
+<tr><td>LiquidityLauncher v3.2.0</td><td class="mono">0x0000FffFBE8efE702c8703aE3477FF5dE3d319C0</td></tr>
+<tr><td>TokenFactory (UERC20)</td><td class="mono">0x000000e200088d55c39a11f609e5f667729ad49b</td></tr>
+<tr><td>CCA Factory v2.1.0</td><td class="mono">0x000000001F26a0044BaA66024e7b6599c61963F8</td></tr>
+<tr><td>LBPStrategy（在用）</td><td class="mono">0x05d552391067389EE44fec3924157ed33F976000</td></tr>
+<tr><td>InstantLaunchStrategy</td><td><span class="mono">0x23f8209572b4A1C2Ad88a42749E830791fb027F1</span>（费 ON）· <span class="mono">0xad44D55E7f8337c3ce113FBB591486e85bE104b2</span>（费 OFF）</td></tr>
+<tr><td>PoolManager (v4)</td><td class="mono">0x8366a39CC670B4001A1121B8F6A443A643e40951</td></tr>
+<tr><td>FeeSplitter / 创始人金库 / 复投</td><td class="mono">0xeFF166AA… · 0xd35E9CA7… · 0xf9526Dd3…</td></tr>
+<tr><td>V4FeeAdapter / TokenJar</td><td class="mono">0x6d0009504d129cf5002dba61d9ae8575aa79314c · 0x2aC03e14Cfe755426DaAEe0a4994184Ce81482F8</td></tr>
+<tr><td>Crowd 窗口 / 释放表</td><td>144,000 区块 ≈ 4 小时；13 步，mps 合计 1e7；末块释放 30.01%</td></tr>
+<tr><td>Crowd 供应结构</td><td>总量 10 亿；拍卖 5 亿；预留 LP 5 亿；未毕业则预留部分销毁至 <span class="mono">0xdEaD</span></td></tr>
+<tr><td>毕业门槛</td><td>募集 ≥ 5 × 底价 FDV（≈2.64–2.66 ETH ≈ $5,000，对应 $10K 毕业 FDV）</td></tr>
+<tr><td>Instant 起始价</td><td><span class="mono">initialTick 198,050</span> → 2.507424e-9 ETH/枚 → FDV 2.507 ETH</td></tr>
+<tr><td>交易费率</td><td>LP 0.25%（<span class="mono">lpFee 2500</span>）+ 协议 0.04% 双向（<span class="mono">protocolFee 1638800</span>）= 实际 0.2899%</td></tr>
+<tr><td>创作者分成</td><td>LP 费 ETH 侧的 40%（= 每笔买入 10 bps，卖出 0）；余 60% 复投锁定 LP，不可领取</td></tr>
+</tbody>
+</table>
+
+<h3>B. 口径说明与未覆盖的部分</h3>
+<p><b>B1. 两个容易混淆的费用口径。</b>"创始人费 5 bps"与"ETH 侧的 40%"指的是同一件事，前者是买卖对半时的平均值、后者是每笔买入的真实值（§2.8）。另有一种流传的算法把"0.05% ÷ 0.25% = 20%"当作创始人的分账比例，那是两个不同口径相除得到的巧合值，与链上执行的 40/60 分账不是同一件事。</p>
+<p><b>B2. 毕业数量的统计口径。</b>前端列表页不展示全部已毕业代币，以列表为口径会显著低估。本报告的 55 场毕业、2,263 场发行均来自链上事件全量扫描（§4.2、附录 C）。</p>
+<p><b>B3. 本报告未覆盖的部分。</b>①pools.trade 的交易路由是否额外收取前端接口费，未核查。②TokenJar 的协议费累计总额未做全时段归集统计。③第三方集成的 722 场众筹已抽样 150 场读取计价货币与毕业状态，未做逐场读取 <span class="mono">requiredCurrencyRaised</span> 的全量确认。④全链成交额无法从 PoolManager 的 Swap 事件可靠推算（其他资产池会污染 ETH 侧口径），因此本报告所有成交额均采用前端按代币的读数。</p>
+
+<h3>C. 方法论与数据源</h3>
+<p>本报告的每个数字都来自以下四类一手来源之一，凡引用官方表述均标注为"表述"而非事实：</p>
+<ul>
+<li><b>已验证合约源码 + 构造参数</b>：通过 Blockscout API <span class="mono">/api/v2/smart-contracts/{address}</span> 获取 <span class="mono">source_code</span> 与 <span class="mono">decoded_constructor_args</span>；核心逻辑读自 <span class="mono">ContinuousClearingAuction.sol</span>、<span class="mono">BidLib.sol</span>、<span class="mono">DemandLib.sol</span>、<span class="mono">InstantLaunchStrategy</span>、<span class="mono">V4FeeAdapter</span>。</li>
+<li><b>链上状态与事件</b>：公共 RPC 的 <span class="mono">eth_call / eth_getLogs / eth_getCode / extsload</span>；事件签名手工解码（<span class="mono">BidSubmitted</span>、<span class="mono">CheckpointUpdated</span>、<span class="mono">BidExited</span>、<span class="mono">InitializerCreated</span>、<span class="mono">Migrated</span>）；释放表通过 <span class="mono">pointer()</span> 指向的 SSTORE2 字节码逐 8 字节解码。</li>
+<li><b>前端产物</b>：直接抓取 pools.trade 的 JS 资源，从 <span class="mono">manifest</span> 定位到 i18n 字典分包，提取 776 条 <span class="mono">rhcca.*</span> 文案，用于比对"产品承诺"与"合约实现"。</li>
+<li><b>官方与媒体</b>：Uniswap 官方博客（2026-08-05）、CCA 白皮书（2025-11）、The Defiant（08-05 / 08-06）、pools.trade 前端读数（2026-08-18）。ETH 价按 $1,900 折算，所有美元数字仅供参考。</li>
+</ul>
+<p><b>本轮新增的全量扫描（方法可复现）</b>：以 <span class="mono">eth_getLogs</span> 按 25 万区块分片扫描区块 27,600,000 → 39,666,441 的全部 <span class="mono">BidSubmitted</span> 事件（仅按 topic0 过滤，不限地址），得到 19,668 笔出价；再对 LBPStrategy 的 <span class="mono">InitializerCreated</span> / <span class="mono">Migrated</span> 做地址过滤扫描，解码迁移配置的第 4、5、7、8 个字（预留供应量 / 剩余代币接收者 / 池 fee / tickSpacing）区分 pools.trade 形态与第三方集成，最后按拍卖地址把出价与场次关联。第三方场次另抽样 150 个逐个 <span class="mono">eth_call</span> 读取 <span class="mono">currency / currencyRaised / isGraduated</span> 以判断其毕业门槛是否可比。相关明细已导出为随附 CSV。</p>
+<p class="src">数据快照时间：2026-08-18。链上统计口径均在文中标注区块范围。模型代码与情景模拟结果见随附 CSV。</p>
+</div></article>
 </div>
 <footer class="foot"><span>链上大叔研究台（Uncle Onchain）</span><a href="https://x.com/Uncle_Onchain">@Uncle_Onchain</a>
 <span>本站数据来源：DefiLlama · CoinMetrics · bitview.space · Binance · FRED · Farside · Yahoo · alternative.me · Hyperliquid · Deribit · CoinGecko（<a href="/methodology/">口径与规则</a>）</span>
@@ -45,19 +829,16 @@
 <p><b>怎么看</b>：先看顶部的综合研判 → 切换 L1~L4 看每层结论和依据 → 点任意指标卡，看它的全部历史、区间规则和历史上落在每个区间的比例。</p>
 <p>数据每天 新加坡时间 08:05（早档）、新加坡时间 16:30（晚档） 自动更新，解读日志写入即冻结、公开可查。每个指标都标了<a href="/methodology/#legend">证据等级</a>；拿不到真实数据的标「待接入」，不用近似值顶替。</p>
 <p>本站还在持续迭代，很多地方不完善。发现问题或有建议，欢迎在 X 上找 <a href="https://x.com/Uncle_Onchain" target="_blank" rel="noopener">@Uncle_Onchain</a>。</p>
-<p class="muted">本站只提供数据和过程记录，不构成投资建议。</p><div class="ucg-ft"><button type="button" class="btn ucg-ok">开始看</button><small>之后可在左侧栏「新手说明」再次打开</small></div></template><template id="ucg-update"><div class="ucg-v" data-v="2026.12.11.1"><h3>本次更新 · 2026.12.11.1</h3><p class="muted">发射台：回购对比升级为「发射台矩阵 V2.0」</p><ul class="cl"><li><span class="cltag cl-new">新功能</span>发射台一级页「回购对比」换成矩阵：单位市值日回购、手续费动量、回购收益率、日回购额、单位市值日发币数、象限六个视图；对比表带理论回购、兑现率、OI ÷ 市值、持币人、池子 ÷ 市值；逐币 30 日对照（理论 vs 实付回购 + 币价）。入选仍是趋势图前 12 名里自家币有回购的。</li><li><span class="cltag cl-new">新功能</span>四象限判定：空拉盘预警 / 趋势共振主升 / 基本面先行 · 黄金坑 / 冰点观望（手续费动量 × 币价 7 日涨跌，0 为界，初值未回测）。持币人数取 GeckoTerminal，OI 取 Hyperliquid 永续；没数据的写「待接入」，不估。</li></ul></div><div class="ucg-v" data-v="2026.12.08.1"><h3>本次更新 · 2026.12.08.1</h3><p class="muted">周期图：被跌破的「熊末→牛初」不再显示</p><ul class="cl"><li><span class="cltag cl-data">数据口径</span>「熊末→牛初」是后置确认的阶段：12-03 收盘跌破本轮最低收盘 58,525，说明底部没有确认。宏观页周期图里 8-27 至 12-02 那段不再显示为「熊末→牛初」，按它之前的状态（熊底区）显示，图下方「现在：熊底区」天数同步；2014 年同类一段同样处理。原始判定、解读日志、台账不改。</li><li><span class="cltag cl-improve">改进</span>周期图最新一天换了状态，当天就画出一截背景色。</li></ul></div><div class="ucg-v" data-v="2026.12.04.3"><h3>本次更新 · 2026.12.04.3</h3><p class="muted">龙头选币：新增「核心标的」决策台（首个标的 SOL）</p><ul class="cl"><li><span class="cltag cl-new">新功能</span>龙头选币默认打开「核心标的」：6 列总表 + 单币决策台（价格水位尺、3 档分批台阶、修正盈亏比、3 个独立信号桶、事件卡、证据抽屉、待办提醒）。资金费率、24h 清算、SOL ETF 净流、稳定币、非 Meme 收入、客户端占比全部自动读取，每小时刷新。原排行榜移到「海选排行榜」页签，切过去才加载。决策台是大叔自用实盘口径，直接给仓位动作。</li><li><span class="cltag cl-new">新功能</span>新增「数据状态」页（口径与规则下方）：哪里的数据没及时出、什么原因、去哪排查，出问题的排在最前；宏观指标过期会写明是源头没更新还是换算没跟上。</li></ul></div><div class="ucg-ft"><a class="btn ghost" href="/changelog/">查看全部更新日志 →</a><button type="button" class="btn ucg-ok">知道了</button></div></template><script type="application/json" id="ucg-meta">{"cur":"2026.12.11.1","vers":[{"v": "2026.12.11.1", "n": true}, {"v": "2026.12.08.1", "n": true}, {"v": "2026.12.06.1", "n": false}, {"v": "2026.12.05.2", "n": false}, {"v": "2026.12.05.1", "n": false}, {"v": "2026.12.04.3", "n": true}, {"v": "2026.12.04.2", "n": true}, {"v": "2026.12.04.1", "n": true}, {"v": "2026.12.01.3", "n": true}, {"v": "2026.12.01.2", "n": true}, {"v": "2026.12.01.1", "n": true}, {"v": "2026.11.30.4", "n": true}, {"v": "2026.11.30.3", "n": true}, {"v": "2026.11.30.2", "n": false}, {"v": "2026.11.30.1", "n": true}, {"v": "2026.11.29.4", "n": true}, {"v": "2026.11.29.3", "n": false}, {"v": "2026.11.29.2", "n": false}, {"v": "2026.11.29.1", "n": false}, {"v": "2026.11.26.1", "n": false}, {"v": "2026.11.23.1", "n": false}, {"v": "2026.11.22", "n": false}, {"v": "2026.11.17.1", "n": false}, {"v": "2026.11.16.6", "n": false}, {"v": "2026.11.16.5", "n": false}, {"v": "2026.11.16.4", "n": false}, {"v": "2026.11.16.3", "n": false}, {"v": "2026.11.16.2", "n": false}, {"v": "2026.11.16.1", "n": false}, {"v": "2026.11.15.9", "n": false}, {"v": "2026.11.15.8", "n": true}, {"v": "2026.11.15.7", "n": false}, {"v": "2026.11.15.5", "n": false}, {"v": "2026.11.15.4", "n": true}, {"v": "2026.11.15.3", "n": false}, {"v": "2026.11.15.3", "n": true}, {"v": "2026.11.15.2", "n": false}, {"v": "2026.11.15.1", "n": true}, {"v": "2026.11.14.12", "n": true}, {"v": "2026.11.14.11", "n": false}, {"v": "2026.11.14.10", "n": false}, {"v": "2026.11.14.9", "n": true}, {"v": "2026.11.14.8", "n": false}, {"v": "2026.11.14.7", "n": false}, {"v": "2026.11.14.6", "n": true}, {"v": "2026.11.14.5", "n": true}, {"v": "2026.11.14.4", "n": false}, {"v": "2026.11.14.3", "n": false}, {"v": "2026.11.14.2", "n": true}, {"v": "2026.11.14", "n": true}, {"v": "2026.11.13", "n": false}, {"v": "2026.11.13", "n": false}, {"v": "2026.11.11.1", "n": false}, {"v": "2026.11.11", "n": true}, {"v": "2026.11.10.1", "n": false}, {"v": "2026.11.10", "n": true}, {"v": "2026.11.09.2", "n": true}, {"v": "2026.11.09.1", "n": true}, {"v": "2026.11.09", "n": true}, {"v": "2026.11.08.2", "n": true}, {"v": "2026.11.08", "n": true}, {"v": "2026.11.06", "n": true}, {"v": "2026.11.03", "n": true}, {"v": "2026.11.02", "n": true}, {"v": "2026.10.29", "n": true}, {"v": "2026.10.26", "n": true}, {"v": "2026.10.22", "n": true}, {"v": "2026.10.11", "n": true}, {"v": "2026.10.08", "n": true}, {"v": "2026.10.05", "n": false}, {"v": "2026.10.04", "n": false}, {"v": "2026.10.02", "n": false}]}</script><script type="application/json" id="uc-gloss">{"terms": [{"w": ["MVRV"], "d": "市值 ÷ 已实现市值，也就是价格 ÷ 全网平均持币成本。1 以下 = 平均每个币都在浮亏。"}, {"w": ["TMMP", "真实市场均价"], "d": "真实市场均价：剔除长期不动的币后，活跃筹码的平均成本，常被当作牛熊分界的参考线。"}, {"w": ["CVDD"], "d": "累计币天销毁价值 ÷（币龄 × 600 万）。历史上价格从没收盘跌破过它，常被当作价格下限。"}, {"w": ["短期持有者成本", "短期持有者", "STH"], "d": "短期持有者（STH）= 持币不满 155 天的人；短期持有者成本 = 这批币的平均买入价。"}, {"w": ["长期持有者成本", "长期持有者", "LTH"], "d": "长期持有者（LTH）= 持币超过 155 天的人；长期持有者成本 = 这批币的平均买入价。"}, {"w": ["分龄成本", "持币成本"], "d": "按持币时长分组（1-3 月、3-6 月、6-12 月……）算出的每组平均买入价。"}, {"w": ["绿 / 黑比", "绿/黑比"], "d": "持有 6 个月到 10 年的币的平均成本 ÷ 10 年内全部币的平均成本。≥ 1 只在熊市够深时出现。"}, {"w": ["全网平均成本", "已实现价格"], "d": "已实现市值 ÷ 供应量 = 全网每个币最后一次移动时的价格的平均值。"}, {"w": ["交易子弹"], "d": "交易核心稳定币（USDT、USDC、FDUSD、USD1、TUSD、USDD）剔除 Tron 链之后的量，最贴近交易所和主流链上能直接买币的钱。"}, {"w": ["L1-B"], "d": "L1 里的「加密资金通道」：稳定币、现货 ETF、期货升水和资金轮动矩阵。只用来确认 L1，不单独预测方向。"}, {"w": ["存量换手"], "d": "ETF 在流入、链上稳定币在减少：钱从链上搬到 ETF，换的是通道不是人群，不是新钱进场。"}, {"w": ["NFCI"], "d": "芝加哥联储全国金融条件指数，0 以下 = 比历史平均宽松；13 周上升 = 收紧。"}, {"w": ["实际利率四态", "实际利率"], "d": "10 年期通胀保值国债收益率。按 13 周变化和水平分四态：急升、下行、高位平台、低位平台。"}, {"w": ["乐观度综合 z", "乐观度 z", "乐观度"], "d": "纳指 13 周涨跌、VIX（取负）、通胀预期 13 周变化三项各自标准化后取平均；> 0 = 比历史平均乐观。"}, {"w": ["资金费率"], "d": "永续合约多空之间定期互付的费用。正 = 多头付钱给空头，越高说明多头越拥挤。"}, {"w": ["未平仓合约"], "d": "还没平仓的合约名义价值总和，7 日变化看杠杆在堆积还是在出清。"}, {"w": ["山寨季指数"], "d": "市值前 50（剔除稳定币等）里 30 日涨幅跑赢 BTC 的币占比，本站自建口径。"}, {"w": ["发射台"], "d": "发新币的平台（如 pump.fun），本站按每天收的手续费比较它们的生意。"}, {"w": ["深度追踪"], "d": "本站用链上数据自己核算手续费和销毁的几个重点平台。"}, {"w": ["减半"], "d": "比特币每约四年一次的出块奖励减半，四年周期的时间锚点。"}, {"w": ["STH-MVRV"], "d": "价格 ÷ 短期持有者成本。1 = 最近约 5 个月买入的人整体不赚不亏。"}, {"w": ["+1σ 压力区", "压力区"], "d": "短期持有者成本 ×（过去 4 年 STH-MVRV 均值 + 1 个标准差），上下 2% 的区域。短期买家浮盈约 15%~20% 时集中兑现，历史上碰到后 30 天不被突破 63%（假线 42%）。"}, {"w": ["URPD", "筹码分布"], "d": "把全部 BTC 按「最后一次在链上移动时的价格」分档，看每个价位有多少币。"}, {"w": ["筹码集中度"], "d": "现价上下 5% 价格区间内的持币量占全部供应的比例。只和低波动同时看才有意义。"}, {"w": ["大波动预警"], "d": "30 天年化波动低于 40% 且筹码集中度不低于 12% 时亮：之后 30 天绝对涨跌更大，只说幅度，不说方向。"}, {"w": ["SOPR"], "d": "当天被卖出的币，卖价 ÷ 买价。STH-SOPR 只算短期持有者。「= 1 是多空分界」研究里已证伪。"}, {"w": ["资产币"], "d": "代表一份基金、国债、黄金、股票等现实资产的链上份额。它的规模是底层资产的规模，不是发行平台的价值。"}, {"w": ["平台币"], "d": "发行平台或协议自己的代币。平台币价格和平台上的资产规模不一定相关；有没有分到收入要看「持有人收入」。"}, {"w": ["持有人收入"], "d": "协议收入里真正分给代币持有人的部分（回购、分红、质押分成）。DefiLlama 口径。"}, {"w": ["协议收入"], "d": "用户付的手续费里，协议自己留下的部分（扣掉付给 LP、基金管理人等的）。"}], "tags": {"核心": "进入本层结论判定。", "辅助": "展示、帮助理解，不进判定。", "观察": "测过但没达到可用标准，只看不用。", "已验证": "自有数据实测，且过了噪声 / 稳健性检验。", "已验证·方向": "方向稳定，但样本小或幅度不稳。", "描述读数": "只描述当下所处的位置，不定参数。", "监控": "规模或口径还在变，先记录。", "观察项": "测过但没达到可用标准。", "假设": "机制推理，或只在部分周期成立。", "已证伪": "测过不成立；仍显示的是为了说明为什么不用。", "记录中": "自录数据不满 90 天，暂不给分位。", "rwa_tok_reg": "DefiLlama 给这个协议登记了代币。登记的不一定是平台币，平台币身份要研究层核对。", "rwa_tok_asset": "登记的代币其实是资产币（产品份额 / 黄金 / 质押凭证），不是平台币。", "rwa_tok_none": "DefiLlama 没登记代币。这不等于确认没有平台币，也不等于会空投。", "rwa_tradfi": "传统机构发行的基金 / ETF：收入是管理费，归发行机构，没有平台币可言。"}}</script>
+<p class="muted">本站只提供数据和过程记录，不构成投资建议。</p><div class="ucg-ft"><button type="button" class="btn ucg-ok">开始看</button><small>之后可在左侧栏「新手说明」再次打开</small></div></template><template id="ucg-update"><div class="ucg-v" data-v="2026.12.11.1"><h3>本次更新 · 2026.12.11.1</h3><p class="muted">发射台：回购对比升级为「发射台矩阵 V2.0」</p><ul class="cl"><li><span class="cltag cl-new">新功能</span>发射台一级页「回购对比」换成矩阵：单位市值日回购、手续费动量、回购收益率、日回购额、单位市值日发币数、象限六个视图；对比表带理论回购、兑现率、OI ÷ 市值、持币人、池子 ÷ 市值；逐币 30 日对照（理论 vs 实付回购 + 币价）。入选仍是趋势图前 12 名里自家币有回购的。</li><li><span class="cltag cl-new">新功能</span>四象限判定：空拉盘预警 / 趋势共振主升 / 基本面先行 · 黄金坑 / 冰点观望（手续费动量 × 币价 7 日涨跌，0 为界，初值未回测）。持币人数取 GeckoTerminal，OI 取 Hyperliquid 永续；没数据的写「待接入」，不估。</li></ul></div><div class="ucg-v" data-v="2026.12.08.1"><h3>本次更新 · 2026.12.08.1</h3><p class="muted">周期图：被跌破的「熊末→牛初」不再显示</p><ul class="cl"><li><span class="cltag cl-data">数据口径</span>「熊末→牛初」是后置确认的阶段：12-03 收盘跌破本轮最低收盘 58,525，说明底部没有确认。宏观页周期图里 8-27 至 12-02 那段不再显示为「熊末→牛初」，按它之前的状态（熊底区）显示，图下方「现在：熊底区」天数同步；2014 年同类一段同样处理。原始判定、解读日志、台账不改。</li><li><span class="cltag cl-improve">改进</span>周期图最新一天换了状态，当天就画出一截背景色。</li></ul></div><div class="ucg-v" data-v="2026.12.04.3"><h3>本次更新 · 2026.12.04.3</h3><p class="muted">龙头选币：新增「核心标的」决策台（首个标的 SOL）</p><ul class="cl"><li><span class="cltag cl-new">新功能</span>龙头选币默认打开「核心标的」：6 列总表 + 单币决策台（价格水位尺、3 档分批台阶、修正盈亏比、3 个独立信号桶、事件卡、证据抽屉、待办提醒）。资金费率、24h 清算、SOL ETF 净流、稳定币、非 Meme 收入、客户端占比全部自动读取，每小时刷新。原排行榜移到「海选排行榜」页签，切过去才加载。决策台是大叔自用实盘口径，直接给仓位动作。</li><li><span class="cltag cl-new">新功能</span>新增「数据状态」页（口径与规则下方）：哪里的数据没及时出、什么原因、去哪排查，出问题的排在最前；宏观指标过期会写明是源头没更新还是换算没跟上。</li></ul></div><div class="ucg-ft"><a class="btn ghost" href="/changelog/">查看全部更新日志 →</a><button type="button" class="btn ucg-ok">知道了</button></div></template><script type="application/json" id="ucg-meta">{"cur":"2026.12.12.1","vers":[{"v": "2026.12.12.1", "n": false}, {"v": "2026.12.11.1", "n": true}, {"v": "2026.12.08.1", "n": true}, {"v": "2026.12.06.1", "n": false}, {"v": "2026.12.05.2", "n": false}, {"v": "2026.12.05.1", "n": false}, {"v": "2026.12.04.3", "n": true}, {"v": "2026.12.04.2", "n": true}, {"v": "2026.12.04.1", "n": true}, {"v": "2026.12.01.3", "n": true}, {"v": "2026.12.01.2", "n": true}, {"v": "2026.12.01.1", "n": true}, {"v": "2026.11.30.4", "n": true}, {"v": "2026.11.30.3", "n": true}, {"v": "2026.11.30.2", "n": false}, {"v": "2026.11.30.1", "n": true}, {"v": "2026.11.29.4", "n": true}, {"v": "2026.11.29.3", "n": false}, {"v": "2026.11.29.2", "n": false}, {"v": "2026.11.29.1", "n": false}, {"v": "2026.11.26.1", "n": false}, {"v": "2026.11.23.1", "n": false}, {"v": "2026.11.22", "n": false}, {"v": "2026.11.17.1", "n": false}, {"v": "2026.11.16.6", "n": false}, {"v": "2026.11.16.5", "n": false}, {"v": "2026.11.16.4", "n": false}, {"v": "2026.11.16.3", "n": false}, {"v": "2026.11.16.2", "n": false}, {"v": "2026.11.16.1", "n": false}, {"v": "2026.11.15.9", "n": false}, {"v": "2026.11.15.8", "n": true}, {"v": "2026.11.15.7", "n": false}, {"v": "2026.11.15.5", "n": false}, {"v": "2026.11.15.4", "n": true}, {"v": "2026.11.15.3", "n": false}, {"v": "2026.11.15.3", "n": true}, {"v": "2026.11.15.2", "n": false}, {"v": "2026.11.15.1", "n": true}, {"v": "2026.11.14.12", "n": true}, {"v": "2026.11.14.11", "n": false}, {"v": "2026.11.14.10", "n": false}, {"v": "2026.11.14.9", "n": true}, {"v": "2026.11.14.8", "n": false}, {"v": "2026.11.14.7", "n": false}, {"v": "2026.11.14.6", "n": true}, {"v": "2026.11.14.5", "n": true}, {"v": "2026.11.14.4", "n": false}, {"v": "2026.11.14.3", "n": false}, {"v": "2026.11.14.2", "n": true}, {"v": "2026.11.14", "n": true}, {"v": "2026.11.13", "n": false}, {"v": "2026.11.13", "n": false}, {"v": "2026.11.11.1", "n": false}, {"v": "2026.11.11", "n": true}, {"v": "2026.11.10.1", "n": false}, {"v": "2026.11.10", "n": true}, {"v": "2026.11.09.2", "n": true}, {"v": "2026.11.09.1", "n": true}, {"v": "2026.11.09", "n": true}, {"v": "2026.11.08.2", "n": true}, {"v": "2026.11.08", "n": true}, {"v": "2026.11.06", "n": true}, {"v": "2026.11.03", "n": true}, {"v": "2026.11.02", "n": true}, {"v": "2026.10.29", "n": true}, {"v": "2026.10.26", "n": true}, {"v": "2026.10.22", "n": true}, {"v": "2026.10.11", "n": true}, {"v": "2026.10.08", "n": true}, {"v": "2026.10.05", "n": false}, {"v": "2026.10.04", "n": false}, {"v": "2026.10.02", "n": false}]}</script><script type="application/json" id="uc-gloss">{"terms": [{"w": ["MVRV"], "d": "市值 ÷ 已实现市值，也就是价格 ÷ 全网平均持币成本。1 以下 = 平均每个币都在浮亏。"}, {"w": ["TMMP", "真实市场均价"], "d": "真实市场均价：剔除长期不动的币后，活跃筹码的平均成本，常被当作牛熊分界的参考线。"}, {"w": ["CVDD"], "d": "累计币天销毁价值 ÷（币龄 × 600 万）。历史上价格从没收盘跌破过它，常被当作价格下限。"}, {"w": ["短期持有者成本", "短期持有者", "STH"], "d": "短期持有者（STH）= 持币不满 155 天的人；短期持有者成本 = 这批币的平均买入价。"}, {"w": ["长期持有者成本", "长期持有者", "LTH"], "d": "长期持有者（LTH）= 持币超过 155 天的人；长期持有者成本 = 这批币的平均买入价。"}, {"w": ["分龄成本", "持币成本"], "d": "按持币时长分组（1-3 月、3-6 月、6-12 月……）算出的每组平均买入价。"}, {"w": ["绿 / 黑比", "绿/黑比"], "d": "持有 6 个月到 10 年的币的平均成本 ÷ 10 年内全部币的平均成本。≥ 1 只在熊市够深时出现。"}, {"w": ["全网平均成本", "已实现价格"], "d": "已实现市值 ÷ 供应量 = 全网每个币最后一次移动时的价格的平均值。"}, {"w": ["交易子弹"], "d": "交易核心稳定币（USDT、USDC、FDUSD、USD1、TUSD、USDD）剔除 Tron 链之后的量，最贴近交易所和主流链上能直接买币的钱。"}, {"w": ["L1-B"], "d": "L1 里的「加密资金通道」：稳定币、现货 ETF、期货升水和资金轮动矩阵。只用来确认 L1，不单独预测方向。"}, {"w": ["存量换手"], "d": "ETF 在流入、链上稳定币在减少：钱从链上搬到 ETF，换的是通道不是人群，不是新钱进场。"}, {"w": ["NFCI"], "d": "芝加哥联储全国金融条件指数，0 以下 = 比历史平均宽松；13 周上升 = 收紧。"}, {"w": ["实际利率四态", "实际利率"], "d": "10 年期通胀保值国债收益率。按 13 周变化和水平分四态：急升、下行、高位平台、低位平台。"}, {"w": ["乐观度综合 z", "乐观度 z", "乐观度"], "d": "纳指 13 周涨跌、VIX（取负）、通胀预期 13 周变化三项各自标准化后取平均；> 0 = 比历史平均乐观。"}, {"w": ["资金费率"], "d": "永续合约多空之间定期互付的费用。正 = 多头付钱给空头，越高说明多头越拥挤。"}, {"w": ["未平仓合约"], "d": "还没平仓的合约名义价值总和，7 日变化看杠杆在堆积还是在出清。"}, {"w": ["山寨季指数"], "d": "市值前 50（剔除稳定币等）里 30 日涨幅跑赢 BTC 的币占比，本站自建口径。"}, {"w": ["发射台"], "d": "发新币的平台（如 pump.fun），本站按每天收的手续费比较它们的生意。"}, {"w": ["深度追踪"], "d": "本站用链上数据自己核算手续费和销毁的几个重点平台。"}, {"w": ["减半"], "d": "比特币每约四年一次的出块奖励减半，四年周期的时间锚点。"}, {"w": ["STH-MVRV"], "d": "价格 ÷ 短期持有者成本。1 = 最近约 5 个月买入的人整体不赚不亏。"}, {"w": ["+1σ 压力区", "压力区"], "d": "短期持有者成本 ×（过去 4 年 STH-MVRV 均值 + 1 个标准差），上下 2% 的区域。短期买家浮盈约 15%~20% 时集中兑现，历史上碰到后 30 天不被突破 63%（假线 42%）。"}, {"w": ["URPD", "筹码分布"], "d": "把全部 BTC 按「最后一次在链上移动时的价格」分档，看每个价位有多少币。"}, {"w": ["筹码集中度"], "d": "现价上下 5% 价格区间内的持币量占全部供应的比例。只和低波动同时看才有意义。"}, {"w": ["大波动预警"], "d": "30 天年化波动低于 40% 且筹码集中度不低于 12% 时亮：之后 30 天绝对涨跌更大，只说幅度，不说方向。"}, {"w": ["SOPR"], "d": "当天被卖出的币，卖价 ÷ 买价。STH-SOPR 只算短期持有者。「= 1 是多空分界」研究里已证伪。"}, {"w": ["资产币"], "d": "代表一份基金、国债、黄金、股票等现实资产的链上份额。它的规模是底层资产的规模，不是发行平台的价值。"}, {"w": ["平台币"], "d": "发行平台或协议自己的代币。平台币价格和平台上的资产规模不一定相关；有没有分到收入要看「持有人收入」。"}, {"w": ["持有人收入"], "d": "协议收入里真正分给代币持有人的部分（回购、分红、质押分成）。DefiLlama 口径。"}, {"w": ["协议收入"], "d": "用户付的手续费里，协议自己留下的部分（扣掉付给 LP、基金管理人等的）。"}], "tags": {"核心": "进入本层结论判定。", "辅助": "展示、帮助理解，不进判定。", "观察": "测过但没达到可用标准，只看不用。", "已验证": "自有数据实测，且过了噪声 / 稳健性检验。", "已验证·方向": "方向稳定，但样本小或幅度不稳。", "描述读数": "只描述当下所处的位置，不定参数。", "监控": "规模或口径还在变，先记录。", "观察项": "测过但没达到可用标准。", "假设": "机制推理，或只在部分周期成立。", "已证伪": "测过不成立；仍显示的是为了说明为什么不用。", "记录中": "自录数据不满 90 天，暂不给分位。", "rwa_tok_reg": "DefiLlama 给这个协议登记了代币。登记的不一定是平台币，平台币身份要研究层核对。", "rwa_tok_asset": "登记的代币其实是资产币（产品份额 / 黄金 / 质押凭证），不是平台币。", "rwa_tok_none": "DefiLlama 没登记代币。这不等于确认没有平台币，也不等于会空投。", "rwa_tradfi": "传统机构发行的基金 / ETF：收入是管理费，归发行机构，没有平台币可言。"}}</script>
 </main>
-<script src="/assets/ui.js?v=b788bf6c27"></script>
+<script src="/assets/ui.js?v=bcab4e5f3c"></script>
 
 
 <script>
 (function(){
-const f=document.getElementById('rf'),open=document.getElementById('rf-open');
-function fit(){try{const d=f.contentWindow.document;f.style.height=(d.documentElement.scrollHeight+4)+'px'}catch(e){}}
-function pick(){const t=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';
- const want=f.dataset[t];if(f.getAttribute('src')!==want){f.setAttribute('src',want)}if(open)open.href=want}
-f.addEventListener('load',()=>{fit();try{new ResizeObserver(fit).observe(f.contentWindow.document.body)}catch(e){};setTimeout(fit,800);setTimeout(fit,2500)});
-window.addEventListener('uc-theme',pick);window.addEventListener('resize',fit);pick();
+const o=document.getElementById('rf-open');if(!o)return;
+function pick(){o.href=document.documentElement.getAttribute('data-theme')==='light'?'raw.html':'raw-dark.html'}
+window.addEventListener('uc-theme',pick);pick();
 })();
 </script>
 </body>

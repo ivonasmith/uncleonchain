@@ -6,6 +6,7 @@
   - 有 description：中文 20～150 字、英文 40～220 字符
   - 有 canonical（noindex 的除外）
   - 正文不能是空壳：去掉导航 / 页脚 / 脚本后可见文字太少，且含「读取中…」/「Loading…」
+  - 研报详情页（/reports/<slug>/）正文要直接写在 HTML 里：#rbody / .article 里的可见文字不少于 500 字
   - sitemap.xml 里每个 URL 都有对应文件
 
 用法：python3 pipeline/seo_check.py [site 目录]；出网站.py 末尾会自动调一次。
@@ -63,6 +64,11 @@ def check(site):
             body = _text(main.group(1)) if main else _text(h)
             if not noindex and ("读取中" in body or "Loading…" in body) and len(body) < 400:
                 warns["空壳页（正文只有「读取中…」，首屏数字要写进 HTML）"].append(rel)
+            if not noindex and re.fullmatch(r"(/en)?/reports/[^/]+/", rel):
+                rb = re.search(r'(?s)<article id="rbody"[^>]*>(.*)</article>', h) or re.search(r'(?s)<div class="article"[^>]*>(.*)</div>', h)
+                nt = len(_text(rb.group(1))) if rb else 0
+                if nt < 500:
+                    warns["研报正文不在 HTML 里（详情页可见正文少于 500 字）"].append(f"{rel}（{nt}）")
     for (en, t), us in titles.items():
         if len(us) > 1:
             warns["title 重复"].append(f"{t} ← {', '.join(us[:4])}{' …' if len(us) > 4 else ''}")
