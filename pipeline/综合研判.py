@@ -2,7 +2,7 @@
 """综合研判 · L1~L4 四层合成（纯函数，不联网）
 
 分工沿用研究里定下的：L2 给方向的底色；L1 说宏观在推还是在拖、不管方向；L3 只描述价格离筹码压力区多远、波动会不会放大（不给方向）；L4 只描述短期温度。
-一句话 =「{大周期定调}{，但 / ，不过}{宏观、筹码、短期里有信号的几条}」（2026-11-30 起；之前是四段电报式拼接）。分段固定顺序：方向 · L2 → 节奏 · L1 → 筹码 · L3 → 短期 · L4。
+一句话 =「{大周期定调}{，但 / ，且 / ，不过 / ，}{宏观、筹码、短期里有信号的几条}」（2026-11-30 起；之前是四段电报式拼接；12-13 起「不过」只在有反差时用，其余逗号顺接）。分段固定顺序：方向 · L2 → 节奏 · L1 → 筹码 · L3 → 短期 · L4。
 2026-11-15 起按 docs/表达规范.md 只说状态和历史、不给动作（原「风险预算照常 / 打七折 / 不追高」去掉；研究框架的档位仍可由 方向 + L1档 推出）。
 所有短句、逆风触发原因都在 config/composite.json，改措辞只改配置，不改代码。
 """
@@ -119,8 +119,14 @@ def compose(vs, rs, l2, l3=None, l4=None):
         extra.append((d1["一句话"], d1["一句话EN"]))
     main_zh, main_en = d2["一句话"], d2["一句话EN"]
     agree1 = tier and tier != "中性" and ((direction == "偏多" and tier == "顺风") or (direction in ("偏空", "防顶") and tier in ("中性偏谨慎", "逆风")))
+    # 2026-12-13：「不过」只在第一个补充和大周期有反差时用。温度、波动预警、成本线位置只是描述、不带方向，
+    # 和大周期构不成转折，直接用逗号顺接（原来一律「不过」，三句都偏弱时读着别扭）。
+    # 有反差 = 带方向的已验证读数和大周期相反：偏多遇到筹码压力区；偏空 / 防顶遇到资金费率转负。
+    bull, bear = direction == "偏多", direction in ("偏空", "防顶")
+    first = extra[0][0] if extra else ""
+    contrast = (bull and first == hint3[0] and code3 == "in_zone") or (bear and k4 == "信号" and first == d4.get("一句话"))
     if extra:
-        con = J["但"] if adv1 else (J.get("且") or ["，且", ", and "]) if agree1 else J["不过"]
+        con = J["但"] if adv1 else (J.get("且") or ["，且", ", and "]) if agree1 else J["不过"] if contrast else (J.get("顺接") or ["，", "; "])
         one = main_zh + con[0] + J["并列"][0].join(x[0] for x in extra) + "。"
         en_body = main_en + con[1] + J["并列"][1].join(x[1] for x in extra) + "."
     else:
