@@ -1,4 +1,4 @@
-# 全站待办与检查（2026-12-13 00:36 UTC 自动生成，别手改）
+# 全站待办与检查（2026-12-13 08:52 UTC 自动生成，别手改）
 
 | 板块 | 待办 | 问题 |
 |---|---|---|
@@ -13,7 +13,7 @@
 
 ## 待办
 
-- **P1 · Codex · alpha** 机会卡补证（队列 49 个，从上往下补，M 新参与机制优先查） → `alpha/review/codex_2026-12-13_checks.json（JSON 数组，reviewer = codex）`（参考 `data/alpha/research_queue.json（prompt / schema / items）`）
+- **P1 · Codex · alpha** 机会卡补证（队列 50 个，从上往下补，M 新参与机制优先查） → `alpha/review/codex_2026-12-13_checks.json（JSON 数组，reviewer = codex）`（参考 `data/alpha/research_queue.json（prompt / schema / items）`）
 - **P1 · Codex · alpha** 到期复核（3 个，补证里写的下次复核日已到） → `alpha/review/codex_2026-12-13_checks.json`
 - **P1 · Codex · alpha** 补「量从哪来」和关键事件（35 张已补证的卡还没有 flow / events，先做 Montra、Pons 当样板） → `alpha/review/codex_2026-12-13_checks.json（同 key 交新一条，带 flow / events / capture / next_review）`（参考 `data/alpha/research_queue.json 的 schema`）
 - **P2 · Codex · aiagent** A1 服务层真实性 → `aiagent/review/a1_commerce_checks.json`（参考 `aiagent/review/README.md`）
@@ -39,7 +39,7 @@
 - **P3 · Codex · alpha** 补失败样本 / 同期对照组（现在 3 个，目标 ≥ 10） → `alpha/review/cases_control_<日期>.json（格式同 alpha/cases.json 的 cases[]，带 why_control 和出处）`（参考 `alpha/cases.json`）
 - **P3 · Codex · alpha** 英文稿（4 篇研究文档；英文站现在只有导航是英文） → `alpha/research/<同名>.en.md（Claude 接进网站）`
 - **P3 · Codex · core** 六问卡草稿（30 个币没有核对过的卡；Codex 出草稿，大叔核对后才进 cards） → `core/review/cards_draft_<日期>.json（键同 core_config.json 的 _cards_说明，每栏带出处）`（参考 `core/core_config.json _cards_说明`）
-- **P3 · Codex · launchpad** 平台介绍（前 25 里 3 家没有） → `按 pipeline/导入平台介绍.py 的格式`
+- **P3 · Codex · launchpad** 平台介绍（前 25 里 2 家没有） → `按 pipeline/导入平台介绍.py 的格式`
 - **P3 · 大叔 · core** 核对六问卡草稿（只有大叔核对过的才算，R1 要七栏齐）（参考 `core/review/cards_draft_*.json`）
 - **P3 · 大叔 · core** SOL 决策台：DAT mNAV 超过 14 天没手录（config 的 mnav.entries），资金流桶暂只看 ETF（参考 `/core/#leaders/SOL`）
 - **P3 · Claude · launchpad** 平台质量待接入字段：交易者、发币人（参考 `docs/接口_发射台给Alpha.md 字段优先级 4（进度见文末）`）

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T00:36:53+00:00",
+ "generated": "2026-12-13T08:52:49+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -54,7 +54,7 @@
   {
    "board": "alpha",
    "id": "alpha:research",
-   "title": "机会卡补证（队列 49 个，从上往下补，M 新参与机制优先查）",
+   "title": "机会卡补证（队列 50 个，从上往下补，M 新参与机制优先查）",
    "who": "codex",
    "pri": 1,
    "deliver": "alpha/review/codex_2026-12-13_checks.json（JSON 数组，reviewer = codex）",
@@ -87,6 +87,13 @@
      "status": "待核验",
      "fresh": false,
      "kind": "manual"
+    },
+    {
+     "key": "s:7182",
+     "name": "Re",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "surge"
     },
     {
      "key": "p:9628",
@@ -159,15 +166,15 @@
      "kind": "surge"
     },
     {
-     "key": "s:8481",
-     "name": "Fables",
+     "key": "s:9511",
+     "name": "Eloscape",
      "status": "原始线索",
      "fresh": false,
      "kind": "surge"
     },
     {
-     "key": "s:9511",
-     "name": "Eloscape",
+     "key": "s:8481",
+     "name": "Fables",
      "status": "原始线索",
      "fresh": false,
      "kind": "surge"
@@ -264,15 +271,15 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:8498",
-     "name": "entropy.io",
+     "key": "g:6432",
+     "name": "OnRe",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
     },
     {
-     "key": "g:6432",
-     "name": "OnRe",
+     "key": "g:8498",
+     "name": "entropy.io",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -329,13 +336,6 @@
     {
      "key": "g:parent#okx-dex",
      "name": "OKX Swap",
-     "status": "待核验",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:7016",
-     "name": "Antarctic",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
@@ -723,12 +723,12 @@
      "name": "Pons V2"
     },
     {
-     "slug": "stonkfun",
-     "name": "StonkFun"
-    },
-    {
      "slug": "launchlab",
      "name": "LaunchLab"
+    },
+    {
+     "slug": "stonkfun",
+     "name": "StonkFun"
     },
     {
      "slug": "bonk.fun-launchpad",
@@ -743,12 +743,12 @@
      "name": "Ascend Launchpad"
     },
     {
-     "slug": "binance-alpha",
-     "name": "Binance Alpha"
-    },
-    {
      "slug": "o1-launchpad",
      "name": "o1 Launchpad"
+    },
+    {
+     "slug": "binance-alpha",
+     "name": "Binance Alpha"
     },
     {
      "slug": "graphite-protocol",
@@ -763,12 +763,16 @@
      "name": "four.meme"
     },
     {
+     "slug": "pons-v1",
+     "name": "Pons V1"
+    },
+    {
      "slug": "bags",
      "name": "Bags"
     },
     {
-     "slug": "pons-v1",
-     "name": "Pons V1"
+     "slug": "pons-v3",
+     "name": "Pons V3"
     },
     {
      "slug": "stockereum",
@@ -779,20 +783,12 @@
      "name": "NOXA Fun"
     },
     {
-     "slug": "pons-v3",
-     "name": "Pons V3"
-    },
-    {
      "slug": "metaplex",
      "name": "Metaplex"
     },
     {
      "slug": "rapid-launch",
      "name": "Rapid Launch"
-    },
-    {
-     "slug": "stoxes.fun",
-     "name": "Stoxes.fun"
     },
     {
      "slug": "glazecorp-launchpad",
@@ -805,6 +801,10 @@
     {
      "slug": "pools",
      "name": "Pools"
+    },
+    {
+     "slug": "argus-world",
+     "name": "Argus World"
     }
    ],
    "n": 25,
@@ -959,7 +959,7 @@
   {
    "board": "launchpad",
    "id": "launchpad:intro",
-   "title": "平台介绍（前 25 里 3 家没有）",
+   "title": "平台介绍（前 25 里 2 家没有）",
    "who": "codex",
    "pri": 3,
    "deliver": "按 pipeline/导入平台介绍.py 的格式",
@@ -970,15 +970,11 @@
      "name": "Pons V3"
     },
     {
-     "slug": "stoxes.fun",
-     "name": "Stoxes.fun"
-    },
-    {
      "slug": "glazecorp-launchpad",
      "name": "GlazeCorp Launchpad"
     }
    ],
-   "n": 3,
+   "n": 2,
    "note": null
   },
   {
@@ -1156,6 +1152,31 @@
    "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
+   "key": "alpha:s:7182",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "Re",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "TE"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
+  },
+  {
    "key": "alpha:p:9628",
    "board": "alpha",
    "priority": 1,
@@ -1280,7 +1301,7 @@
   {
    "key": "alpha:s:4108",
    "board": "alpha",
-   "priority": 1,
+   "priority": 2,
    "task_type": "research",
    "name": "Veranta",
    "missing": [
@@ -1403,11 +1424,11 @@
    "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
-   "key": "alpha:s:8481",
+   "key": "alpha:s:9511",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Fables",
+   "name": "Eloscape",
    "missing": [
     "M",
     "A",
@@ -1428,11 +1449,11 @@
    "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
-   "key": "alpha:s:9511",
+   "key": "alpha:s:8481",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Eloscape",
+   "name": "Fables",
    "missing": [
     "M",
     "A",
@@ -1769,11 +1790,11 @@
    "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
-   "key": "alpha:g:8498",
+   "key": "alpha:g:6432",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "entropy.io",
+   "name": "OnRe",
    "missing": [
     "M",
     "A",
@@ -1793,11 +1814,11 @@
    "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
-   "key": "alpha:g:6432",
+   "key": "alpha:g:8498",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "OnRe",
+   "name": "entropy.io",
    "missing": [
     "M",
     "A",
