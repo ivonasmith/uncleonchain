@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-12T08:31:13+00:00",
- "asof": "2026-12-11",
+ "generated": "2026-12-13T00:05:56+00:00",
+ "asof": "2026-12-12",
  "stale": false,
  "baseline_day": "2026-11-14",
  "sources": {
   "defillama_protocols": {
    "ok": true,
-   "n": 9237
+   "n": 9241
   },
   "defillama_revenue": {
    "ok": true,
-   "n": 3066
+   "n": 3072
   },
   "site_sources": {
    "ok": true,
-   "n": 1
+   "n": 2
   },
   "ethresearch": {
    "ok": true,
@@ -73,9 +73,9 @@
     "Monad",
     "BSC"
    ],
-   "rev30": 8183393,
+   "rev30": 8302985,
    "rev_prev30": 9633489,
-   "chg30": -15.1,
+   "chg30": -13.8,
    "first_seen": "2026-11-14"
   },
   {
@@ -119,9 +119,9 @@
     "Solana",
     "BSC"
    ],
-   "rev30": 5411859,
+   "rev30": 5603222,
    "rev_prev30": 9333039,
-   "chg30": -42.0,
+   "chg30": -40.0,
    "first_seen": "2026-11-14"
   },
   {
@@ -225,6 +225,26 @@
    "rev30": 2981441,
    "rev_prev30": 3393650,
    "chg30": -12.1,
+   "first_seen": "2026-11-14"
+  },
+  {
+   "key": "g:parent#hylo",
+   "name": "Hylo",
+   "slug": "hylo-protocol",
+   "url": "https://hylo.so",
+   "logo": "https://icons.llamao.fi/icons/protocols/hylo-protocol",
+   "twitter": "hylo_so",
+   "children": [
+    "Hylo Protocol",
+    "Hylo LSTs"
+   ],
+   "category": "Dual-Token Stablecoin",
+   "chains": [
+    "Solana"
+   ],
+   "rev30": 2980547,
+   "rev_prev30": 171286,
+   "chg30": 1640.1,
    "first_seen": "2026-11-14"
   },
   {
@@ -1130,9 +1150,9 @@
    "chains": [
     "Solana"
    ],
-   "rev30": 339571,
+   "rev30": 349228,
    "rev_prev30": 168328,
-   "chg30": 101.7,
+   "chg30": 107.5,
    "first_seen": "2026-11-14"
   },
   {
@@ -1153,26 +1173,6 @@
    "rev_prev30": -5944,
    "chg30": null,
    "first_seen": "2026-11-18"
-  },
-  {
-   "key": "g:parent#hylo",
-   "name": "Hylo",
-   "slug": "hylo-protocol",
-   "url": "https://hylo.so",
-   "logo": "https://icons.llamao.fi/icons/protocols/hylo-protocol",
-   "twitter": "hylo_so",
-   "children": [
-    "Hylo Protocol",
-    "Hylo LSTs"
-   ],
-   "category": "Dual-Token Stablecoin",
-   "chains": [
-    "Solana"
-   ],
-   "rev30": 300062,
-   "rev_prev30": 171286,
-   "chg30": 75.2,
-   "first_seen": "2026-11-14"
   },
   {
    "key": "g:6444",
@@ -2375,16 +2375,17 @@
    "twitter": "ponsdotfamily",
    "children": [
     "Pons V2",
-    "Pons V1"
+    "Pons V1",
+    "Pons V3"
    ],
    "category": "Launchpad",
    "chains": [
     "Robinhood Chain"
    ],
-   "rev30": 455352,
+   "rev30": 457888,
    "rev_prev30": 1426969,
-   "rev_all": 37339278,
-   "chg30": -68.1,
+   "rev_all": 37341814,
+   "chg30": -67.9,
    "token": true,
    "added": "2026-11-15"
   }
@@ -2402,19 +2403,19 @@
    "logo": "https://icons.llamao.fi/icons/protocols/o1-launchpad",
    "category": "Launchpad",
    "since": null,
-   "fees7": 95005,
-   "fees_prev7": 21453,
-   "fees30": 208590,
+   "fees7": 105493,
+   "fees_prev7": 24459,
+   "fees30": 220836,
    "parent": "parent#o1-exchange",
    "asof": "2026-12-11",
    "rule": "lp_accel",
-   "why": "近 7 天手续费 95,005 美元，是上 7 天（21,453）的 4.4 倍",
+   "why": "近 7 天手续费 105,493 美元，是上 7 天（24,459）的 4.3 倍",
    "key": "x:launchpad:o1-launchpad",
    "boards": [
     {
      "board": "launchpad",
      "rule": "lp_accel",
-     "why": "近 7 天手续费 95,005 美元，是上 7 天（21,453）的 4.4 倍",
+     "why": "近 7 天手续费 105,493 美元，是上 7 天（24,459）的 4.3 倍",
      "since": null
     }
    ],
@@ -2424,9 +2425,103 @@
    "children": null,
    "url": "https://launch.o1.exchange",
    "twitter": "o1_exchange"
+  },
+  {
+   "board": "launchpad",
+   "slug": "bags",
+   "name": "Bags",
+   "chains": [
+    "Solana",
+    "Robinhood Chain"
+   ],
+   "logo": "https://icons.llamao.fi/icons/protocols/bags",
+   "category": "Launchpad",
+   "since": null,
+   "fees7": 50344,
+   "fees_prev7": 8814,
+   "fees30": 137372,
+   "parent": null,
+   "asof": "2026-12-11",
+   "rule": "lp_accel",
+   "why": "近 7 天手续费 50,344 美元，是上 7 天（8,814）的 5.7 倍",
+   "key": "x:launchpad:bags",
+   "boards": [
+    {
+     "board": "launchpad",
+     "rule": "lp_accel",
+     "why": "近 7 天手续费 50,344 美元，是上 7 天（8,814）的 5.7 倍",
+     "since": null
+    }
+   ],
+   "token": false,
+   "rev30": null,
+   "chg30": null,
+   "children": null,
+   "url": "https://bags.fm/",
+   "twitter": "BagsApp"
   }
  ],
  "listings": [
+  {
+   "key": "p:9639",
+   "name": "SoneVibe V3",
+   "slug": "sonevibe-v3",
+   "category": "Dexs",
+   "url": "",
+   "logo": "https://icons.llamao.fi/icons/protocols/sonevibe-v3",
+   "twitter": "Sonevibe",
+   "chains": [
+    "Binance",
+    "Base",
+    "Soneium"
+   ],
+   "tvl": 1833,
+   "listed": "2026-12-12",
+   "token": false,
+   "parent": "parent#sonevibe"
+  },
+  {
+   "key": "p:9636",
+   "name": "MeritSwap",
+   "slug": "meritswap",
+   "category": "Bridge Aggregator",
+   "url": "",
+   "logo": "https://icons.llamao.fi/icons/protocols/meritswap",
+   "twitter": "meritswap",
+   "chains": [],
+   "tvl": 0,
+   "listed": "2026-12-12",
+   "token": false,
+   "parent": null
+  },
+  {
+   "key": "p:9637",
+   "name": "Pons V3",
+   "slug": "pons-v3",
+   "category": "Launchpad",
+   "url": "https://www.ponsfamily.com/launchpad",
+   "logo": "https://icons.llamao.fi/icons/protocols/pons-v3",
+   "twitter": "ponsdotfamily",
+   "chains": [],
+   "tvl": 0,
+   "listed": "2026-12-12",
+   "token": true,
+   "parent": "parent#pons"
+  },
+  {
+   "key": "p:9638",
+   "name": "Bloxwap Papertrade",
+   "slug": "bloxwap-papertrade",
+   "category": "Interface",
+   "url": "https://bloxwap.com",
+   "logo": "https://icons.llamao.fi/icons/protocols/bloxwap-papertrade",
+   "twitter": "bloxwap",
+   "chains": [],
+   "tvl": 0,
+   "listed": "2026-12-12",
+   "token": true,
+   "parent": "parent#bloxwap"
+  },
   {
    "key": "p:9628",
    "name": "Allez Labs",
@@ -2438,7 +2533,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 13653831,
+   "tvl": 13301581,
    "listed": "2026-12-11",
    "token": false,
    "parent": null
@@ -2454,7 +2549,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 627140,
+   "tvl": 643204,
    "listed": "2026-12-11",
    "token": true,
    "parent": "parent#meteora"
@@ -2470,7 +2565,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 62742,
+   "tvl": 62409,
    "listed": "2026-12-11",
    "token": false,
    "parent": null
@@ -2486,7 +2581,7 @@
    "chains": [
     "Robinhood Chain"
    ],
-   "tvl": 52523,
+   "tvl": 55978,
    "listed": "2026-12-11",
    "token": true,
    "parent": "parent#goldstein-group"
@@ -2502,7 +2597,7 @@
    "chains": [
     "Starknet"
    ],
-   "tvl": 6152,
+   "tvl": 5408,
    "listed": "2026-12-11",
    "token": true,
    "parent": "parent#starkpad"
@@ -2518,7 +2613,7 @@
    "chains": [
     "Elysium Kinetiq"
    ],
-   "tvl": 964,
+   "tvl": 833,
    "listed": "2026-12-11",
    "token": true,
    "parent": null
@@ -2654,7 +2749,7 @@
    "chains": [
     "Robinhood Chain"
    ],
-   "tvl": 131344,
+   "tvl": 130040,
    "listed": "2026-12-10",
    "token": true,
    "parent": null
@@ -2670,7 +2765,7 @@
    "chains": [
     "Starknet"
    ],
-   "tvl": 8286,
+   "tvl": 7831,
    "listed": "2026-12-10",
    "token": true,
    "parent": "parent#qubyt"
@@ -2702,7 +2797,7 @@
    "chains": [
     "Maya L2"
    ],
-   "tvl": 999,
+   "tvl": 1000,
    "listed": "2026-12-10",
    "token": false,
    "parent": null
@@ -2734,7 +2829,7 @@
    "chains": [
     "Binance"
    ],
-   "tvl": 227,
+   "tvl": 228,
    "listed": "2026-12-10",
    "token": false,
    "parent": null
@@ -2839,7 +2934,7 @@
    "chains": [
     "Elysium Kinetiq"
    ],
-   "tvl": 160,
+   "tvl": 175,
    "listed": "2026-12-09",
    "token": true,
    "parent": null
@@ -2897,7 +2992,7 @@
    "chains": [
     "Ethereum"
    ],
-   "tvl": 355297,
+   "tvl": 360329,
    "listed": "2026-12-08",
    "token": false,
    "parent": null
@@ -2913,7 +3008,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 13392,
+   "tvl": 13479,
    "listed": "2026-12-08",
    "token": false,
    "parent": null
@@ -2929,7 +3024,7 @@
    "chains": [
     "Tezos"
    ],
-   "tvl": 8668,
+   "tvl": 8592,
    "listed": "2026-12-08",
    "token": false,
    "parent": null
@@ -2945,7 +3040,7 @@
    "chains": [
     "Arbitrum"
    ],
-   "tvl": 791,
+   "tvl": 821,
    "listed": "2026-12-08",
    "token": false,
    "parent": null
@@ -3019,7 +3114,7 @@
    "chains": [
     "Robinhood Chain"
    ],
-   "tvl": 244308,
+   "tvl": 244314,
    "listed": "2026-12-07",
    "token": true,
    "parent": null
@@ -3035,7 +3130,7 @@
    "chains": [
     "Sui"
    ],
-   "tvl": 68029,
+   "tvl": 67420,
    "listed": "2026-12-07",
    "token": true,
    "parent": "parent#scallop"
@@ -3065,7 +3160,7 @@
    "chains": [
     "Flare"
    ],
-   "tvl": 287,
+   "tvl": 306,
    "listed": "2026-12-06",
    "token": false,
    "parent": null
@@ -3137,7 +3232,7 @@
    "chains": [
     "Ethereum"
    ],
-   "tvl": 2227890,
+   "tvl": 2237582,
    "listed": "2026-12-05",
    "token": true,
    "parent": "parent#lido"
@@ -3153,7 +3248,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 3898,
+   "tvl": 4110,
    "listed": "2026-12-05",
    "token": true,
    "parent": null
@@ -3271,7 +3366,7 @@
    "chains": [
     "0G"
    ],
-   "tvl": 345764,
+   "tvl": 349406,
    "listed": "2026-12-04",
    "token": false,
    "parent": "parent#comfy"
@@ -3287,7 +3382,7 @@
    "chains": [
     "0G"
    ],
-   "tvl": 70983,
+   "tvl": 71729,
    "listed": "2026-12-04",
    "token": false,
    "parent": "parent#comfy"
@@ -3304,7 +3399,7 @@
     "Base",
     "Robinhood Chain"
    ],
-   "tvl": 22793,
+   "tvl": 22799,
    "listed": "2026-12-04",
    "token": true,
    "parent": null
@@ -3394,7 +3489,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 8350,
+   "tvl": 8310,
    "listed": "2026-12-03",
    "token": false,
    "parent": null
@@ -3442,7 +3537,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 1652859,
+   "tvl": 1654195,
    "listed": "2026-12-02",
    "token": false,
    "parent": null
@@ -3460,7 +3555,7 @@
     "Ethereum",
     "Base"
    ],
-   "tvl": 1477887,
+   "tvl": 1474414,
    "listed": "2026-12-02",
    "token": false,
    "parent": null
@@ -3492,23 +3587,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 4000,
-   "listed": "2026-12-02",
-   "token": false,
-   "parent": null
-  },
-  {
-   "key": "p:9558",
-   "name": "DISCIPLE",
-   "slug": "disciple",
-   "category": "Launchpad",
-   "url": "",
-   "logo": "https://icons.llamao.fi/icons/protocols/disciple",
-   "twitter": "disciplevip",
-   "chains": [
-    "Robinhood Chain"
-   ],
-   "tvl": 2304,
+   "tvl": 3972,
    "listed": "2026-12-02",
    "token": false,
    "parent": null
@@ -3524,9 +3603,25 @@
    "chains": [
     "Robinhood Chain"
    ],
-   "tvl": 1663,
+   "tvl": 1969,
    "listed": "2026-12-02",
    "token": true,
+   "parent": null
+  },
+  {
+   "key": "p:9558",
+   "name": "DISCIPLE",
+   "slug": "disciple",
+   "category": "Launchpad",
+   "url": "",
+   "logo": "https://icons.llamao.fi/icons/protocols/disciple",
+   "twitter": "disciplevip",
+   "chains": [
+    "Robinhood Chain"
+   ],
+   "tvl": 1860,
+   "listed": "2026-12-02",
+   "token": false,
    "parent": null
   },
   {
@@ -3542,7 +3637,7 @@
     "Mantle",
     "Base"
    ],
-   "tvl": 335,
+   "tvl": 337,
    "listed": "2026-12-02",
    "token": false,
    "parent": null
@@ -3558,7 +3653,7 @@
    "chains": [
     "Arbitrum"
    ],
-   "tvl": 74,
+   "tvl": 75,
    "listed": "2026-12-02",
    "token": false,
    "parent": null
@@ -3867,7 +3962,7 @@
    "chains": [
     "Binance"
    ],
-   "tvl": 34799084,
+   "tvl": 34954213,
    "listed": "2026-11-30",
    "token": true,
    "parent": "parent#lista-dao"
@@ -3883,7 +3978,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 2170690,
+   "tvl": 2171465,
    "listed": "2026-11-30",
    "token": false,
    "parent": null
@@ -3899,7 +3994,7 @@
    "chains": [
     "Robinhood Chain"
    ],
-   "tvl": 549605,
+   "tvl": 530261,
    "listed": "2026-11-30",
    "token": true,
    "parent": "parent#goldstein-group"
@@ -3973,7 +4068,7 @@
    "chains": [
     "Binance"
    ],
-   "tvl": 12707,
+   "tvl": 12710,
    "listed": "2026-11-29",
    "token": true,
    "parent": null
@@ -3989,36 +4084,8 @@
    "chains": [
     "Base"
    ],
-   "tvl": 3173,
+   "tvl": 3166,
    "listed": "2026-11-29",
-   "token": false,
-   "parent": null
-  },
-  {
-   "key": "p:9531",
-   "name": "Succinct",
-   "slug": "succinct",
-   "category": "Developer Tools",
-   "url": "",
-   "logo": "https://icons.llamao.fi/icons/protocols/succinct",
-   "twitter": "SuccinctLabs",
-   "chains": [],
-   "tvl": 0,
-   "listed": "2026-11-28",
-   "token": true,
-   "parent": null
-  },
-  {
-   "key": "p:9532",
-   "name": "CardsIQ",
-   "slug": "cardsiq",
-   "category": "Physical TCG",
-   "url": "https://cardsiq.io",
-   "logo": "https://icons.llamao.fi/icons/protocols/cardsiq",
-   "twitter": "SellOnCardsIQ",
-   "chains": [],
-   "tvl": 0,
-   "listed": "2026-11-28",
    "token": false,
    "parent": null
   }
@@ -4026,22 +4093,88 @@
  "events": [
   {
    "type": "new_listing",
-   "key": "p:9635",
-   "name": "goton",
-   "tvl": 27,
-   "category": "Launchpad",
-   "listed": "2026-12-11"
+   "key": "p:9639",
+   "name": "SoneVibe V3",
+   "tvl": 1833,
+   "category": "Dexs",
+   "listed": "2026-12-12"
   },
   {
    "type": "new_listing",
-   "key": "p:9634",
-   "name": "Mine Drops",
-   "tvl": 1,
-   "category": "Gamified Mining",
-   "listed": "2026-12-11"
+   "key": "p:9636",
+   "name": "MeritSwap",
+   "tvl": 0,
+   "category": "Bridge Aggregator",
+   "listed": "2026-12-12"
+  },
+  {
+   "type": "new_listing",
+   "key": "p:9637",
+   "name": "Pons V3",
+   "tvl": 0,
+   "category": "Launchpad",
+   "listed": "2026-12-12"
+  },
+  {
+   "type": "new_listing",
+   "key": "p:9638",
+   "name": "Bloxwap Papertrade",
+   "tvl": 0,
+   "category": "Interface",
+   "listed": "2026-12-12"
+  },
+  {
+   "type": "site",
+   "key": "x:launchpad:bags",
+   "name": "Bags",
+   "rule": "lp_accel",
+   "fees7": 50344,
+   "category": "Launchpad"
   }
  ],
  "feed": [
+  {
+   "id": "ethr:26412",
+   "src": "ethresearch",
+   "title": "Burn-on-use payments and a verifiable AI judge for rewarding contributions",
+   "url": "https://ethresear.ch/t/burn-on-use-payments-and-a-verifiable-ai-judge-for-rewarding-contributions/26412",
+   "created": "2026-12-12T18:23:06+00:00",
+   "extra": {
+    "posts": 1,
+    "views": 39
+   },
+   "first_seen": "2026-12-13T00:05:56+00:00",
+   "delay_h": 5.7,
+   "baseline": false
+  },
+  {
+   "id": "ethr:26409",
+   "src": "ethresearch",
+   "title": "E-SHRINCS: Ephemeral-Key Post-Quantum Accounts for Ethereum",
+   "url": "https://ethresear.ch/t/e-shrincs-ephemeral-key-post-quantum-accounts-for-ethereum/26409",
+   "created": "2026-12-12T12:43:21+00:00",
+   "extra": {
+    "posts": 1,
+    "views": 31
+   },
+   "first_seen": "2026-12-13T00:05:56+00:00",
+   "delay_h": 11.4,
+   "baseline": false
+  },
+  {
+   "id": "ethr:26406",
+   "src": "ethresearch",
+   "title": "Order Matters: Formal Verification of Regulatory Actions on Security Tokens",
+   "url": "https://ethresear.ch/t/order-matters-formal-verification-of-regulatory-actions-on-security-tokens/26406",
+   "created": "2026-12-12T08:45:55+00:00",
+   "extra": {
+    "posts": 1,
+    "views": 18
+   },
+   "first_seen": "2026-12-13T00:05:56+00:00",
+   "delay_h": 15.3,
+   "baseline": false
+  },
   {
    "id": "snap:0x9d7a79a9efb8d81a240b75503c7763320a3b9410e3ea1e0fd86a032a1daca550",
    "src": "snapshot",
@@ -4523,15 +4656,15 @@
   }
  ],
  "ledger": {
-  "n": 502,
+  "n": 507,
   "tokenless_rev": 126,
-  "new_listing": 340,
+  "new_listing": 344,
   "by_source": {
    "manual": 2,
-   "new_listing": 340,
+   "new_listing": 344,
    "rev_surge": 27,
    "site:aiagent": 2,
-   "site:launchpad": 10,
+   "site:launchpad": 11,
    "tokenless_rev": 126
   },
   "multi": 5,

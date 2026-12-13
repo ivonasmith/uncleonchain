@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T09:00:30+00:00",
+ "generated": "2026-12-13T00:36:53+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -54,15 +54,22 @@
   {
    "board": "alpha",
    "id": "alpha:research",
-   "title": "机会卡补证（队列 48 个，从上往下补，M 新参与机制优先查）",
+   "title": "机会卡补证（队列 49 个，从上往下补，M 新参与机制优先查）",
    "who": "codex",
    "pri": 1,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json（JSON 数组，reviewer = codex）",
+   "deliver": "alpha/review/codex_2026-12-13_checks.json（JSON 数组，reviewer = codex）",
    "ref": "data/alpha/research_queue.json（prompt / schema / items）",
    "items": [
     {
      "key": "x:launchpad:o1-launchpad",
      "name": "o1 Launchpad",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "site"
+    },
+    {
+     "key": "x:launchpad:bags",
+     "name": "Bags",
      "status": "原始线索",
      "fresh": true,
      "kind": "site"
@@ -332,13 +339,6 @@
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
-    },
-    {
-     "key": "g:5864",
-     "name": "TRONSAVE",
-     "status": "待核验",
-     "fresh": false,
-     "kind": "tokenless"
     }
    ],
    "n": 40,
@@ -350,7 +350,7 @@
    "title": "到期复核（3 个，补证里写的下次复核日已到）",
    "who": "codex",
    "pri": 1,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json",
+   "deliver": "alpha/review/codex_2026-12-13_checks.json",
    "ref": null,
    "items": [
     {
@@ -378,7 +378,7 @@
    "title": "补「量从哪来」和关键事件（35 张已补证的卡还没有 flow / events，先做 Montra、Pons 当样板）",
    "who": "codex",
    "pri": 1,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json（同 key 交新一条，带 flow / events / capture / next_review）",
+   "deliver": "alpha/review/codex_2026-12-13_checks.json（同 key 交新一条，带 flow / events / capture / next_review）",
    "ref": "data/alpha/research_queue.json 的 schema",
    "items": [
     {
@@ -723,12 +723,12 @@
      "name": "Pons V2"
     },
     {
-     "slug": "launchlab",
-     "name": "LaunchLab"
-    },
-    {
      "slug": "stonkfun",
      "name": "StonkFun"
+    },
+    {
+     "slug": "launchlab",
+     "name": "LaunchLab"
     },
     {
      "slug": "bonk.fun-launchpad",
@@ -779,6 +779,10 @@
      "name": "NOXA Fun"
     },
     {
+     "slug": "pons-v3",
+     "name": "Pons V3"
+    },
+    {
      "slug": "metaplex",
      "name": "Metaplex"
     },
@@ -801,10 +805,6 @@
     {
      "slug": "pools",
      "name": "Pools"
-    },
-    {
-     "slug": "argus-world",
-     "name": "Argus World"
     }
    ],
    "n": 25,
@@ -959,12 +959,16 @@
   {
    "board": "launchpad",
    "id": "launchpad:intro",
-   "title": "平台介绍（前 25 里 2 家没有）",
+   "title": "平台介绍（前 25 里 3 家没有）",
    "who": "codex",
    "pri": 3,
    "deliver": "按 pipeline/导入平台介绍.py 的格式",
    "ref": null,
    "items": [
+    {
+     "slug": "pons-v3",
+     "name": "Pons V3"
+    },
     {
      "slug": "stoxes.fun",
      "name": "Stoxes.fun"
@@ -974,7 +978,7 @@
      "name": "GlazeCorp Launchpad"
     }
    ],
-   "n": 2,
+   "n": 3,
    "note": null
   },
   {
@@ -1068,7 +1072,31 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
+  },
+  {
+   "key": "alpha:x:launchpad:bags",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "Bags",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:9146",
@@ -1096,7 +1124,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-15T12:35:00Z",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:m:bem-tapeout",
@@ -1125,7 +1153,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-15T12:27:58Z",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:p:9628",
@@ -1149,7 +1177,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:9605",
@@ -1173,7 +1201,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:6875",
@@ -1197,7 +1225,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:s:parent#aave",
@@ -1222,7 +1250,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:s:parent#venus-finance",
@@ -1247,7 +1275,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:s:4108",
@@ -1272,12 +1300,12 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:s:8884",
    "board": "alpha",
-   "priority": 1,
+   "priority": 2,
    "task_type": "research",
    "name": "Nullmask",
    "missing": [
@@ -1297,7 +1325,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:s:parent#metronome",
@@ -1322,7 +1350,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:s:3790",
@@ -1347,7 +1375,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:s:parent#threshold-network",
@@ -1372,7 +1400,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:s:8481",
@@ -1397,7 +1425,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:s:9511",
@@ -1422,7 +1450,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:s:parent#layerzero",
@@ -1447,7 +1475,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:8144",
@@ -1473,7 +1501,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:p:9540",
@@ -1498,7 +1526,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:parent#turboflow",
@@ -1522,7 +1550,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:9498",
@@ -1546,7 +1574,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:7806",
@@ -1570,7 +1598,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:parent#pocket-universe",
@@ -1594,7 +1622,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:7978",
@@ -1618,7 +1646,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:parent#metric",
@@ -1642,7 +1670,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:9591",
@@ -1666,7 +1694,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:parent#blockchain-wallet",
@@ -1690,7 +1718,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:7614",
@@ -1714,7 +1742,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:2",
@@ -1738,7 +1766,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:8498",
@@ -1762,7 +1790,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:6432",
@@ -1786,7 +1814,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:parent#exponent",
@@ -1810,7 +1838,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:2977",
@@ -1834,7 +1862,7 @@
    ],
    "status": "open",
    "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:parent#fomo",
@@ -1861,7 +1889,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:5408",
@@ -1888,7 +1916,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:7010",
@@ -1915,7 +1943,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:4983",
@@ -1942,7 +1970,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:parent#azverse",
@@ -1969,7 +1997,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:parent#okx-dex",
@@ -1996,7 +2024,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:7016",
@@ -2023,7 +2051,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:5864",
@@ -2050,7 +2078,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:parent#txflow",
@@ -2077,7 +2105,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:8415",
@@ -2104,7 +2132,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:parent#rabby",
@@ -2131,7 +2159,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:5825",
@@ -2158,7 +2186,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:8916",
@@ -2185,7 +2213,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:8866",
@@ -2212,7 +2240,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:parent#hyperdash",
@@ -2239,7 +2267,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   },
   {
    "key": "alpha:g:9296",
@@ -2266,7 +2294,7 @@
    ],
    "status": "partial",
    "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-12_checks.json"
+   "deliver": "alpha/review/codex_2026-12-13_checks.json"
   }
  ],
  "how": "Codex 每天：先改 check_report.json 里 who=codex 的问题，再按 tasks 从上往下做 who=codex 的；交付文件推 main。who=claude 的攒给 Claude 每周处理，who=大叔 的等大叔。"
