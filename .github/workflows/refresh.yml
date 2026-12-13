@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       slot:
-        description: "am / pm / retry / auto（auto = 按钟点）；force = 不管跑没跑过都跑"
+        description: "am / pm / retry / heal / auto（auto = 按钟点）；heal = 自愈补缺口（只补缺的，一天最多 3 次）；force = 不管跑没跑过都跑"
         default: auto
         required: false
   schedule:
@@ -36,10 +36,11 @@ env:
 jobs:
   guard:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     outputs:
       run: ${{ steps.g.outputs.run }}
       slot: ${{ steps.g.outputs.slot }}
+      lp_only: ${{ steps.g.outputs.lp_only }}
       started: ${{ steps.t.outputs.started }}
     steps:
       - uses: actions/checkout@v4
@@ -50,6 +51,8 @@ jobs:
       - id: g
         run: |
           S="${{ github.event.inputs.slot || 'auto' }}"
+          # heal：上游（DefiLlama / Coin Metrics）有时晚出数，先等 10 分钟再判断，免得立刻重跑还是缺
+          [ "$S" = "heal" ] && sleep 600
           if [ "$S" = "force" ]; then
             H=$(date -u +%H); [ "$H" -lt 8 ] && SL=am || SL=pm
             echo "run=yes" >> "$GITHUB_OUTPUT"; echo "slot=$SL" >> "$GITHUB_OUTPUT"; echo "强制跑 $SL"
@@ -66,7 +69,7 @@ jobs:
   # ---------------- 采集：互不依赖的并行跑，各自打包产物交给 publish ----------------
   btc:   # L2 → L3 → L4（L4 读本次的 l2_latest）
     needs: guard
-    if: needs.guard.outputs.run == 'yes'
+    if: needs.guard.outputs.run == 'yes' && needs.guard.outputs.lp_only != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -108,7 +111,7 @@ jobs:
 
   legcore:   # 涨跌腿 → 核心选币（核心的等权篮子读本次的 leg_latest）
     needs: guard
-    if: needs.guard.outputs.run == 'yes'
+    if: needs.guard.outputs.run == 'yes' && needs.guard.outputs.lp_only != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
@@ -149,7 +152,7 @@ jobs:
 
   side:   # 事件日历 + AI Agent + RWA（都很快，放一起）
     needs: guard
-    if: needs.guard.outputs.run == 'yes'
+    if: needs.guard.outputs.run == 'yes' && needs.guard.outputs.lp_only != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -186,7 +189,7 @@ jobs:
 
   alpha:   # Grok 自动补证最长 55 分钟，只在 am 档跑（不卡 pm 档的交易取数）
     needs: guard
-    if: needs.guard.outputs.run == 'yes'
+    if: needs.guard.outputs.run == 'yes' && needs.guard.outputs.lp_only != 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -238,7 +241,7 @@ jobs:
     needs: guard
     if: needs.guard.outputs.run == 'yes'
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -266,9 +269,11 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: out-launchpad-0core, path: out-launchpad-0core.tgz, retention-days: 3 }
-      - name: 发射台日更 · 第二段（链上新台 / 名录 / 平台深度 / 预警）
+      # 12-11 起第二段拆三段：12-08 以来每个 am / pm 档都在这一段跑满 55 分钟被杀（子步骤限时加起来 160 分钟，链上扫描一挂就吃光整段），
+      # 排在后面的「发射台预警」「出看板」永远跑不到，预警表停在 12-09。现在快步骤先跑、慢步骤单独限时、收尾 always() 保证跑到。
+      - name: 发射台日更 · 第二段（快：平台深度 / 回购 / 预警，只依赖日度数据）
         continue-on-error: true
-        timeout-minutes: 55
+        timeout-minutes: 20
         env:
           LP_DATA: ${{ github.workspace }}/data
           LP_OUT: ${{ github.workspace }}/build
@@ -276,7 +281,30 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           ETHERSCAN_KEY: ${{ secrets.ETHERSCAN_KEY }}
           ALCHEMY_KEY: ${{ secrets.ALCHEMY_KEY }}
-        run: python3 pipeline/跑日更.py --rest
+        run: python3 pipeline/跑日更.py --mid
+      - name: 发射台日更 · 第三段（慢：链上新台 / 线索 / 名录 / 质量，总限时 35 分钟）
+        continue-on-error: true
+        timeout-minutes: 35
+        env:
+          LP_DATA: ${{ github.workspace }}/data
+          LP_OUT: ${{ github.workspace }}/build
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ETHERSCAN_KEY: ${{ secrets.ETHERSCAN_KEY }}
+          ALCHEMY_KEY: ${{ secrets.ALCHEMY_KEY }}
+        run: python3 pipeline/跑日更.py --slow
+      - name: 发射台日更 · 收尾（带链上新数据重算预警 + 出看板，永远要跑）
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          LP_DATA: ${{ github.workspace }}/data
+          LP_OUT: ${{ github.workspace }}/build
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ETHERSCAN_KEY: ${{ secrets.ETHERSCAN_KEY }}
+          ALCHEMY_KEY: ${{ secrets.ALCHEMY_KEY }}
+        run: python3 pipeline/跑日更.py --wrap
       - if: always()
         run: |
           # data/ 根目录的台账 + onchain；排除别的 job 负责的子目录
@@ -389,6 +417,16 @@ jobs:
         run: |
           python3 pipeline/数据状态.py
           python3 -c "import json;d=json.load(open('data/refresh_status.json'));print('ready_for_trading =',d['ready_for_trading'],'未到：',d['not_ready'])" || true
+      - name: 自愈（pm / retry / heal 档跑完仍缺数据 → 隔 10 分钟再叫一次只补缺口的 heal 档，一天最多 3 次；不发邮件）
+        if: always() && (needs.guard.outputs.slot == 'pm' || needs.guard.outputs.slot == 'heal')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q --rebase origin main || true
+          STALE=$(python3 -c "import json;print(','.join(json.load(open('data/refresh_status.json')).get('stale') or []))")
+          echo "仍缺：${STALE:-无}"
+          if [ -n "$STALE" ]; then gh workflow run refresh.yml --ref main -f slot=heal || echo "heal 派发失败"; fi
       - name: IndexNow（pm 档；失败不影响）
         if: needs.guard.outputs.slot == 'pm'
         continue-on-error: true

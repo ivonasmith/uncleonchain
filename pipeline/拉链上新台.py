@@ -193,32 +193,35 @@ def scan_day(n, ch, d):
     b0 = first_block_at(n, t0, head)
     b1 = first_block_at(n, t0 + 86400, head) - 1
     k = ch.get("抽样") or 1
-    logs = []
     if k > 1:                                    # 每小时只扫开头 1/k 的块
         per_h = (b1 - b0 + 1) / 24
         spans = [(int(b0 + h * per_h), int(b0 + h * per_h + per_h / k) - 1) for h in range(24)]
     else:
         spans = [(b0, b1)]
+    # 每个币取它这一天的第一笔铸币交易；那笔交易里铸出的合计是整数供应量才算「新发的币」；记下铸得最多的接收方
+    # 12-11：边拉边聚合，不再把一整天的日志全攒在内存里（Base / BSC 一天上百万条，8 条链并行，疑似把 Actions 机器撑爆 → 「runner received a shutdown signal」）
+    first_tx, amt, to_amt = {}, defaultdict(int), defaultdict(Counter)
+    nlogs = 0
     for a0, a1 in spans:
         x = a0
         while x <= a1:
             y = min(a1, x + (ch["跨度"] if n.label == "公共" else min(ch["跨度"], 2000)) - 1)
-            logs += _logs(n, x, y)
+            part = _logs(n, x, y)
+            nlogs += len(part)
+            for l in part:
+                tok, h = l["address"].lower(), l["transactionHash"]
+                first_tx.setdefault(tok, h)
+                if first_tx[tok] != h or l.get("data") in (None, "0x", ""):
+                    continue
+                try:
+                    v = int(l["data"], 16)
+                except ValueError:
+                    continue
+                amt[tok] += v
+                if len(l.get("topics") or []) > 2:
+                    to_amt[tok]["0x" + l["topics"][2][-40:]] += v
+            del part
             x = y + 1
-    # 每个币取它这一天的第一笔铸币交易；那笔交易里铸出的合计是整数供应量才算「新发的币」；记下铸得最多的接收方
-    first_tx, amt, to_amt = {}, defaultdict(int), defaultdict(Counter)
-    for l in logs:
-        tok, h = l["address"].lower(), l["transactionHash"]
-        first_tx.setdefault(tok, h)
-        if first_tx[tok] != h or l.get("data") in (None, "0x", ""):
-            continue
-        try:
-            v = int(l["data"], 16)
-        except ValueError:
-            continue
-        amt[tok] += v
-        if len(l.get("topics") or []) > 2:
-            to_amt[tok]["0x" + l["topics"][2][-40:]] += v
     new = {t: h for t, h in first_tx.items() if amt[t] > 0 and amt[t] % ROUND == 0}
     # 按「铸给谁」分组；每组抽 PER_GROUP 笔交易认工厂；单币一组（每个币一个曲线合约那种）按剩余额度逐个查
     groups = defaultdict(list)
@@ -263,12 +266,34 @@ def scan_day(n, ch, d):
     if k > 1:                                    # 抽样：数量按比例放大成全天估算；只发了 1 个币的不放大
         for v in keep.values():
             v["币"] *= k
-        return {"块": [b0, b1], "抽样": k, "铸币事件": len(logs) * k, "新币": len(new) * k, "直接部署": direct * k, "未识别": unknown * k,
+        return {"块": [b0, b1], "抽样": k, "铸币事件": nlogs * k, "新币": len(new) * k, "直接部署": direct * k, "未识别": unknown * k,
                 "查交易": len(hs), "单币合约": len(fac) - len(keep), "代币自铸": selfmint, "_存活": surv,
                 "工厂": {a: [v["币"], len(v["人"]), v["样本"]] for a, v in sorted(keep.items(), key=lambda kv: -kv[1]["币"])}}
-    return {"块": [b0, b1], "铸币事件": len(logs), "新币": len(new), "直接部署": direct, "未识别": unknown,
+    return {"块": [b0, b1], "铸币事件": nlogs, "新币": len(new), "直接部署": direct, "未识别": unknown,
             "查交易": len(hs), "单币合约": len(fac) - len(keep), "代币自铸": selfmint, "_存活": surv,
             "工厂": {a: [v["币"], len(v["人"]), v["样本"]] for a, v in sorted(keep.items(), key=lambda kv: -kv[1]["币"])}}
+
+
+def _save(path, db, days, end, ch, key, err=None):
+    for d in [d for d in days if d < shift(end, -KEEP_DAYS)]:
+        del days[d]
+    db["逐日"] = dict(sorted(days.items()))
+    sv = db.get("存活样本") or {}
+    db["存活样本"] = {d: sv[d] for d in sorted(sv) if d >= shift(end, -(SURV_KEEP - 1))}
+    # 首次出现：所有已扫日子里最早出现的那天；落在数据最早 BASELINE_DAYS 天内的记「基线」
+    ds = sorted(days)
+    first = {}
+    if ds:
+        cut = shift(ds[0], BASELINE_DAYS - 1)
+        for d in ds:
+            for a in days[d]["工厂"]:
+                first.setdefault(a, "基线" if d <= cut else d)
+    db["首次出现"] = first
+    db["状态"] = "ok" if not err else f"失败：{err}"
+    db["更新UTC"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
+    db["调用"] = {lb: n for (c, lb), n in CALLS.items() if c == key}
+    json.dump(db, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
 
 
 def run_chain(key, ch):
@@ -307,29 +332,26 @@ def run_chain(key, ch):
         db.setdefault("存活样本", {})[d] = r.pop("_存活", {})
         days[d] = r
         err = None
+        _save(path, db, days, end, ch, key)      # 每扫完一天就落盘：被限时 / 看门狗杀掉也不丢已扫的天，下游照常用上次结果
         print(f"  {ch['名称']} {d}（{used}）：铸币事件 {r['铸币事件']:,}，新币 {r['新币']:,}，工厂 {len(r['工厂'])}，"
               f"直接部署 {r['直接部署']}，未识别 {r['未识别']}，查交易 {r['查交易']}（{time.time() - t:.0f} 秒）")
-    for d in [d for d in days if d < shift(end, -KEEP_DAYS)]:
-        del days[d]
-    db["逐日"] = dict(sorted(days.items()))
-    sv = db.get("存活样本") or {}
-    db["存活样本"] = {d: sv[d] for d in sorted(sv) if d >= shift(end, -(SURV_KEEP - 1))}
-    # 首次出现：所有已扫日子里最早出现的那天；落在数据最早 BASELINE_DAYS 天内的记「基线」
-    ds = sorted(days)
-    first = {}
-    if ds:
-        cut = shift(ds[0], BASELINE_DAYS - 1)
-        for d in ds:
-            for a in days[d]["工厂"]:
-                first.setdefault(a, "基线" if d <= cut else d)
-    db["首次出现"] = first
-    db["状态"] = "ok" if not err else f"失败：{err}"
-    db["更新UTC"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
-    db["调用"] = {lb: n for (c, lb), n in CALLS.items() if c == key}
-    json.dump(db, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    _save(path, db, days, end, ch, key, err)
+
+
+def _watchdog(sec):
+    """整个脚本的墙钟上限：慢吐数据的节点能让 urllib 的单次读一直挂住，Node.call 的时间上限查不到；到点直接退出（各链每天已落盘，沿用上次）。"""
+    import threading
+
+    def boom():
+        print(f"⏱ 超过 {sec // 60} 分钟，看门狗强制退出（已扫完的天已落盘，其余沿用上次）", flush=True)
+        os._exit(0)
+    t = threading.Timer(sec, boom)
+    t.daemon = True
+    t.start()
 
 
 def main():
+    _watchdog(int(os.environ.get("CHAIN_WALL", 22 * 60)))
     os.makedirs(OUT_DIR, exist_ok=True)
     only = [a for a in sys.argv[1:] if a in CHAINS]
     todo = [(k, ch) for k, ch in CHAINS.items() if not only or k in only]
@@ -341,7 +363,7 @@ def main():
         except Exception as e:           # 一条链挂了不影响别的链，也不拦日更
             print(f"  {ch['名称']} 失败：{e}", flush=True)
     # 各链用的是不同节点，并行跑；每条链自带 20 分钟上限
-    with ThreadPoolExecutor(max_workers=8) as ex:
+    with ThreadPoolExecutor(max_workers=6) as ex:
         list(ex.map(one, todo))
     tot = Counter()
     for (c, lb), n in CALLS.items():

@@ -1,7 +1,7 @@
 {
  "schema": 4,
- "generated_at": "2026-12-10T00:07:42Z",
- "asof": "2026-12-09",
+ "generated_at": "2026-12-13T00:07:27Z",
+ "asof": "2026-12-12",
  "source": "Coin Metrics PriceUSD (2010-07-18~2017-08-16) + Binance spot BTCUSDT 1d (2017-08-17~, closed candles, UTC)",
  "btc_leg": {
   "direction": "up",
@@ -9,12 +9,12 @@
    "start_date": "2026-12-05",
    "start_close": 43078.71,
    "confirm_date": "2026-12-07",
-   "day": 4,
+   "day": 7,
    "gain_pct": 17.1,
    "high_close": 50433.05,
    "high_date": "2026-12-09",
-   "max_dd_pct": 0.2,
-   "max_dd_date": "2026-12-08"
+   "max_dd_pct": 7.0,
+   "max_dd_date": "2026-12-10"
   },
   "badge": null,
   "prev_leg": {
@@ -31,14 +31,14 @@
    "start_date": "2026-10-05",
    "start_close": 37.55,
    "confirm_date": "2026-10-23",
-   "day": 65,
+   "day": 68,
    "drop_pct": 53.5,
    "low_close": 17.46,
    "low_date": "2026-12-04",
-   "from_peak_pct": -50.1,
+   "from_peak_pct": -52.2,
    "reversal_line": 20.08,
-   "to_reversal_pct": 7.1,
-   "idx_close": 18.75
+   "to_reversal_pct": 11.9,
+   "idx_close": 17.95
   },
   "badge": null,
   "prev_leg": {
@@ -554,9 +554,9 @@
     }
    ],
    "coverage": {
-    "universe": 727,
-    "with_data": 725,
-    "from_api": 522,
+    "universe": 728,
+    "with_data": 726,
+    "from_api": 523,
     "from_archive": 0,
     "no_data": 0,
     "failed": [
@@ -565,7 +565,7 @@
     ]
    },
    "index_from": "2018-08-31",
-   "asof": "2026-12-09",
+   "asof": "2026-12-12",
    "note": "固定 50 个：每月 1 日按 30 日成交额中位取前 50，停牌 / 崩盘立刻剔除并由下一名补上；等权、每日再平衡（链式）；对 USDT。"
   }
  },
@@ -574,13 +574,13 @@
   "ignition_date": "2026-08-21",
   "d0_date": "2026-08-27",
   "d0_close": 80249.58,
-  "n": 104,
+  "n": 107,
   "days_to_clear": 0,
   "clear_date": "2026-09-26",
   "stop_line": 72224.62,
   "stopped_date": null,
-  "btc_close": 50433.05,
-  "btc_vs_stop_pct": -30.2
+  "btc_close": 47625.38,
+  "btc_vs_stop_pct": -34.1
  },
  "transition_now": {
   "note": "条件样本 = 历史上每一天处于同方向、当前极值已过 k 天还没反向确认（k = min(今天的天数, 30)），之后先发生的是再创新极值还是反向确认；wait_days = 确认的那些还要再等几天；further_depth_pct = 再创新极值的那些，到腿结束前比当前极值再走多少（%）。分组按样本所在那天；n < 5 不出分位数。leg_rank：同方向、同周期阶段（今天的口径）的已走完的腿里，pctile = 比它小的占比，rank = 由大到小第几。描述统计，不是信号。",
@@ -591,144 +591,144 @@
    "start_close": 43078.71,
    "extreme_date": "2026-12-09",
    "extreme_close": 50433.05,
-   "asof": "2026-12-09",
-   "close_now": 50433.05,
-   "age_days": 0,
-   "k_used": 0,
+   "asof": "2026-12-12",
+   "close_now": 47625.38,
+   "age_days": 3,
+   "k_used": 3,
    "confirm_line": 45389.75,
-   "to_confirm_pct": -10.0,
+   "to_confirm_pct": -4.7,
    "groups": [
     {
      "name": "all",
      "label_zh": "全部",
      "label_en": "All",
-     "n": 1178,
-     "n_confirm": 153,
-     "n_newlow": 1025,
-     "p_confirm": 13.0,
+     "n": 255,
+     "n_confirm": 90,
+     "n_newlow": 165,
+     "p_confirm": 35.3,
      "wait_days": {
-      "p25": 2.0,
-      "p50": 5.0,
+      "p25": 2.25,
+      "p50": 4.0,
       "p75": 9.0,
-      "p90": 17.0,
-      "max": 39
+      "p90": 22.1,
+      "max": 36
      },
      "further_depth_pct": {
-      "p25": 9.35,
-      "p50": 27.49,
-      "p75": 64.74,
-      "p90": 150.52,
+      "p25": 7.07,
+      "p50": 22.37,
+      "p75": 53.23,
+      "p90": 102.6,
       "max": 1969.63
      },
-     "n_depth": 1024,
+     "n_depth": 165,
      "insufficient": false
     },
     {
      "name": "bull",
      "label_zh": "牛市段",
      "label_en": "Bull phase",
-     "n": 984,
-     "n_confirm": 103,
-     "n_newlow": 881,
-     "p_confirm": 10.5,
+     "n": 194,
+     "n_confirm": 57,
+     "n_newlow": 137,
+     "p_confirm": 29.4,
      "wait_days": {
       "p25": 2.0,
       "p50": 4.0,
-      "p75": 7.0,
-      "p90": 17.0,
-      "max": 35
+      "p75": 9.0,
+      "p90": 23.6,
+      "max": 32
      },
      "further_depth_pct": {
-      "p25": 11.45,
-      "p50": 35.38,
-      "p75": 69.88,
-      "p90": 184.62,
+      "p25": 10.18,
+      "p50": 25.87,
+      "p75": 66.06,
+      "p90": 111.08,
       "max": 1969.63
      },
-     "n_depth": 880,
+     "n_depth": 137,
      "insufficient": false
     },
     {
      "name": "post2018_bull",
      "label_zh": "2018 年后牛市段",
      "label_en": "Bull phase since 2018",
-     "n": 391,
-     "n_confirm": 48,
-     "n_newlow": 343,
-     "p_confirm": 12.3,
+     "n": 99,
+     "n_confirm": 36,
+     "n_newlow": 63,
+     "p_confirm": 36.4,
      "wait_days": {
-      "p25": 4.0,
-      "p50": 7.0,
-      "p75": 11.25,
-      "p90": 19.6,
-      "max": 35
+      "p25": 2.75,
+      "p50": 4.0,
+      "p75": 10.75,
+      "p90": 20.0,
+      "max": 32
      },
      "further_depth_pct": {
-      "p25": 6.46,
-      "p50": 17.63,
-      "p75": 40.18,
-      "p90": 61.37,
-      "max": 109.56
+      "p25": 5.67,
+      "p50": 16.59,
+      "p75": 38.72,
+      "p90": 59.71,
+      "max": 106.05
      },
-     "n_depth": 342,
+     "n_depth": 63,
      "insufficient": false
     },
     {
      "name": "y2022",
      "label_zh": "2022–26",
      "label_en": "2022–26",
-     "n": 246,
-     "n_confirm": 29,
-     "n_newlow": 217,
-     "p_confirm": 11.8,
+     "n": 76,
+     "n_confirm": 24,
+     "n_newlow": 52,
+     "p_confirm": 31.6,
      "wait_days": {
-      "p25": 5.0,
-      "p50": 7.0,
-      "p75": 11.0,
-      "p90": 32.4,
-      "max": 39
+      "p25": 3.0,
+      "p50": 7.5,
+      "p75": 9.25,
+      "p90": 30.4,
+      "max": 36
      },
      "further_depth_pct": {
-      "p25": 3.45,
-      "p50": 9.49,
-      "p75": 31.85,
-      "p90": 55.07,
+      "p25": 3.23,
+      "p50": 6.85,
+      "p75": 26.22,
+      "p90": 44.12,
       "max": 75.43
      },
-     "n_depth": 216,
+     "n_depth": 52,
      "insufficient": false
     },
     {
      "name": "y2022_bull",
      "label_zh": "2022–26 牛市段",
      "label_en": "2022–26 bull phase",
-     "n": 172,
-     "n_confirm": 15,
-     "n_newlow": 157,
-     "p_confirm": 8.7,
+     "n": 48,
+     "n_confirm": 13,
+     "n_newlow": 35,
+     "p_confirm": 27.1,
      "wait_days": {
-      "p25": 5.5,
-      "p50": 7.0,
-      "p75": 12.5,
-      "p90": 33.2,
-      "max": 35
+      "p25": 3.0,
+      "p50": 4.0,
+      "p75": 10.0,
+      "p90": 30.6,
+      "max": 32
      },
      "further_depth_pct": {
-      "p25": 4.93,
-      "p50": 17.15,
-      "p75": 39.78,
-      "p90": 59.43,
+      "p25": 3.97,
+      "p50": 10.39,
+      "p75": 34.33,
+      "p90": 50.61,
       "max": 75.43
      },
-     "n_depth": 156,
+     "n_depth": 35,
      "insufficient": false
     }
    ],
    "leg_rank": {
     "to_today": {
-     "days": 4,
-     "pctile": 15,
-     "rank": 84,
+     "days": 7,
+     "pctile": 34,
+     "rank": 67,
      "of": 102,
      "max": 165
     },
@@ -756,142 +756,142 @@
    "start_close": 37.55,
    "extreme_date": "2026-12-04",
    "extreme_close": 17.46,
-   "asof": "2026-12-09",
-   "close_now": 18.75,
-   "age_days": 5,
-   "k_used": 5,
+   "asof": "2026-12-12",
+   "close_now": 17.95,
+   "age_days": 8,
+   "k_used": 8,
    "confirm_line": 20.08,
-   "to_confirm_pct": 7.1,
+   "to_confirm_pct": 11.9,
    "groups": [
     {
      "name": "all",
      "label_zh": "全部",
      "label_en": "All",
-     "n": 74,
-     "n_confirm": 33,
-     "n_newlow": 41,
-     "p_confirm": 44.6,
+     "n": 44,
+     "n_confirm": 22,
+     "n_newlow": 22,
+     "p_confirm": 50.0,
      "wait_days": {
-      "p25": 2.0,
+      "p25": 1.25,
       "p50": 4.0,
-      "p75": 8.0,
-      "p90": 11.6,
-      "max": 21
+      "p75": 7.0,
+      "p90": 11.7,
+      "max": 18
      },
      "further_depth_pct": {
-      "p25": 5.18,
-      "p50": 13.01,
-      "p75": 18.31,
-      "p90": 25.01,
+      "p25": 7.31,
+      "p50": 13.78,
+      "p75": 17.78,
+      "p90": 24.99,
       "max": 31.92
      },
-     "n_depth": 40,
+     "n_depth": 21,
      "insufficient": false
     },
     {
      "name": "bull",
      "label_zh": "牛市段",
      "label_en": "Bull phase",
-     "n": 44,
-     "n_confirm": 23,
-     "n_newlow": 21,
-     "p_confirm": 52.3,
+     "n": 24,
+     "n_confirm": 15,
+     "n_newlow": 9,
+     "p_confirm": 62.5,
      "wait_days": {
       "p25": 2.0,
       "p50": 4.0,
-      "p75": 7.0,
-      "p90": 11.6,
-      "max": 21
+      "p75": 6.0,
+      "p90": 10.8,
+      "max": 18
      },
      "further_depth_pct": {
-      "p25": 2.95,
+      "p25": 4.34,
       "p50": 10.41,
-      "p75": 18.22,
-      "p90": 25.27,
+      "p75": 17.78,
+      "p90": 26.72,
       "max": 31.92
      },
-     "n_depth": 21,
+     "n_depth": 9,
      "insufficient": false
     },
     {
      "name": "post2018_bull",
      "label_zh": "2018 年后牛市段",
      "label_en": "Bull phase since 2018",
-     "n": 44,
-     "n_confirm": 23,
-     "n_newlow": 21,
-     "p_confirm": 52.3,
+     "n": 24,
+     "n_confirm": 15,
+     "n_newlow": 9,
+     "p_confirm": 62.5,
      "wait_days": {
       "p25": 2.0,
       "p50": 4.0,
-      "p75": 7.0,
-      "p90": 11.6,
-      "max": 21
+      "p75": 6.0,
+      "p90": 10.8,
+      "max": 18
      },
      "further_depth_pct": {
-      "p25": 2.95,
+      "p25": 4.34,
       "p50": 10.41,
-      "p75": 18.22,
-      "p90": 25.27,
+      "p75": 17.78,
+      "p90": 26.72,
       "max": 31.92
      },
-     "n_depth": 21,
+     "n_depth": 9,
      "insufficient": false
     },
     {
      "name": "y2022",
      "label_zh": "2022–26",
      "label_en": "2022–26",
-     "n": 52,
-     "n_confirm": 22,
-     "n_newlow": 30,
-     "p_confirm": 42.3,
+     "n": 34,
+     "n_confirm": 15,
+     "n_newlow": 19,
+     "p_confirm": 44.1,
      "wait_days": {
-      "p25": 2.25,
-      "p50": 4.0,
-      "p75": 6.75,
-      "p90": 10.0,
-      "max": 15
+      "p25": 1.0,
+      "p50": 3.0,
+      "p75": 6.5,
+      "p90": 8.2,
+      "max": 12
      },
      "further_depth_pct": {
-      "p25": 5.46,
-      "p50": 11.95,
-      "p75": 17.5,
-      "p90": 21.59,
+      "p25": 7.83,
+      "p50": 13.95,
+      "p75": 17.71,
+      "p90": 25.11,
       "max": 31.92
      },
-     "n_depth": 29,
+     "n_depth": 18,
      "insufficient": false
     },
     {
      "name": "y2022_bull",
      "label_zh": "2022–26 牛市段",
      "label_en": "2022–26 bull phase",
-     "n": 27,
-     "n_confirm": 14,
-     "n_newlow": 13,
-     "p_confirm": 51.9,
+     "n": 17,
+     "n_confirm": 10,
+     "n_newlow": 7,
+     "p_confirm": 58.8,
      "wait_days": {
-      "p25": 2.5,
-      "p50": 4.0,
-      "p75": 6.0,
-      "p90": 10.5,
-      "max": 15
+      "p25": 1.0,
+      "p50": 3.0,
+      "p75": 3.75,
+      "p90": 9.3,
+      "max": 12
      },
      "further_depth_pct": {
-      "p25": 4.34,
-      "p50": 7.31,
-      "p75": 17.78,
-      "p90": 24.48,
+      "p25": 5.83,
+      "p50": 17.5,
+      "p75": 21.6,
+      "p90": 28.02,
       "max": 31.92
      },
-     "n_depth": 13,
+     "n_depth": 7,
      "insufficient": false
     }
    ],
    "leg_rank": {
     "to_today": {
-     "days": 65,
+     "days": 68,
      "pctile": 100,
      "rank": 1,
      "of": 46,

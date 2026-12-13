@@ -436,6 +436,9 @@ def github(q):
         return None
 
 
+ENRICH_BUDGET = 6 * 60
+
+
 def enrich(clues, end, sol):
     """给候选补身份：链上工厂近 7 天新币 ≥ 30 的、Solana 前端成交额前列的。每个候选只查一次（结果缓存 14 天）。"""
     ids = clues.setdefault("身份", {})
@@ -459,9 +462,13 @@ def enrich(clues, end, sol):
     for dex, blk in (sol or {}).items():
         for gid, g in list(blk["前端"].items())[:10]:
             todo.append(("solana", gid, g.get("样本") or []))
+    deadline = time.time() + ENRICH_BUDGET                    # 补身份是锦上添花：到时间就停，已查的存下来，剩下的明天接着查（缓存 14 天）
     gt_left = 40                                     # GeckoTerminal 限流：每天最多给 40 个没名字的候选查交易所
     gh_left = 8                                      # GitHub 代码搜索限流严，每天最多查 8 个
     for chain, a, smp in todo:
+        if time.time() > deadline:
+            print(f"  补身份：到时间了（{ENRICH_BUDGET // 60} 分钟），剩下的下次接着查")
+            break
         key = f"{chain}:{a}"
         old = ids.get(key)
         if old and old.get("日期", "") >= shift(end, -13) and old.get("查名v") == 3:
@@ -531,11 +538,28 @@ def ai_agents(end):
     print(f"  AI Agent 发射台：强相关 {sum(r['档'] == '强相关' for r in rows)}，待确认 {sum(r['档'] == '待确认' for r in rows)}")
 
 
+def _watchdog(clues, sec):
+    """整个脚本的墙钟上限：单次网络读可以被慢服务器一直挂住，到点把已查到的存盘并退出（外层 12 分钟限时之前先自己收场）。"""
+    import threading
+
+    def boom():
+        print(f"⏱ 超过 {sec // 60} 分钟，看门狗存盘退出（沿用上次没查完的部分）", flush=True)
+        try:
+            save("线索.json", clues)
+        finally:
+            os._exit(0)
+    t = threading.Timer(sec, boom)
+    t.daemon = True
+    t.start()
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     end = shift(today_utc(), -1)
     clues = load("线索.json", {})
+    _watchdog(clues, 10 * 60)
     gt_directory(clues, end)
+    save("线索.json", clues)                      # 每一段做完就存：被限时杀掉也不丢前面查到的（12-11 以前只在最后存一次）
     sol = {}
     try:
         sol = solana_frontends()
@@ -557,6 +581,7 @@ def main():
         save("solana.json", sdb)
     ai_agents(end)
     ds_self_described(clues, end)
+    save("线索.json", clues)
     try:
         enrich(clues, end, sol)
     except Exception as e:
