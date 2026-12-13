@@ -994,6 +994,11 @@ RULE_CHANGES.append(
      "EN": "The altcoin basket is now always 50 coins (top 50 by 30-day median volume each month; delisted or collapsed coins are replaced by the next one; missing candles carry the last close); still equal-weight and chain-linked. History recomputed; the 15% threshold is unchanged after calibration (132 completed legs vs 128). A cap-weighted index (each coin ≤ 10%) is recorded alongside for display only."})
 
 RULE_CHANGES.append(
+    {"日期": "2026-12-13", "锚": "2026-12-13-conn", "范围": "综合研判", "EN范围": "Overall read", "原因EN": "'Though' was used whenever macro was silent, even when nothing in the sentence contrasted with the big cycle (e.g. bear-market bottom zone + cool temperature).", "原因": "宏观没表态时一律用「不过」，即使后面没有和大周期相反的东西（如「熊市底部区，不过短期温度偏冷」），读着像转折却转不过去。",
+     "内容": "「不过」只在第一个补充和大周期有反差时用：偏多阶段遇到筹码压力区、偏空 / 防顶阶段遇到资金费率转负。温度、波动预警等只描述的提醒改用逗号顺接。「但 / 且」不变，判定规则不变，已冻结的日志不改。",
+     "EN": "'Though' now appears only when the first addition contrasts with the big cycle (supply zone in a bullish phase; negative funding in a bearish / top-risk phase). Descriptive notes such as temperature or the large-move warning follow with a plain semicolon. 'But / and' unchanged; verdict rules unchanged; frozen logs untouched."})
+
+RULE_CHANGES.append(
     {"日期": "2026-11-30", "锚": "2026-11-30-expr", "范围": "综合研判", "EN范围": "Overall read", "原因EN": "The old line stitched four short clauses together, had no hierarchy, and 'leaning up' read like a forecast.", "原因": "原一句话是四层短句拼接（「周期底部已确认，方向偏多；宏观中性。短期情绪偏冷。」），读不出主次，「方向偏多」读起来像预测。",
      "内容": "综合研判一句话改成「大周期定调 + 连接词（但 / 且 / 不过）+ 有信号的补充」的连贯句；去掉「方向偏多 / 向上 / 向下」；L4 统一叫「温度」；L1「·警戒」不进一句话和层标签。判定规则不变，已冻结的日志不改。",
      "EN": "The overall line is now one connected sentence (big-cycle phase + but / and / though + whichever readings have something to say); forecast-like words removed; L4 is called 'temperature'; the L1 alert flag stays in the L1 details. Verdict rules unchanged; frozen logs untouched."})
