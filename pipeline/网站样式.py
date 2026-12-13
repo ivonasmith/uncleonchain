@@ -993,6 +993,42 @@ dialog.uc-dlg .db ul{margin:0 0 4px;padding-left:18px}dialog.uc-dlg .db li{margi
 .fcard .fch{margin-bottom:12px}
 .fft a{color:var(--brand-text);text-decoration:none;font-weight:600;min-height:36px;display:inline-flex;align-items:center}.fft a:hover{text-decoration:underline}
 #framework .tab .ts,#framework .tab .chg{display:none}
+/* 12-13 研报详情页：右下角悬浮「目录」+ 弹出目录（出网站.REPORT_TOC_JS 填条目）；z 在顶栏 20 之上、手机菜单遮罩 25 之下 */
+.rtoc-fab{position:fixed;right:24px;bottom:28px;z-index:24;width:60px;height:60px;border-radius:50%;padding:0;cursor:pointer;
+border:1px solid var(--brand-border);background:linear-gradient(var(--brand-bg),var(--brand-bg)),var(--bg-surface);color:var(--brand-text);
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 12.5px/1 var(--sans);letter-spacing:.04em;
+box-shadow:var(--shadow-md);transition:transform .15s,box-shadow .15s,opacity .2s}
+.rtoc-fab svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.rtoc-fab:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.rtoc-fab:focus-visible{outline:none;box-shadow:var(--focus-ring),var(--shadow-md)}
+.rtoc-fab[aria-expanded=true]{background:var(--bg-surface-elevated);border-color:var(--border-strong);color:var(--text-primary)}
+.rtoc-fab[hidden]{display:none}
+html[lang=en] .rtoc-fab{font-size:10.5px;letter-spacing:.02em}
+.rtoc{position:fixed;right:24px;bottom:100px;z-index:24;width:360px;max-height:min(72vh,600px);display:flex;flex-direction:column;
+background:var(--bg-surface);border:1px solid var(--border-default);border-radius:12px;box-shadow:var(--shadow-lg);
+opacity:0;visibility:hidden;transform:translateY(8px) scale(.98);transform-origin:bottom right;transition:opacity .16s,transform .16s,visibility 0s .16s}
+.rtoc.on{opacity:1;visibility:visible;transform:none;transition:opacity .16s,transform .16s}
+.rtoc .rth{display:flex;align-items:center;gap:8px;padding:8px 6px 8px 16px;border-bottom:1px solid var(--border-subtle)}
+.rtoc .rth b{font-size:14px;color:var(--text-primary)}.rtoc .rth small{font:500 11.5px var(--mono);color:var(--text-muted)}
+.rtoc .rth button{margin-left:auto;min-width:40px;min-height:40px;border:0;background:transparent;color:var(--text-secondary);font-size:20px;cursor:pointer;border-radius:8px}
+.rtoc .rth button:hover{background:var(--bg-surface-hover);color:var(--text-primary)}
+.rtoc ol{list-style:none;margin:0;padding:6px;overflow-y:auto;overscroll-behavior:contain}
+.rtoc li a{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:8px;color:var(--text-primary);text-decoration:none;font-size:13.5px;line-height:1.45;font-weight:600}
+.rtoc li a:hover{background:var(--bg-surface-hover)}
+.rtoc li a:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.rtoc li a .n{flex:none;min-width:22px;font:600 11.5px/1.45 var(--mono);font-variant-numeric:tabular-nums;color:var(--text-muted)}
+.rtoc li.h3 a{padding:6px 10px 6px 42px;font-size:12.5px;font-weight:400;color:var(--text-secondary)}
+.rtoc li.h3 a .n{min-width:0;font-size:11px}
+.rtoc ol.non li:not(.top) a .n{display:none}.rtoc ol.non li.h3 a{padding-left:24px}
+.rtoc li.top{margin-bottom:4px;padding-bottom:4px;border-bottom:1px solid var(--border-subtle)}
+.rtoc li.top a{color:var(--brand-text)}
+.rtoc li.top a .n{color:var(--brand-text);font-family:var(--sans);font-size:13px}
+.rtoc li a.cur{background:var(--bg-surface-elevated)}.rtoc li a.cur .n{color:var(--brand-text)}
+.rtoc li a.cur:after{content:"";flex:none;align-self:center;margin-left:auto;width:6px;height:6px;border-radius:50%;background:var(--brand-text)}
+@media(max-width:767px){.rtoc-fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px}
+ .rtoc{left:12px;right:12px;width:auto;bottom:calc(84px + env(safe-area-inset-bottom));max-height:66vh}
+ .rtoc li a{min-height:40px;align-items:center}}
+@media print{.rtoc-fab,.rtoc{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 """
 

@@ -7537,6 +7537,58 @@ window.addEventListener('uc-theme',pick);pick();
 </script>"""
 
 
+# 12-13 研报详情页悬浮目录：右下角圆按钮 → 弹出目录（第一条回顶部，下面是正文 h2 / h3）。条目在浏览器里从正文读，
+# 不改报告原文；看不见的标题跳过，标题前的序号小标签（.num / .n / .qtag 这类）单列成序号；少于 3 条不显示按钮。
+def report_toc_html():
+    return (f'<button type="button" class="rtoc-fab" id="rtoc-fab" aria-expanded="false" aria-controls="rtoc" hidden>'
+            f'<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4.5h12M3 9h12M3 13.5h8"/></svg>{T("目录", "Contents")}</button>'
+            f'<div class="rtoc" id="rtoc" role="dialog" aria-label="{T("报告目录", "Report contents")}">'
+            f'<div class="rth"><b>{T("目录", "Contents")}</b><small id="rtoc-n"></small>'
+            f'<button type="button" id="rtoc-x" aria-label="{T("关闭", "Close")}">×</button></div>'
+            f'<ol id="rtoc-ol"><li class="top"><a href="#" data-top="1"><span class="n" aria-hidden="true">↑</span>{T("回顶部", "Back to top")}</a></li></ol></div>')
+
+
+REPORT_TOC_JS = r"""<script>
+(function(){
+var fab=document.getElementById('rtoc-fab'),box=document.getElementById('rtoc'),ol=document.getElementById('rtoc-ol');
+var root=document.getElementById('rbody')||document.querySelector('.rbody');if(!fab||!root)return;
+var hs=[].slice.call(root.querySelectorAll('h2,h3')).filter(function(h){return h.getClientRects().length&&h.textContent.trim()});
+if(hs.filter(function(h){return h.tagName==='H3'}).length&&hs.length>48)hs=hs.filter(function(h){return h.tagName==='H2'});
+if(hs.length<3)return;
+var items=[],nh2=0,hasN=0;
+hs.forEach(function(h,i){
+  var c=h.cloneNode(true),n='',f=c.firstElementChild;
+  if(f&&f.tagName==='SPAN'&&f.textContent.trim().length<=6&&!(c.firstChild.nodeType===3&&c.firstChild.textContent.trim())){n=f.textContent.trim();f.remove()}
+  var t=c.textContent.replace(/\s+/g,' ').trim();if(!t)return;
+  if(!h.id)h.id='rt-'+i;
+  var li=document.createElement('li'),a=document.createElement('a');li.className=h.tagName.toLowerCase();if(h.tagName==='H2')nh2++;
+  a.href='#'+h.id;if(n)hasN=1;if(n||h.tagName==='H2'){var s=document.createElement('span');s.className='n';s.textContent=n;a.appendChild(s)}
+  a.appendChild(document.createTextNode(t));li.appendChild(a);ol.appendChild(li);items.push([h,a]);
+});
+if(!hasN)ol.classList.add('non');
+document.getElementById('rtoc-n').textContent=nh2+(document.documentElement.lang==='en'?' sections':' 节');
+fab.hidden=false;
+var smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+function off(){var t=document.querySelector('.topbar');return (t&&t.offsetHeight&&getComputedStyle(t).position==='sticky'?t.offsetHeight:0)+16}
+function spy(){var y=off()+24,cur=null;items.forEach(function(x){if(x[0].getBoundingClientRect().top<=y)cur=x});
+  items.forEach(function(x){x[1].classList.toggle('cur',x===cur)});return cur}
+var tk=0;window.addEventListener('scroll',function(){if(!box.classList.contains('on')||tk)return;tk=requestAnimationFrame(function(){tk=0;spy()})},{passive:true});
+function open(){box.classList.add('on');fab.setAttribute('aria-expanded','true');var c=spy();
+  if(c){var r=c[1].getBoundingClientRect(),o=ol.getBoundingClientRect();if(r.top<o.top||r.bottom>o.bottom)ol.scrollTop+=r.top-o.top-o.height/3}
+  (c?c[1]:ol.querySelector('a')).focus({preventScroll:true})}
+function close(back){box.classList.remove('on');fab.setAttribute('aria-expanded','false');if(back)fab.focus()}
+fab.addEventListener('click',function(){box.classList.contains('on')?close():open()});
+document.getElementById('rtoc-x').addEventListener('click',function(){close(true)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close(true)});
+document.addEventListener('pointerdown',function(e){if(box.classList.contains('on')&&!box.contains(e.target)&&!fab.contains(e.target))close()});
+ol.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();close();
+  if(a.getAttribute('data-top')){window.scrollTo({top:0,behavior:smooth});history.replaceState(null,'',location.pathname+location.search);return}
+  var h=document.getElementById(a.getAttribute('href').slice(1));if(!h)return;
+  window.scrollTo({top:h.getBoundingClientRect().top+window.scrollY-off(),behavior:smooth});history.replaceState(null,'','#'+h.id)});
+})();
+</script>"""
+
+
 # 报告正文直接写进详情页（SEO：爬虫不跑 JS 也能读到全文，见 docs/SEO规范.md S9）。
 # 隔离办法：容器 #rbody 先把站点样式 revert 掉（SVG 除外，保留 fill / stroke 属性），报告自己的 CSS 全部加 #rbody 前缀；
 # :root / html / body 映射到 #rbody 本身。深色模式和 raw-dark.html 同一套逐色翻转（_dark_css）：样式表整份翻转后挂在
@@ -7693,8 +7745,8 @@ def build_reports():
         note = ZH_ONLY if LANG["v"] == "en" and not r.get("en_src") else ""
         extra = ""
         if r["kind"] == "md":
-            content = f'<div class="rbody"><div class="article">{r["html"]}</div></div>'
-            scripts = ""
+            content = f'<div class="rbody"><div class="article">{r["html"]}</div></div>' + report_toc_html()
+            scripts = REPORT_TOC_JS
         else:
             # 正文直接写进页面（不再用 iframe）；「全屏阅读」仍给 raw.html / raw-dark.html（_headers 里 noindex）
             pdf = report_pdf(r, LANG["v"])
@@ -7704,9 +7756,9 @@ def build_reports():
             base = os.path.join(SITE, *(["en"] if LANG["v"] == "en" else []), "reports", r["slug"])
             rbody, rcss = report_inline(main, base, LANG["v"])
             content = (f'<p class="tnote rtools">{dl}<a id="rf-open" href="raw.html" target="_blank" rel="noopener">{T("在新窗口全屏阅读 ↗", "Open full screen ↗")}</a></p>'
-                       f'<article id="rbody" data-theme="light" lang="{"en" if LANG["v"] == "en" and r.get("en_src") else "zh-CN"}">{rbody}</article>')
+                       f'<article id="rbody" data-theme="light" lang="{"en" if LANG["v"] == "en" and r.get("en_src") else "zh-CN"}">{rbody}</article>' + report_toc_html())
             extra = f"<style>{REPORT_BASE_CSS}\n{rcss}\n{REPORT_FIX_CSS}</style>"
-            scripts = REPORT_JS
+            scripts = REPORT_JS + REPORT_TOC_JS
         emit(f'reports/{r["slug"]}/index.html', f'{LF(r, "标题")} · {T("Web3研报", "Web3 Research")} · {T(BRAND, BRAND_EN)}', cr + note + content,
              active="reports", desc=LF(r, "摘要"), scripts=scripts, extra_head=extra)
 
