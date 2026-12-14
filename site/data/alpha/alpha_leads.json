@@ -4952,7 +4952,7 @@
    "key": "m:pons",
    "name": "Pons",
    "slug": "pons-v2",
-   "source": "manual",
+   "source": "manual+site:launchpad",
    "first_seen": "2026-11-15",
    "baseline": false,
    "first": {
@@ -4969,7 +4969,8 @@
      "date": "2026-11-15",
      "src": "alpha/review/grok_2026-11-15_checks.json"
     }
-   ]
+   ],
+   "board_seen": "2026-12-14"
   },
   "x:launchpad:boxa-v1": {
    "key": "x:launchpad:boxa-v1",
@@ -8929,6 +8930,40 @@
     "why": "accel"
    },
    "tokenless_at_first": false,
+   "status": "原始线索",
+   "token_seen": null,
+   "last_seen": "2026-12-14"
+  },
+  "p:9640": {
+   "key": "p:9640",
+   "name": "Backpack Tokenized Stocks",
+   "slug": "backpack-tokenized-stocks",
+   "source": "new_listing",
+   "first_seen": "2026-12-14",
+   "baseline": false,
+   "first": {
+    "tvl": 0,
+    "category": "RWA",
+    "listed": "2026-12-13"
+   },
+   "tokenless_at_first": false,
+   "status": "原始线索",
+   "token_seen": null,
+   "last_seen": "2026-12-14"
+  },
+  "x:launchpad:chain-robinhood-chain": {
+   "key": "x:launchpad:chain-robinhood-chain",
+   "name": "Robinhood Chain 生态（新发射台聚集）",
+   "slug": null,
+   "source": "site:launchpad",
+   "first_seen": "2026-12-14",
+   "baseline": false,
+   "first": {
+    "rule": "lp_chain",
+    "fees7": 74601,
+    "category": "新链生态"
+   },
+   "tokenless_at_first": true,
    "status": "原始线索",
    "token_seen": null,
    "last_seen": "2026-12-14"
