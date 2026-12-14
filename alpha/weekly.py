@@ -125,7 +125,7 @@ def main():
           "- " + ("分栏变化：" + "；".join(f"{m['id']} {m['from']} → {m['to']}" for m in moves) if moves else ("和上周相比没有分栏变化" if prev else "第一周，没有上周快照可比")), "",
           "## A4 前瞻验证进度", f"- 研究观察组 {len(watch)} 个，对照组 {len(ctrl)} 个；最早定档 {first_watch or '—'}" + (f"，距第 90 天还有 {out['a4']['days_to_d90']} 天" if out['a4']['days_to_d90'] is not None else ""),
           f"- {'两组都满 20 个，可以判' if out['a4']['judgeable'] else '样本不够，记录中（两组都要 ≥ 20）'}", "",
-          "## 门槛复核（无币收入榜 30 天收入）", f"- {len(revs)} 个：P25 {fm(out['threshold']['p25'])} · 中位 {fm(out['threshold']['p50'])} · P75 {fm(out['threshold']['p75'])} · P90 {fm(out['threshold']['p90'])}；现行门槛 $100K（攒满 4 周再决定要不要调）", "",
+          "## 门槛复核（无币收入榜 30 天收入）", f"- {len(revs)} 个：P25 {fm(out['threshold']['p25'])} · 中位 {fm(out['threshold']['p50'])} · P75 {fm(out['threshold']['p75'])} · P90 {fm(out['threshold']['p90'])}；现行门槛 $100K（W49 满 4 周复核维持，A4 可判时再复核）", "",
           "## 本周结论 / 规则调整", "- （复盘会话填写：哪些判断被证实或推翻、要不要改规则；改规则要写进框架版本和更新日志）"]
     # 重跑（补数据）时保留复盘会话已经写好的结论，不拿占位行盖掉
     mp = os.path.join(W, f"{tag}.md")
