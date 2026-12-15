@@ -192,12 +192,12 @@ ICON = {
     "status": '<path d="M1.5 8h3l1.8-4.5 3 9L11.2 8h3.3"/>',
     "about": '<circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/>',
 }
-NAV_MAIN = [("home", "/", "终端总览", "Overview"), ("macro", "/macro/", "宏观仪表盘", "Macro"), ("launchpad", "/launchpad/", "发射台矩阵", "Launchpads"),
+NAV_MAIN = [("home", "/", "终端总览", "Overview"), ("calendar", "/calendar/", "事件日历", "Event Calendar"), ("macro", "/macro/", "宏观仪表盘", "Macro"), ("launchpad", "/launchpad/", "发射台矩阵", "Launchpads"),
             ("core", "/core/", "龙头选币", "Leader Picks"), ("alpha", "/alpha/", "Alpha 雷达", "Alpha Radar"),
-            ("reports", "/reports/", "Web3研报", "Web3 Research"), ("journal", "/journal/", "解读日志", "Journal")]   # 11-29 大叔定：核心板块一级
+            ("reports", "/reports/", "Web3研报", "Web3 Research"), ("journal", "/journal/", "解读日志", "Journal")]   # 11-29 大叔定：核心板块一级；12-14 事件日历回到一级
 NAV_SUB = {"alpha": [("smart", "/smart-money/", "聪明钱", "Smart Money"), ("aiagent", "/ai-agent/", "AI Agent", "AI Agent"),
-                     ("rwa", "/rwa/", "RWA", "RWA")]}   # 11-29 大叔定：Alpha 雷达的选币来源，不占一级；事件日历并进终端总览（首页卡片点进）
-NAV_PARENT = {"calendar": "home", "smart": "alpha", "aiagent": "alpha", "rwa": "alpha"}
+                     ("rwa", "/rwa/", "RWA", "RWA")]}   # 11-29 大叔定：Alpha 雷达的选币来源，不占一级
+NAV_PARENT = {"smart": "alpha", "aiagent": "alpha", "rwa": "alpha"}
 NAV_MORE = [("methodology", "/methodology/", "口径与规则", "Methodology"),
             ("status", "/status/", "数据状态", "Data status"), ("corrections", "/corrections/", "更正记录", "Corrections"), ("about", "/about/", "关于", "About")]
 
