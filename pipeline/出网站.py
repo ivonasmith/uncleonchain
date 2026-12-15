@@ -8383,6 +8383,19 @@ def build_misc(logs, weeks, months):
     rd = os.path.join(SITE, "_redirects")
     if os.path.exists(rd):
         os.remove(rd)
+    # 合并平台（config/launchpad_groups.json）：被并进主 slug 的版本，旧二级页面 301 到主页面，并清掉遗留的静态页
+    from common import groups as _lp_groups
+    red = []
+    for g, gi in _lp_groups().items():
+        for m in gi["成员"]:
+            if m == g:
+                continue
+            for pre in ("", "/en"):
+                red.append(f"{pre}/launchpad/platforms/{m}/ {pre}/launchpad/platforms/{g}/ 301")
+            for pre in ("launchpad/platforms", "en/launchpad/platforms"):
+                shutil.rmtree(os.path.join(SITE, pre, m), ignore_errors=True)
+    if red:
+        write("_redirects", "\n".join(red) + "\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n")
     write_sitemap()
     os.makedirs(os.path.join(SITE, "assets"), exist_ok=True)

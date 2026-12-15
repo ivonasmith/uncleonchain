@@ -9,12 +9,13 @@
 """
 import datetime as dt
 from concurrent.futures import ThreadPoolExecutor
-from common import get, day, today_utc, shift, save, load
+from common import get, day, today_utc, shift, save, load, groups
 
 FOCUS = {
     "pump.fun": ("pump.fun", "Solana"),
     "pons-v1":  ("Pons V1", "Robinhood Chain"),
     "pons-v2":  ("Pons V2", "Robinhood Chain"),
+    "pons-v3":  ("Pons V3", "Robinhood Chain"),
     # 2026-09-26 新增。⚠️ DefiLlama 对 stonkfun 的 fees 只记平台自己那份（=revenue），
     # 与 pump.fun 的 fees（含创作者费）不同口径，横向比较一律用 revenue。
     "stonkfun": ("StonkFun", "Solana"),
@@ -55,7 +56,9 @@ def main():
     # DefiLlama 汇总接口的 total24h 对还没出昨天数的协议给的是它最后一天的值（2026-11-06 核实 stonkfun），要标「沿用」
     shown = [p["slug"] for p in lp if p.get("slug") and p["slug"] not in BAD
              and ((p.get("total30d") or 0) >= 1000 or (p.get("total24h") or 0) >= 100)]
-    jobs = [(s, "dailyFees") for s in set(top60) | set(FOCUS) | set(shown)]
+    GR = groups()                                        # 同一平台的多个版本（config/launchpad_groups.json）：成员都要拉
+    members = {m for g in GR.values() for m in g["成员"]}
+    jobs = [(s, "dailyFees") for s in set(top60) | set(FOCUS) | set(shown) | members]
     jobs += [(s, "dailyRevenue") for s in FOCUS]
     with ThreadPoolExecutor(max_workers=8) as ex:      # 8 线程对 DefiLlama 没有限流问题
         res = dict(zip(jobs, ex.map(lambda j: series(*j), jobs)))
@@ -131,6 +134,13 @@ def main():
     print(f"  矩阵历史：近 60 天按逐日序列同步 {resync} 格")
     hist.setdefault(expected, {})
     carried = M.get("沿用") or {}           # {日期: {slug: 实际沿用的那天}}：历史里哪些格子是拿最后一天的值顶上的
+    for d_, cs in carried.items():          # 上一次已合并的平台：沿用标记拆回成员（序列里还没有这天的成员），下面按成员判断是否补出真值
+        for g_, v_ in list(cs.items()):
+            if g_ in GR:
+                del cs[g_]
+                for m_ in GR[g_]["成员"]:
+                    if d_ not in (res.get((m_, "dailyFees")) or {}):
+                        cs[m_] = v_
     for x in snap:
         if x["当日"] is None or (x["30日"] or 0) < 1000:
             continue
@@ -151,6 +161,45 @@ def main():
                 del carried[d][s_]
         if not carried[d] or d < shift(expected, -60):
             del carried[d]
+    # 同一平台多版本合并（Pons V1/V2/V3）：逐日 = 各成员逐日序列加总，成员格子并进主 slug。
+    # 每次从成员序列整段重算，DefiLlama 补历史 / 新增版本都会自动跟上；成员序列没拉到（接口失败）时保留上次已合并的值，不留空。
+    for g, gi in GR.items():
+        ser = {m: res.get((m, "dailyFees")) for m in gi["成员"]}
+        days_ = set()
+        for m, sm in ser.items():
+            days_ |= set(k for k in (sm or {}) if k >= HIST_START)
+            days_ |= {k for k, row in hist.items() if m in row}
+        failed = any(v is None for v in ser.values())               # 有成员接口失败：已合并的老值不动
+        for k in days_:
+            if failed and g in hist.get(k, {}) and k != expected:
+                continue
+            tot, ok = 0, False
+            for m in gi["成员"]:
+                sm = ser[m]
+                if sm is not None and k in sm:
+                    v = sm[k]
+                elif m != g or k == expected:                       # 主 slug 的老格子是上次合并的总数，不能当自己的值；沿用顶上的值只出现在最后一天
+                    v = hist.get(k, {}).get(m)
+                else:
+                    v = None
+                if v:
+                    tot += v
+                    ok = True
+            if ok:
+                hist.setdefault(k, {})[g] = tot
+            for m in gi["成员"]:
+                if m != g:
+                    hist.get(k, {}).pop(m, None)
+        for k, row in hist.items():
+            for m in gi["成员"]:
+                if m != g:
+                    row.pop(m, None)
+        for d_, cs in list(carried.items()):
+            hit = [cs.pop(m) for m in gi["成员"] if m in cs]
+            if hit:
+                cs[g] = min(hit)                                    # 合并平台里最旧的那个成员的最后数据日
+            if not cs:
+                del carried[d_]
     hist = {k: hist[k] for k in sorted(hist) if k >= HIST_START}
     # 新上榜：DefiLlama Launchpad 类目里第一次出现的协议记下日期（2026-11-06 起）。
     # 第一次跑时名单里已有的都记成「基线」，不算新上榜；之后每天新冒出来的才算。
@@ -164,6 +213,37 @@ def main():
             first[x["slug"]] = d0 if d0 and d0 >= shift(expected, -60) else "基线"
     for x in snap:
         first.setdefault(x["slug"], expected)
+    # 汇总表同样合并：数值字段加总，数据日取最新、有任何一个成员沿用就标沿用
+    SUM_F = ("当日", "前日", "7日", "上7日", "30日", "上30日", "累计")
+    for g, gi in GR.items():
+        ms = [x for x in snap if x["slug"] in gi["成员"]]
+        if not ms:
+            continue
+        base = dict(next((x for x in ms if x["slug"] == g), ms[0]))
+        for f in SUM_F:
+            vs = [x[f] for x in ms if x.get(f) is not None]
+            base[f] = sum(vs) if vs else None
+        for f in ("分链当日", "分链30日"):
+            agg = {}
+            for x in ms:
+                for c, v in (x.get(f) or {}).items():
+                    agg[c] = agg.get(c, 0) + v
+            base[f] = agg
+        base["slug"], base["名称"] = g, gi["名称"] or base["名称"]
+        base["链"] = list(dict.fromkeys(c for x in ms for c in x["链"]))
+        base["数据日"] = max((x["数据日"] for x in ms if x["数据日"]), default=None)
+        stale = [x for x in ms if x["沿用"]]
+        base["沿用"] = True if stale else (False if all(x["沿用"] is False for x in ms) else None)
+        if stale:
+            base["数据日"] = min(x["数据日"] for x in stale if x["数据日"])
+        base["日环比"] = round((base["当日"] / base["前日"] - 1) * 100, 2) if base["当日"] is not None and base.get("前日") else None
+        firsts = [first.get(x["slug"]) for x in ms if first.get(x["slug"])]
+        first[g] = "基线" if "基线" in firsts else (min(firsts) if firsts else expected)
+        snap = [x for x in snap if x["slug"] not in gi["成员"]] + [base]
+        for m in gi["成员"]:
+            if m != g:
+                first.pop(m, None)
+    snap.sort(key=lambda x: x.get("30日") or 0, reverse=True)
     for x in snap:
         x["首次出现"] = first.get(x["slug"])
     save("发射台矩阵.json", {"日期": expected, "生成时间UTC": data["生成时间UTC"], "协议": snap, "历史": hist,

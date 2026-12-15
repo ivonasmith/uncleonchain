@@ -12,7 +12,7 @@
 给数字，不给买卖建议。
 """
 import json, os, csv, html, math, urllib.request, datetime as dt
-from common import load, shift, today_utc, OUT
+from common import load, shift, today_utc, OUT, groups
 
 D = load("日度数据.json")
 burn_daily = load("销毁逐日.json", {})
@@ -27,9 +27,9 @@ SUPPLY = 1_000_000_000
 BURN_CHART_START = "2026-07-15"   # ⛔ 上线初期两笔一次性大额销毁不进趋势图（会把后面全部压成贴地直线）
 
 P, TOT = D["平台"], D["赛道Top60日总量"]
-NAME = {"pump.fun": "pump.fun", "pons-v2": "Pons V2", "pons-v1": "Pons V1",
+NAME = {"pump.fun": "pump.fun", "pons-v2": "Pons V2", "pons-v1": "Pons V1", "pons-v3": "Pons V3",
         "stonkfun": "StonkFun", "flap-sh": "Flap"}
-ORDER = [s for s in ["pump.fun", "pons-v2", "pons-v1", "stonkfun", "flap-sh"] if s in P and P[s]["fees"]]
+ORDER = [s for s in ["pump.fun", "pons-v2", "pons-v1", "pons-v3", "stonkfun", "flap-sh"] if s in P and P[s]["fees"]]
 HAS_STONK = "stonkfun" in ORDER
 LASTD = {s: max(P[s]["fees"]) for s in ORDER}
 LASTR = {s: (max(P[s]["revenue"]) if P[s]["revenue"] else None) for s in ORDER}
@@ -70,14 +70,17 @@ def rv(s, d):
     return None if last is None or d > last else 0.0
 
 
+PONS_MEMBERS = [m for m in (groups().get("pons-v2") or {"成员": ["pons-v1", "pons-v2", "pons-v3"]})["成员"] if m in P]   # config/launchpad_groups.json
+
+
 def pons(d):
-    a, b = fee("pons-v1", d), fee("pons-v2", d)
-    return None if a is None or b is None else a + b
+    xs = [fee(m, d) for m in PONS_MEMBERS]
+    return None if any(x is None for x in xs) else sum(xs)
 
 
 def pons_rev(d):
-    a, b = rv("pons-v1", d), rv("pons-v2", d)
-    return None if a is None or b is None else a + b
+    xs = [rv(m, d) for m in PONS_MEMBERS]
+    return None if any(x is None for x in xs) else sum(xs)
 
 
 def avg(xs):
@@ -701,7 +704,7 @@ def plat_kpi(s, label):
     return kpi(label, usd(x["当日手续费"]), f"日环比 {delta(x['日环比'])}")
 
 
-pons_k = (kpi("Pons 合计 · 当日手续费", '<span class="chip warn"><b>!</b>延迟</span>', "V1 或 V2 未出数")
+pons_k = (kpi("Pons 合计 · 当日手续费", '<span class="chip warn"><b>!</b>延迟</span>', "V1 / V2 / V3 有版本未出数")
           if pons_cur is None else kpi("Pons 合计 · 当日手续费", usd(pons_cur), f"日环比 {delta(pch(pons_cur, pons_prev))}"))
 pe_line = " ｜ ".join(f"{s} {xx(vget(s, '回购市盈率'))}" for s in VSYMS) or "—"
 pe_html = "".join(f'<span class="vs">{s} <b>{xx(vget(s, "回购市盈率"))}</b></span>' for s in VSYMS) or "—"

@@ -61,6 +61,26 @@ def post_json(url, body, timeout=90, tries=5):
     raise last
 
 
+def groups():
+    """平台合并配置 config/launchpad_groups.json → {主slug: {"名称": .., "成员": [..]}}（成员含主 slug 自己）。"""
+    try:
+        with open(os.path.join(BASE, "..", "config", "launchpad_groups.json"), encoding="utf-8") as f:
+            g = json.load(f)
+    except Exception:
+        return {}
+    out = {}
+    for k, v in g.items():
+        if k.startswith("_"):
+            continue
+        out[k] = {"名称": v.get("名称"), "成员": list(dict.fromkeys([k] + list(v.get("成员") or [])))}
+    return out
+
+
+def group_of():
+    """{成员 slug: 主 slug}（主 slug 映射到自己）。没配的 slug 不在表里，用 .get(s, s)。"""
+    return {m: k for k, v in groups().items() for m in v["成员"]}
+
+
 def day(ts):
     """unix 秒 → YYYY-MM-DD（UTC）"""
     return dt.datetime.fromtimestamp(int(ts), dt.timezone.utc).strftime("%Y-%m-%d")

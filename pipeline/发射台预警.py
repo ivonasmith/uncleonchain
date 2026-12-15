@@ -22,7 +22,7 @@
 只描述发生了什么，不给买卖建议。
 """
 import datetime as dt, statistics as st
-from common import load, save, today_utc, shift
+from common import load, save, today_utc, shift, group_of
 
 RULES_VERSION = "v2 · 2026-12-01"
 FLOOR, K, BASE_N, COOL, HALF = 5000, 3, 14, 10, 0.5
@@ -247,8 +247,10 @@ def main():
             return None
         return {k: t.get(k) for k in ("符号", "kind", "现价", "市值", "FDV", "流动性", "24h成交", "图表", "gecko_id", "链", "地址")}
 
+    GO = group_of()                                   # 合并平台（Pons V1/V2/V3）：合并前冻结的 pons-v3 事件和合并后的 pons-v2 事件算同一个平台
+
     def same(v, e):
-        return v.get("id", v["slug"]) == e["id"] and v["类型"] == e["类型"] and abs((dt.date.fromisoformat(v["起量日"]) - dt.date.fromisoformat(e["起量日"])).days) <= 3
+        return GO.get(v.get("id", v["slug"]), v.get("id", v["slug"])) == GO.get(e["id"], e["id"]) and v["类型"] == e["类型"] and abs((dt.date.fromisoformat(v["起量日"]) - dt.date.fromisoformat(e["起量日"])).days) <= 3
 
     # 冻结：第一次看到的事件记下当时读数（DefiLlama 事后补数可能让起量日挪一两天：同平台同类型、起量日相差 ≤ 3 天当同一条）
     for e in cur:

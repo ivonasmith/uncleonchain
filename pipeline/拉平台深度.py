@@ -17,7 +17,7 @@
 """
 import os, json, time, datetime as dt, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
-from common import get, day, today_utc, shift, load, save, DATA
+from common import get, day, today_utc, shift, load, save, DATA, groups
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 KEEP_DAYS = 400          # 收入序列保留天数（手续费全历史在矩阵里）
@@ -121,16 +121,38 @@ def main():
     slugs = sorted((set(DIR.platform_slugs(matrix)) | set(info)) & known)
     err = []
 
-    # ① 收入 / 给持币人
-    jobs = [(s, "dailyRevenue") for s in slugs]
-    jobs += [(s, "dailyHoldersRevenue") for s in slugs if (info.get(s, {}).get("口径") or {}).get("HoldersRevenue")]
+    # ① 收入 / 给持币人（同一平台多个版本：config/launchpad_groups.json，逐日加总到主 slug）
+    GR = groups()
+
+    def mem(s):
+        return GR[s]["成员"] if s in GR else [s]
+
+    def has_holders(s):
+        return any((info.get(m, {}).get("口径") or {}).get("HoldersRevenue") for m in mem(s))
+
+    jobs = [(m, "dailyRevenue") for s in slugs for m in mem(s)]
+    jobs += [(m, "dailyHoldersRevenue") for s in slugs if has_holders(s) for m in mem(s)
+             if (info.get(m, {}).get("口径") or {}).get("HoldersRevenue") or m not in info]
+    jobs = list(dict.fromkeys(jobs))
     with ThreadPoolExecutor(max_workers=8) as ex:
         res = dict(zip(jobs, ex.map(lambda j: series(*j), jobs)))
+
+    def merged(s, dtype):
+        """成员逐日加总；任一成员接口失败 → 返回 None（沿用上次，不拿缺了一个版本的总数冒充）。"""
+        parts = [res[(m, dtype)] for m in mem(s) if (m, dtype) in res]
+        if not parts or any(x is None for x in parts):
+            return None
+        out = {}
+        for x in parts:
+            for k, v in x.items():
+                out[k] = round(out.get(k, 0) + v, 2)
+        return out
+
     plat = {}
     for s in slugs:
-        r, h = res.get((s, "dailyRevenue")), res.get((s, "dailyHoldersRevenue"))
+        r, h = merged(s, "dailyRevenue"), merged(s, "dailyHoldersRevenue")
         o = (old.get("平台") or {}).get(s) or {}
-        if r is None and (s, "dailyRevenue") in res:
+        if r is None and any((m, "dailyRevenue") in res for m in mem(s)):
             err.append(f"{s}:revenue")
         plat[s] = {"收入": r if r is not None else o.get("收入") or {},
                    "持币人收入": h if h is not None else (o.get("持币人收入") or {})}
