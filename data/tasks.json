@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T00:39:38+00:00",
+ "generated": "2026-12-15T08:56:06+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -54,7 +54,7 @@
   {
    "board": "alpha",
    "id": "alpha:research",
-   "title": "机会卡补证（队列 47 个，从上往下补，M 新参与机制优先查）",
+   "title": "机会卡补证（队列 49 个，从上往下补，M 新参与机制优先查）",
    "who": "codex",
    "pri": 1,
    "deliver": "alpha/review/codex_2026-12-15_checks.json（JSON 数组，reviewer = codex）",
@@ -93,6 +93,20 @@
      "name": "Re",
      "status": "原始线索",
      "fresh": true,
+     "kind": "surge"
+    },
+    {
+     "key": "p:9651",
+     "name": "SUBFROSTAMM",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "listing"
+    },
+    {
+     "key": "s:parent#aave",
+     "name": "Aave",
+     "status": "原始线索",
+     "fresh": false,
      "kind": "surge"
     },
     {
@@ -222,8 +236,8 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:7614",
-     "name": "Katana Perps",
+     "key": "g:6875",
+     "name": "Tydro",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -236,22 +250,15 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:6875",
-     "name": "Tydro",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:6432",
-     "name": "OnRe",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
      "key": "g:9605",
      "name": "Deadstock",
+     "status": "原始线索",
+     "fresh": false,
+     "kind": "tokenless"
+    },
+    {
+     "key": "g:7614",
+     "name": "Katana Perps",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -264,8 +271,8 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:parent#exponent",
-     "name": "Exponent Yield Exchange",
+     "key": "g:6432",
+     "name": "OnRe",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -273,6 +280,13 @@
     {
      "key": "g:2977",
      "name": "Merkl",
+     "status": "原始线索",
+     "fresh": false,
+     "kind": "tokenless"
+    },
+    {
+     "key": "g:parent#exponent",
+     "name": "Exponent Yield Exchange",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -292,15 +306,15 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:7010",
-     "name": "trade[XYZ]",
+     "key": "g:4983",
+     "name": "Flap sh",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
     },
     {
-     "key": "g:4983",
-     "name": "Flap sh",
+     "key": "g:7010",
+     "name": "trade[XYZ]",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
@@ -322,20 +336,6 @@
     {
      "key": "g:7016",
      "name": "Antarctic",
-     "status": "待核验",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:5864",
-     "name": "TRONSAVE",
-     "status": "待核验",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:parent#txflow",
-     "name": "TxFlow Perps",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
@@ -731,6 +731,10 @@
      "name": "StonkFun"
     },
     {
+     "slug": "pons-v3",
+     "name": "Pons V3"
+    },
+    {
      "slug": "bonk.fun-launchpad",
      "name": "BONK.fun Launchpad"
     },
@@ -747,24 +751,16 @@
      "name": "Binance Alpha"
     },
     {
-     "slug": "ascend-launchpad",
-     "name": "Ascend Launchpad"
-    },
-    {
-     "slug": "pons-v3",
-     "name": "Pons V3"
-    },
-    {
-     "slug": "graphite-protocol",
-     "name": "Graphite Protocol"
-    },
-    {
      "slug": "clanker",
      "name": "clanker"
     },
     {
-     "slug": "four.meme",
-     "name": "four.meme"
+     "slug": "ascend-launchpad",
+     "name": "Ascend Launchpad"
+    },
+    {
+     "slug": "graphite-protocol",
+     "name": "Graphite Protocol"
     },
     {
      "slug": "pons-v1",
@@ -773,6 +769,10 @@
     {
      "slug": "bags",
      "name": "Bags"
+    },
+    {
+     "slug": "four.meme",
+     "name": "four.meme"
     },
     {
      "slug": "stockereum",
@@ -1177,6 +1177,55 @@
    "deliver": "alpha/review/codex_2026-12-15_checks.json"
   },
   {
+   "key": "alpha:p:9651",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "SUBFROSTAMM",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-15_checks.json"
+  },
+  {
+   "key": "alpha:s:parent#aave",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "Aave",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "TE"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-15_checks.json"
+  },
+  {
    "key": "alpha:s:parent#venus-finance",
    "board": "alpha",
    "priority": 1,
@@ -1254,7 +1303,7 @@
   {
    "key": "alpha:s:3790",
    "board": "alpha",
-   "priority": 1,
+   "priority": 2,
    "task_type": "research",
    "name": "Frankencoin",
    "missing": [
@@ -1279,7 +1328,7 @@
   {
    "key": "alpha:s:parent#threshold-network",
    "board": "alpha",
-   "priority": 1,
+   "priority": 2,
    "task_type": "research",
    "name": "Threshold Network",
    "missing": [
@@ -1619,11 +1668,11 @@
    "deliver": "alpha/review/codex_2026-12-15_checks.json"
   },
   {
-   "key": "alpha:g:7614",
+   "key": "alpha:g:6875",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Katana Perps",
+   "name": "Tydro",
    "missing": [
     "M",
     "A",
@@ -1667,59 +1716,35 @@
    "deliver": "alpha/review/codex_2026-12-15_checks.json"
   },
   {
-   "key": "alpha:g:6875",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "research",
-   "name": "Tydro",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-15_checks.json"
-  },
-  {
-   "key": "alpha:g:6432",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "research",
-   "name": "OnRe",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-15_checks.json"
-  },
-  {
    "key": "alpha:g:9605",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
    "name": "Deadstock",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-15_checks.json"
+  },
+  {
+   "key": "alpha:g:7614",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "research",
+   "name": "Katana Perps",
    "missing": [
     "M",
     "A",
@@ -1763,11 +1788,11 @@
    "deliver": "alpha/review/codex_2026-12-15_checks.json"
   },
   {
-   "key": "alpha:g:parent#exponent",
+   "key": "alpha:g:6432",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Exponent Yield Exchange",
+   "name": "OnRe",
    "missing": [
     "M",
     "A",
@@ -1792,6 +1817,30 @@
    "priority": 2,
    "task_type": "research",
    "name": "Merkl",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-15_checks.json"
+  },
+  {
+   "key": "alpha:g:parent#exponent",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "research",
+   "name": "Exponent Yield Exchange",
    "missing": [
     "M",
     "A",
@@ -1865,11 +1914,11 @@
    "deliver": "alpha/review/codex_2026-12-15_checks.json"
   },
   {
-   "key": "alpha:g:7010",
+   "key": "alpha:g:4983",
    "board": "alpha",
    "priority": 2,
    "task_type": "evidence",
-   "name": "trade[XYZ]",
+   "name": "Flap sh",
    "missing": [
     "M",
     "F",
@@ -1892,11 +1941,11 @@
    "deliver": "alpha/review/codex_2026-12-15_checks.json"
   },
   {
-   "key": "alpha:g:4983",
+   "key": "alpha:g:7010",
    "board": "alpha",
    "priority": 2,
    "task_type": "evidence",
-   "name": "Flap sh",
+   "name": "trade[XYZ]",
    "missing": [
     "M",
     "F",
