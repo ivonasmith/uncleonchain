@@ -520,7 +520,9 @@ def fetch_platform_details(cap=45):
     matrix = load(os.path.join(DATA, "发射台矩阵.json"), {}) or {}
     info = dict(platform_info())
     known = {p["slug"] for p in matrix.get("协议") or []}
-    slugs = list(dict.fromkeys(platform_slugs(matrix) + list(info) + [k for k in ai_notes() if k in known]))   # 进过门槛的一直保留；有 Grok 介绍的也做页面
+    from common import groups as _groups
+    merged = {m for k, v in _groups().items() for m in v["成员"] if m != k}          # 合并进主 slug 的版本（Pons V1/V3）不再单独刷新
+    slugs = [x for x in dict.fromkeys(platform_slugs(matrix) + list(info) + [k for k in ai_notes() if k in known]) if x not in merged]   # 进过门槛的一直保留；有 Grok 介绍的也做页面
     stale = (dt.date.today() - dt.timedelta(days=PLATFORM_REFRESH)).isoformat()
     today = dt.date.today().isoformat()
     n = 0

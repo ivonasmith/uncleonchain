@@ -15,9 +15,9 @@
   市盈率 只对 own 币算：市值 ÷ (近 30 日协议收入 × 365 / 30)；回购市盈率用给持币人收入。parent / eco 币不算（收入不归这个币）。
 失败不拦日更：哪个源挂了，对应字段留空并记在 `错误`。
 """
-import os, json, time, datetime as dt, urllib.parse
+import os, json, time, datetime as dt, urllib.parse, urllib.error
 from concurrent.futures import ThreadPoolExecutor
-from common import get, day, today_utc, shift, load, save, DATA
+from common import get, day, today_utc, shift, load, save, DATA, groups
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 KEEP_DAYS = 400          # 收入序列保留天数（手续费全历史在矩阵里）
@@ -36,6 +36,10 @@ def _load_json(p, d=None):
 def series(slug, dtype):
     try:
         d = get(f"https://api.llama.fi/summary/fees/{urllib.parse.quote(slug)}?dataType={dtype}", tries=3)
+    except urllib.error.HTTPError as e:
+        if e.code in (400, 404):          # 这个协议没有这个口径的端点（比如 Pons V2 / V3 没有给持币人收入）：空，不是故障
+            return {}
+        return None
     except Exception:
         return None
     t0, cut = today_utc(), shift(today_utc(), -KEEP_DAYS)
@@ -121,20 +125,55 @@ def main():
     slugs = sorted((set(DIR.platform_slugs(matrix)) | set(info)) & known)
     err = []
 
-    # ① 收入 / 给持币人
-    jobs = [(s, "dailyRevenue") for s in slugs]
-    jobs += [(s, "dailyHoldersRevenue") for s in slugs if (info.get(s, {}).get("口径") or {}).get("HoldersRevenue")]
+    # ① 收入 / 给持币人（同一平台多个版本：config/launchpad_groups.json，逐日加总到主 slug）
+    GR = groups()
+
+    def mem(s):
+        return GR[s]["成员"] if s in GR else [s]
+
+    def sources(s, dtype):
+        """某平台某口径的取数成员：收入 = 全部成员加总；给持币人收入 = 配置里指定的唯一来源（见 launchpad_groups.json）。"""
+        if dtype == "dailyHoldersRevenue" and s in GR and GR[s].get("持币人收入来源"):
+            return [GR[s]["持币人收入来源"]]
+        return mem(s)
+
+    jobs = [(m, "dailyRevenue") for s in slugs for m in mem(s)]
+    jobs += [(m, "dailyHoldersRevenue") for s in slugs for m in sources(s, "dailyHoldersRevenue")
+             if (info.get(m, {}).get("口径") or {}).get("HoldersRevenue") or s in GR]
+    jobs = list(dict.fromkeys(jobs))
     with ThreadPoolExecutor(max_workers=8) as ex:
         res = dict(zip(jobs, ex.map(lambda j: series(*j), jobs)))
+
+    def merged(s, dtype):
+        """成员逐日加总（UTC 日对齐）。任一成员接口失败 → None（沿用上次，不拿缺了版本的总数冒充）；
+        成员最后一天不齐（有版本晚一天出数）→ 只发布到各版本都有数的最后一天，不把半截的当天总数写进去。"""
+        parts = {m: res[(m, dtype)] for m in sources(s, dtype) if (m, dtype) in res}
+        if not parts or any(x is None for x in parts.values()):
+            return None
+        live = [x for x in parts.values() if x and max(x) >= shift(today_utc(), -4)]
+        cut = min(max(x) for x in live) if live else None
+        out = {}
+        for x in parts.values():
+            for k, v in x.items():
+                if cut is None or k <= cut:
+                    out[k] = round(out.get(k, 0) + v, 2)
+        return out
+
     plat = {}
     for s in slugs:
-        r, h = res.get((s, "dailyRevenue")), res.get((s, "dailyHoldersRevenue"))
+        r, h = merged(s, "dailyRevenue"), merged(s, "dailyHoldersRevenue")
         o = (old.get("平台") or {}).get(s) or {}
-        if r is None and (s, "dailyRevenue") in res:
+        # 上次的缓存只在成员集合一致时才能沿用（合并前缓存的是单版本数，不能当合并后的数）
+        same_set = sorted(o.get("成员") or [s]) == sorted(mem(s))
+        if r is None and any((m, "dailyRevenue") in res for m in mem(s)):
             err.append(f"{s}:revenue")
-        plat[s] = {"收入": r if r is not None else o.get("收入") or {},
-                   "持币人收入": h if h is not None else (o.get("持币人收入") or {})}
+        if h is None and any((m, "dailyHoldersRevenue") in res for m in sources(s, "dailyHoldersRevenue")):
+            err.append(f"{s}:holders")
+        plat[s] = {"收入": r if r is not None else (o.get("收入") if same_set else None) or {},
+                   "持币人收入": h if h is not None else (o.get("持币人收入") if same_set else None) or {}}
         plat[s] = {k: v for k, v in plat[s].items() if v}
+        if s in GR:
+            plat[s]["成员"] = mem(s)
 
     # ② 平台币
     toks = token_list({s: info.get(s) or {} for s in slugs}, cfg)

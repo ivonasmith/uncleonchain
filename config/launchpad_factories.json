@@ -6,6 +6,56 @@
    "类型": "发射台",
    "来源": "合约验证名 PonsV2LaunchAndBuy"
   },
+  "0x0c37a24f5d23a486fa692d1500881d698b1f77a4": {
+   "名称": "Pons V1",
+   "类型": "发射台",
+   "来源": "Mobula 官方集成文档（docs.mobula.io/almanac/robinhood-launchpads/pons）列为 Pons 旧一代工厂（Legacy factory）；RPC 核对链上有合约代码（2026-12-16）"
+  },
+  "0x134216de473810945cd63d6c874e7a5c42e64ced": {
+   "名称": "Pons V3",
+   "类型": "发射台",
+   "来源": "ivona 12-16 提供的 Pons V3 币 0x780654bf…4ce5（Gemini 判断 V3、没有 bonding curve）是经这个合约铸出的：ERC-1967 代理（实现 0xeac1ebba…d7a0，所有者 0x263ed295…），同一笔交易里在 Uniswap V4 PoolManager 建池并加流动性。该代理 2026-11-25 起有日志。归属依据：① 那枚币；② RPC 调 owner()：Pons V1 现用 / 旧工厂及两个 locker、V2 的 PonsV2LaunchAndBuy 和 PonsV2LaunchFactory、这个 V3 代理，所有者全是同一个合约 0x263ed295dafae1d9aadd6e56c4b6f9f38ee019dd（2026-12-16 核验）。浏览器显示代理创建者 0xfcAE7e68…（不是 V1/V2 的部署者 0xda4b…），没有名字标签"
+  },
+  "0xf4fc0cd27fc8ecf17e55ee4c3f7201897df3eb75": {
+   "名称": "Pons V1",
+   "类型": "发射台",
+   "来源": "V1 现役代理工厂（仍在开放发币），所有者 0xda4b…3968 即 V1 部署者。官方合约页 docs.ponsfamily.com/developers/contracts 列出；RPC 核验有合约代码（2026-12-16）"
+  },
+  "0xd3c2280f23d813be8f9a6b5452753efff7799fd7": {
+   "名称": "Pons V2",
+   "类型": "发射台",
+   "来源": "V2 旧工厂（Legacy，已停发），所有者 0xfdde…cc36 即 V2 工厂的创建者。官方合约页 docs.ponsfamily.com/developers/contracts 列出；RPC 核验有合约代码（2026-12-16）"
+  },
+  "0x7e1eabd52ae29598e6483f72dcf1a70b14284db8": {
+   "名称": "Pons V2",
+   "类型": "发射台",
+   "来源": "V2 归档工厂（Archived，1,044 次发币，已停发）。官方合约页 docs.ponsfamily.com/developers/contracts 列出；RPC 核验有合约代码（2026-12-16）"
+  },
+  "0x050e5c224466e2d377a7e555e139d51268239b39": {
+   "名称": "Pons V2",
+   "类型": "发射台",
+   "来源": "V2 归档托管，官方称三个迁移工厂共用它（已停发）。官方合约页 docs.ponsfamily.com/developers/contracts 列出；RPC 核验有合约代码（2026-12-16）"
+  },
+  "0xf72c4be7c8d3071537436c37ee8f84e9f61227d1": {
+   "名称": "Pons V2",
+   "类型": "发射台",
+   "来源": "V2 迁移工厂（官方列出，已停发），所有者 0xfdde…cc36。官方合约页 docs.ponsfamily.com/developers/contracts 列出；RPC 核验有合约代码（2026-12-16）"
+  },
+  "0x22e9504714c7cdfb464863d3c7df61b27b05ef79": {
+   "名称": "Pons V2",
+   "类型": "发射台",
+   "来源": "V2 迁移工厂（官方列出，已停发），所有者 0x263e…19dd。官方合约页 docs.ponsfamily.com/developers/contracts 列出；RPC 核验有合约代码（2026-12-16）"
+  },
+  "0xa5aab3f0c6eeadf30ef1d3eb997108e976351feb": {
+   "名称": "Pons V1",
+   "类型": "发射台",
+   "来源": "Blockscout 2026-12-15 查到：已验证合约 PonsLaunchFactory，2026-07-13 部署，带 Pons Factory 标签，部署过 PONSTAR 代币；RPC 核对链上有合约代码。部署者 0xda4bCee76B29EFEc9697Fcf663601c2042043968"
+  },
+  "0x7ed598bcef8bd9edd8c97a195c6d13f40801ec7e": {
+   "名称": "Pons V2",
+   "类型": "发射台",
+   "来源": "合约验证名 PonsV2LaunchFactory（Blockscout 2026-12-15 核验：已验证、非代理、2026-08-03 部署）"
+  },
   "0x1eef016f22a943abc7dd11422edee9d235942104": {
    "名称": "LongLaunchFactory",
    "类型": "发射台",

@@ -12,7 +12,7 @@
 给数字，不给买卖建议。
 """
 import json, os, csv, html, math, urllib.request, datetime as dt
-from common import load, shift, today_utc, OUT
+from common import load, shift, today_utc, OUT, groups, DATA
 
 D = load("日度数据.json")
 burn_daily = load("销毁逐日.json", {})
@@ -27,9 +27,12 @@ SUPPLY = 1_000_000_000
 BURN_CHART_START = "2026-07-15"   # ⛔ 上线初期两笔一次性大额销毁不进趋势图（会把后面全部压成贴地直线）
 
 P, TOT = D["平台"], D["赛道Top60日总量"]
-NAME = {"pump.fun": "pump.fun", "pons-v2": "Pons V2", "pons-v1": "Pons V1",
+NAME = {"pump.fun": "pump.fun", "pons-v2": "Pons V2", "pons-v1": "Pons V1", "pons-v3": "Pons V3",
         "stonkfun": "StonkFun", "flap-sh": "Flap"}
-ORDER = [s for s in ["pump.fun", "pons-v2", "pons-v1", "stonkfun", "flap-sh"] if s in P and P[s]["fees"]]
+_GM = [m for g, gi in groups().items() for m in gi["成员"]]                       # 合并平台的成员（config/launchpad_groups.json），新增版本只改配置
+ORDER = [s for s in ["pump.fun"] + _GM + ["stonkfun", "flap-sh"] if s in P and P[s]["fees"]]
+for _s in P:
+    NAME.setdefault(_s, P[_s].get("名称") or _s)
 HAS_STONK = "stonkfun" in ORDER
 LASTD = {s: max(P[s]["fees"]) for s in ORDER}
 LASTR = {s: (max(P[s]["revenue"]) if P[s]["revenue"] else None) for s in ORDER}
@@ -70,14 +73,17 @@ def rv(s, d):
     return None if last is None or d > last else 0.0
 
 
+PONS_MEMBERS = [m for m in (groups().get("pons-v2") or {"成员": ["pons-v1", "pons-v2", "pons-v3"]})["成员"] if m in P]   # config/launchpad_groups.json
+
+
 def pons(d):
-    a, b = fee("pons-v1", d), fee("pons-v2", d)
-    return None if a is None or b is None else a + b
+    xs = [fee(m, d) for m in PONS_MEMBERS]
+    return None if any(x is None for x in xs) else sum(xs)
 
 
 def pons_rev(d):
-    a, b = rv("pons-v1", d), rv("pons-v2", d)
-    return None if a is None or b is None else a + b
+    xs = [rv(m, d) for m in PONS_MEMBERS]
+    return None if any(x is None for x in xs) else sum(xs)
 
 
 def avg(xs):
@@ -319,7 +325,7 @@ if ratio is not None and ratio_prev is not None and (ratio - 1) * (ratio_prev - 
 for x in rows:
     if x["日环比"] is not None and abs(x["日环比"]) > 0.6:
         AN.append(f"{NAME[x['slug']]} 日环比 {pct(x['日环比'], 1, True)}（阈值 ±60%）")
-for s in ["pump.fun", "pons-v2", "pons-v1", "flap-sh"]:
+for s in ["pump.fun"] + _GM + ["flap-sh"]:
     if s not in R or R[s]["分账比率"] is None:
         continue
     r7 = avg([div(rv(s, x), fee(s, x)) for x in P7[-7:] + W7[:-1]][-7:])
@@ -701,7 +707,7 @@ def plat_kpi(s, label):
     return kpi(label, usd(x["当日手续费"]), f"日环比 {delta(x['日环比'])}")
 
 
-pons_k = (kpi("Pons 合计 · 当日手续费", '<span class="chip warn"><b>!</b>延迟</span>', "V1 或 V2 未出数")
+pons_k = (kpi("Pons 合计 · 当日手续费", '<span class="chip warn"><b>!</b>延迟</span>', "V1 / V2 / V3 有版本未出数")
           if pons_cur is None else kpi("Pons 合计 · 当日手续费", usd(pons_cur), f"日环比 {delta(pch(pons_cur, pons_prev))}"))
 pe_line = " ｜ ".join(f"{s} {xx(vget(s, '回购市盈率'))}" for s in VSYMS) or "—"
 pe_html = "".join(f'<span class="vs">{s} <b>{xx(vget(s, "回购市盈率"))}</b></span>' for s in VSYMS) or "—"
@@ -1212,10 +1218,18 @@ def m(v):
     return "—" if v is None else "\\$" + f"{v:,.0f}"
 
 
+try:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config", "launchpad_notion.json"), encoding="utf-8") as _f:
+        T1_V3 = bool(json.load(_f).get("表一含V3列"))
+except Exception:
+    T1_V3 = False
+
+
 def t1(d, label=None):
     pf, v1, v2, pn, fl, tt = fee("pump.fun", d), fee("pons-v1", d), fee("pons-v2", d), pons(d), fee("flap-sh", d), TOT.get(d)
     bad = DENOM_BAD and d == LAST
-    return tr([label or d, n0(pf, "延迟"), n0(v1, "延迟"), n0(v2, "延迟"), n0(pn, "延迟"), n0(fl, "延迟"),
+    v3c = [n0(fee("pons-v3", d), "延迟")] if T1_V3 else []        # Notion 表一加了 V3 列（config/launchpad_notion.json）才多写这一格
+    return tr([label or d, n0(pf, "延迟"), n0(v1, "延迟"), n0(v2, "延迟")] + v3c + [n0(pn, "延迟"), n0(fl, "延迟"),
                n0(tt) + ("（分母不完整）" if bad else ""),
                "—" if div(pf, pn) is None else f"{div(pf, pn):.2f}", pct(div(v2, pn)), pct(div(pf, tt)), pct(div(pn, tt))])
 
@@ -1293,7 +1307,7 @@ for name, hdr in HEADERS.items():
     payload["新表模板"][name] = ('<table header-row="true">\n' + tr(hdr) + "\n" +
                                   (payload["表"].get(name, {}).get("行") or "") + "\n</table>")
 payload["修订"] = [{"日期": d, "字段": k, "旧": o, "新": n} for d, k, o, n in REVISED]
-payload["表一数值"] = {d: {"pump.fun": fee("pump.fun", d), "pons-v1": fee("pons-v1", d), "pons-v2": fee("pons-v2", d),
+payload["表一数值"] = {d: {"pump.fun": fee("pump.fun", d), "pons-v1": fee("pons-v1", d), "pons-v2": fee("pons-v2", d), "pons-v3": fee("pons-v3", d),
                           "flap-sh": fee("flap-sh", d), "top60": TOT.get(d)}
                       for d in sorted(set(payload["表"]["表一"]["日期"]) | set(REVISED_DAYS))}
 with open(os.path.join(OUT, "notion_payload.json"), "w", encoding="utf-8") as fh:
@@ -1326,7 +1340,7 @@ SDAYS = days[-SERIES_DAYS:]
 site_platforms = []
 for x in rows:
     s = x["slug"]
-    sym = SITE_SYM.get(s) or ("PONS" if s in ("pons-v1", "pons-v2") else None)
+    sym = SITE_SYM.get(s) or ("PONS" if s in _GM else None)
     site_platforms.append({
         "slug": s, "名称": x["名称"], "链": x["链"], "延迟": x["延迟"],
         "当日手续费": x["当日手续费"], "日环比": x["日环比"], "7日均": x["7日均"], "7日均环比": x["7日均环比"],
