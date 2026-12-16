@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-15T08:31:18+00:00",
- "asof": "2026-12-14",
+ "generated": "2026-12-16T00:05:57+00:00",
+ "asof": "2026-12-15",
  "stale": false,
  "baseline_day": "2026-11-14",
  "sources": {
   "defillama_protocols": {
    "ok": true,
-   "n": 9262
+   "n": 9270
   },
   "defillama_revenue": {
    "ok": true,
-   "n": 3083
+   "n": 3086
   },
   "site_sources": {
    "ok": true,
-   "n": 2
+   "n": 1
   },
   "ethresearch": {
    "ok": true,
@@ -22,7 +22,7 @@
   },
   "snapshot": {
    "ok": true,
-   "n": 6
+   "n": 7
   },
   "binance": {
    "ok": true,
@@ -73,9 +73,9 @@
     "Monad",
     "BSC"
    ],
-   "rev30": 7756691,
+   "rev30": 7867930,
    "rev_prev30": 9156395,
-   "chg30": -15.3,
+   "chg30": -14.1,
    "first_seen": "2026-11-14"
   },
   {
@@ -119,9 +119,9 @@
     "Solana",
     "BSC"
    ],
-   "rev30": 5257294,
+   "rev30": 5345377,
    "rev_prev30": 8759544,
-   "chg30": -40.0,
+   "chg30": -39.0,
    "first_seen": "2026-11-14"
   },
   {
@@ -1088,9 +1088,9 @@
    "chains": [
     "Solana"
    ],
-   "rev30": 391975,
+   "rev30": 394209,
    "rev_prev30": 190777,
-   "chg30": 105.5,
+   "chg30": 106.6,
    "first_seen": "2026-11-14"
   },
   {
@@ -2359,58 +2359,23 @@
    "chains": [
     "Robinhood Chain"
    ],
-   "rev30": 456098,
+   "rev30": 460360,
    "rev_prev30": 1265294,
-   "rev_all": 37392504,
-   "chg30": -64.0,
+   "rev_all": 37396766,
+   "chg30": -63.6,
    "token": true,
    "added": "2026-11-15",
    "boards": [
     {
      "board": "launchpad",
      "rule": "lp_new",
-     "why": "进发射台矩阵 2 天，近 7 天手续费 97,248 美元",
+     "why": "进发射台矩阵 2 天，近 7 天手续费 192,129 美元",
      "since": "2026-12-12"
     }
    ]
   }
  ],
  "site": [
-  {
-   "board": "launchpad",
-   "slug": "o1-launchpad",
-   "name": "o1 Launchpad",
-   "chains": [
-    "Base",
-    "Robinhood Chain",
-    "Monad"
-   ],
-   "logo": "https://icons.llamao.fi/icons/protocols/o1-launchpad",
-   "category": "Launchpad",
-   "since": null,
-   "fees7": 121555,
-   "fees_prev7": 34682,
-   "fees30": 241533,
-   "parent": "parent#o1-exchange",
-   "asof": "2026-12-14",
-   "rule": "lp_accel",
-   "why": "近 7 天手续费 121,555 美元，是上 7 天（34,682）的 3.5 倍",
-   "key": "x:launchpad:o1-launchpad",
-   "boards": [
-    {
-     "board": "launchpad",
-     "rule": "lp_accel",
-     "why": "近 7 天手续费 121,555 美元，是上 7 天（34,682）的 3.5 倍",
-     "since": null
-    }
-   ],
-   "token": true,
-   "rev30": null,
-   "chg30": null,
-   "children": null,
-   "url": "https://launch.o1.exchange",
-   "twitter": "o1_exchange"
-  },
   {
    "board": "launchpad",
    "slug": null,
@@ -2421,16 +2386,16 @@
    ],
    "category": "新链生态",
    "rule": "lp_chain",
-   "fees7": 102409,
+   "fees7": 197494,
    "fees30": null,
    "asof": "2026-12-14",
-   "why": "30 天内 Robinhood Chain 上新进矩阵的发射台有 5 个：Pons V3、Statics Protocol、FOBO、v4.fun、EscapeHub Launchpad；合计近 7 天手续费 102,409 美元",
+   "why": "30 天内 Robinhood Chain 上新进矩阵的发射台有 5 个：Pons V3、FOBO、Statics Protocol、v4.fun、EscapeHub Launchpad；合计近 7 天手续费 197,494 美元",
    "key": "x:launchpad:chain-robinhood-chain",
    "boards": [
     {
      "board": "launchpad",
      "rule": "lp_chain",
-     "why": "30 天内 Robinhood Chain 上新进矩阵的发射台有 5 个：Pons V3、Statics Protocol、FOBO、v4.fun、EscapeHub Launchpad；合计近 7 天手续费 102,409 美元",
+     "why": "30 天内 Robinhood Chain 上新进矩阵的发射台有 5 个：Pons V3、FOBO、Statics Protocol、v4.fun、EscapeHub Launchpad；合计近 7 天手续费 197,494 美元",
      "since": null
     }
    ],
@@ -2442,6 +2407,38 @@
  ],
  "listings": [
   {
+   "key": "p:9666",
+   "name": "HyperLink hlHYPE",
+   "slug": "hyperlink-hlhype",
+   "category": "Liquid Staking",
+   "url": "https://www.hyperlink.xyz",
+   "logo": "https://icons.llamao.fi/icons/protocols/hyperlink-hlhype",
+   "twitter": "hyperlink_xyz",
+   "chains": [
+    "Hyperliquid L1"
+   ],
+   "tvl": 8064116,
+   "listed": "2026-12-15",
+   "token": false,
+   "parent": "parent#hyperlink"
+  },
+  {
+   "key": "p:9663",
+   "name": "SUPRO Finance",
+   "slug": "supro-finance",
+   "category": "RWA",
+   "url": "",
+   "logo": "https://icons.llamao.fi/icons/protocols/supro-finance",
+   "twitter": "SuproFinance",
+   "chains": [
+    "Binance"
+   ],
+   "tvl": 2092477,
+   "listed": "2026-12-15",
+   "token": false,
+   "parent": null
+  },
+  {
    "key": "p:9657",
    "name": "MNX",
    "slug": "mnx",
@@ -2452,7 +2449,7 @@
    "chains": [
     "MegaETH"
    ],
-   "tvl": 1593134,
+   "tvl": 1602325,
    "listed": "2026-12-15",
    "token": false,
    "parent": null
@@ -2468,10 +2465,26 @@
    "chains": [
     "Starknet"
    ],
-   "tvl": 1477330,
+   "tvl": 1517731,
    "listed": "2026-12-15",
    "token": false,
    "parent": null
+  },
+  {
+   "key": "p:9668",
+   "name": "CheeseLock",
+   "slug": "cheeselock",
+   "category": "Token Locker",
+   "url": "https://www.cheesepad.ai/locks",
+   "logo": "https://icons.llamao.fi/icons/protocols/cheeselock",
+   "twitter": "CheesePad_AI",
+   "chains": [
+    "Binance"
+   ],
+   "tvl": 399375,
+   "listed": "2026-12-15",
+   "token": false,
+   "parent": "parent#cheesepad"
   },
   {
    "key": "p:9650",
@@ -2484,7 +2497,7 @@
    "chains": [
     "Arbitrum"
    ],
-   "tvl": 85607,
+   "tvl": 85625,
    "listed": "2026-12-15",
    "token": false,
    "parent": null
@@ -2500,7 +2513,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 1610,
+   "tvl": 1614,
    "listed": "2026-12-15",
    "token": false,
    "parent": "parent#carbium"
@@ -2516,7 +2529,7 @@
    "chains": [
     "Cronos"
    ],
-   "tvl": 1427,
+   "tvl": 1422,
    "listed": "2026-12-15",
    "token": false,
    "parent": null
@@ -2532,7 +2545,7 @@
    "chains": [
     "Binance"
    ],
-   "tvl": 509,
+   "tvl": 508,
    "listed": "2026-12-15",
    "token": false,
    "parent": null
@@ -2548,9 +2561,25 @@
    "chains": [
     "Robinhood Chain"
    ],
-   "tvl": 336,
+   "tvl": 363,
    "listed": "2026-12-15",
    "token": true,
+   "parent": null
+  },
+  {
+   "key": "p:9662",
+   "name": "BELL Pools",
+   "slug": "bell-pools",
+   "category": "Dexs",
+   "url": "",
+   "logo": "https://icons.llamao.fi/icons/protocols/bell-pools",
+   "twitter": "BELLdexFi",
+   "chains": [
+    "Robinhood Chain"
+   ],
+   "tvl": 2,
+   "listed": "2026-12-15",
+   "token": false,
    "parent": null
   },
   {
@@ -2596,6 +2625,62 @@
    "parent": null
   },
   {
+   "key": "p:9661",
+   "name": "Figure Tokenized Securities",
+   "slug": "figure-tokenized-securities",
+   "category": "RWA",
+   "url": "https://www.figuremarkets.com/",
+   "logo": "https://icons.llamao.fi/icons/protocols/figure-markets",
+   "twitter": "figuremarkets",
+   "chains": [],
+   "tvl": 0,
+   "listed": "2026-12-15",
+   "token": false,
+   "parent": "parent#figure-markets"
+  },
+  {
+   "key": "p:9664",
+   "name": "RATS Finance Aggregator",
+   "slug": "rats-finance-aggregator",
+   "category": "DEX Aggregator",
+   "url": "",
+   "logo": "https://icons.llamao.fi/icons/protocols/rats-finance-aggregator",
+   "twitter": "RATSBNB",
+   "chains": [],
+   "tvl": 0,
+   "listed": "2026-12-15",
+   "token": false,
+   "parent": "parent#rats-finance"
+  },
+  {
+   "key": "p:9665",
+   "name": "RATS Finance Bridge",
+   "slug": "rats-finance-bridge",
+   "category": "Bridge Aggregators",
+   "url": "",
+   "logo": "https://icons.llamao.fi/icons/protocols/rats-finance-bridge",
+   "twitter": "RATSBNB",
+   "chains": [],
+   "tvl": 0,
+   "listed": "2026-12-15",
+   "token": false,
+   "parent": "parent#rats-finance"
+  },
+  {
+   "key": "p:9667",
+   "name": "Strike Labs",
+   "slug": "strike-labs",
+   "category": "Options",
+   "url": "",
+   "logo": "https://icons.llamao.fi/icons/protocols/strike-labs",
+   "twitter": "strikelabsapp",
+   "chains": [],
+   "tvl": 0,
+   "listed": "2026-12-15",
+   "token": false,
+   "parent": null
+  },
+  {
    "key": "p:9651",
    "name": "SUBFROSTAMM",
    "slug": "subfrostamm",
@@ -2606,7 +2691,7 @@
    "chains": [
     "Bitcoin"
    ],
-   "tvl": 8782806,
+   "tvl": 8905353,
    "listed": "2026-12-14",
    "token": false,
    "parent": "parent#subfrost"
@@ -2621,10 +2706,10 @@
    "twitter": "kalosfun",
    "chains": [
     "Elysium Kinetiq",
-    "Robinhood Chain",
-    "Base"
+    "Base",
+    "Robinhood Chain"
    ],
-   "tvl": 24051,
+   "tvl": 28580,
    "listed": "2026-12-14",
    "token": false,
    "parent": "parent#kalos"
@@ -2640,7 +2725,7 @@
    "chains": [
     "Starknet"
    ],
-   "tvl": 553,
+   "tvl": 386,
    "listed": "2026-12-14",
    "token": true,
    "parent": "parent#qubyt"
@@ -2658,7 +2743,25 @@
     "Arbitrum",
     "Robinhood Chain"
    ],
-   "tvl": 45,
+   "tvl": 46,
+   "listed": "2026-12-14",
+   "token": false,
+   "parent": "parent#doggy-diamondz"
+  },
+  {
+   "key": "p:9645",
+   "name": "Doggy Diamondz Lockz",
+   "slug": "doggy-diamondz-lockz",
+   "category": "Token Locker",
+   "url": "",
+   "logo": "https://icons.llamao.fi/icons/protocols/doggy-diamondz-lockz",
+   "twitter": "DiamondzShadoM",
+   "chains": [
+    "Arbitrum",
+    "Robinhood Chain",
+    "Base"
+   ],
+   "tvl": 10,
    "listed": "2026-12-14",
    "token": false,
    "parent": "parent#doggy-diamondz"
@@ -2678,24 +2781,6 @@
    "listed": "2026-12-14",
    "token": false,
    "parent": null
-  },
-  {
-   "key": "p:9645",
-   "name": "Doggy Diamondz Lockz",
-   "slug": "doggy-diamondz-lockz",
-   "category": "Token Locker",
-   "url": "",
-   "logo": "https://icons.llamao.fi/icons/protocols/doggy-diamondz-lockz",
-   "twitter": "DiamondzShadoM",
-   "chains": [
-    "Arbitrum",
-    "Robinhood Chain",
-    "Base"
-   ],
-   "tvl": 10,
-   "listed": "2026-12-14",
-   "token": false,
-   "parent": "parent#doggy-diamondz"
   },
   {
    "key": "p:9643",
@@ -2780,7 +2865,7 @@
     "Base",
     "Soneium"
    ],
-   "tvl": 1741,
+   "tvl": 1779,
    "listed": "2026-12-12",
    "token": false,
    "parent": "parent#sonevibe"
@@ -2838,7 +2923,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 12866223,
+   "tvl": 12666203,
    "listed": "2026-12-11",
    "token": false,
    "parent": null
@@ -2854,7 +2939,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 617884,
+   "tvl": 648376,
    "listed": "2026-12-11",
    "token": true,
    "parent": "parent#meteora"
@@ -2870,7 +2955,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 59835,
+   "tvl": 60367,
    "listed": "2026-12-11",
    "token": false,
    "parent": null
@@ -2886,7 +2971,7 @@
    "chains": [
     "Robinhood Chain"
    ],
-   "tvl": 34776,
+   "tvl": 41731,
    "listed": "2026-12-11",
    "token": true,
    "parent": "parent#goldstein-group"
@@ -2902,7 +2987,7 @@
    "chains": [
     "Starknet"
    ],
-   "tvl": 7703,
+   "tvl": 8006,
    "listed": "2026-12-11",
    "token": true,
    "parent": "parent#starkpad"
@@ -2918,7 +3003,7 @@
    "chains": [
     "Elysium Kinetiq"
    ],
-   "tvl": 485,
+   "tvl": 667,
    "listed": "2026-12-11",
    "token": true,
    "parent": null
@@ -2934,7 +3019,7 @@
    "chains": [
     "Hyperliquid L1"
    ],
-   "tvl": 141,
+   "tvl": 145,
    "listed": "2026-12-11",
    "token": true,
    "parent": null
@@ -2950,7 +3035,7 @@
    "chains": [
     "Robinhood Chain"
    ],
-   "tvl": 37,
+   "tvl": 38,
    "listed": "2026-12-11",
    "token": false,
    "parent": null
@@ -3054,7 +3139,7 @@
    "chains": [
     "Robinhood Chain"
    ],
-   "tvl": 122395,
+   "tvl": 123690,
    "listed": "2026-12-10",
    "token": true,
    "parent": null
@@ -3070,7 +3155,7 @@
    "chains": [
     "Base"
    ],
-   "tvl": 10966,
+   "tvl": 67606,
    "listed": "2026-12-10",
    "token": true,
    "parent": null
@@ -3086,7 +3171,7 @@
    "chains": [
     "Starknet"
    ],
-   "tvl": 8727,
+   "tvl": 9243,
    "listed": "2026-12-10",
    "token": true,
    "parent": "parent#qubyt"
@@ -3118,7 +3203,7 @@
    "chains": [
     "Robinhood Chain"
    ],
-   "tvl": 447,
+   "tvl": 440,
    "listed": "2026-12-10",
    "token": true,
    "parent": null
@@ -3167,7 +3252,7 @@
     "Ripple",
     "Stellar"
    ],
-   "tvl": 66,
+   "tvl": 68,
    "listed": "2026-12-10",
    "token": false,
    "parent": null
@@ -3297,7 +3382,7 @@
    "chains": [
     "Ethereum"
    ],
-   "tvl": 395209,
+   "tvl": 408630,
    "listed": "2026-12-08",
    "token": false,
    "parent": null
@@ -3313,7 +3398,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 13966,
+   "tvl": 14427,
    "listed": "2026-12-08",
    "token": false,
    "parent": null
@@ -3329,7 +3414,7 @@
    "chains": [
     "Tezos"
    ],
-   "tvl": 8274,
+   "tvl": 8316,
    "listed": "2026-12-08",
    "token": false,
    "parent": null
@@ -3419,7 +3504,7 @@
    "chains": [
     "Robinhood Chain"
    ],
-   "tvl": 202898,
+   "tvl": 203881,
    "listed": "2026-12-07",
    "token": true,
    "parent": null
@@ -3435,7 +3520,7 @@
    "chains": [
     "Sui"
    ],
-   "tvl": 62526,
+   "tvl": 62304,
    "listed": "2026-12-07",
    "token": true,
    "parent": "parent#scallop"
@@ -3465,7 +3550,7 @@
    "chains": [
     "Flare"
    ],
-   "tvl": 292,
+   "tvl": 282,
    "listed": "2026-12-06",
    "token": false,
    "parent": null
@@ -3537,7 +3622,7 @@
    "chains": [
     "Ethereum"
    ],
-   "tvl": 2111403,
+   "tvl": 2166522,
    "listed": "2026-12-05",
    "token": true,
    "parent": "parent#lido"
@@ -3553,7 +3638,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 3677,
+   "tvl": 3717,
    "listed": "2026-12-05",
    "token": true,
    "parent": null
@@ -3569,7 +3654,7 @@
    "chains": [
     "Arbitrum"
    ],
-   "tvl": 3344,
+   "tvl": 3345,
    "listed": "2026-12-05",
    "token": false,
    "parent": null
@@ -3661,22 +3746,6 @@
    "parent": null
   },
   {
-   "key": "p:9575",
-   "name": "Comfy DEX",
-   "slug": "comfy-dex",
-   "category": "Dexs",
-   "url": "",
-   "logo": "https://icons.llamao.fi/icons/protocols/comfy-dex",
-   "twitter": "ComfyDotFun",
-   "chains": [
-    "0G"
-   ],
-   "tvl": 324467,
-   "listed": "2026-12-04",
-   "token": false,
-   "parent": "parent#comfy"
-  },
-  {
    "key": "p:9574",
    "name": "Comfy Launchpad",
    "slug": "comfy-launchpad",
@@ -3687,7 +3756,23 @@
    "chains": [
     "0G"
    ],
-   "tvl": 67860,
+   "tvl": 494223,
+   "listed": "2026-12-04",
+   "token": false,
+   "parent": "parent#comfy"
+  },
+  {
+   "key": "p:9575",
+   "name": "Comfy DEX",
+   "slug": "comfy-dex",
+   "category": "Dexs",
+   "url": "",
+   "logo": "https://icons.llamao.fi/icons/protocols/comfy-dex",
+   "twitter": "ComfyDotFun",
+   "chains": [
+    "0G"
+   ],
+   "tvl": 318852,
    "listed": "2026-12-04",
    "token": false,
    "parent": "parent#comfy"
@@ -3704,7 +3789,7 @@
     "Base",
     "Robinhood Chain"
    ],
-   "tvl": 22498,
+   "tvl": 22267,
    "listed": "2026-12-04",
    "token": true,
    "parent": null
@@ -3794,7 +3879,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 9275,
+   "tvl": 12423,
    "listed": "2026-12-03",
    "token": false,
    "parent": null
@@ -3810,7 +3895,7 @@
    "chains": [
     "Ethereum"
    ],
-   "tvl": 10,
+   "tvl": 11,
    "listed": "2026-12-03",
    "token": false,
    "parent": null
@@ -3842,7 +3927,7 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 1654028,
+   "tvl": 1651344,
    "listed": "2026-12-02",
    "token": false,
    "parent": null
@@ -3860,7 +3945,7 @@
     "Ethereum",
     "Base"
    ],
-   "tvl": 1470079,
+   "tvl": 1473399,
    "listed": "2026-12-02",
    "token": false,
    "parent": null
@@ -3876,7 +3961,7 @@
    "chains": [
     "Hyperliquid L1"
    ],
-   "tvl": 8429,
+   "tvl": 7922,
    "listed": "2026-12-02",
    "token": false,
    "parent": null
@@ -3892,7 +3977,23 @@
    "chains": [
     "Solana"
    ],
-   "tvl": 3814,
+   "tvl": 3830,
+   "listed": "2026-12-02",
+   "token": false,
+   "parent": null
+  },
+  {
+   "key": "p:9558",
+   "name": "DISCIPLE",
+   "slug": "disciple",
+   "category": "Launchpad",
+   "url": "",
+   "logo": "https://icons.llamao.fi/icons/protocols/disciple",
+   "twitter": "disciplevip",
+   "chains": [
+    "Robinhood Chain"
+   ],
+   "tvl": 1807,
    "listed": "2026-12-02",
    "token": false,
    "parent": null
@@ -3908,25 +4009,9 @@
    "chains": [
     "Robinhood Chain"
    ],
-   "tvl": 1884,
+   "tvl": 1743,
    "listed": "2026-12-02",
    "token": true,
-   "parent": null
-  },
-  {
-   "key": "p:9558",
-   "name": "DISCIPLE",
-   "slug": "disciple",
-   "category": "Launchpad",
-   "url": "",
-   "logo": "https://icons.llamao.fi/icons/protocols/disciple",
-   "twitter": "disciplevip",
-   "chains": [
-    "Robinhood Chain"
-   ],
-   "tvl": 1714,
-   "listed": "2026-12-02",
-   "token": false,
    "parent": null
   },
   {
@@ -3942,7 +4027,7 @@
     "Binance",
     "Mantle"
    ],
-   "tvl": 411,
+   "tvl": 418,
    "listed": "2026-12-02",
    "token": false,
    "parent": null
@@ -3958,7 +4043,7 @@
    "chains": [
     "Arbitrum"
    ],
-   "tvl": 70,
+   "tvl": 71,
    "listed": "2026-12-02",
    "token": false,
    "parent": null
@@ -3974,7 +4059,7 @@
    "chains": [
     "Base"
    ],
-   "tvl": 66,
+   "tvl": 67,
    "listed": "2026-12-02",
    "token": false,
    "parent": null
@@ -3990,7 +4075,7 @@
    "chains": [
     "Fuse"
    ],
-   "tvl": 34,
+   "tvl": 33,
    "listed": "2026-12-02",
    "token": true,
    "parent": "parent#blueberry-matrix"
@@ -4153,201 +4238,146 @@
    "listed": "2026-12-02",
    "token": false,
    "parent": "parent#blackboard"
-  },
-  {
-   "key": "p:9542",
-   "name": "IXS RWA",
-   "slug": "ixs-rwa",
-   "category": "RWA",
-   "url": "https://www.ixs.finance/",
-   "logo": "https://icons.llamao.fi/icons/protocols/ixs",
-   "twitter": "IxsFinance",
-   "chains": [],
-   "tvl": 0,
-   "listed": "2026-12-01",
-   "token": true,
-   "parent": "parent#ixs"
-  },
-  {
-   "key": "p:9543",
-   "name": "Wise Telecom Nodes",
-   "slug": "wise-telecom-nodes",
-   "category": "RWA",
-   "url": "https://wisetoken.com/",
-   "logo": "https://icons.llamao.fi/icons/protocols/wise-token",
-   "twitter": "Wise_Token",
-   "chains": [],
-   "tvl": 0,
-   "listed": "2026-12-01",
-   "token": false,
-   "parent": null
-  },
-  {
-   "key": "p:9544",
-   "name": "Robinhood Stock Tokens",
-   "slug": "robinhood-stock-tokens",
-   "category": "RWA",
-   "url": "https://robinhood.com/int/en/crypto/wallet/stock-tokens/",
-   "logo": "https://icons.llamao.fi/icons/protocols/robinhood",
-   "twitter": "RobinhoodApp",
-   "chains": [],
-   "tvl": 0,
-   "listed": "2026-12-01",
-   "token": false,
-   "parent": "parent#robinhood-markets"
-  },
-  {
-   "key": "p:9545",
-   "name": "Crypto.com Tokenized Stocks",
-   "slug": "crypto.com-tokenized-stocks",
-   "category": "RWA",
-   "url": "https://crypto.com/document/fcmu-tokenised-equities-terms",
-   "logo": "https://icons.llamao.fi/icons/protocols/crypto-com",
-   "twitter": "cryptocom",
-   "chains": [],
-   "tvl": 0,
-   "listed": "2026-12-01",
-   "token": false,
-   "parent": "parent#crypto.com"
-  },
-  {
-   "key": "p:9547",
-   "name": "Ryntra Perps",
-   "slug": "ryntra-perps",
-   "category": "Interface",
-   "url": "",
-   "logo": "https://icons.llamao.fi/icons/protocols/ryntra-perps",
-   "twitter": "Ryntra_io",
-   "chains": [],
-   "tvl": 0,
-   "listed": "2026-12-01",
-   "token": false,
-   "parent": "parent#ryntra"
-  },
-  {
-   "key": "p:9550",
-   "name": "Norce",
-   "slug": "norce",
-   "category": "AI Agents",
-   "url": "",
-   "logo": "https://icons.llamao.fi/icons/protocols/norce",
-   "twitter": "norceagent",
-   "chains": [
-    "Elysium Kinetiq"
-   ],
-   "tvl": 0,
-   "listed": "2026-12-01",
-   "token": true,
-   "parent": null
   }
  ],
  "events": [
   {
    "type": "new_listing",
-   "key": "p:9657",
-   "name": "MNX",
-   "tvl": 1593134,
-   "category": "Derivatives",
+   "key": "p:9666",
+   "name": "HyperLink hlHYPE",
+   "tvl": 8064116,
+   "category": "Liquid Staking",
    "listed": "2026-12-15"
   },
   {
    "type": "new_listing",
-   "key": "p:9654",
-   "name": "STRK20",
-   "tvl": 1477330,
-   "category": "Privacy",
+   "key": "p:9663",
+   "name": "SUPRO Finance",
+   "tvl": 2092477,
+   "category": "RWA",
    "listed": "2026-12-15"
   },
   {
    "type": "new_listing",
-   "key": "p:9650",
-   "name": "Plether",
-   "tvl": 85607,
-   "category": "Derivatives",
+   "key": "p:9668",
+   "name": "CheeseLock",
+   "tvl": 399375,
+   "category": "Token Locker",
    "listed": "2026-12-15"
   },
   {
    "type": "new_listing",
-   "key": "p:9653",
-   "name": "Carbium xMM",
-   "tvl": 1610,
+   "key": "p:9662",
+   "name": "BELL Pools",
+   "tvl": 2,
    "category": "Dexs",
    "listed": "2026-12-15"
   },
   {
    "type": "new_listing",
-   "key": "p:9659",
-   "name": "InoLotto",
-   "tvl": 1427,
-   "category": "Gaming",
+   "key": "p:9661",
+   "name": "Figure Tokenized Securities",
+   "tvl": 0,
+   "category": "RWA",
    "listed": "2026-12-15"
   },
   {
    "type": "new_listing",
-   "key": "p:9656",
-   "name": "XClear",
-   "tvl": 509,
-   "category": "Derivatives",
-   "listed": "2026-12-15"
-  },
-  {
-   "type": "new_listing",
-   "key": "p:9652",
-   "name": "Spin Trading",
-   "tvl": 336,
-   "category": "AI Agents",
-   "listed": "2026-12-15"
-  },
-  {
-   "type": "new_listing",
-   "key": "p:9655",
-   "name": "AssetClaw Swap",
+   "key": "p:9664",
+   "name": "RATS Finance Aggregator",
    "tvl": 0,
    "category": "DEX Aggregator",
    "listed": "2026-12-15"
   },
   {
    "type": "new_listing",
-   "key": "p:9658",
-   "name": "Planemo Trading",
+   "key": "p:9665",
+   "name": "RATS Finance Bridge",
    "tvl": 0,
-   "category": "Interface",
+   "category": "Bridge Aggregators",
    "listed": "2026-12-15"
   },
   {
    "type": "new_listing",
-   "key": "p:9660",
-   "name": "ApexL4",
+   "key": "p:9667",
+   "name": "Strike Labs",
    "tvl": 0,
-   "category": "Interface",
+   "category": "Options",
    "listed": "2026-12-15"
-  },
-  {
-   "type": "new_listing",
-   "key": "p:9651",
-   "name": "SUBFROSTAMM",
-   "tvl": 8782806,
-   "category": "Dexs",
-   "listed": "2026-12-14"
-  },
-  {
-   "type": "new_listing",
-   "key": "p:9649",
-   "name": "MintTerminal",
-   "tvl": 10,
-   "category": "Launchpad",
-   "listed": "2026-12-14"
-  },
-  {
-   "type": "new_listing",
-   "key": "p:9648",
-   "name": "Taco V3",
-   "tvl": 0,
-   "category": "Derivatives",
-   "listed": "2026-12-14"
   }
  ],
  "feed": [
+  {
+   "id": "ethr:26444",
+   "src": "ethresearch",
+   "title": "Verifying leanVM's Rust Verifier in Verus (Z3/SMT)",
+   "url": "https://ethresear.ch/t/verifying-leanvms-rust-verifier-in-verus-z3-smt/26444",
+   "created": "2026-12-15T19:54:41+00:00",
+   "extra": {
+    "posts": 1,
+    "views": 17
+   },
+   "first_seen": "2026-12-16T00:05:57+00:00",
+   "delay_h": 4.2,
+   "baseline": false
+  },
+  {
+   "id": "snap:0xe928120e03d540efa13cad5a04a0c0f70bc7b89f35238d3af3260c382ff7235e",
+   "src": "snapshot",
+   "title": "[ARFC] Launch USDC GSM on Aave V4 Ethereum Core Hub",
+   "url": "https://snapshot.box/#/s:aavedao.eth/proposal/0xe928120e03d540efa13cad5a04a0c0f70bc7b89f35238d3af3260c382ff7235e",
+   "created": "2026-12-15T19:45:41+00:00",
+   "extra": {
+    "space": "Aave DAO",
+    "followers": 157647,
+    "end": "2026-12-19T19:45:41+00:00"
+   },
+   "first_seen": "2026-12-16T00:05:57+00:00",
+   "delay_h": 4.3,
+   "baseline": false
+  },
+  {
+   "id": "ethr:26443",
+   "src": "ethresearch",
+   "title": "What should native SLH-DSA verification cost? Timings on three CPUs and hash counts for all twelve FIPS 205 parameter sets",
+   "url": "https://ethresear.ch/t/what-should-native-slh-dsa-verification-cost-timings-on-three-cpus-and-hash-counts-for-all-twelve-fips-205-parameter-sets/26443",
+   "created": "2026-12-15T19:13:20+00:00",
+   "extra": {
+    "posts": 3,
+    "views": 16
+   },
+   "first_seen": "2026-12-16T00:05:57+00:00",
+   "delay_h": 4.9,
+   "baseline": false
+  },
+  {
+   "id": "ethr:26440",
+   "src": "ethresearch",
+   "title": "Nova : A Proof of Human Work Protocol",
+   "url": "https://ethresear.ch/t/nova-a-proof-of-human-work-protocol/26440",
+   "created": "2026-12-15T17:23:16+00:00",
+   "extra": {
+    "posts": 1,
+    "views": 20
+   },
+   "first_seen": "2026-12-16T00:05:57+00:00",
+   "delay_h": 6.7,
+   "baseline": false
+  },
+  {
+   "id": "ethr:26439",
+   "src": "ethresearch",
+   "title": "Who authorized the key that signed this transaction?",
+   "url": "https://ethresear.ch/t/who-authorized-the-key-that-signed-this-transaction/26439",
+   "created": "2026-12-15T15:03:55+00:00",
+   "extra": {
+    "posts": 2,
+    "views": 28
+   },
+   "first_seen": "2026-12-16T00:05:57+00:00",
+   "delay_h": 9.0,
+   "baseline": false
+  },
   {
    "id": "ethr:26431",
    "src": "ethresearch",
@@ -4885,12 +4915,12 @@
   }
  ],
  "ledger": {
-  "n": 530,
+  "n": 538,
   "tokenless_rev": 126,
-  "new_listing": 365,
+  "new_listing": 373,
   "by_source": {
    "manual": 2,
-   "new_listing": 365,
+   "new_listing": 373,
    "rev_surge": 28,
    "site:aiagent": 2,
    "site:launchpad": 13,
