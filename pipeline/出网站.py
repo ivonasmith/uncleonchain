@@ -4419,6 +4419,10 @@ def bb_matrix_rows(matrix):
         fd = sorted(fee)
         rule = LP_CAPTURE.get(s) or {}
         cap = (rule.get("留存") or 0) * (rule.get("回购比例") or 0) if rule else None
+        # 「按协议收入」：理论回购 = DefiLlama 协议收入 × 回购比例（Pons V1/V2：收入 = 1% 基础手续费 × 30% + 发射费，不含创作者税，大叔 12-16）
+        rev_s = ((((G.get("LPD") or {}).get("平台") or {}).get(s) or {}).get("收入") or {}) if (rule and rule.get("按协议收入")) else None
+        if rev_s:
+            cap = rule.get("回购比例") or 0
         if not rule and m["src"] == T("链上销毁", "on-chain burns"):
             hr = (((G.get("LPD") or {}).get("平台") or {}).get(s) or {}).get("持币人收入") or {}
             both = [d for d in sorted(hr) if d in fee][-30:]
@@ -4438,7 +4442,7 @@ def bb_matrix_rows(matrix):
                 if len(w) >= 3 and mc:
                     S["y"][d] = sum(bb[x] for x in w) / len(w) * 365 / mc * 100
             if cap and mc and d in fee:
-                S["t"][d] = fee[d] * cap / mc * 100 * 365
+                S["t"][d] = ((rev_s.get(d) or 0) if rev_s else fee[d]) * cap / mc * 100 * 365
             fi = [x for x in fd if x <= d]
             if len(fi) >= 28 and fi[-1] == d:
                 S["f"][d] = _avg([fee[x] for x in fi[-7:]]) / _avg([fee[x] for x in fi[-28:]])
@@ -4449,7 +4453,7 @@ def bb_matrix_rows(matrix):
         w30 = [d for d in bd[-30:] if d in fee]
         m["ac30"] = _avg([S["p"].get(d) for d in bd[-30:]]) if S["p"] else None
         m["th30"] = _avg([S["t"].get(d) for d in bd[-30:]]) if (cap and S["t"]) else None
-        m["ful"] = (sum(bb[d] for d in w30) / sum(fee[d] * cap for d in w30)) if (cap and len(w30) >= 7 and sum(fee[d] for d in w30)) else None
+        m["ful"] = (sum(bb[d] for d in w30) / sum(((rev_s.get(d) or 0) if rev_s else fee[d]) * cap for d in w30)) if (cap and len(w30) >= 7 and sum(fee[d] for d in w30)) else None
         m["mom"] = S["f"][max(S["f"])] if S["f"] else None
         cd = sorted(cl)
         m["px7"] = (cl[cd[-1]] / cl[cd[-8]] - 1) if len(cd) >= 8 else None
