@@ -14,7 +14,7 @@
   "0x134216de473810945cd63d6c874e7a5c42e64ced": {
    "名称": "Pons V3",
    "类型": "发射台",
-   "来源": "ivona 12-16 提供的 Pons V3 币 0x780654bf…4ce5（Gemini 判断 V3、没有 bonding curve）是经这个合约铸出的：ERC-1967 代理（实现 0xeac1ebba…d7a0，所有者 0x263ed295…），同一笔交易里在 Uniswap V4 PoolManager 建池并加流动性。该代理 2026-11-25 起有日志。RPC 核验；合约名没能在浏览器确认，品牌归属依据是那枚币，要复核以浏览器里这个合约的名字为准"
+   "来源": "ivona 12-16 提供的 Pons V3 币 0x780654bf…4ce5（Gemini 判断 V3、没有 bonding curve）是经这个合约铸出的：ERC-1967 代理（实现 0xeac1ebba…d7a0，所有者 0x263ed295…），同一笔交易里在 Uniswap V4 PoolManager 建池并加流动性。该代理 2026-11-25 起有日志。归属依据：① 那枚币；② RPC 调 owner()：Pons V1 现用 / 旧工厂及两个 locker、V2 的 PonsV2LaunchAndBuy 和 PonsV2LaunchFactory、这个 V3 代理，所有者全是同一个合约 0x263ed295dafae1d9aadd6e56c4b6f9f38ee019dd（2026-12-16 核验）。浏览器显示代理创建者 0xfcAE7e68…（不是 V1/V2 的部署者 0xda4b…），没有名字标签"
   },
   "0xa5aab3f0c6eeadf30ef1d3eb997108e976351feb": {
    "名称": "Pons V1",
