@@ -25,7 +25,7 @@
          是 bBroker Vault 的 NFT 金库配套代币，价值来自金库分红而不是平台手续费，不能拿它算市盈率。
 """
 import time, datetime as dt
-from common import get, day, today_utc, load, save
+from common import get, day, today_utc, load, save, groups, shift
 
 PONS_POOL = "0x10cc6bd38112cac182db90b6a71d8bb5939526ba"   # PONS/WETH 1%，储备最深
 PONS_TOTAL_SUPPLY = 1_000_000_000
@@ -138,8 +138,19 @@ def main():
     except Exception as e:
         print("  PONS: GeckoTerminal 失败", e)
         pons_price = {}
-    v1, v2 = llama("pons-v1", "dailyRevenue"), llama("pons-v2", "dailyRevenue")
-    pons_rev = {d: v1.get(d, 0) + v2.get(d, 0) for d in set(v1) | set(v2)}
+    # 协议收入 = Pons 全部版本（config/launchpad_groups.json 的成员）逐日加总；发到各版本都有数的最后一天为止，
+    # 任一版本接口失败 → 这一轮不更新 PONS 收入（下面 merge 会保留上次的序列），不拿缺版本的数冒充
+    members = (groups().get("pons-v2") or {"成员": ["pons-v1", "pons-v2", "pons-v3"]})["成员"]
+    parts = {m: llama(m, "dailyRevenue") for m in members}
+    pons_rev, pons_rev_ok = {}, all(parts.values())
+    if pons_rev_ok:
+        cut = min(max(x) for x in parts.values() if max(x) >= shift(today, -4)) if any(max(x) >= shift(today, -4) for x in parts.values()) else None
+        for x in parts.values():
+            for d, v in x.items():
+                if cut is None or d <= cut:
+                    pons_rev[d] = pons_rev.get(d, 0) + v
+    else:
+        print("  PONS: 有版本协议收入没取到，本轮不更新收入相关字段，沿用上次序列")
     burn_daily = load("销毁逐日.json", {})
     cum_exact = load("销毁累计.json", {})
     ledger = load("销毁台账.json", [])
@@ -160,8 +171,10 @@ def main():
     pons_rows = build(lambda d: (PONS_TOTAL_SUPPLY - cum[d]) * pons_price[d],
                       pons_rev, pons_bb, pons_days, 0.8, lambda d: burn_daily.get(d),
                       lambda d: pons_price.get(d))
+    if not pons_rev_ok:
+        pons_rows = []
     tokens["PONS"] = {
-        "平台": "Pons V1+V2", "链": "Robinhood Chain", "理论回购比例": 0.8,
+        "平台": "Pons（V1+V2+V3）", "链": "Robinhood Chain", "理论回购比例": 0.8,
         "回购口径": "链上 Transfer→dEaD 当日销毁枚数 × 当日收盘价（人工执行，非合约强制）",
         "价格与市值来源": f"GeckoTerminal 池 {PONS_POOL} 日线 × (10亿 − 日末累计销毁)",
         "序列": merge((prev_tok.get("PONS") or {}).get("序列"), pons_rows),

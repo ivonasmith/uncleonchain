@@ -3775,8 +3775,10 @@ def platform_page_slugs(matrix):
     try:
         DIR = _pdir()
         known = {p["slug"] for p in (matrix or {}).get("协议") or []}
-        return (set(DIR.platform_slugs(matrix or {})) | set(DIR.platform_info())          # 只要进过 0.1% 就一直有二级页面
-                | {k for k in DIR.ai_notes() if k in known})                               # 有 Grok 介绍的也有（大叔 11-14：既然有了就填上）
+        from common import groups as _lp_groups
+        merged_ = {m for g, gi in _lp_groups().items() for m in gi["成员"] if m != g}      # 合并进主 slug 的版本不单独出页
+        return ((set(DIR.platform_slugs(matrix or {})) | set(DIR.platform_info())          # 只要进过 0.1% 就一直有二级页面
+                 | {k for k in DIR.ai_notes() if k in known}) - merged_)                    # 有 Grok 介绍的也有（大叔 11-14：既然有了就填上）
     except Exception as ex:
         print(f"  平台二级页面名单失败：{ex}")
         return set()
@@ -3889,6 +3891,17 @@ def platform_profile_html(p):
     dl = "".join(f'<div class="pp-k">{k}</div><div class="pp-v">{v}</div>' for k, v in rows)
     meth = info.get("口径") or {}
     mt = "".join(f'<div class="pm-k">{T(*METH_LABEL[k])}</div><div class="pm-v">{esc(meth[k])}</div>' for k in METH_LABEL if meth.get(k))
+    from common import groups as _lp_groups
+    _gm = (_lp_groups().get(slug) or {}).get("成员") or []
+    if len(_gm) > 1:                       # 合并平台：每个版本的收费分账口径各列一段（机制不同：V1 Uniswap v3 / V2 曲线 / V3 Uniswap v4 hook）
+        _pi = _pdir().platform_info()
+        parts_ = []
+        for _m in _gm:
+            _mm = (_pi.get(_m) or {}).get("口径") or {}
+            _t = "".join(f'<div class="pm-k">{T(*METH_LABEL[k])}</div><div class="pm-v">{esc(_mm[k])}</div>' for k in METH_LABEL if _mm.get(k))
+            if _t:
+                parts_.append(f'<h4>{esc((_pi.get(_m) or {}).get("名称") or _m)}</h4>{_t}')
+        mt = "".join(parts_) or mt
     mblock = (f'<h3>{T("钱怎么收、怎么分", "How fees are charged and split")} <span class="sub">{T("DefiLlama 口径原文（英文）：最能看出产品机制", "DefiLlama methodology (original): the clearest view of the mechanics")}</span></h3>'
               f'<div class="card pm">{mt}</div>') if mt else ""
     aiblock = ""
