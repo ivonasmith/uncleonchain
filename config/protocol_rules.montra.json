@@ -1,0 +1,24 @@
+{
+  "token": "MONTRA",
+  "chain": "elysium_l2",
+  "chain_id": 99901,
+  "token_address": "0x063F7Cc5339f92a5FD7BaF3D22233044FdA1F327",
+  "protocol_fee_bps": 40,
+  "protocol_share_of_total_fee": 0.50,
+  "buyback_ratio": 0.70,
+  "effective_buyback_of_total_fee": 0.35,
+  "execution_mode": "multisig_burner_contract",
+  "burn_mechanism": "token_burner_swap_and_burn",
+  "s2_airdrop_reserve_pct": 0.25,
+  "ops_reserve_pct": 0.15,
+  "rule_version": "montra-audit-v1.1",
+  "rule_verified": "estimate",
+  "contracts": {
+    "token_burner": {"address": null, "prefix_hint": "0x2b32...7c45"},
+    "whale_40pct_watch": {"address": null, "prefix_hint": "0x85ef...d235"},
+    "s2_airdrop_vault": {"address": null, "prefix_hint": null}
+  },
+  "pool_kntq": {"pool": "0x3e373dfe40db272433dca58527abac38dbd7acb0b6c92090c202a1eac7272a1d", "gt_chain": "elysium"},
+  "thresholds": {"daily_fee_floor_usd": 25000, "e30_green": 0.80, "e30_yellow": 0.50, "zero_buyback_red_days": 7, "low_fee_yellow_days": 7},
+  "_note": "待 Grok 核实协议抽成口径后更新 protocol_share_of_total_fee / effective_buyback_of_total_fee；合约地址补齐完整 42 位前，实付与 E 一律 gray/unknown。"
+}

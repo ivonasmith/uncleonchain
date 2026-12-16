@@ -4641,8 +4641,13 @@ def bb_compare_section(matrix):
     for i, m in enumerate(rows):
         rl, S = m["rule"], m["S"]
         if rl:
-            rule_txt = T(f'{esc(rl["费用"])} · 总手续费 × {rl["留存"]:.0%}（协议留存）× {rl["回购比例"]:.0%}（回购）= {m["cap"]:.1%} · {esc(rl["执行"])} · 规则核验：{esc(rl["核验"])}',
-                         f'{esc(rl["费用"])} · fees × {rl["留存"]:.0%} retained × {rl["回购比例"]:.0%} buyback = {m["cap"]:.1%} · {esc(rl["执行"])} · rule check: {esc(rl["核验"])}')
+            if rl.get("按协议收入") and m["cap"] == (rl.get("回购比例") or 0):
+                # 实际计算 = DefiLlama 协议收入 × 回购比例，不再乘留存（留存仅登记，不参与计算）；文案与算式一致
+                rule_txt = T(f'{esc(rl["费用"])} · DefiLlama 协议收入 × {rl["回购比例"]:.0%}（回购）= 收入的 {m["cap"]:.1%} · {esc(rl["执行"])} · 规则核验：{esc(rl["核验"])}',
+                             f'{esc(rl["费用"])} · DefiLlama protocol revenue × {rl["回购比例"]:.0%} buyback = {m["cap"]:.1%} of revenue · {esc(rl["执行"])} · rule check: {esc(rl["核验"])}')
+            else:
+                rule_txt = T(f'{esc(rl["费用"])} · 总手续费 × {rl["留存"]:.0%}（协议留存）× {rl["回购比例"]:.0%}（回购）= {m["cap"]:.1%} · {esc(rl["执行"])} · 规则核验：{esc(rl["核验"])}',
+                             f'{esc(rl["费用"])} · fees × {rl["留存"]:.0%} retained × {rl["回购比例"]:.0%} buyback = {m["cap"]:.1%} · {esc(rl["执行"])} · rule check: {esc(rl["核验"])}')
         else:
             rule_txt = T("理论回购规则待接入（config/launchpad_capture.json），暂只显示实付。", "Rule-based buyback not configured yet; paid buyback only.")
         lp_ = f"{m['lpmc']:.1%}" if m["lpmc"] is not None else NA
