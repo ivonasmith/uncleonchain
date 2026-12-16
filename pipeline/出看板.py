@@ -12,7 +12,7 @@
 给数字，不给买卖建议。
 """
 import json, os, csv, html, math, urllib.request, datetime as dt
-from common import load, shift, today_utc, OUT, groups
+from common import load, shift, today_utc, OUT, groups, DATA
 
 D = load("日度数据.json")
 burn_daily = load("销毁逐日.json", {})
@@ -1218,10 +1218,18 @@ def m(v):
     return "—" if v is None else "\\$" + f"{v:,.0f}"
 
 
+try:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config", "launchpad_notion.json"), encoding="utf-8") as _f:
+        T1_V3 = bool(json.load(_f).get("表一含V3列"))
+except Exception:
+    T1_V3 = False
+
+
 def t1(d, label=None):
     pf, v1, v2, pn, fl, tt = fee("pump.fun", d), fee("pons-v1", d), fee("pons-v2", d), pons(d), fee("flap-sh", d), TOT.get(d)
     bad = DENOM_BAD and d == LAST
-    return tr([label or d, n0(pf, "延迟"), n0(v1, "延迟"), n0(v2, "延迟"), n0(pn, "延迟"), n0(fl, "延迟"),
+    v3c = [n0(fee("pons-v3", d), "延迟")] if T1_V3 else []        # Notion 表一加了 V3 列（config/launchpad_notion.json）才多写这一格
+    return tr([label or d, n0(pf, "延迟"), n0(v1, "延迟"), n0(v2, "延迟")] + v3c + [n0(pn, "延迟"), n0(fl, "延迟"),
                n0(tt) + ("（分母不完整）" if bad else ""),
                "—" if div(pf, pn) is None else f"{div(pf, pn):.2f}", pct(div(v2, pn)), pct(div(pf, tt)), pct(div(pn, tt))])
 
