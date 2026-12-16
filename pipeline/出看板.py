@@ -29,6 +29,8 @@ BURN_CHART_START = "2026-07-15"   # ⛔ 上线初期两笔一次性大额销毁�
 P, TOT = D["平台"], D["赛道Top60日总量"]
 NAME = {"pump.fun": "pump.fun", "pons-v2": "Pons V2", "pons-v1": "Pons V1", "pons-v3": "Pons V3",
         "stonkfun": "StonkFun", "flap-sh": "Flap"}
+for _g, _gi in groups().items():
+    NAME[_g] = _gi["名称"]
 _GM = [m for g, gi in groups().items() for m in gi["成员"]]                       # 合并平台的成员（config/launchpad_groups.json），新增版本只改配置
 ORDER = [s for s in ["pump.fun"] + _GM + ["stonkfun", "flap-sh"] if s in P and P[s]["fees"]]
 for _s in P:
