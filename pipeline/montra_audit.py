@@ -21,15 +21,18 @@ def valid_addr(a):
 
 
 def effective_ratio(rules):
-    """理论回购占总手续费比例 = 协议留存 × 回购比例（50% × 70% = 35%）；与配置里登记的 effective 不一致就报错。"""
-    r = rules["protocol_share_of_total_fee"] * rules["buyback_ratio"]
-    if abs(r - rules["effective_buyback_of_total_fee"]) > 1e-9:
-        raise ValueError(f"effective_buyback_of_total_fee={rules['effective_buyback_of_total_fee']} != {r}")
-    return r
+    """理论回购占「协议收入」比例 = 回购比例 70%（协议收入 = 交易额 × 0.4%，进 ProtocolFeeVault；占交易额 0.28%）。
+    金库 25% + 质押 5% + 回购 70% 必须 = 100%，对不上就报错。"""
+    tot = rules["buyback_ratio"] + rules["treasury_ratio"] + rules["stakers_ratio"]
+    if abs(tot - 1) > 1e-9:
+        raise ValueError(f"协议收入分账之和 {tot} != 1")
+    if abs(rules["protocol_fee_bps"] * rules["buyback_ratio"] - rules["effective_buyback_bps_of_volume"]) > 1e-9:
+        raise ValueError("effective_buyback_bps_of_volume 与 40bps × 70% 不一致")
+    return rules["buyback_ratio"]
 
 
-def theory_daily(fee_usd, rules):
-    return None if fee_usd is None else fee_usd * effective_ratio(rules)
+def theory_daily(revenue_usd, rules):
+    return None if revenue_usd is None else revenue_usd * effective_ratio(rules)
 
 
 def fulfilment(paid_usd_30d, theory_usd_30d, rules, burner_events_ok=False):
@@ -99,31 +102,127 @@ def alert_state(*, e30, whale_delta, zero_days, low_fee_days, airdrop_announced_
     return {"state": "green", "reasons": []}
 
 
+# ---------------- 链上读取（只在 main 里用） ----------------
+RPC = "https://rpc.elysium.kinetiq.xyz"
+T_TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+ZERO_T = "0x" + "0" * 64
+
+
+def _rpc(method, params):
+    from common import post_json
+    d = post_json(RPC, {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}, tries=3)
+    if "error" in d:
+        raise RuntimeError(d["error"])
+    return d["result"]
+
+
+def _pad(a):
+    return "0x" + "0" * 24 + a[2:].lower()
+
+
+def scan_burns(rules, from_block, head):
+    """TokenBurner → 0x0 的 MONTRA Transfer（= 回购后销毁）。返回 [(block, tokens)]。"""
+    burner = rules["contracts"]["token_burner"]["address"]
+    out, a, step = [], from_block, 2_000_000
+    while a <= head:
+        b = min(a + step - 1, head)
+        try:
+            logs = _rpc("eth_getLogs", [{"address": rules["token_address"], "topics": [T_TRANSFER, _pad(burner), ZERO_T],
+                                         "fromBlock": hex(a), "toBlock": hex(b)}])
+        except RuntimeError:
+            step //= 2
+            if step < 5000:
+                raise
+            continue
+        out += [(int(l["blockNumber"], 16), int(l["data"], 16) / 1e18) for l in logs]
+        a = b + 1
+    return out
+
+
+def block_at(ts, head):
+    lo, hi = 1, head
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if int(_rpc("eth_getBlockByNumber", [hex(mid), False])["timestamp"], 16) < ts:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo
+
+
+def balance_at(rules, addr, block):
+    r = _rpc("eth_call", [{"to": rules["token_address"], "data": "0x70a08231" + _pad(addr)[2:]}, hex(block)])
+    return int(r, 16) / 1e18
+
+
 def main():
+    import datetime as dt
     rules = load_rules()
-    fee, bb = {}, {}
+    ratio = effective_ratio(rules)
+    rev, closes = {}, {}
     try:
-        m = json.load(open(os.path.join(ROOT, "data", "发射台矩阵.json"), encoding="utf-8"))
-        fee = {d: v["montra"] for d, v in (m.get("历史") or {}).items() if v.get("montra") is not None}
+        rev = json.load(open(os.path.join(ROOT, "data", "平台深度.json"), encoding="utf-8"))["平台"]["montra"]["收入"]
+        bb = json.load(open(os.path.join(ROOT, "data", "onchain", "回购日度.json"), encoding="utf-8"))["平台"]["montra"]
+        closes = {d: v[3] for d, v in bb["日线"].items()}
     except Exception as e:
-        print("读手续费失败:", e, file=sys.stderr)
-    days = sorted(fee)[-30:]
-    theory30 = sum(theory_daily(fee[d], rules) for d in days) if days else None
-    burn = fulfilment(None, theory30, rules, burner_events_ok=False)
-    out = {
-        "rule_version": rules["rule_version"], "rule_verified": rules["rule_verified"],
-        "effective_ratio": effective_ratio(rules),
-        "theory_30d_usd": theory30,
-        "paid_30d_usd": None, "E_30": burn["E"], "paid_status": burn["status"], "data_quality": burn["data_quality"], "label": burn["label"],
-        "whale_40pct_7d_delta": None, "burner_max_gap_hours": None, "s2_airdrop_claimed_pct": None, "pool_kntq_depth_usd": None,
-    }
-    out["alert"] = alert_state(e30=burn["E"], whale_delta=None, zero_days=0,
-                               low_fee_days=low_fee_streak([fee.get(d) for d in days], rules["thresholds"]["daily_fee_floor_usd"]),
+        print("读本地数据失败:", e, file=sys.stderr)
+    days = sorted(rev)[-30:]
+    theory30 = sum(theory_daily(rev[d], rules) for d in days) if days else None
+    out = {"rule_version": rules["rule_version"], "rule_verified": rules["rule_verified"], "buyback_ratio": ratio,
+           "theory_30d_usd": theory30, "paid_30d_usd": None, "E_30": None, "burn_tokens_by_day": {},
+           "whale_40pct_7d_delta": None, "burner_max_gap_hours": None, "s2_airdrop_claimed_pct": None,
+           "s2_airdrop_status": rules["contracts"]["s2_airdrop_vault"]["status"], "pool_kntq_depth_usd": None}
+    events_ok = False
+    try:
+        head = int(_rpc("eth_blockNumber", []), 16)
+        t0 = int((dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=35)).timestamp())
+        start = block_at(t0, head)
+        burns = scan_burns(rules, start, head)
+        by_day, tss = {}, []
+        from concurrent.futures import ThreadPoolExecutor
+        import bisect
+        # 每 25000 块取一个时间戳，其余线性插值（几千笔逐块查太慢；误差 < 数分钟，只用于归日和间隔）
+        pts = list(range(start, head, 25000)) + [head]
+        with ThreadPoolExecutor(12) as ex:
+            pts_ts = list(ex.map(lambda n: int(_rpc("eth_getBlockByNumber", [hex(n), False])["timestamp"], 16), pts))
+
+        def ts_of(n):
+            i = max(1, min(len(pts) - 1, bisect.bisect_left(pts, n)))
+            x0, x1, t0_, t1_ = pts[i - 1], pts[i], pts_ts[i - 1], pts_ts[i]
+            return int(t0_ + (t1_ - t0_) * (n - x0) / max(1, x1 - x0))
+        tsmap = {blk: ts_of(blk) for blk, _ in burns}
+        for blk, amt in burns:
+            ts = tsmap[blk]
+            tss.append(ts)
+            d = dt.datetime.fromtimestamp(ts, dt.timezone.utc).strftime("%Y-%m-%d")
+            by_day[d] = by_day.get(d, 0) + amt
+        out["burn_tokens_by_day"] = by_day
+        events_ok = True
+        paid = {d: by_day.get(d, 0) * closes[d] for d in days if d in closes}
+        if len(paid) == len(days) and days:
+            out["paid_30d_usd"] = sum(paid.values())
+        else:
+            events_ok = False   # 缺收盘价的日子 → 实付不完整，不当 0
+        if tss:
+            out["burner_max_gap_hours"] = burner_max_gap_hours(sorted(tss) + [int(dt.datetime.now(dt.timezone.utc).timestamp())])
+        wa = rules["contracts"]["whale_40pct_watch"]["address"]
+        b7 = block_at(int(dt.datetime.now(dt.timezone.utc).timestamp()) - 7 * 86400, head)
+        out["whale_40pct_7d_delta"] = balance_at(rules, wa, head) - balance_at(rules, wa, b7)
+    except Exception as e:
+        print("链上读取失败，降级 gray:", e, file=sys.stderr)
+        events_ok = False
+    f = fulfilment(out["paid_30d_usd"], theory30, rules, burner_events_ok=events_ok)
+    out.update({"E_30": f["E"], "paid_status": f["status"], "data_quality": f["data_quality"], "label": f["label"]})
+    paid_days = [out["burn_tokens_by_day"].get(d, 0) if events_ok else None for d in days]
+    out["alert"] = alert_state(e30=f["E"], whale_delta=out["whale_40pct_7d_delta"],
+                               zero_days=zero_buyback_streak(paid_days),
+                               low_fee_days=low_fee_streak([rev.get(d) for d in days], rules["thresholds"]["daily_fee_floor_usd"]),
                                airdrop_announced_unlocked=False, rules=rules)
     p = os.path.join(ROOT, "data", "onchain", "montra_audit.json")
     json.dump(out, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("montra_audit:", out["label"], out["alert"]["state"])
+    print("montra_audit:", out["label"], out["alert"]["state"], "gap_h", out["burner_max_gap_hours"], "whale7d", out["whale_40pct_7d_delta"])
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     main()

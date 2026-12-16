@@ -6,19 +6,21 @@ import montra_audit as M
 R = M.load_rules()
 
 
-def test_effective_ratio_is_35_percent_not_70():
-    assert M.effective_ratio(R) == pytest.approx(0.35)
-    assert M.theory_daily(10000, R) == pytest.approx(3500)
+def test_buyback_is_70pct_of_protocol_revenue_and_028pct_of_volume():
+    assert M.effective_ratio(R) == pytest.approx(0.70)
+    assert R["protocol_fee_bps"] * R["buyback_ratio"] == pytest.approx(28)   # 0.4% × 70% = 0.28% 交易额
+    assert M.theory_daily(10000, R) == pytest.approx(7000)
 
 
 def test_inconsistent_config_rejected():
-    bad = copy.deepcopy(R); bad["effective_buyback_of_total_fee"] = 0.70
+    bad = copy.deepcopy(R); bad["treasury_ratio"] = 0.5
     with pytest.raises(ValueError):
         M.effective_ratio(bad)
 
 
 def test_missing_burner_address_is_gray_unknown():
-    f = M.fulfilment(5000, 10000, R, burner_events_ok=True)   # 配置里 token_burner.address = None
+    r0 = copy.deepcopy(R); r0["contracts"]["token_burner"]["address"] = "0x2b32...7c45"
+    f = M.fulfilment(5000, 10000, r0, burner_events_ok=True)
     assert (f["status"], f["data_quality"], f["E"], f["label"]) == ("gray", "unknown", None, "待接入")
 
 
@@ -28,7 +30,8 @@ def test_short_prefix_address_not_valid():
 
 
 def test_full_address_and_events_gives_E():
-    r = copy.deepcopy(R); r["contracts"]["token_burner"]["address"] = "0x" + "ab" * 20
+    r = R
+    assert M.valid_addr(r["contracts"]["token_burner"]["address"]) and M.valid_addr(r["contracts"]["whale_40pct_watch"]["address"])
     f = M.fulfilment(7000, 10000, r, burner_events_ok=True)
     assert f["E"] == pytest.approx(0.7) and f["status"] == "ok"
     assert M.fulfilment(7000, 10000, r, burner_events_ok=False)["status"] == "gray"

@@ -4,21 +4,63 @@
   "chain_id": 99901,
   "token_address": "0x063F7Cc5339f92a5FD7BaF3D22233044FdA1F327",
   "protocol_fee_bps": 40,
-  "protocol_share_of_total_fee": 0.50,
-  "buyback_ratio": 0.70,
-  "effective_buyback_of_total_fee": 0.35,
+  "buyback_ratio": 0.7,
   "execution_mode": "multisig_burner_contract",
   "burn_mechanism": "token_burner_swap_and_burn",
   "s2_airdrop_reserve_pct": 0.25,
   "ops_reserve_pct": 0.15,
-  "rule_version": "montra-audit-v1.1",
-  "rule_verified": "estimate",
+  "rule_version": "montra-audit-v1.2",
+  "rule_verified": "official_docs_secondhand",
   "contracts": {
-    "token_burner": {"address": null, "prefix_hint": "0x2b32...7c45"},
-    "whale_40pct_watch": {"address": null, "prefix_hint": "0x85ef...d235"},
-    "s2_airdrop_vault": {"address": null, "prefix_hint": null}
+    "token_burner": {
+      "address": "0x2b3220ac1a644dc74a5725dd1ea0f5116e617c45",
+      "source": "onchain: BuybackFiller 同笔交易里 MONTRA 转入并销毁（2026-12-16 核对）",
+      "burn_event": "Transfer(burner→0x0) on MONTRA；另有 Burned(uint256 amount,uint256 rewards) topic0 0xcec1bae6e024d929f2929f3478ce70f55f9c636c8ef7b5073a61d7c3a432451b"
+    },
+    "buyback_filler": {
+      "address": "0xd679C6D3946887A88A43787a9A957b96dC1598e6",
+      "bought_topic0": "0x065896a8eff81b452112f703717328002675770fb25f64b1b22899ef23b2e02f",
+      "bought_sig": "Bought(bytes32 indexed market,uint256 amount,uint256 owe,uint256 out,address to)"
+    },
+    "protocol_fee_vault": {
+      "address": "0x775f596B9D78aDDC48cAf7fC5316D79d2D4Fa68E"
+    },
+    "fee_market": {
+      "address": "0xdbB80C888F5653B24918711FA72C03F049289DD7",
+      "take_sig": "Take(bytes32 indexed market,address indexed taker,address recipient,uint256 amount,uint256 price,uint256 owe,uint256 left,uint256 level)"
+    },
+    "registry": {
+      "address": "0xF1E2FA75422F889e565F3142bdbf60B28dce2aa7"
+    },
+    "kntq": {
+      "address": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0"
+    },
+    "whale_40pct_watch": {
+      "address": "0x85ef5add0140bb2c8dd752655d7d2694bff6d235",
+      "label": "疑似 25% 空投 + 15% 运营聚合多签（未证实；官方无公开说明）",
+      "note": "链上 2026-12-16 余额 369,997,500，占供应 42.7%；是否 Safe 多签未验证"
+    },
+    "s2_airdrop_vault": {
+      "address": null,
+      "status": "pending_tge_claim"
+    }
   },
-  "pool_kntq": {"pool": "0x3e373dfe40db272433dca58527abac38dbd7acb0b6c92090c202a1eac7272a1d", "gt_chain": "elysium"},
-  "thresholds": {"daily_fee_floor_usd": 25000, "e30_green": 0.80, "e30_yellow": 0.50, "zero_buyback_red_days": 7, "low_fee_yellow_days": 7},
-  "_note": "待 Grok 核实协议抽成口径后更新 protocol_share_of_total_fee / effective_buyback_of_total_fee；合约地址补齐完整 42 位前，实付与 E 一律 gray/unknown。"
+  "pool_kntq": {
+    "pool": "0x3e373dfe40db272433dca58527abac38dbd7acb0b6c92090c202a1eac7272a1d",
+    "gt_chain": "elysium"
+  },
+  "thresholds": {
+    "daily_fee_floor_usd": 25000,
+    "e30_green": 0.8,
+    "e30_yellow": 0.5,
+    "zero_buyback_red_days": 7,
+    "low_fee_yellow_days": 7
+  },
+  "_note": "理论回购 = DefiLlama 协议收入（= 交易额×0.4% 进 ProtocolFeeVault）× 70%；即交易额的 0.28%。旧口径「总手续费×50%×70%=35%」已作废。",
+  "protocol_fee_basis": "trade_volume",
+  "treasury_ratio": 0.25,
+  "stakers_ratio": 0.05,
+  "effective_buyback_bps_of_volume": 28,
+  "theory_basis": "defillama_protocol_revenue",
+  "rule_source": "https://montramarkets.xyz/docs/protocol（Grok 转述；站内未直接抓到，页面 montraxyz.com / montralaunch.com 返回 403/402）"
 }
