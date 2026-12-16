@@ -4356,7 +4356,7 @@ def _avg(xs):
 
 
 def bb_quad(xm, yp, ful=None):
-    """《发射台矩阵 V2.0》四象限（大叔原稿命名）：横 = 手续费动量 F7÷F28 − 1（%），纵 = 币价 7 日涨跌（%），0 为界；兑现率 < 50% 追加「兑现率偏低」。"""
+    """《发射台矩阵 V2.0》四象限（大叔原稿命名）：横 = 手续费动量 F7÷F28 − 1（%），纵 = 币价 7 日涨跌（%），0 为界。象限只看手续费动量和币价，不看实付兑现率（大叔 12-16）。"""
     if xm is None or yp is None:
         return "—"
     if yp > 0 and xm <= 0:
@@ -4457,7 +4457,7 @@ def bb_matrix_rows(matrix):
         m["ath"] = (cl[cd[-1]] / max(cl.values()) - 1) if len(cd) >= 20 else None
         m["ath_n"] = len(cd)
         m["lpmc"] = (tk.get("流动性") / m["mc"]) if (tk.get("流动性") and m["mc"]) else None
-        m["quad"] = bb_quad(((m["mom"] - 1) * 100) if m["mom"] else None, (m["px7"] * 100) if m["px7"] is not None else None, m["ful"])
+        m["quad"] = bb_quad(((m["mom"] - 1) * 100) if m["mom"] else None, (m["px7"] * 100) if m["px7"] is not None else None)
         bd_ = (G.get("BBD") or {}).get(s) or {}
         hh = bd_.get("持币人") or {}
         m["holders"], m["hold_note"] = (hh[max(hh)] if hh else None), bd_.get("持币人待接入")
@@ -4473,7 +4473,7 @@ def bb_matrix_rows(matrix):
 
 
 def bb_quadrant_svg(rows, hi=None):
-    """币价 7 日涨跌（纵）× 手续费动量 F7/F28 −1（横），气泡大小 = 近 30 日年化回购收益率。纯 SVG。"""
+    """币价 7 日涨跌（纵）× 手续费动量 F7/F28 −1（横），气泡大小 = 近 30 日理论年化回购率（没登记理论的退回实付）。纯 SVG。"""
     pts = [(m, (m["mom"] - 1) * 100, m["px7"] * 100) for m in rows if m["mom"] and m["px7"] is not None]
     if len(pts) < 2:
         return f'<p class="tnote">{T("待接入：数据点不足", "Pending: not enough data points")}</p>'
@@ -4482,7 +4482,8 @@ def bb_quadrant_svg(rows, hi=None):
     yr = max(10.0, max(abs(p[2]) for p in pts) * 1.25)
     X = lambda v: L + (v + xr) / (2 * xr) * (W - L - R)  # noqa: E731
     Y = lambda v: TP + (yr - v) / (2 * yr) * (H - TP - B)  # noqa: E731
-    mx = max((m["yld"] or 0) for m, _, _ in pts) or 1
+    qy = lambda m: (m["th30"] if m.get("th30") is not None else (m["yld"] or 0) * 100)  # noqa: E731  气泡 = 理论回购年化（没登记理论的退回实付）
+    mx = max((qy(m) or 0) for m, _, _ in pts) or 1
     s = f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{T("币价 7 日涨跌 × 手续费动量", "7d price change × fee momentum")}" style="width:100%;max-width:760px;height:auto;display:block;margin:0 auto">'
     s += f'<line x1="{X(0):.1f}" x2="{X(0):.1f}" y1="{TP}" y2="{H - B}" stroke="var(--chart-axis)"/><line x1="{L}" x2="{W - R}" y1="{Y(0):.1f}" y2="{Y(0):.1f}" stroke="var(--chart-axis)"/>'
     lab = lambda x, y, a, t: f'<text x="{x}" y="{y}" text-anchor="{a}" font-size="12" fill="var(--text-muted)">{t}</text>'  # noqa: E731
@@ -4491,7 +4492,7 @@ def bb_quadrant_svg(rows, hi=None):
     s += lab((L + W - R) / 2, H - 8, "middle", T("手续费动量：近 7 日均 ÷ 近 28 日均 − 1（%）", "fee momentum: 7d avg ÷ 28d avg − 1 (%)"))
     s += f'<text transform="translate(12 {(TP + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--text-muted)">{T("币价 7 日涨跌（%）", "7d price change (%)")}</text>'
     for i, (m, x, y) in enumerate(pts):
-        r = 8 + 16 * ((m["yld"] or 0) / mx) ** 0.5
+        r = 8 + 16 * (max(qy(m) or 0, 0) / mx) ** 0.5
         c = f"var(--{lp_color(rows.index(m))})"
         cx, cy = X(x), Y(y)
         dim = hi is not None and rows.index(m) != hi
@@ -4517,7 +4518,7 @@ def bb_rule_dialog(rows):
             f'<ul style="line-height:1.8;padding-left:18px">'
             + li("理论日回购额 = 当日总手续费 × 协议留存 × 回购比例（捕获率 = 留存 × 回购比例）", "Rule-based daily buyback = daily fees × retained share × buyback share (capture = retained × buyback)")
             + li("年化回购率 = 每天「回购额 ÷ 当天市值」× 365，近 30 日取均值；实付、理论同口径", "Annualized rate = daily buyback ÷ that day’s market cap × 365, 30-day average; paid and rule-based use the same basis")
-            + li("兑现率 = 近 30 日实付 ÷ 理论；低于 50% 在读数后追加「兑现率偏低」", "Fulfilment = 30d paid ÷ rule-based; under 50% appends “low fulfilment” to the reading")
+            + li("兑现率 = 近 30 日实付 ÷ 理论；只在表格里看，不参与象限（象限按理论回购，不按每日实付）", "Fulfilment = 30d paid ÷ rule-based; shown in the table only and not used for the quadrant (quadrant follows theoretical buyback, not daily paid)")
             + li("手续费动量 = 近 7 日日均手续费 ÷ 近 28 日日均；大于 1 = 升温，等于 1 = 和近 28 日一样热", "Fee momentum = 7d avg fees ÷ 28d avg; above 1 = heating up, 1 = same pace as the last 28 days")
             + li("回购收益率 = 近 30 日年化回购额 ÷ 市值；回购市盈率 = 1 ÷ 收益率", "Yield = 30d annualized buyback ÷ market cap; buyback P/E = 1 ÷ yield")
             + li("池子 ÷ 市值 = DexScreener 最深池流动性 ÷ 市值；OI ÷ 市值 = Hyperliquid 永续未平仓 × 标记价 ÷ 市值", "LP / cap = deepest DexScreener pool liquidity ÷ market cap; OI / cap = Hyperliquid perp open interest × mark price ÷ market cap")
@@ -4580,7 +4581,7 @@ def bb_compare_section(matrix):
     sg = lambda v: f"{v:+.1%}" if v is not None else "—"  # noqa: E731
     card = lambda k, v, s_: f'<div class="glass hero" title="{esc(s_)}"><div class="k">{k}</div><div class="v" style="font-size:20px">{v}</div><div class="s">{s_}</div></div>'  # noqa: E731
     ser = [{"k": f"p{i}", "n": m["tk"]["符号"], "c": lp_color(i)} for i, m in enumerate(rows)]
-    PANES = [("q", T("象限", "Quadrant"), None, None, T("横轴 = 手续费动量，纵轴 = 币价 7 日涨跌，气泡越大年化回购收益率越高。落在哪个象限就是哪种读数：空拉盘预警 / 趋势共振主升 / 基本面先行 · 黄金坑 / 冰点观望。", "x = fee momentum, y = 7d price change, bigger bubble = higher annualized buyback yield. The quadrant gives the reading.")),
+    PANES = [("q", T("象限", "Quadrant"), None, None, T("横轴 = 手续费动量，纵轴 = 币价 7 日涨跌，气泡越大理论年化回购率越高（象限不看每日实付）。落在哪个象限就是哪种读数：空拉盘预警 / 趋势共振主升 / 基本面先行 · 黄金坑 / 冰点观望。", "x = fee momentum, y = 7d price change, bigger bubble = higher theoretical annualized buyback (quadrant ignores daily paid). The quadrant gives the reading.")),
              ("p", T("回购年化率", "Buyback rate (annualized)"), "pct1", None, T("每天的实付回购额 ÷ 当天市值，再 × 365 折成年化，每天算一个点。线越高 = 当天回购力度越大；图例和悬停都按数值从高到低排。", "Each day's paid buyback ÷ that day's market cap × 365. Higher line = stronger buyback that day; legend and hover are sorted high to low.")),
              ("d", T("日回购额", "Daily buyback"), "usd", None, T("每天实际回购（或销毁）的美元金额。", "Dollars actually bought back (or burned) each day.")),
              ("f", T("手续费动量", "Fee momentum"), "x", [{"v": 1, "label": "F7 = F28", "tone": "neutral"}], T("近 7 日日均手续费 ÷ 近 28 日日均。大于 1 = 手续费在升温，小于 1 = 在降温。", "7-day average fees ÷ 28-day average. Above 1 = fees heating up, below 1 = cooling.")),

@@ -15,7 +15,7 @@ FOCUS = {
     "pump.fun": ("pump.fun", "Solana"),
     "pons-v1":  ("Pons V1", "Robinhood Chain"),
     "pons-v2":  ("Pons V2", "Robinhood Chain"),
-    "pons-v3":  ("Pons V3", "Robinhood Chain"),
+    "pons-v3":  ("PONS(V3)", "Robinhood Chain"),
     # 2026-09-26 新增。⚠️ DefiLlama 对 stonkfun 的 fees 只记平台自己那份（=revenue），
     # 与 pump.fun 的 fees（含创作者费）不同口径，横向比较一律用 revenue。
     "stonkfun": ("StonkFun", "Solana"),

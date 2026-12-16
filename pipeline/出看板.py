@@ -27,7 +27,7 @@ SUPPLY = 1_000_000_000
 BURN_CHART_START = "2026-07-15"   # ⛔ 上线初期两笔一次性大额销毁不进趋势图（会把后面全部压成贴地直线）
 
 P, TOT = D["平台"], D["赛道Top60日总量"]
-NAME = {"pump.fun": "pump.fun", "pons-v2": "Pons V2", "pons-v1": "Pons V1", "pons-v3": "Pons V3",
+NAME = {"pump.fun": "pump.fun", "pons-v2": "Pons V2", "pons-v1": "Pons V1", "pons-v3": "PONS(V3)",
         "stonkfun": "StonkFun", "flap-sh": "Flap"}
 for _g, _gi in groups().items():
     NAME[_g] = _gi["名称"]
@@ -75,7 +75,7 @@ def rv(s, d):
     return None if last is None or d > last else 0.0
 
 
-PONS_MEMBERS = [m for m in (groups().get("pons-v2") or {"成员": ["pons-v1", "pons-v2", "pons-v3"]})["成员"] if m in P]   # config/launchpad_groups.json
+PONS_MEMBERS = [m for m in (groups().get("pons-v2") or {"成员": ["pons-v1", "pons-v2"]})["成员"] if m in P]   # config/launchpad_groups.json
 
 
 def pons(d):

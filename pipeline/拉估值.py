@@ -140,7 +140,7 @@ def main():
         pons_price = {}
     # 协议收入 = Pons 全部版本（config/launchpad_groups.json 的成员）逐日加总；发到各版本都有数的最后一天为止，
     # 任一版本接口失败 → 这一轮不更新 PONS 收入（下面 merge 会保留上次的序列），不拿缺版本的数冒充
-    members = (groups().get("pons-v2") or {"成员": ["pons-v1", "pons-v2", "pons-v3"]})["成员"]
+    members = (groups().get("pons-v2") or {"成员": ["pons-v1", "pons-v2"]})["成员"]
     parts = {m: llama(m, "dailyRevenue") for m in members}
     pons_rev, pons_rev_ok = {}, all(parts.values())
     if pons_rev_ok:
@@ -174,7 +174,7 @@ def main():
     if not pons_rev_ok:
         pons_rows = []
     tokens["PONS"] = {
-        "平台": "Pons（V1+V2+V3）", "链": "Robinhood Chain", "理论回购比例": 0.8,
+        "平台": "PONS(V1/V2)", "链": "Robinhood Chain", "理论回购比例": 0.8,
         "回购口径": "链上 Transfer→dEaD 当日销毁枚数 × 当日收盘价（人工执行，非合约强制）",
         "价格与市值来源": f"GeckoTerminal 池 {PONS_POOL} 日线 × (10亿 − 日末累计销毁)",
         "序列": merge((prev_tok.get("PONS") or {}).get("序列"), pons_rows),
