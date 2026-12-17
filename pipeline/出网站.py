@@ -472,6 +472,8 @@ ASSET_SRC = {"site.css": ST.SITE_CSS, "ui.js": ST.UI_JS, "share.js": ST.SHARE_JS
              "core.js": open(os.path.join(ROOT, "core", "web", "core.js"), encoding="utf-8").read(),
              "core.css": open(os.path.join(ROOT, "core", "web", "core.css"), encoding="utf-8").read(),
              "leaders.js": open(os.path.join(ROOT, "core", "web", "leaders.js"), encoding="utf-8").read(),
+             "near.js": open(os.path.join(ROOT, "core", "web", "near.js"), encoding="utf-8").read(),
+             "near.css": open(os.path.join(ROOT, "core", "web", "near.css"), encoding="utf-8").read(),
              "alpha.js": open(os.path.join(ROOT, "alpha", "web", "alpha.js"), encoding="utf-8").read(),
              "alpha.css": open(os.path.join(ROOT, "alpha", "web", "alpha.css"), encoding="utf-8").read()}
 ASSET_URL = {k: f"/assets/{k}?v={hashlib.md5(v.encode('utf-8')).hexdigest()[:10]}" for k, v in ASSET_SRC.items()}
@@ -4943,10 +4945,28 @@ def write_leaders_data():
     d = load(os.path.join(src, "radar_summary.json"))
     G["LEADERS"] = d
     if not d:
+        copy_near_data()
         return
     out = os.path.join(SITE, "data", "leaders")
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(src, out)
+    copy_near_data()
+
+
+NEAR_APIS = ("supply", "yields", "valuation", "signals", "red-team", "microstructure")
+
+
+def copy_near_data():
+    """data/leaders/near（core/leaders/near/near_daily.py 产出）→ site/data/leaders/near：六份 API + page.json；缓存不上站。"""
+    src = os.path.join(DATA, "leaders", "near")
+    G["NEAR"] = load(os.path.join(src, "page.json"))
+    if not G["NEAR"]:
+        return
+    out = os.path.join(SITE, "data", "leaders", "near")
+    os.makedirs(out, exist_ok=True)
+    for k in NEAR_APIS + ("page",):
+        if os.path.exists(os.path.join(src, k + ".json")):
+            shutil.copyfile(os.path.join(src, k + ".json"), os.path.join(out, k + ".json"))
 
 
 def core_home_card():
@@ -5053,6 +5073,39 @@ def build_core():
          extra_head=f'<link rel="stylesheet" href="{ASSET_URL["core.css"]}">', scripts=f'<script src="{ASSET_URL["core.js"]}" defer></script><script src="{ASSET_URL["leaders.js"]}" defer></script>',
          desc=T("核心标的的基本面、资金面、技术面每日观测：协议收入趋势、估值、解锁、成交额榜、均线与回撤，加建仓条件检查和风险提示。",
                 "Daily fundamentals, flows and technicals for core assets: revenue trend, valuation, unlocks, volume board, MAs and drawdowns, with an entry checklist and risk alerts."))
+
+
+def build_near():
+    """/core/near/：NEAR 单币监控页（V2.1，部署包 2026-12-17）。首屏读数写进 HTML，near.js 拉 page.json 再整页刷新（数据每小时更新，HTML 每天出）。
+    公开研究页：和 /core/#leaders 的自用决策台不同，这一页按部署包合规清单写，不出仓位比例和买卖指令。"""
+    P = G.get("NEAR")
+    cr = crumbs([(T("龙头选币", "Leader Picks"), "/core/"), ("NEAR", None)])
+    hero = ""
+    if P:
+        v, rt = P["api"]["valuation"], P["api"]["red-team"]
+        a, o = v.get("model_a") or {}, v.get("odds") or {}
+        met = a.get("status_label") == "CONDITIONS_MET"
+        n = {k: sum(1 for r in rt["rules"] if r["light"] == k) for k in ("RED", "YELLOW", "GREEN")}
+        fx = lambda x, d=2: "—" if x is None else f"{x:.{d}f}"
+        p0 = v.get("p0_usd")
+        nr_zh = f"{n['RED']} 红 {n['YELLOW']} 黄 {n['GREEN']} 绿"
+        nr_en = f"{n['RED']} red, {n['YELLOW']} yellow, {n['GREEN']} green"
+        hero = (f'<section class="nr-hero"><div class="nr-sub">{T("模型状态", "Model status")} · {esc(a.get("status_label") or "—")} · gate_status: <b>{esc(rt["overall_gate_status"])}</b></div>'
+                f'<h2>{T("估值与赔率条件满足（观察名单）", "Valuation and odds conditions met (watchlist)") if met else T("模型状态：估值条件未满足（观察名单）", "Model status: valuation condition not met (watchlist)")}</h2>'
+                f'<p>{T("现价", "Price")} <b class="num">${fx(p0, 4)}</b> · EV/P₀ <b class="num">{fx(v.get("ev_multiple"))}x</b> · '
+                f'{T("弱牛对尾部", "Weak bull vs tail")} <b class="num">{fx(o.get("weak_bull_vs_tail"))} : 1</b>（{T("3:1 线", "3:1 line")} ${v.get("review_line_3to1_usd")}）· '
+                f'R1–R5 {T(nr_zh, nr_en)}</p></section>')
+    else:
+        hero = f'<div class="ld-empty">{T("NEAR 数据还没生成。", "NEAR data not generated yet.")}</div>'
+    ver = (P or {}).get("generated_at_utc", "").replace(":", "")
+    body = f"""{cr}
+<div class="ph"><div><div class="eyebrow">Leader Picks · NEAR</div><h1>{T("NEAR Protocol 单币监控", "NEAR Protocol monitor")} {_info(T("V2.1 模型：2029-04 四情景估值与赔率（模型 A）、BTC 宏观与动量观测（模型 B）、R1–R5 冻结红队灯和 D0–D5 维度证据。现价、汇率、Intents 收入每小时 / 每天自动更新，取数失败沿用上次有效值并标注；人工字段各带 as_of 日期。公开研究页，只给模型状态和过程记录，不构成投资建议。", "V2.1 model: 2029-04 scenario valuation & odds (Model A), BTC macro & momentum (Model B), frozen R1–R5 red-team lights and D0–D5 evidence. Price, FX and Intents revenue refresh hourly / daily; failed fetches keep the last valid value and are flagged. Research only, not investment advice."), T("NEAR 页说明", "About this page"))}</h1></div></div>
+<div id="near" data-src="/data/leaders/near/page.json" data-v="{esc(ver)}">{hero}</div>
+<noscript><p class="muted">{T("图表与证据台账需要开启 JavaScript。", "Charts and the evidence ledger need JavaScript.")}</p></noscript>"""
+    emit("core/near/index.html", T(f"NEAR Protocol 单币监控 · {BRAND}", f"NEAR Protocol Monitor · {BRAND_EN}"), body, active="core",
+         extra_head=f'<link rel="stylesheet" href="{ASSET_URL["near.css"]}">', scripts=f'<script src="{ASSET_URL["near.js"]}" defer></script>',
+         desc=T("NEAR Protocol 单币监控：2029 情景估值与赔率、BTC 宏观与动量、NEAR Intents 收入、R1–R5 风险灯与证据台账，数据每小时更新。",
+                "NEAR Protocol monitor: 2029 scenario valuation and odds, BTC macro and momentum, NEAR Intents revenue, R1–R5 risk lights and an evidence ledger, refreshed hourly."))
 
 
 # ---------------------------------------------------------------- Alpha 雷达（alpha/：雷达读 data/alpha/alpha_latest.json；方法论 / 案例库 / 进度读 alpha/research/*.md）
@@ -8429,6 +8482,8 @@ def build_misc(logs, weeks, months):
                 red.append(f"{pre}/launchpad/platforms/{m}/ {pre}/launchpad/platforms/{g}/ 301")
             for pre in ("launchpad/platforms", "en/launchpad/platforms"):
                 shutil.rmtree(os.path.join(SITE, pre, m), ignore_errors=True)
+    # NEAR 单币页的 6 个只读 API：静态 JSON，Cloudflare Pages 200 改写（不跳转、地址不变）
+    red += [f"/api/near/{k} /data/leaders/near/{k}.json 200" for k in NEAR_APIS]
     if red:
         write("_redirects", "\n".join(red) + "\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n")
@@ -8593,6 +8648,7 @@ def main():
         build_leg_tracker()
         build_coil()
         build_core()
+        build_near()
         build_alpha()
         build_rwa()
         build_ai_agent()

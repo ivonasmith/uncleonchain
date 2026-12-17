@@ -1,0 +1,469 @@
+{
+  "schema_version": "near-dashboard-v2.1.0",
+  "asset": {
+    "symbol": "NEAR",
+    "name": "NEAR Protocol",
+    "route": "/core/near/",
+    "category": "L1_AND_AI_INFRA",
+    "excluded_non_mainstream": [
+      "MONTRA"
+    ]
+  },
+  "timestamps": {
+    "audit_baseline_utc": "2026-11-21T23:59:59Z",
+    "audit_anchor_block": 225626526,
+    "live_snapshot_utc": "2026-12-17T13:18:00Z",
+    "target_horizons": {
+      "h_2028": "2028-04-30",
+      "h_2029": "2029-04-30",
+      "h_2030": "2030-04-30"
+    }
+  },
+  "upstream_macro_readonly": {
+    "source_route": "/macro/",
+    "btc_price_usd_2026_12_17": 45553.88,
+    "btc_price_as_of": "2026-12-17T13:20:00Z",
+    "audit_w46_regime": "MACRO_HEADWIND_CAUTION",
+    "btc_proxy_state": "CONTRACTION",
+    "note": "Read-only upstream injection from uncleonchain.com/macro/. Do not override inside /core/near/."
+  },
+  "market_snapshot": {
+    "live_price_usd": 2.32525,
+    "live_price_as_of": "2026-12-17T13:18:00Z",
+    "live_price_day_open_usd": 2.2579,
+    "live_price_source": "Live FX/Spot feed (UTC); production cron pulls Binance Spot NEARUSDT",
+    "audit_price_usd_2026_11_21": 2.893,
+    "ath_usd_binance_2022_01_14": 20.6,
+    "pulse_peak_usd_2026_10_12": 6.0,
+    "pulse_start_usd_2026_08_11": 1.54,
+    "pulse_gain_pct_unrounded_note": 290.12,
+    "supply_s0_2026_11_21": 1312345780,
+    "supply_s2029_path_a": 1377400000,
+    "market_cap_at_audit_usd": 3796616341.54,
+    "status": "executed"
+  },
+  "model_parameters_v2_1": {
+    "client_discount_nearcore": 0.125,
+    "gas_burn_rate_annual": 0.00024,
+    "gas_burn_usd_annual_ref": 900000.0,
+    "stake_ratio_ref": 0.45,
+    "stake_ratio_block_measured": 0.4544,
+    "validator_commission_median": 0.05,
+    "lst_reward_fee": 0.1,
+    "lst_validator_commission_overlay": 0.05,
+    "lst_annual_friction": 0.005,
+    "etf_sponsor_fee_nrr": 0.0075,
+    "etf_staking_reward_fee_nrr": 0.33,
+    "etf_staking_ratio_nrr_audit_11_20": 0.9685,
+    "etf_staking_ratio_nrr_latest_12_12": 0.9952,
+    "hsp029_path_a_net_inflation": {
+      "2027": 0.02261,
+      "2028": 0.01845,
+      "2029": 0.01573
+    },
+    "hsp029_path_a_gross_issuance": {
+      "2027": 0.02291,
+      "2028": 0.01876,
+      "2029": 0.01603
+    },
+    "scenarios_2029_04": [
+      {
+        "id": "tail",
+        "label": "Extreme Tail (R4 incident or R1+R5 falsified)",
+        "prob": 0.2,
+        "target_usd": 0.75,
+        "target_range_usd": [
+          0.5,
+          1.0
+        ],
+        "revenue_bridge_2029": "Intents $40B x 2.0bps ($8M) + Gas $1M + AI $0 = $9M",
+        "fundamental_anchor_usd": 0.11,
+        "fundamental_multiple": 20,
+        "non_cf_premium_share": null
+      },
+      {
+        "id": "weak_bull",
+        "label": "Weak Bull (AI absent + fee compression)",
+        "prob": 0.45,
+        "target_usd": 3.63,
+        "target_range_usd": [
+          2.8,
+          4.35
+        ],
+        "target_derivation_note": "Strictly applies 12.5% nearcore discount to $5.2T x 0.11% / 1,377.4M = $4.15 -> $3.63",
+        "revenue_bridge_2029": "Intents $100B x 2.5bps ($25M) + Gas $1.5M + AI $3.5M = $30M",
+        "fundamental_anchor_usd": 0.76,
+        "fundamental_multiple": 40,
+        "non_cf_premium_share": 0.7906
+      },
+      {
+        "id": "base",
+        "label": "Base Case (Intents scale + modest AI beta)",
+        "prob": 0.25,
+        "target_usd": 7.0,
+        "target_range_usd": [
+          6.0,
+          8.0
+        ],
+        "stress_test_note": "2bps fee compression only -> $50M ($1.27); dual stress (2bps + AI $5M) -> $37M ($0.94)",
+        "revenue_bridge_2029": "Intents $150B x 3.0bps ($45M) + AI $18M + Gas $2M = $65M",
+        "fundamental_anchor_usd": 1.65,
+        "fundamental_multiple": 40,
+        "non_cf_premium_share": 0.7643
+      },
+      {
+        "id": "bull",
+        "label": "Optimistic Supercycle (AI leader + Intents share)",
+        "prob": 0.1,
+        "target_usd": 15.0,
+        "target_range_usd": [
+          12.0,
+          18.0
+        ],
+        "revenue_bridge_2029": "Intents $300B x 3.5bps ($105M) + AI $60M + Gas $5M = $170M",
+        "fundamental_anchor_usd": 5.4,
+        "fundamental_multiple": 50,
+        "non_cf_premium_share": 0.64
+      }
+    ],
+    "thresholds": {
+      "min_ev_multiple": 2.0,
+      "min_weak_bull_vs_tail_odds": 3.0,
+      "fundamental_floor_usd": 0.22,
+      "review_line_formula": "(W + 3 * T) / 4",
+      "review_line_sensitivity_note": "Every $0.40 change in weak-bull target W moves the 3:1 review threshold by $0.10."
+    },
+    "validator_cost_dual_track": {
+      "bare_metal_hsp029_usd_yr": 6000,
+      "standard_node_usd_yr": 2400,
+      "institutional_ops_usd_yr": 60000,
+      "terminal_issuance_rate": 0.016,
+      "gross_staking_yield_at_45pct_model": 0.032,
+      "gross_staking_yield_official_note": "Official HSP-029 text cites 3.37% under a slightly lower assumed staking ratio than the model's 45% (3.20%)."
+    }
+  },
+  "live_verified_updates_2026_12": {
+    "near_intents_defillama": {
+      "as_of": "2026-12-17",
+      "source_url": "https://defillama.com/protocol/near-intents",
+      "status": "executed",
+      "tvl_usd": 136290000,
+      "tvl_ath_usd": 267080000,
+      "tvl_ath_date": "2026-09-28",
+      "bridge_volume_30d_usd": 4835000000,
+      "bridge_volume_7d_usd": 587230000,
+      "bridge_volume_cumulative_usd": 43039000000,
+      "fees_30d_usd": 10950000,
+      "revenue_30d_usd": 2120000,
+      "holders_revenue_30d_usd": 2120000,
+      "holders_revenue_cumulative_usd": 10450000,
+      "buyback_custody_note": "Audit flagged buybacks.multisignature.near holds bought tokens in treasury multisig rather than verified permanent burn; verify on-chain burn address before classifying as permanent burn.",
+      "distribution_concentration_note": "Audit snapshot showed SwapKit contributed ~35% of volume while generating ~61% of fees.",
+      "quarterly_usd": [
+        {
+          "quarter": "2026-Q1",
+          "gross_protocol_rev": 12130000,
+          "cost_of_rev": 10550000,
+          "gross_profit": 1590000,
+          "holders_net_income_buyback": 760310,
+          "complete": true
+        },
+        {
+          "quarter": "2026-Q2",
+          "gross_protocol_rev": 9320000,
+          "cost_of_rev": 7820000,
+          "gross_profit": 1500000,
+          "holders_net_income_buyback": 1500000,
+          "complete": true
+        },
+        {
+          "quarter": "2026-Q3",
+          "gross_protocol_rev": 14430000,
+          "cost_of_rev": 11370000,
+          "gross_profit": 3070000,
+          "holders_net_income_buyback": 3070000,
+          "complete": true
+        },
+        {
+          "quarter": "2026-Q4_YTD_Dec17",
+          "gross_protocol_rev": 21510000,
+          "cost_of_rev": 16380000,
+          "gross_profit": 5130000,
+          "holders_net_income_buyback": 5130000,
+          "complete": false,
+          "days_elapsed": 78
+        }
+      ],
+      "monthly_usd": [
+        {
+          "month": "2026-09",
+          "fees": 7330000,
+          "revenue": 1840000,
+          "holders_revenue": 1840000,
+          "complete": true
+        },
+        {
+          "month": "2026-10",
+          "fees": 6390000,
+          "revenue": 2190000,
+          "holders_revenue": 2190000,
+          "complete": true
+        },
+        {
+          "month": "2026-11",
+          "fees": 7980000,
+          "revenue": 1550000,
+          "holders_revenue": 1550000,
+          "complete": true
+        },
+        {
+          "month": "2026-12_MTD_17",
+          "fees": 7140000,
+          "revenue": 1390000,
+          "holders_revenue": 1390000,
+          "complete": false
+        }
+      ],
+      "security_incident_2026_10_01": {
+        "date": "2026-10-01",
+        "chain": "BSC",
+        "technique": "Omni Bridge / Bridge Logic Flaw",
+        "amount_usd": 3800000,
+        "recovery_status": "RECOVERED_IN_FULL",
+        "recovery_date": "2026-10-03",
+        "summary": "Exploiter returned the full $3.8M after a 48-hour ultimatum; services paused temporarily (~12h on 11 networks), patched, and resumed. Below $10M R4 red-line threshold.",
+        "source_urls": [
+          "https://defillama.com/protocol/near-intents",
+          "https://newscord.org/article/near-intents-pauses-services-after-38-million-omni-bridge-exploit-patches-bug-an--Story_20261001_NEARIntentshitby38midf93a453"
+        ]
+      }
+    },
+    "bitwise_nrr_etf": {
+      "source_url": "https://www.bitwiseetfs.com/single-asset/nrr",
+      "ticker": "NRR",
+      "exchange": "NYSE Arca",
+      "isin": "US0919521015",
+      "status": "executed",
+      "holdings_as_of": "2026-12-11",
+      "near_in_trust": 27104440.19,
+      "market_value_usd": 68845278.09,
+      "near_per_share_holdings_table": 5.2426,
+      "audit_baseline_2026_11_20_near": 14661808.4,
+      "pct_change_since_audit": 84.86,
+      "staking_as_of": "2026-12-12",
+      "gross_staking_reward_rate": 0.0508,
+      "net_staking_reward_rate": 0.034,
+      "current_pct_staked": 0.9952,
+      "target_pct_staked": 1.0,
+      "product_details_as_of": "2026-12-10",
+      "nav_usd": 14.04,
+      "market_price_usd": 13.95,
+      "premium_discount_pct": -0.67,
+      "aum_usd": 72890000,
+      "shares_outstanding": 5190000,
+      "daily_volume_shares": 98605,
+      "sponsor_fee": 0.0075,
+      "staking_fee_disclosure": "Per prospectus, ~33% of staking rewards cover staking-related fees shared among Attestant (Bitwise affiliate), Coinbase Custody Trust Co., and Bitwise. Protocol-level ~48h unbonding is separate from secondary-market ETF trading and AP creation/redemption settlement.",
+      "share_dilution_framing": "Report NEAR-share changes relative to total network supply separately from per-share NEAR token accumulation (which remains positive before total-supply dilution)."
+    },
+    "svrn_inc_dat": {
+      "legal_name": "SVRN, Inc. (formerly OceanPal Inc.; SovereignAI subsidiary)",
+      "ticker": "SVRN",
+      "status": "contested",
+      "audit_holdings_near_approx": 55500000,
+      "audit_pct_staked_note": ">90%",
+      "audit_mnav_approx": 1.07,
+      "audit_debt_note": "Based on unaudited disclosures prior to 2025 Form 20-F completion; reclassification of preferred instruments could alter liability/mNAV figures.",
+      "delisting_notice_date": "2026-10-30",
+      "hearing_update_date": "2026-12-01",
+      "hearing_outcome": "Granted extended stay by Nasdaq Hearings Panel; shares continue trading pending compliance proceedings.",
+      "accounting_update": "Expects to reflect reclassification of Series C and Series D Preferred Stock to temporary equity as a revision of prior-period amounts in the 2025 Annual Report; may require additional adjustments or restatements.",
+      "compliance_note": "Late 20-F filing typically impacts Form F-3 short-form registration eligibility; delisting risk does not automatically force NEAR liquidation.",
+      "source_url": "https://www.nasdaq.com/articles/svrn-granted-extended-stay-nasdaq-hearings-panel"
+    },
+    "near_ai_security_incident": {
+      "attack_date": "2026-11-08",
+      "initial_disclosure_date": "2026-11-09",
+      "servers_shutdown_date": "2026-11-21",
+      "latest_update_date": "2026-11-25",
+      "status": "executed",
+      "third_party_audit_status": "unknown",
+      "summary": "Unauthorized party exploited an SGLang RCE vulnerability in confidential inference runtime on Nov 8 (may have observed confidential-mode requests in flight; per official statement, TEE hardware isolation boundary itself was not reported breached and stored Private Chat/uploads showed no access evidence). Nov 25 update established unauthorized access from as early as Nov 8 to two servers hosting older IronClaw agents; both servers shut down Nov 21 and identifiable owners notified.",
+      "source_url": "https://near.ai/blog/security-incident-report-sglang-vulnerability"
+    },
+    "hsp_029_inflation": {
+      "vote_passed_date": "2026-11-02",
+      "ratified_date": "2026-11-16",
+      "status": "rule",
+      "summary": "HSP-029 ratified after Security Council review window closed with no veto. Lowers max annual issuance from 2.5% to 1.6% over a 24-month on-chain ramp; 90-day grace period / validator upgrade implementation pending.",
+      "measured_sep_2026_rate": 0.0245,
+      "bare_metal_validator_note": "HSP-029 assumed $500/mo ($6,000/yr) block producer cost and $200/mo ($2,400/yr) standard node cost; ~24 of 405 pools fell below self-sustaining threshold (mostly negligible stake weight).",
+      "source_urls": [
+        "https://www.near.org/blog/near-inflation-rate-reducing-to-1-6-percent",
+        "https://gov.near.org/t/hsp-029-establish-a-24-month-issuance-ramp-to-1-6-target-rate-of-near-token-emissions/42644"
+      ]
+    }
+  },
+  "governance_and_security_metrics": {
+    "snapshot_block": 225626526,
+    "account_level_nakamoto": 10,
+    "top_9_accounts_stake_pct": 0.333046,
+    "entity_clustered_nakamoto": 9,
+    "entity_cluster_note": "Merging figment (~4.9%) and ledgerbyfigment (~3.9%) drops Nakamoto coefficient from 10 to 9 (only 0.0287 percentage points above the R4 threshold <8).",
+    "mpc_threshold": "11-of-16",
+    "mpc_contract": "v1.signer.state",
+    "gas_burn_upgrade_note": "HSP-027 (passed 2026-07-06) / protocol v87 (nearcore 2.14.x); 100% gas burn implemented (~$0.90M / $3.80B = 0.024% annual supply equivalent at audit snapshot)."
+  },
+  "historical_fingerprint_2020_10_to_2026_11": {
+    "sample_days": 2230,
+    "sample_weeks": 317,
+    "data_sha256_prefix": "sha256:1beba8bc...d3",
+    "ai_era_2023_onwards": {
+      "btc_week_down_gt_5pct_ols_beta": 2.14,
+      "btc_week_down_gt_5pct_pos_prob": 0.0769,
+      "btc_week_up_gt_5pct_ols_beta": 1.67,
+      "btc_week_up_gt_5pct_outperform_prob": 0.6098,
+      "rolling_90d_beta_audit": 1.72,
+      "rolling_90d_beta_pctile": 0.871
+    },
+    "btc_4state_annualized_returns": {
+      "CONTRACTION": {
+        "days": 846,
+        "near_ann_return": -0.5873,
+        "excess_vs_btc_pp": -68.94,
+        "max_dd": -0.7241
+      },
+      "EXPANSION": {
+        "days": 827,
+        "near_ann_return": 1.2744,
+        "excess_vs_btc_pp": 108.6,
+        "best_lag_days": 0
+      }
+    },
+    "double_up_pulses": {
+      "count_gt_100pct": 15,
+      "completed_12w_count": 14,
+      "halved_within_12w_count": 10,
+      "median_gain_pct": 1.867,
+      "median_duration_weeks": 7.29,
+      "median_giveback_4w": 0.442,
+      "median_giveback_8w": 0.488,
+      "median_giveback_12w": 0.532
+    },
+    "ai_catalyst_half_life": {
+      "gtc_2024_runup_excess_vs_btc": 0.382,
+      "gtc_2026_runup_excess_vs_btc": 0.311,
+      "median_half_life_days": 14,
+      "tao_up_gt_30pct_week_samples": 6,
+      "near_outperform_tao_count": 0
+    },
+    "path_risk_bootstrap_note": "V1 audit reference at $2.65 entry (10,000 x 127-week block bootstrap; recompute live from current P0 in production backend): prob of touching -40% = 71.93%, -55% = 56.32%, -70% = 38.31%.",
+    "bear_week_lower_wick_p90": 0.1209,
+    "bear_week_lower_wick_p95": 0.1444
+  },
+  "red_team_r1_r5_frozen": [
+    {
+      "id": "R1",
+      "name": "Value Capture & Intents Monetization",
+      "yellow_trigger": "Intents 30d volume drawdown >40% from peak; OR claimed buyback lacks verifiable on-chain burn (<80% executed or unknown).",
+      "red_trigger": "Intents rolling 90d annualized net protocol revenue falls for 2 consecutive quarters AND <$15M; OR gas burn + verified permanent burn <10% of new issuance value for 2 consecutive quarters without capture-bps improvement.",
+      "current_light": "YELLOW",
+      "gate_status": "NON_BLOCKING",
+      "evidence_2026_12_17": "Rolling 90d annualized net rev exceeds $15M (Sep-Nov $5.58M x4 = $22.32M; Q4 YTD $5.13M / 78d = ~$24.01M ann.), while buyback multisig vs permanent burn verification remains flagged."
+    },
+    {
+      "id": "R2",
+      "name": "Inflation Governance & Institutional/DAT Flows",
+      "yellow_trigger": "HSP-029 validator upgrade delayed behind window; OR SVRN mNAV <0.7x / key liability terms unknown; OR ETF/ETP net outflows 4 consecutive weeks.",
+      "red_trigger": "HSP-029 not active on mainnet by 2027 Q2; OR SVRN sells >10% / defaults; OR combined NRR + EU ETP coin count drops >10% in 3 months; OR foundation/vesting CEX net inflow >1.5% circulating in 30d.",
+      "current_light": "YELLOW",
+      "gate_status": "NON_BLOCKING",
+      "evidence_2026_12_17": "Bitwise NRR holdings increased from 14.66M (11-20) to 27.10M NEAR (12-11); SVRN remains on Nasdaq extended stay (12-01) pending 2025 20-F preferred-stock reclassification."
+    },
+    {
+      "id": "R3",
+      "name": "Dual-Track Competitor Diversion",
+      "yellow_trigger": "Intents share drops >15% in 1 quarter; OR NEAR/TAO underperforms >25% in 1 quarter.",
+      "red_trigger": "Intents share drops >30% over 2 consecutive quarters AND NEAR/TAO + NEAR/SOL simultaneously make 24M lows and remain below 200D MA for 2 consecutive quarters.",
+      "current_light": "GREEN",
+      "gate_status": "NON_BLOCKING",
+      "evidence_2026_12_17": "Audit showed all 3 FX pairs +29% to +36% above 200D MA as of 11-21; production cron updates daily from Binance OHLCV."
+    },
+    {
+      "id": "R4",
+      "name": "Sovereign Credit, Cross-Chain & Decentralization",
+      "yellow_trigger": "Active validators shrink >20% QoQ or Nakamoto 8-12; OR non-fund-loss AI/TEE security incident pending 3rd-party audit.",
+      "red_trigger": "Mainnet outage >1h; OR MPC/Omnibridge loss >$10M; OR entity Nakamoto <8 or top 5 >50%; OR severe confidential-inference key breach.",
+      "current_light": "YELLOW",
+      "gate_status": "NON_BLOCKING",
+      "evidence_2026_12_17": "Entity Nakamoto = 9 (0.0287pp above <8 red line); Oct 1 BSC Omni Bridge $3.8M (<$10M) recovered in full Oct 3; Nov 8 SGLang/IronClaw incident updated Nov 25, awaiting public 3rd-party audit."
+    },
+    {
+      "id": "R5",
+      "name": "AI Narrative Monetization Check",
+      "yellow_trigger": "Shade Agents / IronClaw / private inference lack public independent billing data (unknown); OR AI subsidies >50% of fees.",
+      "red_trigger": "By 2027 Q2, no verifiable 3rd-party paid AI revenue (annualized <$5M and unknown) AND core dev MAU drops >25% for 3 consecutive quarters.",
+      "current_light": "YELLOW",
+      "gate_status": "NON_BLOCKING",
+      "evidence_2026_12_17": "Third-party paid AI inference revenue remains unknown; Electric Capital snapshot (~302 FT / ~958 total MAU) shows no 3-quarter >25% decline."
+    }
+  ],
+  "dimensions_d0_d5": [
+    {
+      "id": "D0",
+      "label": "Upstream Macro & Regime",
+      "grade": "D",
+      "summary": "BTC macro headwind / contraction regime"
+    },
+    {
+      "id": "D1",
+      "label": "Supply, HSP-029 & Real Share Yield",
+      "grade": "B",
+      "summary": "HSP-029 ratified Nov 16; near-full circulation"
+    },
+    {
+      "id": "D2",
+      "label": "Economic GDP & Intents Revenue",
+      "grade": "C+",
+      "summary": "Q4 YTD strong ramp; SwapKit concentration & burn verification pending"
+    },
+    {
+      "id": "D3",
+      "label": "Institutional ETF & DAT Structure",
+      "grade": "B-",
+      "summary": "NRR up to 27.10M NEAR; SVRN 20-F reclassification pending"
+    },
+    {
+      "id": "D4",
+      "label": "Valuation & Odds Symmetry",
+      "grade": "C",
+      "summary": "EV/P0 >2.0x at $2.325, but weak-bull/tail odds <3.0x"
+    },
+    {
+      "id": "D5",
+      "label": "Sovereign Credit & Security",
+      "grade": "C-",
+      "summary": "Entity Nakamoto=9; SGLang Nov 25 update awaits 3rd-party audit"
+    }
+  ],
+  "api_endpoints": [
+    "/api/near/supply",
+    "/api/near/yields",
+    "/api/near/valuation",
+    "/api/near/signals",
+    "/api/near/red-team",
+    "/api/near/microstructure"
+  ],
+  "compliance": {
+    "gate_status_enum": [
+      "BLOCKING",
+      "NON_BLOCKING"
+    ],
+    "model_labels": {
+      "model_a": "Model A: Valuation & Odds Status",
+      "model_b": "Model B: Trend & Momentum Observation"
+    },
+    "conflict_of_interest_placeholder": "DISCLOSURE (fill prior to public launch): As of publication date, the author and affiliates [hold / do not hold] NEAR, NRR, or SVRN securities, and have [no] paid research, sponsorship, or commercial relationship with the NEAR Foundation, Bitwise, or SVRN, Inc.",
+    "disclaimer": "All scenario prices, annualized metrics, and odds ratios are hypothetical outputs of explicitly stated model assumptions for research transparency only. They do not constitute price forecasts, investment advice, solicitations, or trading instructions."
+  }
+}

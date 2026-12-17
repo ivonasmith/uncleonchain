@@ -1,0 +1,37 @@
+# 临时：NEAR V2.1 分支预览实跑（沙盒连不上币安 / DefiLlama，在 Actions 里真跑一次，把产出提交回分支）。合并前删除。
+name: NEAR 预览实跑（临时）
+
+on:
+  push:
+    branches: [claude/near-v2.1]
+    paths: ["core/leaders/near/**", ".github/workflows/near-preview.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: near-preview
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 采集 + 校验
+        run: |
+          mkdir -p data/leaders/near
+          { python3 core/leaders/near/near_daily.py; echo "exit=$?"; python3 core/leaders/near/test_near.py | tail -3; } 2>&1 | tee data/leaders/near/preview_run.txt
+      - name: 提交回分支
+        run: |
+          git config user.name "uncleonchain-bot"
+          git config user.email "bot@uncleonchain.com"
+          git add data/leaders/near
+          git diff --cached --quiet && exit 0
+          git commit -m "NEAR 预览实跑 $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
