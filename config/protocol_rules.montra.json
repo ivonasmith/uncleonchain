@@ -38,7 +38,9 @@
     "whale_40pct_watch": {
       "address": "0x85ef5add0140bb2c8dd752655d7d2694bff6d235",
       "label": "疑似 25% 空投 + 15% 运营聚合多签（未证实；官方无公开说明）",
-      "note": "链上 2026-12-16 余额 369,997,500，占供应 42.7%；是否 Safe 多签未验证"
+      "note": "链上 2026-12-16 余额 369,997,500，占供应 42.7%；是否 Safe 多签未验证",
+      "verification": "unverified_safe",
+      "attribution": "contested"
     },
     "s2_airdrop_vault": {
       "address": null,
@@ -50,11 +52,15 @@
     "gt_chain": "elysium"
   },
   "thresholds": {
-    "daily_fee_floor_usd": 25000,
     "e30_green": 0.8,
     "e30_yellow": 0.5,
     "zero_buyback_red_days": 7,
-    "low_fee_yellow_days": 7
+    "rev7_yellow_usd": 5000,
+    "rev7_yellow_days": 7,
+    "rev7_red_usd": 2860,
+    "rev7_red_days": 14,
+    "whale_out_yellow_tokens": 5000000,
+    "whale_out_red_tokens": 20000000
   },
   "_note": "理论回购 = DefiLlama 协议收入（= 交易额×0.4% 进 ProtocolFeeVault）× 70%；即交易额的 0.28%。旧口径「总手续费×50%×70%=35%」已作废。",
   "protocol_fee_basis": "trade_volume",
@@ -62,5 +68,6 @@
   "stakers_ratio": 0.05,
   "effective_buyback_bps_of_volume": 28,
   "theory_basis": "defillama_protocol_revenue",
-  "rule_source": "https://montramarkets.xyz/docs/protocol（Grok 转述；站内未直接抓到，页面 montraxyz.com / montralaunch.com 返回 403/402）"
+  "rule_source": "https://montramarkets.xyz/docs/protocol（Grok 转述；站内未直接抓到，页面 montraxyz.com / montralaunch.com 返回 403/402）",
+  "_thresholds_note": "黄灯：7 日日均协议收入 < $5,000（日回购 < $3,500）连 7 日；红灯：< $2,860（日回购 < $2,000）连 14 日；巨鲸单笔转出 ≥5M 黄、≥20M 红(R1)。2026-12-17 投研复核拍板。"
 }

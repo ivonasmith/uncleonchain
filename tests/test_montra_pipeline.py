@@ -37,28 +37,40 @@ def test_full_address_and_events_gives_E():
     assert M.fulfilment(7000, 10000, r, burner_events_ok=False)["status"] == "gray"
 
 
-def test_whale_outflow_triggers_r1_red():
-    d = M.whale_delta_7d([1000] * 7 + [900])
-    assert d == -100
-    s = M.alert_state(e30=0.9, whale_delta=d, zero_days=0, low_fee_days=0, airdrop_announced_unlocked=False, rules=R)
-    assert s["state"] == "red"
+KW = dict(e30=0.9, whale_max_out=0, zero_days=0, rev_yellow_days=0, rev_red_days=0, airdrop_announced_unlocked=False, rules=R)
+
+
+def test_whale_single_out_5m_yellow_20m_red_r1():
+    assert M.alert_state(**{**KW, "whale_max_out": 5_000_000})["state"] == "yellow"
+    assert M.alert_state(**{**KW, "whale_max_out": 4_999_999})["state"] == "green"
+    s = M.alert_state(**{**KW, "whale_max_out": 20_000_000})
+    assert s["state"] == "red" and "R1" in s["reasons"][0]
 
 
 def test_seven_zero_buyback_days_triggers_r2_red():
     z = M.zero_buyback_streak([5, 0, 0, 0, 0, 0, 0, 0])
     assert z == 7
-    s = M.alert_state(e30=0.9, whale_delta=0, zero_days=z, low_fee_days=0, airdrop_announced_unlocked=False, rules=R)
-    assert s["state"] == "red"
+    assert M.alert_state(**{**KW, "zero_days": z})["state"] == "red"
 
 
-def test_yellow_and_green_and_gray():
-    kw = dict(whale_delta=0, zero_days=0, airdrop_announced_unlocked=False, rules=R)
-    assert M.alert_state(e30=0.6, low_fee_days=0, **kw)["state"] == "yellow"
-    assert M.alert_state(e30=0.9, low_fee_days=7, **kw)["state"] == "yellow"
-    assert M.alert_state(e30=0.9, low_fee_days=0, **kw)["state"] == "green"
-    assert M.alert_state(e30=None, low_fee_days=0, **kw)["state"] == "gray"
+def test_rev7_streaks_and_thresholds():
+    low = [4000] * 13                         # 13 天 → 滚动 7 日窗口 7 个
+    assert M.rev7_streak(low, 5000) == 7
+    assert M.rev7_streak([6000] * 13, 5000) == 0
+    assert M.rev7_streak([2000] * 20, 2860) == 14
+    assert M.rev7_streak([2000] * 6 + [None] + [2000] * 3, 2860) == 0   # 缺数不当 0
+    assert M.alert_state(**{**KW, "rev_yellow_days": 7})["state"] == "yellow"
+    assert M.alert_state(**{**KW, "rev_yellow_days": 6})["state"] == "green"
+    assert M.alert_state(**{**KW, "rev_red_days": 14})["state"] == "red"
 
 
-def test_burner_gap_hours():
+def test_e30_yellow_and_gray():
+    assert M.alert_state(**{**KW, "e30": 0.6})["state"] == "yellow"
+    assert M.alert_state(**{**KW, "e30": None})["state"] == "gray"
+
+
+def test_whale_labels_and_burner_gap():
+    w = R["contracts"]["whale_40pct_watch"]
+    assert w["verification"] == "unverified_safe" and w["attribution"] == "contested"
     assert M.burner_max_gap_hours([0, 3600, 3600 * 31]) == 30
     assert M.burner_max_gap_hours([0]) is None

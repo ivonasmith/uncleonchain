@@ -69,35 +69,41 @@ def zero_buyback_streak(daily_paid):
     return n
 
 
-def low_fee_streak(daily_fee, floor):
-    n = 0
-    for v in reversed(daily_fee):
-        if v is not None and v < floor:
-            n += 1
-        else:
+def rev7_streak(daily_rev, threshold):
+    """daily_rev: 按日升序的协议收入（None = 缺数，中断）。末尾连续多少天「滚动 7 日日均 < threshold」。"""
+    n, i = 0, len(daily_rev)
+    while i >= 7:
+        w = daily_rev[i - 7:i]
+        if any(v is None for v in w) or sum(w) / 7 >= threshold:
             break
+        n += 1
+        i -= 1
     return n
 
 
-def alert_state(*, e30, whale_delta, zero_days, low_fee_days, airdrop_announced_unlocked, rules, whale_to_sink=False):
-    """红 > 黄 > 绿；e30 为 None（未接入）时不判绿，最多给黄「数据待接入」以外的灰。"""
+def alert_state(*, e30, whale_max_out, zero_days, rev_yellow_days, rev_red_days, airdrop_announced_unlocked, rules, whale_known=True):
+    """红 > 黄 > 绿。whale_max_out = 巨鲸近 7 日单笔最大转出枚数（None = 未读到）。"""
     t = rules["thresholds"]
-    reasons = []
-    if whale_to_sink or (whale_delta is not None and whale_delta < 0):
-        reasons.append("R1 巨鲸 0x85ef…d235 转出")
+    red, yellow = [], []
+    if whale_max_out is not None and whale_max_out >= t["whale_out_red_tokens"]:
+        red.append(f"R1 巨鲸 0x85ef…d235 单笔转出 {whale_max_out:,.0f} 枚")
     if zero_days >= t["zero_buyback_red_days"]:
-        reasons.append(f"R2 TokenBurner 连续 {zero_days} 日零回购")
-    if reasons:
-        return {"state": "red", "reasons": reasons}
-    if low_fee_days >= t["low_fee_yellow_days"]:
-        reasons.append(f"日协议费连续 {low_fee_days} 日 < ${t['daily_fee_floor_usd']:,}")
+        red.append(f"R2 TokenBurner 连续 {zero_days} 日零回购")
+    if rev_red_days >= t["rev7_red_days"]:
+        red.append(f"7 日均协议收入 < ${t['rev7_red_usd']:,} 连 {rev_red_days} 日")
+    if red:
+        return {"state": "red", "reasons": red}
+    if whale_max_out is not None and whale_max_out >= t["whale_out_yellow_tokens"]:
+        yellow.append(f"巨鲸单笔转出 {whale_max_out:,.0f} 枚")
+    if rev_yellow_days >= t["rev7_yellow_days"]:
+        yellow.append(f"7 日均协议收入 < ${t['rev7_yellow_usd']:,} 连 {rev_yellow_days} 日")
     if e30 is not None and e30 < t["e30_green"]:
-        reasons.append(f"E30={e30:.0%} 低于 {t['e30_green']:.0%}")
+        yellow.append(f"E30={e30:.0%} 低于 {t['e30_green']:.0%}")
     if airdrop_announced_unlocked:
-        reasons.append("S2 空投公布 Claim 但无锁仓")
-    if reasons:
-        return {"state": "yellow", "reasons": reasons}
-    if e30 is None or whale_delta is None:
+        yellow.append("S2 空投公布 Claim 但无锁仓")
+    if yellow:
+        return {"state": "yellow", "reasons": yellow}
+    if e30 is None or whale_max_out is None:
         return {"state": "gray", "reasons": ["实付 / 巨鲸数据待接入"]}
     return {"state": "green", "reasons": []}
 
@@ -139,6 +145,14 @@ def scan_burns(rules, from_block, head):
     return out
 
 
+def whale_max_out_7d(rules, from_block, head):
+    """巨鲸地址作为 from 的 MONTRA Transfer，近 7 日单笔最大枚数（无转出 = 0）。"""
+    wa = rules["contracts"]["whale_40pct_watch"]["address"]
+    logs = _rpc("eth_getLogs", [{"address": rules["token_address"], "topics": [T_TRANSFER, _pad(wa)],
+                                 "fromBlock": hex(from_block), "toBlock": hex(head)}])
+    return max([int(l["data"], 16) / 1e18 for l in logs] + [0])
+
+
 def block_at(ts, head):
     lo, hi = 1, head
     while lo < hi:
@@ -166,11 +180,12 @@ def main():
         closes = {d: v[3] for d, v in bb["日线"].items()}
     except Exception as e:
         print("读本地数据失败:", e, file=sys.stderr)
-    days = sorted(rev)[-30:]
+    all_days = sorted(rev)
+    days = all_days[-30:]
     theory30 = sum(theory_daily(rev[d], rules) for d in days) if days else None
     out = {"rule_version": rules["rule_version"], "rule_verified": rules["rule_verified"], "buyback_ratio": ratio,
            "theory_30d_usd": theory30, "paid_30d_usd": None, "E_30": None, "burn_tokens_by_day": {},
-           "whale_40pct_7d_delta": None, "burner_max_gap_hours": None, "s2_airdrop_claimed_pct": None,
+           "whale_40pct_7d_delta": None, "whale_max_out_7d": None, "burner_max_gap_hours": None, "s2_airdrop_claimed_pct": None,
            "s2_airdrop_status": rules["contracts"]["s2_airdrop_vault"]["status"], "pool_kntq_depth_usd": None}
     events_ok = False
     try:
@@ -208,15 +223,19 @@ def main():
         wa = rules["contracts"]["whale_40pct_watch"]["address"]
         b7 = block_at(int(dt.datetime.now(dt.timezone.utc).timestamp()) - 7 * 86400, head)
         out["whale_40pct_7d_delta"] = balance_at(rules, wa, head) - balance_at(rules, wa, b7)
+        out["whale_max_out_7d"] = whale_max_out_7d(rules, b7, head)
     except Exception as e:
         print("链上读取失败，降级 gray:", e, file=sys.stderr)
         events_ok = False
     f = fulfilment(out["paid_30d_usd"], theory30, rules, burner_events_ok=events_ok)
     out.update({"E_30": f["E"], "paid_status": f["status"], "data_quality": f["data_quality"], "label": f["label"]})
     paid_days = [out["burn_tokens_by_day"].get(d, 0) if events_ok else None for d in days]
-    out["alert"] = alert_state(e30=f["E"], whale_delta=out["whale_40pct_7d_delta"],
+    th = rules["thresholds"]
+    revs = [rev.get(d) for d in all_days]
+    out["alert"] = alert_state(e30=f["E_30"] if "E_30" in f else f["E"], whale_max_out=out["whale_max_out_7d"],
                                zero_days=zero_buyback_streak(paid_days),
-                               low_fee_days=low_fee_streak([rev.get(d) for d in days], rules["thresholds"]["daily_fee_floor_usd"]),
+                               rev_yellow_days=rev7_streak(revs, th["rev7_yellow_usd"]),
+                               rev_red_days=rev7_streak(revs, th["rev7_red_usd"]),
                                airdrop_announced_unlocked=False, rules=rules)
     p = os.path.join(ROOT, "data", "onchain", "montra_audit.json")
     json.dump(out, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
