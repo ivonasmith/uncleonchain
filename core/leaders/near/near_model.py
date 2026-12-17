@@ -193,3 +193,26 @@ def pulse(p0, peak_date, peak_usd, today):
 
 def gate(red_team):
     return "BLOCKING" if any(r.get("light") == "RED" for r in red_team) else "NON_BLOCKING"
+
+
+def price_levels(cfg, p0=None):
+    """价格轴：全部由 V2.1 情景参数推出（不另加假设）。
+    买入档 = 弱牛对尾部赔率 3 / 4 / 5 : 1 对应的价格 (W + k·T) / (k + 1)；EV 2 倍线 = EV / 2；
+    卖出价 = 弱牛 / EV / 基准 / 乐观四个情景目标（2029-04）；尾部 $0.75 以下 = 跌破模型最坏情景。"""
+    W, B, T = _sc(cfg, "weak_bull")["target_usd"], _sc(cfg, "base")["target_usd"], _sc(cfg, "tail")["target_usd"]
+    bull = _sc(cfg, "bull")["target_usd"]
+    ev = sum(s["prob"] * s["target_usd"] for s in cfg["scenarios_2029_04"])
+    buy = [{"id": f"buy_{k}", "k": k, "price": round((W + k * T) / (k + 1), 4), "rule": f"弱牛对尾部 {k} : 1"} for k in (3, 4, 5)]
+    sell = [{"id": "sell_weak_bull", "price": W, "rule": "弱牛情景目标"},
+            {"id": "sell_ev", "price": round(ev, 4), "rule": "情景加权 EV（EV/P = 1）"},
+            {"id": "sell_base", "price": B, "rule": "基准情景目标", "range": _sc(cfg, "base")["target_range_usd"]},
+            {"id": "sell_bull", "price": bull, "rule": "乐观情景目标", "range": _sc(cfg, "bull")["target_range_usd"]}]
+    out = {"buy": buy, "ev_2x_line": round(ev / 2, 4), "sell": sell, "tail": T, "fund_floor": cfg["thresholds"]["fundamental_floor_usd"],
+           "buy_zone_top": buy[0]["price"], "sell_zone_bottom": W}
+    if p0:
+        zone = "BELOW_TAIL" if p0 < T else "BUY" if p0 <= buy[0]["price"] else "SELL" if p0 >= W else "WATCH"
+        nb = next((b for b in buy if p0 > b["price"]), None)
+        ns = next((s for s in sell if p0 < s["price"]), None)
+        out.update(zone=zone, pct_to_buy_zone=round((buy[0]["price"] / p0 - 1) * 100, 2), pct_to_first_sell=round((W / p0 - 1) * 100, 2),
+                   next_buy=nb and nb["price"], next_sell=ns and ns["price"])
+    return out

@@ -50,12 +50,12 @@ let NEAR=null;
 fetch('/data/leaders/near/valuation.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(v=>{if(!v)return;return fetch('/data/leaders/near/red-team.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(t=>{NEAR={v,t};if(SUM&&!(location.hash||'').includes('leaders/'))render()})}).catch(()=>{});
 function nearCard(){
   if(!NEAR||WIN||!(SEC==='all'||SEC==='L1 公链'))return '';
-  const v=NEAR.v, a=v.model_a||{}, o=v.odds||{}, met=a.status_label==='CONDITIONS_MET';
+  const v=NEAR.v, o=v.odds||{}, lv=v.price_levels||{}, zn={BUY:['🟢',L('买入区','Buy zone')],SELL:['🟠',L('卖出区','Sell zone')],BELOW_TAIL:['🔴',L('跌破尾部假设','Below tail')]}[lv.zone]||['🟡',L('观察区','Watch zone')];
   return `<a class="ld-ci neutral" href="${EN?'/en':''}/core/near/" style="text-decoration:none;color:inherit">
    <div class="ld-ch"><div><b class="ld-sym">NEAR</b> <span class="ld-sub">${L('L1 公链 · 研究页','L1 · research page')}</span></div><span class="ld-sub">${esc(NEAR.t?NEAR.t.overall_gate_status:'')}</span></div>
-   <div class="ld-cs"><span class="ic">${met?'🟢':'🟡'}</span><b>${met?L('估值与赔率条件满足','Conditions met'):L('估值条件未满足（观察名单）','Valuation condition not met')}</b></div>
+   <div class="ld-cs"><span class="ic">${zn[0]}</span><b>${zn[1]}</b></div>
    <div class="ld-ck"><div><span class="ld-sub">${L('现价','Price')}</span><b class="num">${nz(v.p0_usd)?'$'+v.p0_usd.toFixed(3):'—'}</b></div><div><span class="ld-sub">EV / P₀</span><b class="num">${nz(v.ev_multiple)?v.ev_multiple.toFixed(2)+'x':'—'}</b></div><div><span class="ld-sub">${L('弱牛/尾部','Weak/tail')}</span><b class="num">${nz(o.weak_bull_vs_tail)?o.weak_bull_vs_tail.toFixed(2)+' : 1':'—'}</b></div></div>
-   <div class="ld-sub ld-cf">${v.stale?L('快照已过期 · ','Stale · '):''}${L('3:1 线 $','3:1 line $')}${v.review_line_3to1_usd} · ${L('V2.1 情景模型','V2.1 scenario model')}</div></a>`}
+   <div class="ld-sub ld-cf">${v.stale?L('快照已过期 · ','Stale · '):''}${L('买入 ≤ $','Buy ≤ $')}${v.review_line_3to1_usd} · ${L('卖出 $3.63 / $5.03 / $7 / $15','Sell $3.63 / $5.03 / $7 / $15')}</div></a>`}
 
 /* 总览卡片（最多 10 张一屏看完）：状态灯 + 现价 + 距下一动作价 + 修正盈亏比 + 迷你价格梯 */
 function mini(i){

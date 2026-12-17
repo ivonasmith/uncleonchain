@@ -280,7 +280,7 @@ def main():
     yields = {"holder_classes": ["unstaked", "native_5pct", "lst_overlay_5pct", "etf_nrr_9952"], "path": "HSP-029 Path A",
               "by_year": M.holder_yields(cfg), "basis_note": "相对全网供给份额的年变化；NRR 每份额 NEAR 数增长单列（未扣全网稀释），两者不是一回事。",
               "nrr_as_of": {"holdings": lu["bitwise_nrr_etf"]["holdings_as_of"], "staking": lu["bitwise_nrr_etf"]["staking_as_of"], "nav": lu["bitwise_nrr_etf"]["product_details_as_of"]}}
-    valuation = {**(val or {"p0_usd": None}), "p0_observed_at_utc": live.get("observed_at_utc"),
+    valuation = {**(val or {"p0_usd": None}), "p0_observed_at_utc": live.get("observed_at_utc"), "price_levels": M.price_levels(cfg, p0),
                  "scenarios_2029_04": [{k: s.get(k) for k in ("id", "label", "prob", "target_usd", "target_range_usd", "revenue_bridge_2029", "non_cf_premium_share")} for s in cfg["scenarios_2029_04"]],
                  "audit_2026_11_21": {k: audit[k] for k in ("p0_usd", "ev_multiple", "odds", "model_a")},
                  "disclaimer": BASE["compliance"]["disclaimer"]}

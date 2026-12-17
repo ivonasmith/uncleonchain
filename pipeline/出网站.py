@@ -5083,18 +5083,20 @@ def build_near():
     hero = ""
     if P:
         v, rt = P["api"]["valuation"], P["api"]["red-team"]
-        a, o = v.get("model_a") or {}, v.get("odds") or {}
-        met = a.get("status_label") == "CONDITIONS_MET"
+        o = v.get("odds") or {}
         n = {k: sum(1 for r in rt["rules"] if r["light"] == k) for k in ("RED", "YELLOW", "GREEN")}
         fx = lambda x, d=2: "—" if x is None else f"{x:.{d}f}"
         p0 = v.get("p0_usd")
         nr_zh = f"{n['RED']} 红 {n['YELLOW']} 黄 {n['GREEN']} 绿"
         nr_en = f"{n['RED']} red, {n['YELLOW']} yellow, {n['GREEN']} green"
-        hero = (f'<section class="nr-hero"><div class="nr-sub">{T("模型状态", "Model status")} · {esc(a.get("status_label") or "—")} · gate_status: <b>{esc(rt["overall_gate_status"])}</b></div>'
-                f'<h2>{T("估值与赔率条件满足（观察名单）", "Valuation and odds conditions met (watchlist)") if met else T("模型状态：估值条件未满足（观察名单）", "Model status: valuation condition not met (watchlist)")}</h2>'
-                f'<p>{T("现价", "Price")} <b class="num">${fx(p0, 4)}</b> · EV/P₀ <b class="num">{fx(v.get("ev_multiple"))}x</b> · '
-                f'{T("弱牛对尾部", "Weak bull vs tail")} <b class="num">{fx(o.get("weak_bull_vs_tail"))} : 1</b>（{T("3:1 线", "3:1 line")} ${v.get("review_line_3to1_usd")}）· '
-                f'R1–R5 {T(nr_zh, nr_en)}</p></section>')
+        lv = v.get("price_levels") or {}
+        bs = " / ".join(f"${b['price']:.2f}" for b in lv.get("buy", []))
+        ss = " / ".join(f"${x['price']:.2f}" for x in lv.get("sell", []))
+        zone = {"BUY": T("买入区", "Buy zone"), "SELL": T("卖出区", "Sell zone"), "BELOW_TAIL": T("跌破尾部假设", "Below tail"), "WATCH": T("观察区", "Watch zone")}.get(lv.get("zone"), "—")
+        hero = (f'<section class="nr-hero"><div class="nr-sub">{T("价格轴", "Price ladder")} · {zone} · gate_status: <b>{esc(rt["overall_gate_status"])}</b> · R1–R5 {T(nr_zh, nr_en)}</div>'
+                f'<h2>{zone}：{T("现价", "price")} ${fx(p0, 4)}</h2>'
+                f'<p>{T("买入价", "Buy")} {bs} · {T("牛市卖出价", "Bull-market sell")} {ss} · EV/P₀ <b class="num">{fx(v.get("ev_multiple"))}x</b> · '
+                f'{T("弱牛对尾部", "Weak bull vs tail")} <b class="num">{fx(o.get("weak_bull_vs_tail"))} : 1</b></p></section>')
     else:
         hero = f'<div class="ld-empty">{T("NEAR 数据还没生成。", "NEAR data not generated yet.")}</div>'
     ver = (P or {}).get("generated_at_utc", "").replace(":", "")

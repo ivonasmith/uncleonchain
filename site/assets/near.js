@@ -37,24 +37,60 @@ function head(){
   <div class="nr-macro"><span class="nr-sub">${L('上游 BTC 宏观（只读）','Upstream BTC macro (read-only)')}</span><b>${esc(u.label||'—')}</b>${u.btc_proxy_state?tag(L('代理状态 ','Proxy ')+STATE[u.btc_proxy_state]):''}${u.data_freshness?`<span class="nr-sub">${tfmt(u.data_freshness)}</span>`:''}${u.stale?tag(L('上游读数过期','Upstream stale'),'stale'):''}<a class="nr-sub" href="${U('/macro/')}">${L('宏观仪表盘 →','Macro →')}</a></div>
   ${(P.reminders||[]).length?`<ul class="nr-rem">${P.reminders.map(r=>`<li><b>${L('复核','Review')}</b>${esc(r)}</li>`).join('')}</ul>`:''}`}
 
+/* ---------- 价格轴：买入档 / 卖出价全部由 V2.1 情景参数推出 ---------- */
+function levels(v){
+  if(v.price_levels)return v.price_levels;
+  const sc=v.scenarios_2029_04, g=id=>sc.find(x=>x.id===id).target_usd, W=g('weak_bull'), T=g('tail'), ev=sc.reduce((s,x)=>s+x.prob*x.target_usd,0), p0=v.p0_usd;
+  const buy=[3,4,5].map(k=>({k,price:+((W+k*T)/(k+1)).toFixed(4),rule:'弱牛对尾部 '+k+' : 1'}));
+  const sell=[{id:'sell_weak_bull',price:W,rule:'弱牛情景目标'},{id:'sell_ev',price:+ev.toFixed(4),rule:'情景加权 EV（EV/P = 1）'},{id:'sell_base',price:g('base'),rule:'基准情景目标'},{id:'sell_bull',price:g('bull'),rule:'乐观情景目标'}];
+  return {buy,sell,tail:T,ev_2x_line:+(ev/2).toFixed(4),buy_zone_top:buy[0].price,sell_zone_bottom:W,zone:!nz(p0)?null:p0<T?'BELOW_TAIL':p0<=buy[0].price?'BUY':p0>=W?'SELL':'WATCH',pct_to_buy_zone:nz(p0)?(buy[0].price/p0-1)*100:null,pct_to_first_sell:nz(p0)?(W/p0-1)*100:null}}
+const ZONE={BUY:[L('买入区','Buy zone'),'ok'],WATCH:[L('观察区','Watch zone'),'warn'],SELL:[L('卖出区','Sell zone'),'ok'],BELOW_TAIL:[L('跌破尾部假设','Below tail'),'alert']};
+const SELLN={sell_weak_bull:L('卖出 1 · 弱牛','Sell 1 · weak bull'),sell_ev:L('卖出 2 · EV','Sell 2 · EV'),sell_base:L('卖出 3 · 基准','Sell 3 · base'),sell_bull:L('卖出 4 · 乐观','Sell 4 · bull')};
+function ruler(v){
+  const lv=levels(v), p=v.p0_usd, W=760, H=126, pl=12, pr=12, lo=Math.log(0.6), hi=Math.log(18), X=x=>pl+(Math.log(x)-lo)/(hi-lo)*(W-pl-pr), ax=64;
+  const pts=[[lv.tail,L('尾部','Tail'),'t'],...lv.buy.slice().reverse().map((b,i)=>[b.price,L('买入 ','Buy ')+(3-i),'b']),[lv.ev_2x_line,L('EV 2 倍线','EV 2x'),'e'],...lv.sell.map(s=>[s.price,(SELLN[s.id]||s.rule).split(' · ')[0],'s'])];
+  const col={t:'var(--status-alert)',b:'var(--chart-1)',e:'var(--text-muted)',s:'var(--chart-4)'};
+  let g=`<rect x="${X(0.6)}" y="${ax-10}" width="${X(lv.buy_zone_top)-X(0.6)}" height="20" fill="var(--chart-1)" opacity=".16"/><rect x="${X(lv.sell_zone_bottom)}" y="${ax-10}" width="${X(18)-X(lv.sell_zone_bottom)}" height="20" fill="var(--chart-4)" opacity=".16"/>
+   <line x1="${pl}" x2="${W-pr}" y1="${ax}" y2="${ax}" stroke="var(--chart-axis)"/>
+   <text class="rl" x="${(X(0.6)+X(lv.buy_zone_top))/2}" y="${ax+24}" text-anchor="middle" fill="var(--chart-1)">${L('买入区','Buy zone')}</text><text class="rl" x="${(X(lv.sell_zone_bottom)+X(18))/2}" y="${ax+24}" text-anchor="middle" fill="var(--chart-4)">${L('卖出区','Sell zone')}</text>`;
+  g+=pts.map((q,i)=>{const x=X(q[0]),up=i%2===0;return `<line x1="${x}" x2="${x}" y1="${ax-10}" y2="${ax+10}" stroke="${col[q[2]]}" stroke-width="1.5"/><text class="rl" x="${x}" y="${up?ax-26:ax+40}" text-anchor="middle" fill="${col[q[2]]}">${esc(q[1])}</text><text class="rl" x="${x}" y="${up?ax-15:ax+51}" text-anchor="middle" fill="var(--text-secondary)">$${q[0]<10?q[0].toFixed(2):q[0].toFixed(0)}</text>`}).join('');
+  if(nz(p)){const x=Math.max(pl,Math.min(W-pr,X(p)));g+=`<line x1="${x}" x2="${x}" y1="${ax-34}" y2="${ax+14}" stroke="var(--text-primary)" stroke-width="2.5"/><circle cx="${x}" cy="${ax}" r="5" fill="var(--text-primary)"/><rect x="${x-46}" y="2" width="92" height="20" rx="4" fill="var(--bg-surface-elevated)" stroke="var(--border-strong)"/><text x="${x}" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)" font-family="var(--mono)">${L('现价 ','Now ')}${fpx(p)}</text>`}
+  const rows=[...lv.sell.slice().reverse().map(s=>[SELLN[s.id]||s.rule,s.price,L({sell_weak_bull:'弱牛情景目标（2029-04，45%）',sell_ev:'四情景加权期望值，到这里 EV/P = 1',sell_base:'基准情景目标（25%，区间 $6–8）',sell_bull:'乐观情景目标（10%，区间 $12–18）'}[s.id]||s.rule,s.rule),'s']),
+    [L('EV 2 倍线','EV 2x line'),lv.ev_2x_line,L('低于这里 EV/P ≥ 2','Below this EV/P ≥ 2'),'e'],
+    ...lv.buy.map((b,i)=>[L('买入 ','Buy ')+(i+1),b.price,L(`弱牛对尾部 ${b.k} : 1`,`Weak bull vs tail ${b.k} : 1`),'b']),
+    [L('尾部假设','Tail'),lv.tail,L('跌破 = 最坏情景成真，模型重估','Below = worst case realised; model re-run'),'t']];
+  let ins=false, tr='';
+  rows.forEach(r=>{if(!ins&&nz(p)&&p>=r[1]){tr+=`<tr class="nr-now"><td><b>▶ ${L('现价','Now')}</b></td><td class="num"><b>${fpx(p)}</b></td><td class="num">—</td><td class="nr-why">${esc((ZONE[lv.zone]||[''])[0])}</td></tr>`;ins=true}
+    tr+=`<tr><td style="color:${col[r[3]]}">${esc(r[0])}</td><td class="num">$${r[1]<10?r[1].toFixed(2):r[1].toFixed(2)}</td><td class="num ${nz(p)?(r[1]>=p?'up':'dn'):''}">${nz(p)?fpc((r[1]/p-1)*100,1):'—'}</td><td class="nr-sub nr-why">${esc(r[2])}</td></tr>`});
+  if(!ins&&nz(p))tr+=`<tr class="nr-now"><td><b>▶ ${L('现价','Now')}</b></td><td class="num"><b>${fpx(p)}</b></td><td class="num">—</td><td class="nr-why">${esc((ZONE[lv.zone]||[''])[0])}</td></tr>`;
+  return `<svg class="nr-svg nr-ruler" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L('价格轴','Price ladder')}">${g}</svg>
+   <div class="nr-scroll"><table class="nr-t"><thead><tr><th>${L('价位','Level')}</th><th class="num">${L('价格','Price')}</th><th class="num">${L('距现价','vs now')}</th><th class="nr-why">${L('怎么来的','Derived from')}</th></tr></thead><tbody>${tr}</tbody></table></div>
+   <p class="nr-note">${L('买入档 = 弱牛 $3.63 对尾部 $0.75 的赔率达到 3 / 4 / 5 : 1 时的价格，公式 (弱牛 + k × 尾部) / (k + 1)；卖出价 = 2029-04 四个情景的目标价和加权 EV。全部来自 V2.1 情景参数，未回测；情景价格是模型假设，不是价格预测。','Buy steps solve (W + k·T)/(k + 1) for 3/4/5 : 1 weak-bull/tail odds; sell levels are the 2029-04 scenario targets and the weighted EV. All from V2.1 parameters, not backtested; scenario prices are model assumptions, not forecasts.')}</p>`}
+
 /* ---------- 模块 1：首屏状态卡 ---------- */
 function mod1(){
   const v=P.api.valuation, mb=P.model_b, a=v.model_a||{}, o=v.odds||{}, rt=P.api['red-team'];
   const met=a.status_label==='CONDITIONS_MET';
   const counts=['RED','YELLOW','GREEN'].map(k=>rt.rules.filter(r=>r.light===k).length);
-  const hero=`<section class="nr-hero"><div class="nr-sub">${L('模型状态','Model status')} · ${esc(a.status_label||'—')} · gate_status: <b>${esc(rt.overall_gate_status)}</b></div>
-   <h2>${met?L('估值与赔率条件满足（观察名单）','Valuation and odds conditions met (watchlist)'):L('模型状态：估值条件未满足（观察名单）','Model status: valuation condition not met (watchlist)')}</h2>
-   <p>${L(`现价 ${fpx(v.p0_usd)}：EV/P₀ ${f2(v.ev_multiple)}x（门槛 2.0x ${a.ev_ge_2x?'已过':'未过'}），弱牛对尾部 ${nz(o.weak_bull_vs_tail)?f2(o.weak_bull_vs_tail)+' : 1':'不计算'}（门槛 3 : 1 ${a.weak_bull_odds_ge_3x?'已过':'未过'}，对应价格 ≤ $${v.review_line_3to1_usd}）。R1–R5：${counts[0]} 红 ${counts[1]} 黄 ${counts[2]} 绿。`,
-     `At ${fpx(v.p0_usd)}: EV/P₀ ${f2(v.ev_multiple)}x (2.0x bar ${a.ev_ge_2x?'met':'not met'}); weak-bull vs tail ${nz(o.weak_bull_vs_tail)?f2(o.weak_bull_vs_tail)+' : 1':'n/a'} (3 : 1 bar ${a.weak_bull_odds_ge_3x?'met':'not met'}, i.e. price ≤ $${v.review_line_3to1_usd}). R1–R5: ${counts[0]} red, ${counts[1]} yellow, ${counts[2]} green.`)}</p></section>`;
+  const lv=levels(v), z=ZONE[lv.zone]||['—',''];
+  const bs=lv.buy.map(b=>'$'+b.price.toFixed(2)).join(' / '), ss=lv.sell.map(x=>'$'+x.price.toFixed(2)).join(' / ');
+  const title={WATCH:L(`观察区：现价 ${fpx(v.p0_usd)} 在买入价 $${lv.buy_zone_top.toFixed(2)} 上方、第一卖出价 $${lv.sell_zone_bottom.toFixed(2)} 下方`,`Watch zone: ${fpx(v.p0_usd)} is above the $${lv.buy_zone_top.toFixed(2)} buy level and below the $${lv.sell_zone_bottom.toFixed(2)} first sell level`),
+    BUY:L(`买入区：现价 ${fpx(v.p0_usd)} ≤ $${lv.buy_zone_top.toFixed(2)}，弱牛对尾部 ≥ 3 : 1`,`Buy zone: ${fpx(v.p0_usd)} ≤ $${lv.buy_zone_top.toFixed(2)}, weak-bull/tail ≥ 3 : 1`),
+    SELL:L(`卖出区：现价 ${fpx(v.p0_usd)} 已到弱牛目标 $${lv.sell_zone_bottom.toFixed(2)} 以上`,`Sell zone: ${fpx(v.p0_usd)} is at or above the $${lv.sell_zone_bottom.toFixed(2)} weak-bull target`),
+    BELOW_TAIL:L(`现价 ${fpx(v.p0_usd)} 跌破尾部假设 $${lv.tail}，最坏情景成真，模型需要重估`,`${fpx(v.p0_usd)} is below the $${lv.tail} tail; the model needs a re-run`)}[lv.zone]||L('现价待刷新','Price pending');
+  const hero=`<section class="nr-hero"><div class="nr-sub">${L('价格轴','Price ladder')} · ${tag(z[0],z[1])} · gate_status: <b>${esc(rt.overall_gate_status)}</b> · R1–R5 ${L(`${counts[0]} 红 ${counts[1]} 黄 ${counts[2]} 绿`,`${counts[0]} red, ${counts[1]} yellow, ${counts[2]} green`)}</div>
+   <h2>${title}</h2>
+   <p>${L(`买入价 ${bs}（第一档还差 ${fpc(lv.pct_to_buy_zone,1)}）· 牛市卖出价 ${ss}（第一档还有 ${fpc(lv.pct_to_first_sell,1)}）`,`Buy ${bs} (first step ${fpc(lv.pct_to_buy_zone,1)} away) · bull-market sell ${ss} (first level ${fpc(lv.pct_to_first_sell,1)} away)`)}</p>
+   ${ruler(v)}</section>`;
   const hz=v.horizon_annualized_dual_basis||{};
   const hrows=Object.keys(hz).map(h=>`<tr><td>${h.slice(0,7)}</td><td class="num">${fpc(hz[h].arithmetic_ev_annualized_pct)}</td><td class="num">${fpc(hz[h].geometric_log_annualized_pct)}</td></tr>`).join('');
-  const A=`<section class="nr-card"><h3>${L('模型 A：估值与赔率状态','Model A: Valuation & odds status')} ${tag(met?'CONDITIONS_MET':'VALUATION_CONDITION_NOT_MET',met?'ok':'warn')}${staleTag(v.stale,P.live&&P.live.observed_at_utc)}${info(L('EV = 2029-04 四个情景（$0.75 / $3.63 / $7.00 / $15.00，概率 20/45/25/10%）的加权值，已扣 nearcore 单客户端 12.5% 折价。赔率 = (弱牛 − 现价) / (现价 − 尾部)。3:1 线 = (弱牛 + 3 × 尾部) / 4。','EV is the probability-weighted 2029-04 scenario value. Odds = (weak bull − price) / (price − tail). 3:1 line = (W + 3T) / 4.'))}</h3>
+  const A=`<section class="nr-card"><h3>${L('模型 A：估值与赔率','Model A: Valuation & odds')} ${tag(z[0],z[1])}${staleTag(v.stale,P.live&&P.live.observed_at_utc)}${info(L('EV = 2029-04 四个情景（$0.75 / $3.63 / $7.00 / $15.00，概率 20/45/25/10%）的加权值，已扣 nearcore 单客户端 12.5% 折价。赔率 = (弱牛 − 现价) / (现价 − 尾部)。3:1 线 = (弱牛 + 3 × 尾部) / 4。','EV is the probability-weighted 2029-04 scenario value. Odds = (weak bull − price) / (price − tail). 3:1 line = (W + 3T) / 4.'))}</h3>
    <div class="nr-kpis"><div><div class="nr-sub">${L('实时 P₀','Live P₀')}</div><div class="nr-big num">${fpx(v.p0_usd)}</div><div class="nr-sub">${tfmt(v.p0_observed_at_utc)}</div></div>
    <div><div class="nr-sub">EV / P₀ <span class="nr-sub">（EV $${f2(v.ev_2029_usd,4)}）</span></div><div class="nr-big num">${f2(v.ev_multiple)}x</div><div class="nr-sub">${L('门槛 > 2.0x','bar > 2.0x')} ${a.ev_ge_2x?tag(L('满足','met'),'ok'):tag(L('不满足','not met'),'warn')}</div></div>
    <div><div class="nr-sub">${L('弱牛 $3.63 对尾部 $0.75','Weak bull $3.63 vs tail $0.75')}</div><div class="nr-big num">${nz(o.weak_bull_vs_tail)?f2(o.weak_bull_vs_tail)+' : 1':'—'}</div><div class="nr-sub">${L('门槛 ≥ 3 : 1，即价格 ≤ ','bar ≥ 3 : 1, i.e. ≤ ')}$${v.review_line_3to1_usd} ${a.weak_bull_odds_ge_3x?tag(L('满足','met'),'ok'):tag(L('不满足','not met'),'warn')}</div></div>
    <div><div class="nr-sub">${L('基准 $7.00 对尾部','Base $7.00 vs tail')}</div><div class="nr-big num">${nz(o.base_vs_tail)?f2(o.base_vs_tail)+' : 1':'—'}</div><div class="nr-sub">${L('仅供参照，不计入条件','reference only')}</div></div></div>
    <div class="nr-scroll"><table class="nr-t"><thead><tr><th>${L('到期','Horizon')}</th><th class="num">${L('算术期望年化','Arithmetic EV ann.')}</th><th class="num">${L('几何（对数）期望年化','Geometric (log) ann.')}</th></tr></thead><tbody>${hrows}</tbody></table></div>
-   <p class="nr-note">${met?'':L(`在 $${v.review_line_3to1_usd} 以上的区间内，弱牛对尾部 ≥ 3:1 的模型条件不成立；价格 ≤ $${v.review_line_3to1_usd} 时该赔率条件满足，模型同步核对前置条件。`,`Above $${v.review_line_3to1_usd} the 3:1 weak-bull/tail condition does not hold; at or below it the odds condition is met and the model re-checks its preconditions.`)}</p></section>`;
+   </section>`;
   const fx=mb.fx||{}, pk=mb.pulse||{};
   const fxr=[['near_btc','NEAR/BTC'],['near_sol','NEAR/SOL'],['near_tao','NEAR/TAO']].map(([k,n])=>{const x=fx[k];return `<tr><td>${n}</td><td class="num">${x?fpc(x.dev_ma200_pct):'—'}</td><td class="num">${x&&nz(x.pctile_24m)?x.pctile_24m+'%':'—'}</td><td>${x&&x.at_24m_low?tag(L('24 个月新低','24M low'),'alert'):''}</td></tr>`}).join('');
   const oh=(mb.overheat||[]).map(s=>`<li>${s.state===null?'○':s.state?'●':'·'} ${esc(s.name)}${s.state===null?` <i class="nr-sub">${L('待接入','pending')}</i>`:''}</li>`).join('');

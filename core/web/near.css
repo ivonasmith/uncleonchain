@@ -68,3 +68,9 @@
 #near .nr-layer b{font-size:15px}
 #near .up{color:var(--signal-up)}#near .dn{color:var(--signal-down)}
 #near .nr-bar{fill:var(--chart-1)}#near .nr-bar.neg{fill:url(#nr-hatch)}
+#near .nr-ruler{margin:12px 0 4px;max-width:100%}
+#near tr.nr-now td{background:var(--bg-surface-sunken);border-top:1px solid var(--border-strong);border-bottom:1px solid var(--border-strong)}
+#near .nr-hero .nr-t{background:var(--bg-surface)}
+#near table.nr-t td,#near table.nr-t th{text-align:left}
+#near table.nr-t td.num,#near table.nr-t th.num{text-align:right}
+@media(max-width:767px){#near svg.nr-ruler{display:none}#near .nr-why{display:none}}

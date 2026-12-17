@@ -3,7 +3,7 @@
  "as_of_utc": "2026-12-17T14:56:07Z",
  "stale": false,
  "source": "Binance Spot NEARUSDT + V2.1 scenarios",
- "raw_hash": "sha256:a8ee2cc4862b88c4ec18e58ce8031c075ba0fe3d5e23ed6eac3c676660f077ce",
+ "raw_hash": "sha256:436ac1a782ece840d0bf24941d1f953ce05f10b5ef2b3d2eedb66189fb8c6d23",
  "p0_usd": 2.34,
  "ev_2029_usd": 5.0335,
  "ev_multiple": 2.1511,
@@ -108,5 +108,67 @@
    "status_label": "VALUATION_CONDITION_NOT_MET"
   }
  },
- "disclaimer": "All scenario prices, annualized metrics, and odds ratios are hypothetical outputs of explicitly stated model assumptions for research transparency only. They do not constitute price forecasts, investment advice, solicitations, or trading instructions."
+ "disclaimer": "All scenario prices, annualized metrics, and odds ratios are hypothetical outputs of explicitly stated model assumptions for research transparency only. They do not constitute price forecasts, investment advice, solicitations, or trading instructions.",
+ "price_levels": {
+  "buy": [
+   {
+    "id": "buy_3",
+    "k": 3,
+    "price": 1.47,
+    "rule": "弱牛对尾部 3 : 1"
+   },
+   {
+    "id": "buy_4",
+    "k": 4,
+    "price": 1.326,
+    "rule": "弱牛对尾部 4 : 1"
+   },
+   {
+    "id": "buy_5",
+    "k": 5,
+    "price": 1.23,
+    "rule": "弱牛对尾部 5 : 1"
+   }
+  ],
+  "ev_2x_line": 2.5168,
+  "sell": [
+   {
+    "id": "sell_weak_bull",
+    "price": 3.63,
+    "rule": "弱牛情景目标"
+   },
+   {
+    "id": "sell_ev",
+    "price": 5.0335,
+    "rule": "情景加权 EV（EV/P = 1）"
+   },
+   {
+    "id": "sell_base",
+    "price": 7.0,
+    "rule": "基准情景目标",
+    "range": [
+     6.0,
+     8.0
+    ]
+   },
+   {
+    "id": "sell_bull",
+    "price": 15.0,
+    "rule": "乐观情景目标",
+    "range": [
+     12.0,
+     18.0
+    ]
+   }
+  ],
+  "tail": 0.75,
+  "fund_floor": 0.22,
+  "buy_zone_top": 1.47,
+  "sell_zone_bottom": 3.63,
+  "zone": "WATCH",
+  "pct_to_buy_zone": -37.18,
+  "pct_to_first_sell": 55.13,
+  "next_buy": 1.47,
+  "next_sell": 3.63
+ }
 }
