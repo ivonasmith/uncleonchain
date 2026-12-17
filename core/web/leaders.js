@@ -71,12 +71,25 @@ function card(i){
    ${mini(i)}<div class="ld-sub ld-cf">${(e.stale?L('快照已过期 · ','Stale · '):'')+esc(i.next_trigger_label||'')+(nz(i.cap_pct)?` · ${L('仓位上限','cap')} ${i.cap_pct}%`:'')}</div></article>`}
 
 /* 价格水位尺：横向（宽屏）+ 竖向梯（窄屏）共用同一份点位 */
+/* 价格轴（12-17 起和 NEAR 页同一套）：买入区 / 兑现区分色，标签按位置分四行错开、不重叠；窄屏改竖向梯 */
+function ladderSVG(pts,zones,p,lo,hi){
+  const W=760,H=196,pl=14,pr=14,ax=100,X=v=>pl+(Math.log(v)-Math.log(lo))/(Math.log(hi)-Math.log(lo))*(W-pl-pr);
+  let g=zones.map(z=>`<rect x="${X(z[0]).toFixed(1)}" y="${ax-10}" width="${(X(z[1])-X(z[0])).toFixed(1)}" height="20" fill="${z[3]}" opacity=".16"/><text x="${((X(z[0])+X(z[1]))/2).toFixed(1)}" y="${ax+24}" text-anchor="middle" font-size="11" font-weight="600" fill="${z[3]}">${esc(z[2])}</text>`).join('')+`<line x1="${pl}" x2="${W-pr}" y1="${ax}" y2="${ax}" stroke="var(--chart-axis)"/>`;
+  const PX=nz(p)&&p>0?Math.max(pl+46,Math.min(W-pr-46,X(Math.max(lo,Math.min(hi,p))))):null, rows=[[ax-30,-1e9],[ax+50,-1e9],[ax-56,-1e9],[ax+76,-1e9]], fmt=v=>'$'+(v>=100?v.toFixed(0):v.toFixed(2));
+  pts.slice().sort((a,b)=>a[0]-b[0]).forEach(q=>{const x=X(q[0]),w=Math.max(q[1].length*11,fmt(q[0]).length*7)+10;
+    let r=rows.find(r=>x-w/2>r[1]&&!(r[0]<ax&&PX!=null&&Math.abs(x-PX)<w/2+4))||rows.find(r=>r[0]>ax&&x-w/2>r[1])||rows.reduce((a,b)=>a[1]<b[1]?a:b); r[1]=x+w/2;
+    const up=r[0]<ax, ty=r[0];
+    g+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${up?ty+4:ax+10}" y2="${up?ax-10:ty-22}" stroke="${q[2]}" stroke-width="1" opacity=".45"/><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${ax-10}" y2="${ax+10}" stroke="${q[2]}" stroke-width="2"/><text x="${x.toFixed(1)}" y="${ty-10}" text-anchor="middle" font-size="11" fill="${q[2]}">${esc(q[1])}</text><text x="${x.toFixed(1)}" y="${ty+2}" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--text-secondary)">${fmt(q[0])}</text>`});
+  if(nz(p)&&p>0){const x=Math.max(pl+46,Math.min(W-pr-46,X(Math.max(lo,Math.min(hi,p)))));g+=`<line x1="${x}" x2="${x}" y1="${ax-12}" y2="${ax+12}" stroke="var(--text-primary)" stroke-width="3"/><circle cx="${x}" cy="${ax}" r="5" fill="var(--text-primary)"/><line x1="${x}" x2="${x}" y1="20" y2="${ax-12}" stroke="var(--text-primary)" stroke-width="1" stroke-dasharray="2 3"/><rect x="${x-50}" y="2" width="100" height="18" rx="4" fill="var(--text-primary)"/><text x="${x}" y="15" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--text-inverse)">${L('现价 ','Now ')}${fpx(p)}</text>`}
+  return `<svg class="ld-ruler-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L('价格轴','Price ladder')}" style="width:100%;height:auto;display:block;overflow:visible">${g}</svg>`}
 function ruler(c){
   const a=c.valuation.anchors, t=c.valuation.left_tiers, p=c.valuation.current_price;
-  const pts=[[a.stress_floor,L('压力底','Stress floor'),'x'],[a.bear_floor,L('熊底','Bear floor'),'x'],...t.slice().reverse().map(x=>[x.trigger_price,L('左侧','L')+x.tier,'l']),[a.weak_bull,L('弱牛','Weak bull'),'x'],...a.take_profit_tiers.map((x,i)=>[x,L('兑现','TP')+(i+1),'t'])].sort((x,y)=>x[0]-y[0]);
-  const lo=Math.log(Math.min(a.stress_floor*0.8,p||1e9)),hi=Math.log(Math.max(a.take_profit_tiers[2]*1.1,p||0)),X=v=>((Math.log(v)-lo)/(hi-lo)*100).toFixed(2);
-  const horiz=`<div class="ld-ruler-h" aria-hidden="false"><div class="axis"></div>${pts.map((q,k)=>`<div class="mk ${q[2]}" style="left:${X(q[0])}%"><span class="lb ${k%2?'up':'dn'}">${esc(q[1])}<br><b class="num">$${q[0]}</b></span></div>`).join('')}${nz(p)&&p>0?`<div class="cur" style="left:${Math.max(0,Math.min(100,X(p)))}%"><span class="cl">${L('现价','Now')} <b class="num">${fpx(p)}</b></span></div>`:''}</div>`;
-  const rows=pts.slice().reverse(); let ins=false, vert='';
+  const C={x:'var(--status-alert)',l:'var(--chart-1)',w:'var(--text-muted)',t:'var(--chart-4)'};
+  const pts=[[a.stress_floor,L('压力底','Stress floor'),C.x],[a.bear_floor,L('熊底','Bear floor'),C.x],...t.map(x=>[x.trigger_price,L('左侧','L')+x.tier,C.l]),[a.weak_bull,L('弱牛','Weak bull'),C.w],...(nz(a.ev_target)?[[a.ev_target,'EV',C.w]]:[]),...a.take_profit_tiers.map((x,i)=>[x,L('兑现','TP')+(i+1),C.t])];
+  const lo=Math.min(a.stress_floor*0.8,p||1e9), hi=Math.max(a.take_profit_tiers[a.take_profit_tiers.length-1]*1.1,p||0);
+  const zones=[[a.bear_floor,t[0].trigger_price,L('买入区','Buy zone'),'var(--chart-1)'],[a.take_profit_tiers[0],hi,L('兑现区','Take-profit zone'),'var(--chart-4)']];
+  const horiz=ladderSVG(pts,zones,p,lo,hi);
+  const rows=pts.map(q=>[q[0],q[1],q[2]===C.l?'l':q[2]===C.t?'t':'x']).sort((x,y)=>y[0]-x[0]); let ins=false, vert='';
   rows.forEach(q=>{ if(!ins&&nz(p)&&p>=q[0]){vert+=`<li class="cur"><span>▶ ${L('现价','Now')}</span><b class="num">${fpx(p)}</b></li>`;ins=true} vert+=`<li class="${q[2]}"><span>${esc(q[1])}</span><b class="num">$${q[0]}</b></li>`});
   if(!ins&&nz(p))vert+=`<li class="cur"><span>▶ ${L('现价','Now')}</span><b class="num">${fpx(p)}</b></li>`;
   return horiz+`<ul class="ld-ruler-v">${vert}</ul>`}
