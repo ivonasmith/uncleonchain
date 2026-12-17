@@ -1,0 +1,112 @@
+{
+ "schema_version": "near-dashboard-v2.1.0",
+ "as_of_utc": "2026-12-17T14:51:04Z",
+ "stale": false,
+ "source": "Binance Spot NEARUSDT + V2.1 scenarios",
+ "raw_hash": "sha256:9afc54fc05c56547769e3a06148abc8ec6ca96239586125bd775bda1c5807a9d",
+ "p0_usd": 2.3,
+ "ev_2029_usd": 5.0335,
+ "ev_multiple": 2.1885,
+ "ev_zero_tail_sensitivity_usd": 5.6095,
+ "review_line_3to1_usd": 1.47,
+ "review_line_formula": "(W + 3 * T) / 4",
+ "thresholds": {
+  "min_ev_multiple": 2.0,
+  "min_weak_bull_vs_tail_odds": 3.0
+ },
+ "odds": {
+  "weak_bull_vs_tail": 0.8581,
+  "base_vs_tail": 3.0323,
+  "ev_vs_tail": 1.7635,
+  "weak_bull_vs_fund_floor": 0.6394
+ },
+ "horizon_annualized_dual_basis": {
+  "2028-04-30": {
+   "years": 1.3689,
+   "arithmetic_ev_annualized_pct": 77.2,
+   "geometric_log_annualized_pct": 38.61
+  },
+  "2029-04-30": {
+   "years": 2.3682,
+   "arithmetic_ev_annualized_pct": 39.2,
+   "geometric_log_annualized_pct": 20.77
+  },
+  "2030-04-30": {
+   "years": 3.3676,
+   "arithmetic_ev_annualized_pct": 26.18,
+   "geometric_log_annualized_pct": 14.19
+  }
+ },
+ "model_a": {
+  "ev_ge_2x": true,
+  "weak_bull_odds_ge_3x": false,
+  "status_label": "VALUATION_CONDITION_NOT_MET"
+ },
+ "p0_observed_at_utc": "2026-12-17T14:51:04Z",
+ "scenarios_2029_04": [
+  {
+   "id": "tail",
+   "label": "Extreme Tail (R4 incident or R1+R5 falsified)",
+   "prob": 0.2,
+   "target_usd": 0.75,
+   "target_range_usd": [
+    0.5,
+    1.0
+   ],
+   "revenue_bridge_2029": "Intents $40B x 2.0bps ($8M) + Gas $1M + AI $0 = $9M",
+   "non_cf_premium_share": null
+  },
+  {
+   "id": "weak_bull",
+   "label": "Weak Bull (AI absent + fee compression)",
+   "prob": 0.45,
+   "target_usd": 3.63,
+   "target_range_usd": [
+    2.8,
+    4.35
+   ],
+   "revenue_bridge_2029": "Intents $100B x 2.5bps ($25M) + Gas $1.5M + AI $3.5M = $30M",
+   "non_cf_premium_share": 0.7906
+  },
+  {
+   "id": "base",
+   "label": "Base Case (Intents scale + modest AI beta)",
+   "prob": 0.25,
+   "target_usd": 7.0,
+   "target_range_usd": [
+    6.0,
+    8.0
+   ],
+   "revenue_bridge_2029": "Intents $150B x 3.0bps ($45M) + AI $18M + Gas $2M = $65M",
+   "non_cf_premium_share": 0.7643
+  },
+  {
+   "id": "bull",
+   "label": "Optimistic Supercycle (AI leader + Intents share)",
+   "prob": 0.1,
+   "target_usd": 15.0,
+   "target_range_usd": [
+    12.0,
+    18.0
+   ],
+   "revenue_bridge_2029": "Intents $300B x 3.5bps ($105M) + AI $60M + Gas $5M = $170M",
+   "non_cf_premium_share": 0.64
+  }
+ ],
+ "audit_2026_11_21": {
+  "p0_usd": 2.893,
+  "ev_multiple": 1.7399,
+  "odds": {
+   "weak_bull_vs_tail": 0.3439,
+   "base_vs_tail": 1.9165,
+   "ev_vs_tail": 0.9988,
+   "weak_bull_vs_fund_floor": 0.2757
+  },
+  "model_a": {
+   "ev_ge_2x": false,
+   "weak_bull_odds_ge_3x": false,
+   "status_label": "VALUATION_CONDITION_NOT_MET"
+  }
+ },
+ "disclaimer": "All scenario prices, annualized metrics, and odds ratios are hypothetical outputs of explicitly stated model assumptions for research transparency only. They do not constitute price forecasts, investment advice, solicitations, or trading instructions."
+}

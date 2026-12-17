@@ -1,0 +1,93 @@
+{
+ "schema_version": "near-dashboard-v2.1.0",
+ "as_of_utc": "2026-12-17T14:51:04Z",
+ "stale": false,
+ "source": "DefiLlama / Binance / OKX / NEAR RPC + manual as_of fields",
+ "raw_hash": "sha256:60a608916339240a71fedc5fbb16923a67744be70333df48c143a48f40774512",
+ "N1": {
+  "name": "Intents 收入与捕获率",
+  "revenue_7d_usd": 424286.0,
+  "revenue_30d_usd": 2158348.0,
+  "fees_30d_usd": 11222519.0,
+  "capture_rate_30d": 0.1923,
+  "bridge_volume_30d_usd_manual": 4835000000,
+  "bridge_volume_as_of": "2026-12-17",
+  "stale": false,
+  "source": "DefiLlama near-intents"
+ },
+ "N2": {
+  "name": "Gas 销毁与回购托管",
+  "gas_burn_rate_annual": 0.00024,
+  "buyback_custody_note": "Audit flagged buybacks.multisignature.near holds bought tokens in treasury multisig rather than verified permanent burn; verify on-chain burn address before classifying as permanent burn.",
+  "holders_revenue_30d_usd": 2158348.0,
+  "permanent_burn_verified": "unknown"
+ },
+ "N3": {
+  "name": "ETF 持币与 DAT",
+  "nrr_near_in_trust": 27104440.19,
+  "nrr_holdings_as_of": "2026-12-11",
+  "nrr_audit_baseline_near": 14661808.4,
+  "svrn_status": "contested",
+  "svrn_hearing_update": "2026-12-01"
+ },
+ "N4": {
+  "name": "三组汇率与脉冲周数",
+  "fx": {
+   "near_btc": {
+    "asof": "2026-12-16",
+    "ratio": 5.132e-05,
+    "ma200": 4.095e-05,
+    "dev_ma200_pct": 25.31,
+    "pctile_24m": 87.4,
+    "low_24m": 1.434e-05,
+    "at_24m_low": false,
+    "window_days": 730
+   },
+   "near_sol": {
+    "asof": "2026-12-16",
+    "ratio": 0.04168973,
+    "ma200": 0.03327521,
+    "dev_ma200_pct": 25.29,
+    "pctile_24m": 91.5,
+    "low_24m": 0.01120737,
+    "at_24m_low": false,
+    "window_days": 730
+   },
+   "near_tao": {
+    "asof": "2026-12-16",
+    "ratio": 0.01495698,
+    "ma200": 0.0127357,
+    "dev_ma200_pct": 17.44,
+    "pctile_24m": 88.2,
+    "low_24m": 0.00362559,
+    "at_24m_low": false,
+    "window_days": 730
+   }
+  },
+  "weeks_since_pulse_peak": 9.4,
+  "stale": false
+ },
+ "N5": {
+  "name": "杠杆与盘口",
+  "okx": {
+   "funding_8h_pct": -7.684675699e-05,
+   "funding_ann_pct": -0.08414719890405,
+   "oi_usd": 29823329.500000004
+  },
+  "oi_to_mcap_pct": 0.988,
+  "depth_2pct": {
+   "bid_usd": 1098531,
+   "ask_usd": 931701
+  },
+  "stale": false
+ },
+ "N6": {
+  "name": "验证者与去中心化",
+  "active_validators": 317,
+  "account_level_nakamoto": 9,
+  "entity_nakamoto_manual": 9,
+  "entity_as_of_block": 225626526,
+  "mpc_threshold": "11-of-16",
+  "stale": false
+ }
+}
