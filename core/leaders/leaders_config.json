@@ -195,8 +195,30 @@
         "baseline_source": "validators.app 季度复核（站长方案 V1.2 示例）"
       },
       "mnav": {
-        "entries": [],
-        "_说明": "DAT（数字资产金库公司）mNAV 手录：[{\"name\":\"公司\",\"mnav\":0.9,\"asof\":\"2026-12-05\",\"source\":\"链接\"}]；超过 mnav_stale_days 天没更新会在决策台提醒"
+        "entries": [
+          {
+            "name": "Forward Industries (FWDI)",
+            "mnav": 0.48,
+            "asof": "2026-12-16",
+            "source": "https://defillama.com/digital-asset-treasuries/solana",
+            "note": "DefiLlama Realistic mNAV；持仓 8.73M SOL 截至 2026-11-10"
+          },
+          {
+            "name": "Upexi (UPXI)",
+            "mnav": 0.32,
+            "asof": "2026-12-16",
+            "source": "https://defillama.com/digital-asset-treasuries/solana",
+            "note": "DefiLlama Realistic mNAV；持仓 2.35M SOL 截至 2026-11-10"
+          },
+          {
+            "name": "DeFi Development Corp. (DFDV)",
+            "mnav": 0.4,
+            "asof": "2026-12-07",
+            "source": "https://www.theblock.co/news/business/2026-12-07-defi-development-extends-solana-buying-streak-13-weeks-dfdv-shares-fall-451134",
+            "note": "The Block 报道「约 0.40」，持仓 2,633,717 SOL；DefiLlama 持仓停在 09-11（0.54），不用"
+          }
+        ],
+        "_说明": "DAT（数字资产金库公司）mNAV：[{\"name\",\"mnav\",\"asof\",\"source\",\"note\"}]。口径优先 DefiLlama DAT 页的 Realistic mNAV；某家持仓在 DefiLlama 落后超过 30 天时改用公司公告 / 权威媒体的新数并在 note 写明；查不到的公司不录。只追加新日期、不改旧条。每周一 Claude 协作会话补录；超过 mnav_stale_days 天没更新会在决策台提醒"
       },
       "review_days": 90
     }

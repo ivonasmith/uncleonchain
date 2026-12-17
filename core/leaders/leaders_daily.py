@@ -255,7 +255,9 @@ def build_asset(asset, now, mref, prev_state):
     if mref.get("using_old"):
         rem.append({"id": "MACRO_OLD", "level": "high", "text": f"宏观 L1 当天读数「{mref['l1_latest'] or '无'}」，决策台沿用 {mref['l1_date']} 的「{mref['l1_raw']}」（{mref['multiplier']}x）；原因和排查入口见 /status/"})
     if not mn:
-        rem.append({"id": "MNAV", "level": "low", "text": f"DAT mNAV 超过 {fl['mnav_stale_days']} 天没手录（config 的 mnav.entries），资金流桶暂只看 ETF"})
+        last = max((e["asof"] for e in asset["mnav"]["entries"] if e.get("asof")), default=None)
+        why = f"最近一条是 {last}，超过 {fl['mnav_stale_days']} 天" if last else "从未录入"
+        rem.append({"id": "MNAV", "level": "low", "who": "claude", "text": f"DAT mNAV {why}（config 的 mnav.entries，每周一 Claude 会话补录），资金流桶暂只看 ETF"})
     if ERR:
         rem.append({"id": "SOURCES", "level": "mid", "text": "数据源读取失败：" + "；".join(e.split("：")[0] for e in ERR)})
     known = sum(1 for r in rl if r["status"] == "RED" and r["is_known_structural"])

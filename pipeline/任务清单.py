@@ -266,7 +266,7 @@ def board_core():
     for f in glob.glob(os.path.join(DATA, "leaders", "current", "coins", "*.json")):   # 核心标的决策台的提醒（估值锚复核、R4 变化、mNAV 手录…）
         c = load(f, {}) or {}
         for r in c.get("reminders") or []:
-            T.append(task("core", f"leaders:{c.get('symbol')}:{r['id']}", f"{c.get('symbol')} 决策台：{r['text']}", "大叔", 1 if r["level"] == "high" else 2 if r["level"] == "mid" else 3, ref="/core/#leaders/" + str(c.get("symbol"))))
+            T.append(task("core", f"leaders:{c.get('symbol')}:{r['id']}", f"{c.get('symbol')} 决策台：{r['text']}", r.get("who") or "大叔", 1 if r["level"] == "high" else 2 if r["level"] == "mid" else 3, ref="/core/#leaders/" + str(c.get("symbol"))))
     return T, I
 
 
