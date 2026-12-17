@@ -367,6 +367,7 @@ def summary_item(c):
             "dynamic_reds": sum(1 for r in c["r_layer_thesis"] if r["status"] == "RED" and not r["is_known_structural"]), "red_total": n_red,
             "one_liner": d["one_liner"], "macro_label": c["macro_ref"]["label"],
             "cap_pct": d["position_guidance"]["effective_cap_pct"],
+            "tp_tiers": v["anchors"]["take_profit_tiers"],
             "ladder": [[v["anchors"]["stress_floor"], "压力底"], [v["anchors"]["bear_floor"], "熊底"]] + [[t["trigger_price"], "左%d" % t["tier"]] for t in reversed(v["left_tiers"])] + [[v["anchors"]["weak_bull"], "弱牛"], [v["anchors"]["take_profit_tiers"][0], "止盈"]],
             "has_active_event": bool(c["ai_event_card"].get("active")), "reminders": len(c["reminders"]), "valid_until_utc": c["valid_until_utc"],
             "in_window": d["state"] in ("LEFT_VALUE_ZONE", "RIGHT_TREND_ZONE", "TAKE_PROFIT_ZONE") and c["evaluation_status"] == "VALID"}
