@@ -1,12 +1,12 @@
 {
  "schema_version": "near-dashboard-v2.1.0",
- "as_of_utc": "2026-12-17T14:56:07Z",
+ "as_of_utc": "2026-12-17T15:34:29Z",
  "stale": false,
  "source": "Binance Spot NEARUSDT + V2.1 scenarios",
- "raw_hash": "sha256:436ac1a782ece840d0bf24941d1f953ce05f10b5ef2b3d2eedb66189fb8c6d23",
- "p0_usd": 2.34,
+ "raw_hash": "sha256:aed07b9593c1f21e20e6d9f7830cae16d9a1ff24fc5bfb8f476d04fb4d76f061",
+ "p0_usd": 2.32,
  "ev_2029_usd": 5.0335,
- "ev_multiple": 2.1511,
+ "ev_multiple": 2.1696,
  "ev_zero_tail_sensitivity_usd": 5.6095,
  "review_line_3to1_usd": 1.47,
  "review_line_formula": "(W + 3 * T) / 4",
@@ -15,26 +15,26 @@
   "min_weak_bull_vs_tail_odds": 3.0
  },
  "odds": {
-  "weak_bull_vs_tail": 0.8113,
-  "base_vs_tail": 2.9308,
-  "ev_vs_tail": 1.694,
-  "weak_bull_vs_fund_floor": 0.6085
+  "weak_bull_vs_tail": 0.8344,
+  "base_vs_tail": 2.9809,
+  "ev_vs_tail": 1.7283,
+  "weak_bull_vs_fund_floor": 0.6238
  },
  "horizon_annualized_dual_basis": {
   "2028-04-30": {
    "years": 1.3689,
-   "arithmetic_ev_annualized_pct": 74.99,
-   "geometric_log_annualized_pct": 36.88
+   "arithmetic_ev_annualized_pct": 76.09,
+   "geometric_log_annualized_pct": 37.74
   },
   "2029-04-30": {
    "years": 2.3682,
-   "arithmetic_ev_annualized_pct": 38.19,
-   "geometric_log_annualized_pct": 19.9
+   "arithmetic_ev_annualized_pct": 38.69,
+   "geometric_log_annualized_pct": 20.33
   },
   "2030-04-30": {
    "years": 3.3676,
-   "arithmetic_ev_annualized_pct": 25.54,
-   "geometric_log_annualized_pct": 13.61
+   "arithmetic_ev_annualized_pct": 25.86,
+   "geometric_log_annualized_pct": 13.9
   }
  },
  "model_a": {
@@ -42,7 +42,69 @@
   "weak_bull_odds_ge_3x": false,
   "status_label": "VALUATION_CONDITION_NOT_MET"
  },
- "p0_observed_at_utc": "2026-12-17T14:56:07Z",
+ "p0_observed_at_utc": "2026-12-17T15:34:29Z",
+ "price_levels": {
+  "buy": [
+   {
+    "id": "buy_3",
+    "k": 3,
+    "price": 1.47,
+    "rule": "弱牛对尾部 3 : 1"
+   },
+   {
+    "id": "buy_4",
+    "k": 4,
+    "price": 1.326,
+    "rule": "弱牛对尾部 4 : 1"
+   },
+   {
+    "id": "buy_5",
+    "k": 5,
+    "price": 1.23,
+    "rule": "弱牛对尾部 5 : 1"
+   }
+  ],
+  "ev_2x_line": 2.5168,
+  "sell": [
+   {
+    "id": "sell_weak_bull",
+    "price": 3.63,
+    "rule": "弱牛情景目标"
+   },
+   {
+    "id": "sell_ev",
+    "price": 5.0335,
+    "rule": "情景加权 EV（EV/P = 1）"
+   },
+   {
+    "id": "sell_base",
+    "price": 7.0,
+    "rule": "基准情景目标",
+    "range": [
+     6.0,
+     8.0
+    ]
+   },
+   {
+    "id": "sell_bull",
+    "price": 15.0,
+    "rule": "乐观情景目标",
+    "range": [
+     12.0,
+     18.0
+    ]
+   }
+  ],
+  "tail": 0.75,
+  "fund_floor": 0.22,
+  "buy_zone_top": 1.47,
+  "sell_zone_bottom": 3.63,
+  "zone": "WATCH",
+  "pct_to_buy_zone": -36.64,
+  "pct_to_first_sell": 56.47,
+  "next_buy": 1.47,
+  "next_sell": 3.63
+ },
  "scenarios_2029_04": [
   {
    "id": "tail",
@@ -108,67 +170,5 @@
    "status_label": "VALUATION_CONDITION_NOT_MET"
   }
  },
- "disclaimer": "All scenario prices, annualized metrics, and odds ratios are hypothetical outputs of explicitly stated model assumptions for research transparency only. They do not constitute price forecasts, investment advice, solicitations, or trading instructions.",
- "price_levels": {
-  "buy": [
-   {
-    "id": "buy_3",
-    "k": 3,
-    "price": 1.47,
-    "rule": "弱牛对尾部 3 : 1"
-   },
-   {
-    "id": "buy_4",
-    "k": 4,
-    "price": 1.326,
-    "rule": "弱牛对尾部 4 : 1"
-   },
-   {
-    "id": "buy_5",
-    "k": 5,
-    "price": 1.23,
-    "rule": "弱牛对尾部 5 : 1"
-   }
-  ],
-  "ev_2x_line": 2.5168,
-  "sell": [
-   {
-    "id": "sell_weak_bull",
-    "price": 3.63,
-    "rule": "弱牛情景目标"
-   },
-   {
-    "id": "sell_ev",
-    "price": 5.0335,
-    "rule": "情景加权 EV（EV/P = 1）"
-   },
-   {
-    "id": "sell_base",
-    "price": 7.0,
-    "rule": "基准情景目标",
-    "range": [
-     6.0,
-     8.0
-    ]
-   },
-   {
-    "id": "sell_bull",
-    "price": 15.0,
-    "rule": "乐观情景目标",
-    "range": [
-     12.0,
-     18.0
-    ]
-   }
-  ],
-  "tail": 0.75,
-  "fund_floor": 0.22,
-  "buy_zone_top": 1.47,
-  "sell_zone_bottom": 3.63,
-  "zone": "WATCH",
-  "pct_to_buy_zone": -37.18,
-  "pct_to_first_sell": 55.13,
-  "next_buy": 1.47,
-  "next_sell": 3.63
- }
+ "disclaimer": "All scenario prices, annualized metrics, and odds ratios are hypothetical outputs of explicitly stated model assumptions for research transparency only. They do not constitute price forecasts, investment advice, solicitations, or trading instructions."
 }
