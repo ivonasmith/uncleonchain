@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T00:35:34+00:00",
+ "generated": "2026-12-17T08:54:46+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -54,7 +54,7 @@
   {
    "board": "alpha",
    "id": "alpha:research",
-   "title": "机会卡补证（队列 48 个，从上往下补，M 新参与机制优先查）",
+   "title": "机会卡补证（队列 49 个，从上往下补，M 新参与机制优先查）",
    "who": "codex",
    "pri": 1,
    "deliver": "alpha/review/codex_2026-12-17_checks.json（JSON 数组，reviewer = codex）",
@@ -87,6 +87,27 @@
      "status": "待核验",
      "fresh": false,
      "kind": "manual"
+    },
+    {
+     "key": "s:parent#optimism-foundation",
+     "name": "Superchain",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "surge"
+    },
+    {
+     "key": "s:parent#izumi-finance",
+     "name": "iZiSwap",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "surge"
+    },
+    {
+     "key": "p:9677",
+     "name": "Obex",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "listing"
     },
     {
      "key": "p:9651",
@@ -126,13 +147,6 @@
     {
      "key": "s:parent#metronome",
      "name": "Metronome Synth",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "surge"
-    },
-    {
-     "key": "s:parent#threshold-network",
-     "name": "Threshold Network",
      "status": "原始线索",
      "fresh": false,
      "kind": "surge"
@@ -187,15 +201,15 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:9498",
-     "name": "Coinbase Wallet Perps",
+     "key": "g:7806",
+     "name": "RISEx",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
     },
     {
-     "key": "g:7806",
-     "name": "RISEx",
+     "key": "g:9498",
+     "name": "Coinbase Wallet Perps",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -250,6 +264,13 @@
      "kind": "tokenless"
     },
     {
+     "key": "g:2977",
+     "name": "Merkl",
+     "status": "原始线索",
+     "fresh": false,
+     "kind": "tokenless"
+    },
+    {
      "key": "g:7614",
      "name": "Katana Perps",
      "status": "原始线索",
@@ -266,20 +287,6 @@
     {
      "key": "g:9605",
      "name": "Deadstock",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:2977",
-     "name": "Merkl",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:6432",
-     "name": "OnRe",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -322,13 +329,6 @@
     {
      "key": "g:7016",
      "name": "Antarctic",
-     "status": "待核验",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:parent#azverse",
-     "name": "Azverse",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
@@ -719,8 +719,8 @@
      "name": "PONS(V1/V2)"
     },
     {
-     "slug": "montra",
-     "name": "Montra"
+     "slug": "pons-v3",
+     "name": "Pons V3"
     },
     {
      "slug": "launchlab",
@@ -731,16 +731,12 @@
      "name": "StonkFun"
     },
     {
-     "slug": "pons-v3",
-     "name": "Pons V3"
+     "slug": "montra",
+     "name": "Montra"
     },
     {
      "slug": "meteora-dynamic-bonding-curve",
      "name": "Meteora Dynamic Bonding Curve"
-    },
-    {
-     "slug": "bonk.fun-launchpad",
-     "name": "BONK.fun Launchpad"
     },
     {
      "slug": "clanker",
@@ -751,32 +747,28 @@
      "name": "Binance Alpha"
     },
     {
-     "slug": "o1-launchpad",
-     "name": "o1 Launchpad"
-    },
-    {
      "slug": "legion",
      "name": "Legion"
     },
     {
-     "slug": "ascend-launchpad",
-     "name": "Ascend Launchpad"
+     "slug": "o1-launchpad",
+     "name": "o1 Launchpad"
     },
     {
      "slug": "bags",
      "name": "Bags"
     },
     {
-     "slug": "graphite-protocol",
-     "name": "Graphite Protocol"
-    },
-    {
-     "slug": "stockereum",
-     "name": "Stockereum"
+     "slug": "ascend-launchpad",
+     "name": "Ascend Launchpad"
     },
     {
      "slug": "four.meme",
      "name": "four.meme"
+    },
+    {
+     "slug": "stockereum",
+     "name": "Stockereum"
     },
     {
      "slug": "noxa-fun",
@@ -787,24 +779,32 @@
      "name": "Metaplex"
     },
     {
-     "slug": "rapid-launch",
-     "name": "Rapid Launch"
-    },
-    {
      "slug": "glazecorp-launchpad",
      "name": "GlazeCorp Launchpad"
+    },
+    {
+     "slug": "rapid-launch",
+     "name": "Rapid Launch"
     },
     {
      "slug": "comfy-launchpad",
      "name": "Comfy Launchpad"
     },
     {
-     "slug": "rise.rich",
-     "name": "Rise.rich"
-    },
-    {
      "slug": "squeeze",
      "name": "Squeeze"
+    },
+    {
+     "slug": "bonk.fun-launchpad",
+     "name": "BONK.fun Launchpad"
+    },
+    {
+     "slug": "pools",
+     "name": "Pools"
+    },
+    {
+     "slug": "rise.rich",
+     "name": "Rise.rich"
     }
    ],
    "n": 25,
@@ -832,7 +832,7 @@
   {
    "board": "alpha",
    "id": "alpha:cmc",
-   "title": "CMC 页面地址核对登记（6 个币）",
+   "title": "CMC 页面地址核对登记（7 个币）",
    "who": "codex",
    "pri": 3,
    "deliver": "alpha/cmc_slugs.json",
@@ -842,10 +842,11 @@
     "bem-2",
     "fables",
     "frankencoin-shares",
+    "izumi-finance",
     "metronome",
     "pons"
    ],
-   "n": 6,
+   "n": 7,
    "note": null
   },
   {
@@ -903,8 +904,8 @@
    "deliver": "alpha/research/<同名>.en.md（Claude 接进网站）",
    "ref": null,
    "items": [
-    "Alpha标的筛选研究体系.md",
     "研究进度.md",
+    "Alpha标的筛选研究体系.md",
     "案例库.md",
     "交易所上币回报研究.md"
    ],
@@ -1157,6 +1158,80 @@
    "deliver": "alpha/review/codex_2026-12-17_checks.json"
   },
   {
+   "key": "alpha:s:parent#optimism-foundation",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "Superchain",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "TE"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-17_checks.json"
+  },
+  {
+   "key": "alpha:s:parent#izumi-finance",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "iZiSwap",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "TE"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-17_checks.json"
+  },
+  {
+   "key": "alpha:p:9677",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "Obex",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-17_checks.json"
+  },
+  {
    "key": "alpha:p:9651",
    "board": "alpha",
    "priority": 1,
@@ -1232,7 +1307,7 @@
   {
    "key": "alpha:s:parent#venus-finance",
    "board": "alpha",
-   "priority": 1,
+   "priority": 2,
    "task_type": "research",
    "name": "Venus Finance",
    "missing": [
@@ -1257,7 +1332,7 @@
   {
    "key": "alpha:s:3790",
    "board": "alpha",
-   "priority": 1,
+   "priority": 2,
    "task_type": "research",
    "name": "Frankencoin",
    "missing": [
@@ -1282,34 +1357,9 @@
   {
    "key": "alpha:s:parent#metronome",
    "board": "alpha",
-   "priority": 1,
-   "task_type": "research",
-   "name": "Metronome Synth",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "TE"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-17_checks.json"
-  },
-  {
-   "key": "alpha:s:parent#threshold-network",
-   "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Threshold Network",
+   "name": "Metronome Synth",
    "missing": [
     "M",
     "A",
@@ -1504,11 +1554,11 @@
    "deliver": "alpha/review/codex_2026-12-17_checks.json"
   },
   {
-   "key": "alpha:g:9498",
+   "key": "alpha:g:7806",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Coinbase Wallet Perps",
+   "name": "RISEx",
    "missing": [
     "M",
     "A",
@@ -1528,11 +1578,11 @@
    "deliver": "alpha/review/codex_2026-12-17_checks.json"
   },
   {
-   "key": "alpha:g:7806",
+   "key": "alpha:g:9498",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "RISEx",
+   "name": "Coinbase Wallet Perps",
    "missing": [
     "M",
     "A",
@@ -1720,6 +1770,30 @@
    "deliver": "alpha/review/codex_2026-12-17_checks.json"
   },
   {
+   "key": "alpha:g:2977",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "research",
+   "name": "Merkl",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-17_checks.json"
+  },
+  {
    "key": "alpha:g:7614",
    "board": "alpha",
    "priority": 2,
@@ -1773,54 +1847,6 @@
    "priority": 2,
    "task_type": "research",
    "name": "Deadstock",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-17_checks.json"
-  },
-  {
-   "key": "alpha:g:2977",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "research",
-   "name": "Merkl",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-17_checks.json"
-  },
-  {
-   "key": "alpha:g:6432",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "research",
-   "name": "OnRe",
    "missing": [
     "M",
     "A",
@@ -2002,11 +2028,11 @@
    "deliver": "alpha/review/codex_2026-12-17_checks.json"
   },
   {
-   "key": "alpha:g:parent#azverse",
+   "key": "alpha:g:5864",
    "board": "alpha",
    "priority": 2,
    "task_type": "evidence",
-   "name": "Azverse",
+   "name": "TRONSAVE",
    "missing": [
     "M",
     "F",
@@ -2029,11 +2055,11 @@
    "deliver": "alpha/review/codex_2026-12-17_checks.json"
   },
   {
-   "key": "alpha:g:5864",
+   "key": "alpha:g:parent#azverse",
    "board": "alpha",
    "priority": 2,
    "task_type": "evidence",
-   "name": "TRONSAVE",
+   "name": "Azverse",
    "missing": [
     "M",
     "F",
