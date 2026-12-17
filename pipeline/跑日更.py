@@ -64,6 +64,7 @@ def main():
     if do_mid:   # 快步骤只依赖日度数据，先跑，不被慢的链上扫描拖死（12-08 起链上扫描挂满整段，预警 / 平台深度跟着停更）
         step("拉平台深度.py", timeout=15 * 60)   # 平台二级页：协议收入 / 给持币人逐日 + 平台币行情与逐日价格 → data/平台深度.json
         step("拉回购.py", timeout=12 * 60)        # 平台币日线 + 链上回购销毁逐日（MONTRA）→ data/onchain/回购日度.json
+        step("montra_audit.py", timeout=6 * 60)    # MONTRA 链上闭环审计：理论 / 实付 / E + 红黄绿灯 → data/onchain/montra_audit.json（失败自动降级 gray）
         step("拉回购维度.py", timeout=6 * 60)    # 回购对比补充维度：持币人数（GeckoTerminal）+ Hyperliquid OI → data/onchain/回购维度.json
         step("拉Solana发币.py", timeout=10 * 60)  # Solana 平台逐日发币数（Alchemy）→ data/onchain/Solana发币.json
         step("发射台预警.py")                     # 起量预警（首次 / 二次起量、币价异动）→ data/发射台预警.json，冻结事件只追加

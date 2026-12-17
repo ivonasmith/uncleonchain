@@ -4661,8 +4661,20 @@ def bb_compare_section(matrix):
         if len(w7) >= 5 and len(w14) >= 5 and m["px7"] is not None:
             a7, a14 = _avg([S["p"][d] for d in w7]), _avg([S["p"][d] for d in w14])
             trend = T(f'近 7 日币价 {m["px7"]:+.1%}；年化回购率 {a14:.1f}% → {a7:.1f}%（前 7 日均 → 近 7 日均）。', f'7d price {m["px7"]:+.1%}; annualized buyback rate {a14:.1f}% → {a7:.1f}% (prior 7d avg → last 7d avg).')
+        audit_b = ""
+        if m["slug"] == "montra":
+            au = load(os.path.join(DATA, "onchain", "montra_audit.json"), {}) or {}
+            stt = (au.get("alert") or {}).get("state")
+            if au and au.get("data_quality") == "onchain" and stt:
+                lb = {"green": ("绿灯", "Green", "info"), "yellow": ("黄灯 · 冻结加仓", "Yellow · hold adds", "warn"), "red": ("红灯 · 一票否决", "Red · veto", "alert"), "gray": ("待接入", "Pending", "neutral")}[stt]
+                why = "；".join((au.get("alert") or {}).get("reasons") or [])
+                e30 = au.get("E_30")
+                audit_b = (f'<p style="margin:6px 0"><b style="color:var(--status-{lb[2]})">{T(lb[0], lb[1])}</b> · {T("链上实付兑现率", "On-chain fulfilment")} E30 {e30:.0%}'
+                           f'{" · " + esc(why) if why else ""}<span class="muted"> · {T("TokenBurner 链上销毁 × 收盘价；规则口径未经官方源核验", "TokenBurner on-chain burns × close; rule not verified at source")}</span></p>')
+            else:
+                audit_b = f'<p style="margin:6px 0"><b style="color:var(--status-neutral)">{T("待接入", "Pending")}</b> · {T("链上实付兑现率", "On-chain fulfilment")}</p>'
         info += (f'<div class="tok-info" data-k="k{i}" hidden><p class="tnote" style="margin:10px 0 6px">{rule_txt}</p>'
-                 f'<p style="margin:6px 0"><b>{m["quad"]}</b> · {trend}<span class="muted"> {T("实付口径：", "Paid basis: ")}{m["src"]}</span></p><div class="grid g4" style="margin-top:8px">{cards}</div></div>')
+                 f'{audit_b}<p style="margin:6px 0"><b>{m["quad"]}</b> · {trend}<span class="muted"> {T("实付口径：", "Paid basis: ")}{m["src"]}</span></p><div class="grid g4" style="margin-top:8px">{cards}</div></div>')
     BB_JS = """<script>(function(){var w=document.getElementById('bbcard');if(!w)return;var st={k:'all',t:'q'};
 function ap(){var all=st.k==='all';if(all&&st.t==='px')st.t='p';
 w.querySelectorAll('.tab-p').forEach(function(p){p.hidden=!(p.dataset.k===st.k&&p.dataset.t===st.t)});
