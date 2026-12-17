@@ -42,8 +42,20 @@ function list(){
   const pills=names.map((n,k)=>`<button type="button" class="ld-pill${SEC===n?' on':''}" data-sec="${esc(n)}">${all[k]}${n!=='all'?` <span class="ld-sub">${items.filter(i=>i.sector_label===n).length}</span>`:''}</button>`).join('');
   return `${macroBar(SUM.macro_ref)}
   <div class="ld-bar"><div class="ld-pills">${pills}</div><label class="ld-tg"><input type="checkbox" id="ld-win"${WIN?' checked':''}><span class="sw"></span>${L('仅看触发窗口','Trigger window only')}</label></div>
-  <div class="ld-cards">${rows.map(card).join('')||`<div class="ld-empty">${WIN?L('当前没有处在触发窗口的标的（数据过期的不计入）','No asset is in a trigger window (stale data excluded)'):L('这个赛道暂无标的','No assets in this sector yet')}</div>`}</div>
+  <div class="ld-cards">${rows.map(card).join('')}${nearCard()}${rows.length||nearCard()?'':`<div class="ld-empty">${WIN?L('当前没有处在触发窗口的标的（数据过期的不计入）','No asset is in a trigger window (stale data excluded)'):L('这个赛道暂无标的','No assets in this sector yet')}</div>`}</div>
   <p class="ld-foot">${L('快照 ','Snapshot ')}${tfmt(SUM.generated_at_utc)} · ${L('有效至 ','valid until ')}${tfmt(SUM.valid_until_utc)} · ${L('点卡片进决策台；信号阈值为初值，未回测。','Tap a card for the desk; thresholds are first-pass, not backtested.')}</p>`}
+
+/* NEAR 是独立的公开研究页（/core/near/，V2.1 情景模型，不走这里的仓位决策台）：总表里只放一张入口卡 */
+let NEAR=null;
+fetch('/data/leaders/near/valuation.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(v=>{if(!v)return;return fetch('/data/leaders/near/red-team.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(t=>{NEAR={v,t};if(SUM&&!(location.hash||'').includes('leaders/'))render()})}).catch(()=>{});
+function nearCard(){
+  if(!NEAR||WIN||!(SEC==='all'||SEC==='L1 公链'))return '';
+  const v=NEAR.v, o=v.odds||{}, lv=v.price_levels||{}, zn={BUY:['🟢',L('买入区','Buy zone')],SELL:['🟠',L('卖出区','Sell zone')],BELOW_TAIL:['🔴',L('跌破尾部假设','Below tail')]}[lv.zone]||['🟡',L('观察区','Watch zone')];
+  return `<a class="ld-ci neutral" href="${EN?'/en':''}/core/near/" style="text-decoration:none;color:inherit">
+   <div class="ld-ch"><div><b class="ld-sym">NEAR</b> <span class="ld-sub">${L('L1 公链 · 研究页','L1 · research page')}</span></div><span class="ld-sub">${esc(NEAR.t?NEAR.t.overall_gate_status:'')}</span></div>
+   <div class="ld-cs"><span class="ic">${zn[0]}</span><b>${zn[1]}</b></div>
+   <div class="ld-ck"><div><span class="ld-sub">${L('现价','Price')}</span><b class="num">${nz(v.p0_usd)?'$'+v.p0_usd.toFixed(3):'—'}</b></div><div><span class="ld-sub">EV / P₀</span><b class="num">${nz(v.ev_multiple)?v.ev_multiple.toFixed(2)+'x':'—'}</b></div><div><span class="ld-sub">${L('弱牛/尾部','Weak/tail')}</span><b class="num">${nz(o.weak_bull_vs_tail)?o.weak_bull_vs_tail.toFixed(2)+' : 1':'—'}</b></div></div>
+   <div class="ld-sub ld-cf">${v.stale?L('快照已过期 · ','Stale · '):''}${L('买入 ≤ $','Buy ≤ $')}${v.review_line_3to1_usd} · ${L('卖出 $3.63 / $5.03 / $7 / $15','Sell $3.63 / $5.03 / $7 / $15')}</div></a>`}
 
 /* 总览卡片（最多 10 张一屏看完）：状态灯 + 现价 + 距下一动作价 + 修正盈亏比 + 迷你价格梯 */
 function mini(i){
@@ -59,12 +71,25 @@ function card(i){
    ${mini(i)}<div class="ld-sub ld-cf">${(e.stale?L('快照已过期 · ','Stale · '):'')+esc(i.next_trigger_label||'')+(nz(i.cap_pct)?` · ${L('仓位上限','cap')} ${i.cap_pct}%`:'')}</div></article>`}
 
 /* 价格水位尺：横向（宽屏）+ 竖向梯（窄屏）共用同一份点位 */
+/* 价格轴（12-17 起和 NEAR 页同一套）：买入区 / 兑现区分色，标签按位置分四行错开、不重叠；窄屏改竖向梯 */
+function ladderSVG(pts,zones,p,lo,hi){
+  const W=760,H=196,pl=14,pr=14,ax=100,X=v=>pl+(Math.log(v)-Math.log(lo))/(Math.log(hi)-Math.log(lo))*(W-pl-pr);
+  let g=zones.map(z=>`<rect x="${X(z[0]).toFixed(1)}" y="${ax-10}" width="${(X(z[1])-X(z[0])).toFixed(1)}" height="20" fill="${z[3]}" opacity=".16"/><text x="${((X(z[0])+X(z[1]))/2).toFixed(1)}" y="${ax+24}" text-anchor="middle" font-size="11" font-weight="600" fill="${z[3]}">${esc(z[2])}</text>`).join('')+`<line x1="${pl}" x2="${W-pr}" y1="${ax}" y2="${ax}" stroke="var(--chart-axis)"/>`;
+  const PX=nz(p)&&p>0?Math.max(pl+46,Math.min(W-pr-46,X(Math.max(lo,Math.min(hi,p))))):null, rows=[[ax-30,-1e9],[ax+50,-1e9],[ax-56,-1e9],[ax+76,-1e9]], fmt=v=>'$'+(v>=100?v.toFixed(0):v.toFixed(2));
+  pts.slice().sort((a,b)=>a[0]-b[0]).forEach(q=>{const x=X(q[0]),w=Math.max(q[1].length*11,fmt(q[0]).length*7)+10;
+    let r=rows.find(r=>x-w/2>r[1]&&!(r[0]<ax&&PX!=null&&Math.abs(x-PX)<w/2+4))||rows.find(r=>r[0]>ax&&x-w/2>r[1])||rows.reduce((a,b)=>a[1]<b[1]?a:b); r[1]=x+w/2;
+    const up=r[0]<ax, ty=r[0];
+    g+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${up?ty+4:ax+10}" y2="${up?ax-10:ty-22}" stroke="${q[2]}" stroke-width="1" opacity=".45"/><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${ax-10}" y2="${ax+10}" stroke="${q[2]}" stroke-width="2"/><text x="${x.toFixed(1)}" y="${ty-10}" text-anchor="middle" font-size="11" fill="${q[2]}">${esc(q[1])}</text><text x="${x.toFixed(1)}" y="${ty+2}" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--text-secondary)">${fmt(q[0])}</text>`});
+  if(nz(p)&&p>0){const x=Math.max(pl+46,Math.min(W-pr-46,X(Math.max(lo,Math.min(hi,p)))));g+=`<line x1="${x}" x2="${x}" y1="${ax-12}" y2="${ax+12}" stroke="var(--text-primary)" stroke-width="3"/><circle cx="${x}" cy="${ax}" r="5" fill="var(--text-primary)"/><line x1="${x}" x2="${x}" y1="20" y2="${ax-12}" stroke="var(--text-primary)" stroke-width="1" stroke-dasharray="2 3"/><rect x="${x-50}" y="2" width="100" height="18" rx="4" fill="var(--text-primary)"/><text x="${x}" y="15" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--text-inverse)">${L('现价 ','Now ')}${fpx(p)}</text>`}
+  return `<svg class="ld-ruler-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L('价格轴','Price ladder')}" style="width:100%;height:auto;display:block;overflow:visible">${g}</svg>`}
 function ruler(c){
   const a=c.valuation.anchors, t=c.valuation.left_tiers, p=c.valuation.current_price;
-  const pts=[[a.stress_floor,L('压力底','Stress floor'),'x'],[a.bear_floor,L('熊底','Bear floor'),'x'],...t.slice().reverse().map(x=>[x.trigger_price,L('左侧','L')+x.tier,'l']),[a.weak_bull,L('弱牛','Weak bull'),'x'],...a.take_profit_tiers.map((x,i)=>[x,L('兑现','TP')+(i+1),'t'])].sort((x,y)=>x[0]-y[0]);
-  const lo=Math.log(Math.min(a.stress_floor*0.8,p||1e9)),hi=Math.log(Math.max(a.take_profit_tiers[2]*1.1,p||0)),X=v=>((Math.log(v)-lo)/(hi-lo)*100).toFixed(2);
-  const horiz=`<div class="ld-ruler-h" aria-hidden="false"><div class="axis"></div>${pts.map((q,k)=>`<div class="mk ${q[2]}" style="left:${X(q[0])}%"><span class="lb ${k%2?'up':'dn'}">${esc(q[1])}<br><b class="num">$${q[0]}</b></span></div>`).join('')}${nz(p)&&p>0?`<div class="cur" style="left:${Math.max(0,Math.min(100,X(p)))}%"><span class="cl">${L('现价','Now')} <b class="num">${fpx(p)}</b></span></div>`:''}</div>`;
-  const rows=pts.slice().reverse(); let ins=false, vert='';
+  const C={x:'var(--status-alert)',l:'var(--chart-1)',w:'var(--text-muted)',t:'var(--chart-4)'};
+  const pts=[[a.stress_floor,L('压力底','Stress floor'),C.x],[a.bear_floor,L('熊底','Bear floor'),C.x],...t.map(x=>[x.trigger_price,L('左侧','L')+x.tier,C.l]),[a.weak_bull,L('弱牛','Weak bull'),C.w],...(nz(a.ev_target)?[[a.ev_target,'EV',C.w]]:[]),...a.take_profit_tiers.map((x,i)=>[x,L('兑现','TP')+(i+1),C.t])];
+  const lo=Math.min(a.stress_floor*0.8,p||1e9), hi=Math.max(a.take_profit_tiers[a.take_profit_tiers.length-1]*1.1,p||0);
+  const zones=[[a.bear_floor,t[0].trigger_price,L('买入区','Buy zone'),'var(--chart-1)'],[a.take_profit_tiers[0],hi,L('兑现区','Take-profit zone'),'var(--chart-4)']];
+  const horiz=ladderSVG(pts,zones,p,lo,hi);
+  const rows=pts.map(q=>[q[0],q[1],q[2]===C.l?'l':q[2]===C.t?'t':'x']).sort((x,y)=>y[0]-x[0]); let ins=false, vert='';
   rows.forEach(q=>{ if(!ins&&nz(p)&&p>=q[0]){vert+=`<li class="cur"><span>▶ ${L('现价','Now')}</span><b class="num">${fpx(p)}</b></li>`;ins=true} vert+=`<li class="${q[2]}"><span>${esc(q[1])}</span><b class="num">$${q[0]}</b></li>`});
   if(!ins&&nz(p))vert+=`<li class="cur"><span>▶ ${L('现价','Now')}</span><b class="num">${fpx(p)}</b></li>`;
   return horiz+`<ul class="ld-ruler-v">${vert}</ul>`}
@@ -238,7 +263,7 @@ function detail(sym){
   const mult=m.budget_multiplier, stale=e.stale;
   const one=(stale?L('【快照已超 2 小时未刷新，以下为上次结论】','[Snapshot older than 2h — last conclusion] '):'')+d.one_liner;
   const cap=nz(pg.effective_cap_pct)?`${L('仓位上限','Position cap')} <b class="num">${pg.effective_cap_pct}%</b> <span class="ld-sub">= ${pg.base_cap_pct}% × ${L('结构红灯折减','structural-red discount')} ${pg.r_discount} × ${L('宏观','macro')} ${mult}x</span>`:`<span class="ld-sub">${L('宏观读数不可用，暂不折算','Macro unavailable; no weight cap computed')}</span>`;
-  const chips=SUM.items.map(i=>`<a class="ld-pill${i.symbol===sym?' on':''}" href="#leaders/${esc(i.symbol)}">${esc(i.symbol)}</a>`).join('');
+  const chips=SUM.items.map(i=>`<a class="ld-pill${i.symbol===sym?' on':''}" href="#leaders/${esc(i.symbol)}">${esc(i.symbol)}</a>`).join('')+`<a class="ld-pill" href="${EN?'/en':''}/core/near/">NEAR</a>`+['HYPE','ENA','BNB','ETH'].map(x=>`<span class="ld-pill" style="border-style:dashed;opacity:.6;cursor:default" title="${L('预留位，尚未上线','Reserved, not live')}">${x}</span>`).join('');
   const rcls=x=>(BK[x]||BK.NA);
   const rl=c.r_layer_thesis.map(r=>`<span class="rl ${rcls(r.status)[1]}" tabindex="0" title="${esc(r.rule_id+' '+r.name+'：'+(r.reading||''))}"><i>${rcls(r.status)[0]}</i>${esc(r.rule_id)}</span>`).join('');
   const tiers=v.left_tiers.map(t=>{const hit=nz(v.current_price)&&v.current_price<=t.trigger_price&&!stale;return `<tr class="${hit?'hit':''}"><td><b>${L('第 '+t.tier+' 档','Tier '+t.tier)}</b> <span class="ld-sub">${esc(t.name)}</span></td><td class="num">≤ ${fpx(t.trigger_price)}</td><td class="num">${t.rr_adj.toFixed(1)} : 1</td><td class="num">${t.base_weight_pct}%</td><td class="num">${nz(t.effective_weight_pct)?t.effective_weight_pct+'%':'—'}</td></tr>`}).join('');

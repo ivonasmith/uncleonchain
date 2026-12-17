@@ -1,0 +1,58 @@
+{
+ "schema_version": "near-dashboard-v2.1.0",
+ "as_of_utc": "2026-12-17T14:56:07Z",
+ "stale": false,
+ "source": "near_baseline_v2.1.json + near_model.holder_yields",
+ "raw_hash": "sha256:56c21d12fc12df193068d16740774b437f345c4b8103b12b5241e2923417b67c",
+ "holder_classes": [
+  "unstaked",
+  "native_5pct",
+  "lst_overlay_5pct",
+  "etf_nrr_9952"
+ ],
+ "path": "HSP-029 Path A",
+ "by_year": {
+  "2027": {
+   "net_inflation_pct": 2.261,
+   "gross_issuance_pct": 2.291,
+   "gross_staking_apr_pct": 4.58,
+   "unstaked_share_chg_pct": -2.21,
+   "native_5pct_share_chg_pct": 2.05,
+   "lst_overlay_5pct_share_chg_pct": 1.13,
+   "etf_nrr_9952_share_chg_pct": 0.04,
+   "etf_nrr_per_share_near_growth_pct": 2.31
+  },
+  "2028": {
+   "net_inflation_pct": 1.845,
+   "gross_issuance_pct": 1.876,
+   "gross_staking_apr_pct": 3.75,
+   "unstaked_share_chg_pct": -1.81,
+   "native_5pct_share_chg_pct": 1.69,
+   "lst_overlay_5pct_share_chg_pct": 0.85,
+   "etf_nrr_9952_share_chg_pct": -0.09,
+   "etf_nrr_per_share_near_growth_pct": 1.75
+  },
+  "2029": {
+   "net_inflation_pct": 1.573,
+   "gross_issuance_pct": 1.603,
+   "gross_staking_apr_pct": 3.21,
+   "unstaked_share_chg_pct": -1.55,
+   "native_5pct_share_chg_pct": 1.45,
+   "lst_overlay_5pct_share_chg_pct": 0.66,
+   "etf_nrr_9952_share_chg_pct": -0.18,
+   "etf_nrr_per_share_near_growth_pct": 1.39
+  },
+  "cumulative_2027_2029_share_chg_pct": {
+   "unstaked": -5.47,
+   "native_5pct": 5.27,
+   "lst_overlay_5pct": 2.66,
+   "etf_nrr_9952": -0.23
+  }
+ },
+ "basis_note": "相对全网供给份额的年变化；NRR 每份额 NEAR 数增长单列（未扣全网稀释），两者不是一回事。",
+ "nrr_as_of": {
+  "holdings": "2026-12-11",
+  "staking": "2026-12-12",
+  "nav": "2026-12-10"
+ }
+}

@@ -1,0 +1,167 @@
+{
+  "schema_version": "near-dashboard-v2.1.0",
+  "overall_gate_status": "NON_BLOCKING",
+  "audit_2026_11_21": {
+    "as_of_date": "2026-11-21",
+    "p0_usd": 2.893,
+    "ev_2029_usd": 5.0335,
+    "ev_multiple": 1.7399,
+    "ev_zero_tail_sensitivity_usd": 5.6095,
+    "ev_zero_tail_multiple": 1.939,
+    "review_line_3to1_usd": 1.47,
+    "odds": {
+      "weak_bull_vs_tail_0_75": 0.3439,
+      "base_vs_tail_0_75": 1.9165,
+      "ev_vs_tail_0_75": 0.9988,
+      "weak_bull_vs_fund_floor_0_22": 0.2757
+    },
+    "horizon_annualized_dual_basis": {
+      "2028-04-30": {
+        "years": 1.4401,
+        "arithmetic_ev_annualized_pct": 46.9,
+        "geometric_log_annualized_pct": 16.31
+      },
+      "2029-04-30": {
+        "years": 2.4394,
+        "arithmetic_ev_annualized_pct": 25.49,
+        "geometric_log_annualized_pct": 9.33
+      },
+      "2030-04-30": {
+        "years": 3.4387,
+        "arithmetic_ev_annualized_pct": 17.47,
+        "geometric_log_annualized_pct": 6.53
+      }
+    },
+    "audit_t244_check": {
+      "arithmetic_ev_annualized_pct": 25.48,
+      "geometric_log_annualized_pct": 9.33
+    },
+    "model_a_conditions": {
+      "ev_ge_2x": false,
+      "weak_bull_odds_ge_3x": false,
+      "status_label": "VALUATION_CONDITION_NOT_MET"
+    }
+  },
+  "live_2026_12_17": {
+    "as_of_date": "2026-12-17",
+    "p0_usd": 2.32525,
+    "ev_2029_usd": 5.0335,
+    "ev_multiple": 2.1647,
+    "ev_zero_tail_sensitivity_usd": 5.6095,
+    "ev_zero_tail_multiple": 2.4124,
+    "review_line_3to1_usd": 1.47,
+    "odds": {
+      "weak_bull_vs_tail_0_75": 0.8283,
+      "base_vs_tail_0_75": 2.9676,
+      "ev_vs_tail_0_75": 1.7193,
+      "weak_bull_vs_fund_floor_0_22": 0.6198
+    },
+    "horizon_annualized_dual_basis": {
+      "2028-04-30": {
+        "years": 1.3689,
+        "arithmetic_ev_annualized_pct": 75.8,
+        "geometric_log_annualized_pct": 37.51
+      },
+      "2029-04-30": {
+        "years": 2.3682,
+        "arithmetic_ev_annualized_pct": 38.56,
+        "geometric_log_annualized_pct": 20.22
+      },
+      "2030-04-30": {
+        "years": 3.3676,
+        "arithmetic_ev_annualized_pct": 25.78,
+        "geometric_log_annualized_pct": 13.83
+      }
+    },
+    "audit_t244_check": {
+      "arithmetic_ev_annualized_pct": 37.23,
+      "geometric_log_annualized_pct": 19.57
+    },
+    "model_a_conditions": {
+      "ev_ge_2x": true,
+      "weak_bull_odds_ge_3x": false,
+      "status_label": "VALUATION_CONDITION_NOT_MET"
+    }
+  },
+  "holder_real_share_yields_path_a": {
+    "2027": {
+      "net_inflation_pct": 2.261,
+      "gross_issuance_pct": 2.291,
+      "gross_staking_apr_pct": 4.58,
+      "unstaked_share_chg_pct": -2.21,
+      "native_stake_5pct_share_chg_pct": 2.05,
+      "lst_overlay_5pct_share_chg_pct": 1.13,
+      "etf_nrr_9685_share_chg_pct": -0.04,
+      "etf_nrr_9952_share_chg_pct": 0.04,
+      "etf_nrr_9952_per_share_near_growth_pct": 2.31
+    },
+    "2028": {
+      "net_inflation_pct": 1.845,
+      "gross_issuance_pct": 1.876,
+      "gross_staking_apr_pct": 3.75,
+      "unstaked_share_chg_pct": -1.81,
+      "native_stake_5pct_share_chg_pct": 1.69,
+      "lst_overlay_5pct_share_chg_pct": 0.85,
+      "etf_nrr_9685_share_chg_pct": -0.16,
+      "etf_nrr_9952_share_chg_pct": -0.09,
+      "etf_nrr_9952_per_share_near_growth_pct": 1.75
+    },
+    "2029": {
+      "net_inflation_pct": 1.573,
+      "gross_issuance_pct": 1.603,
+      "gross_staking_apr_pct": 3.21,
+      "unstaked_share_chg_pct": -1.55,
+      "native_stake_5pct_share_chg_pct": 1.45,
+      "lst_overlay_5pct_share_chg_pct": 0.66,
+      "etf_nrr_9685_share_chg_pct": -0.24,
+      "etf_nrr_9952_share_chg_pct": -0.18,
+      "etf_nrr_9952_per_share_near_growth_pct": 1.39
+    },
+    "cumulative_2027_2029_share_chg_pct": {
+      "unstaked": -5.47,
+      "native_stake_5pct": 5.27,
+      "lst_overlay_5pct": 2.66,
+      "etf_nrr_9685": -0.43,
+      "etf_nrr_9952": -0.23
+    }
+  },
+  "intents_revenue_check": {
+    "q1_2026_annualized_usd": 6360000,
+    "q2_2026_annualized_usd": 6000000,
+    "q3_2026_annualized_usd": 12280000,
+    "sep_oct_nov_90d_sum_usd": 5580000,
+    "sep_oct_nov_annualized_usd": 22320000,
+    "q4_ytd_78d_holders_rev_usd": 5130000,
+    "q4_ytd_annualized_runrate_usd": 24005769.23,
+    "r1_red_line_usd": 15000000,
+    "above_r1_15m_threshold": true
+  },
+  "red_team_gates": [
+    {
+      "id": "R1",
+      "light": "YELLOW",
+      "gate_status": "NON_BLOCKING"
+    },
+    {
+      "id": "R2",
+      "light": "YELLOW",
+      "gate_status": "NON_BLOCKING"
+    },
+    {
+      "id": "R3",
+      "light": "GREEN",
+      "gate_status": "NON_BLOCKING"
+    },
+    {
+      "id": "R4",
+      "light": "YELLOW",
+      "gate_status": "NON_BLOCKING"
+    },
+    {
+      "id": "R5",
+      "light": "YELLOW",
+      "gate_status": "NON_BLOCKING"
+    }
+  ],
+  "compliance_scan_violations": []
+}
