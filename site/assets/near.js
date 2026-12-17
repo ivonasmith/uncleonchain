@@ -33,7 +33,7 @@ const SRC=u=>u?`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${es
 function head(){
   const u=P.upstream||{};
   const res=['HYPE','ENA','BNB','ETH'].map(s=>`<span class="nr-chip off" title="${L('预留位，尚未上线','Reserved, not live')}">${s}</span>`).join('');
-  return `<nav class="nr-chips" aria-label="${L('单币切换','Asset switcher')}"><a class="nr-chip" href="${U('/core/')}#leaders/SOL">SOL</a><span class="nr-chip on" aria-current="page">NEAR</span>${res}<span class="nr-sub">${L('预留','Reserved')}</span></nav>
+  return `<a class="nr-back" href="${U('/core/')}#leaders">← ${L('核心标的','Core assets')}</a><nav class="nr-chips" aria-label="${L('单币切换','Asset switcher')}"><a class="nr-chip" href="${U('/core/')}#leaders/SOL">SOL</a><span class="nr-chip on" aria-current="page">NEAR</span>${res}</nav>
   <div class="nr-macro"><span class="nr-sub">${L('上游 BTC 宏观（只读）','Upstream BTC macro (read-only)')}</span><b>${esc(u.label||'—')}</b>${u.btc_proxy_state?tag(L('代理状态 ','Proxy ')+STATE[u.btc_proxy_state]):''}${u.data_freshness?`<span class="nr-sub">${tfmt(u.data_freshness)}</span>`:''}${u.stale?tag(L('上游读数过期','Upstream stale'),'stale'):''}<a class="nr-sub" href="${U('/macro/')}">${L('宏观仪表盘 →','Macro →')}</a></div>
   ${(P.reminders||[]).length?`<ul class="nr-rem">${P.reminders.map(r=>`<li><b>${L('复核','Review')}</b>${esc(r)}</li>`).join('')}</ul>`:''}`}
 
@@ -48,6 +48,15 @@ function ladderSVG(pts,zones,p,lo,hi){
     g+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${up?ty+4:ax+10}" y2="${up?ax-10:ty-22}" stroke="${q[2]}" stroke-width="1" opacity=".45"/><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${ax-10}" y2="${ax+10}" stroke="${q[2]}" stroke-width="2"/><text x="${x.toFixed(1)}" y="${ty-10}" text-anchor="middle" font-size="11" fill="${q[2]}">${esc(q[1])}</text><text x="${x.toFixed(1)}" y="${ty+2}" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--text-secondary)">${fmt(q[0])}</text>`});
   if(nz(p)&&p>0){const x=Math.max(pl+46,Math.min(W-pr-46,X(Math.max(lo,Math.min(hi,p)))));g+=`<line x1="${x}" x2="${x}" y1="${ax-12}" y2="${ax+12}" stroke="var(--text-primary)" stroke-width="3"/><circle cx="${x}" cy="${ax}" r="5" fill="var(--text-primary)"/><line x1="${x}" x2="${x}" y1="20" y2="${ax-12}" stroke="var(--text-primary)" stroke-width="1" stroke-dasharray="2 3"/><rect x="${x-50}" y="2" width="100" height="18" rx="4" fill="var(--text-primary)"/><text x="${x}" y="15" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--text-inverse)">${L('现价 ','Now ')}${fpx(p)}</text>`}
   return `<svg class="nr-svg nr-ruler" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L('价格轴','Price ladder')}" style="width:100%;height:auto;display:block;overflow:visible">${g}</svg>`}
+/* 手机版价格轴（≤767px 替代横向 SVG；SOL / NEAR 共用同一画法）：从高到低，分区底色，现价插在中间，带距现价 */
+function ladderV(pts,zones,p){
+  const rows=pts.slice().sort((a,b)=>b[0]-a[0]), zc=v=>{const z=zones.find(z=>v>=z[0]&&v<=z[1]);return z?z[3]:null};
+  const pf=v=>'$'+(v>=100?v.toFixed(0):v.toFixed(2)), cur=()=>`<li class="cur"><span>▶ ${L('现价','Now')}</span><b class="num">${fpx(p)}</b><em></em></li>`;
+  let ins=false,h='';
+  rows.forEach(q=>{if(!ins&&nz(p)&&p>=q[0]){h+=cur();ins=true}const z=zc(q[0]),d=nz(p)?(q[0]/p-1)*100:null;
+    h+=`<li${z?` style="background:color-mix(in srgb,${z} 14%,transparent)"`:''}><span style="color:${q[2]}">${esc(q[1])}</span><b class="num">${pf(q[0])}</b><em class="num ${d==null?'':d>=0?'up':'dn'}">${d==null?'':(d>0?'+':'')+d.toFixed(1)+'%'}</em></li>`});
+  if(!ins&&nz(p))h+=cur();
+  return `<div class="lad-leg">${zones.map(z=>`<span><i style="background:${z[3]}"></i>${esc(z[2])}</span>`).join('')}</div><ul class="lad-v">${h}</ul>`}
 /* ---------- 价格轴：买入档 / 卖出价全部由 V2.1 情景参数推出 ---------- */
 function levels(v){
   if(v.price_levels)return v.price_levels;
@@ -61,7 +70,8 @@ function ruler(v){
   const lv=levels(v), p=v.p0_usd;
   const col={t:'var(--status-alert)',b:'var(--chart-1)',e:'var(--text-muted)',s:'var(--chart-4)'};
   const pts=[[lv.tail,L('尾部','Tail'),col.t],...lv.buy.map((b,i)=>[b.price,L('买入 ','Buy ')+(i+1),col.b]),[lv.ev_2x_line,L('EV 2 倍线','EV 2x'),col.e],...lv.sell.map(x=>[x.price,(SELLN[x.id]||x.rule).split(' · ')[0],col.s])];
-  const svg=ladderSVG(pts,[[lv.tail,lv.buy_zone_top,L('买入区','Buy zone'),col.b],[lv.sell_zone_bottom,18,L('卖出区','Sell zone'),col.s]],p,0.6,18);
+  const zones=[[lv.tail,lv.buy_zone_top,L('买入区','Buy zone'),col.b],[lv.sell_zone_bottom,18,L('卖出区','Sell zone'),col.s]];
+  const svg=ladderSVG(pts,zones,p,0.6,18)+ladderV(pts,zones,p);
   const rows=[...lv.sell.slice().reverse().map(s=>[SELLN[s.id]||s.rule,s.price,L({sell_weak_bull:'弱牛情景目标（2029-04，45%）',sell_ev:'四情景加权期望值，到这里 EV/P = 1',sell_base:'基准情景目标（25%，区间 $6–8）',sell_bull:'乐观情景目标（10%，区间 $12–18）'}[s.id]||s.rule,s.rule),'s']),
     [L('EV 2 倍线','EV 2x line'),lv.ev_2x_line,L('低于这里 EV/P ≥ 2','Below this EV/P ≥ 2'),'e'],
     ...lv.buy.map((b,i)=>[L('买入 ','Buy ')+(i+1),b.price,L(`弱牛对尾部 ${b.k} : 1`,`Weak bull vs tail ${b.k} : 1`),'b']),
@@ -71,7 +81,7 @@ function ruler(v){
     tr+=`<tr><td style="color:${col[r[3]]}">${esc(r[0])}</td><td class="num">$${r[1]<10?r[1].toFixed(2):r[1].toFixed(2)}</td><td class="num ${nz(p)?(r[1]>=p?'up':'dn'):''}">${nz(p)?fpc((r[1]/p-1)*100,1):'—'}</td><td class="nr-sub nr-why">${esc(r[2])}</td></tr>`});
   if(!ins&&nz(p))tr+=`<tr class="nr-now"><td><b>▶ ${L('现价','Now')}</b></td><td class="num"><b>${fpx(p)}</b></td><td class="num">—</td><td class="nr-why">${esc((ZONE[lv.zone]||[''])[0])}</td></tr>`;
   return `${svg}
-   <div class="nr-scroll"><table class="nr-t"><thead><tr><th>${L('价位','Level')}</th><th class="num">${L('价格','Price')}</th><th class="num">${L('距现价','vs now')}</th><th class="nr-why">${L('怎么来的','Derived from')}</th></tr></thead><tbody>${tr}</tbody></table></div>
+   <div class="nr-scroll nr-lvtab"><table class="nr-t"><thead><tr><th>${L('价位','Level')}</th><th class="num">${L('价格','Price')}</th><th class="num">${L('距现价','vs now')}</th><th class="nr-why">${L('怎么来的','Derived from')}</th></tr></thead><tbody>${tr}</tbody></table></div>
    <p class="nr-note">${L('买入档 = 弱牛 $3.63 对尾部 $0.75 的赔率达到 3 / 4 / 5 : 1 时的价格，公式 (弱牛 + k × 尾部) / (k + 1)；卖出价 = 2029-04 四个情景的目标价和加权 EV。全部来自 V2.1 情景参数，未回测；情景价格是模型假设，不是价格预测。','Buy steps solve (W + k·T)/(k + 1) for 3/4/5 : 1 weak-bull/tail odds; sell levels are the 2029-04 scenario targets and the weighted EV. All from V2.1 parameters, not backtested; scenario prices are model assumptions, not forecasts.')}</p>`}
 
 /* ---------- 模块 1：首屏状态卡 ---------- */
