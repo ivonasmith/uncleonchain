@@ -64,12 +64,18 @@ function mod1(){
    <div><div class="nr-sub">${L('过热信号','Overheat signals')}</div><div class="nr-big num">${mb.overheat_count} / 3</div><div class="nr-sub">${3-mb.overheat_known?L(`${3-mb.overheat_known} 项待接入`,`${3-mb.overheat_known} pending`):''}</div></div>
    <div><div class="nr-sub">${L('近 90 日 β（对 BTC）','90D beta vs BTC')}</div><div class="nr-big num">${f2(P.api.microstructure.asymmetric_beta.rolling_90d)}</div><div class="nr-sub">${L('11-21 审计 1.72','audit 1.72')}</div></div></div>
    <div class="nr-scroll"><table class="nr-t"><thead><tr><th>${L('汇率','Pair')}</th><th class="num">${L('较 200 日均线','vs 200D MA')}</th><th class="num">${L('24 个月分位','24M pctile')}</th><th></th></tr></thead><tbody>${fxr}</tbody></table></div>
-   <details class="nr-fold" style="margin:8px 0 0"><summary>${L('过热信号明细','Overheat signals')}</summary><ul class="nr-sub" style="margin:0;padding-left:18px">${oh}</ul></details></section>`;
+   <details class="nr-fold" style="margin:8px 0 0"><summary>${L('过热信号与不对称 β','Overheat signals & asymmetric beta')}</summary><ul class="nr-sub" style="margin:0;padding-left:18px">${oh}</ul>${asym()}</details></section>`;
   const strip=`<section class="nr-card" style="margin-bottom:14px"><h3>${L('冻结红队条','Frozen red-team strip')} R1–R5 ${tag('gate_status: '+rt.overall_gate_status,rt.overall_gate_status==='BLOCKING'?'alert':'ok')} ${info(L('R1–R5 是部署包 12-17 冻结的复核灯；本页能自动算的部分（R1 滚动 90 日收入、R3 汇率、R4 账户级中本聪）每天复核，触红条件全部满足才自动转红。任一红灯 → BLOCKING。','R1–R5 lights were frozen on 12-17; the parts we can compute are re-checked daily and only turn red when every red condition is met. Any red → BLOCKING.'))}</h3>
    <div class="nr-strip">${rt.rules.map(r=>`<button type="button" class="nr-r ${r.light}" data-r="${r.id}" aria-expanded="${OPEN===r.id}"><i>${LIGHT[r.light][0]}</i>${r.id} <span class="nr-sub">${esc(EN?r.name:RZ[r.id][0])}</span></button>`).join('')}</div>
    ${OPEN&&OPEN.startsWith('R')?rdet(rt.rules.find(r=>r.id===OPEN)):''}
    <div class="nr-strip" style="margin-top:12px"><span class="nr-sub">${L('维度评级','Dimensions')}</span>${P.dims.map(d=>`<button type="button" class="nr-d" data-d="${d.id}">${d.id} ${esc(EN?d.label:DZ[d.id][0])}<b>${esc(d.grade)}</b></button>`).join('')}</div></section>`;
   return hero+`<div class="nr-g2">${A}${B}</div>`+strip}
+function asym(){
+  const b=P.api.microstructure.asymmetric_beta, F=P.fingerprint.ai_era_2023_onwards, u=b.up_gt_5||{}, d=b.down_lt_minus_5||{};
+  return `<table class="nr-t"><thead><tr><th>${L('2023 年起周线','Weekly since 2023')}</th><th class="num">${L('周数','Weeks')}</th><th class="num">OLS β</th><th class="num">${L('均值比 β','Mean-ratio β')}</th><th class="num">${L('部署包 11-21','Bundle 11-21')}</th></tr></thead><tbody>
+   <tr><td>${L('BTC 周涨 > 5%','BTC week > +5%')}</td><td class="num">${u.n??'—'}</td><td class="num">${f2(u.ols_beta)}</td><td class="num">${f2(u.mean_ratio_beta)}</td><td class="num">${F.btc_week_up_gt_5pct_ols_beta}</td></tr>
+   <tr><td>${L('BTC 周跌 < −5%','BTC week < −5%')}</td><td class="num">${d.n??'—'}</td><td class="num">${f2(d.ols_beta)}</td><td class="num">${f2(d.mean_ratio_beta)}</td><td class="num">${F.btc_week_down_gt_5pct_ols_beta}</td></tr></tbody></table>
+   <div class="nr-sub">${L(`BTC 大涨周 NEAR 跑赢的比例 ${nz(u.outperform_prob)?(u.outperform_prob*100).toFixed(1)+'%':'—'}，BTC 大跌周 NEAR 收涨的比例 ${nz(d.positive_prob)?(d.positive_prob*100).toFixed(1)+'%':'—'}。部署包没写 β 的算法，本站实算两种口径都和它对不上，暂并列展示。`,`NEAR beat BTC in ${nz(u.outperform_prob)?(u.outperform_prob*100).toFixed(1)+'%':'—'} of big-up weeks; rose in ${nz(d.positive_prob)?(d.positive_prob*100).toFixed(1)+'%':'—'} of big-down weeks. The bundle's beta method is unstated and neither of our two methods reproduces it, so both are shown.`)}</div>`}
 function rdet(r){
   if(!r)return '';
   const z=RZ[r.id], ac=(r.auto_checks||[]).map(c=>`<li>${esc(c.name)}：<b class="num">${esc(nz(c.value_usd)?fm(c.value_usd):String(c.value))}</b>${c.stale?' '+tag(L('沿用旧值','stale'),'stale'):''}</li>`).join('');
@@ -79,7 +85,7 @@ function rdet(r){
 /* ---------- SVG 折线图（右侧 Y 轴、只留横向网格、参考线虚线；桌面悬停 / 手机点按读数） ---------- */
 const CH={};
 function lineChart(id,o){
-  const W=760,H=o.h||280,pl=8,pr=58,pt=10,pb=22, all=o.series.flatMap(s=>s.pts);
+  const W=760,H=o.h||(innerWidth<600?460:280),pl=8,pr=58,pt=10,pb=22, all=o.series.flatMap(s=>s.pts);
   if(!all.length)return `<div class="nr-sub">${L('暂无数据','No data')}</div>`;
   const xs=all.map(p=>Date.parse(p[0])), x0=Math.min(...xs), x1=Math.max(...xs);
   let ys=all.map(p=>p[1]).concat((o.refs||[]).filter(r=>r.inRange!==false).map(r=>r.v)).filter(v=>nz(v)&&(!o.log||v>0));
@@ -148,7 +154,7 @@ function mod2(){
 
 /* ---------- 模块 3：四张统计卡 ---------- */
 function bars(items,o){
-  const W=360,H=o.h||170,pl=8,pr=46,pt=14,pb=26, vs=items.map(i=>i.v).concat(o.refs?o.refs.map(r=>r.v):[]), mx=Math.max(0,...vs), mn=Math.min(0,...vs);
+  const W=360,H=o.h||180,pl=8,pr=72,pt=16,pb=26, vs=items.map(i=>i.v).concat(o.refs?o.refs.map(r=>r.v):[]), mx=Math.max(0,...vs)*1.12, mn=Math.min(0,...vs)*1.35;
   const Y=v=>pt+(1-(v-mn)/((mx-mn)||1))*(H-pt-pb), bw=(W-pl-pr)/items.length;
   const b=items.map((it,i)=>`<rect class="nr-bar${it.v<0?' neg':''}" x="${(pl+i*bw+bw*0.2).toFixed(1)}" y="${Math.min(Y(it.v),Y(0)).toFixed(1)}" width="${(bw*0.6).toFixed(1)}" height="${Math.abs(Y(it.v)-Y(0)).toFixed(1)}"${it.c?` style="fill:${it.c}"`:''}/><text class="ax" x="${(pl+i*bw+bw/2).toFixed(1)}" y="${H-8}" text-anchor="middle">${esc(it.k)}</text><text class="rl" x="${(pl+i*bw+bw/2).toFixed(1)}" y="${(it.v<0?Y(it.v)+12:Y(it.v)-4).toFixed(1)}" text-anchor="middle" fill="var(--text-primary)">${esc(it.lab)}</text>`).join('');
   const refs=(o.refs||[]).map(r=>`<line class="ref" x1="${pl}" x2="${W-pr}" y1="${Y(r.v).toFixed(1)}" y2="${Y(r.v).toFixed(1)}" stroke="${r.color}"/><text class="rl" x="${W-pr+3}" y="${(Y(r.v)+3).toFixed(1)}" fill="${r.color}">${esc(r.label)}</text>`).join('');

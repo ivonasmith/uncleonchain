@@ -165,7 +165,10 @@ def asym_beta(near_w, btc_w, since="2023-01-01", th=5.0):
         if not xs:
             return {"n": 0, "ols_beta": None}
         be = ols_beta([x[0] for x in xs], [x[1] for x in xs])
+        mb = sum(x[0] for x in xs) / len(xs)
         return {"n": len(xs), "ols_beta": None if be is None else round(be, 2),
+                "mean_ratio_beta": round(sum(x[1] for x in xs) / len(xs) / mb, 2),     # 均值比口径（NEAR 平均周收益 / BTC 平均周收益）
+                "near_mean_pct": round(sum(x[1] for x in xs) / len(xs), 2), "btc_mean_pct": round(mb, 2),
                 ("outperform_prob" if pos else "positive_prob"): round(sum(1 for x in xs if (x[1] > x[0] if pos else x[1] > 0)) / len(xs), 4)}
     return {"weeks": len(rets), "from": ds[0] if ds else None, "to": ds[-1] if ds else None, "threshold_pct": th,
             "up_gt_5": side(up, True), "down_lt_minus_5": side(dn, False)}

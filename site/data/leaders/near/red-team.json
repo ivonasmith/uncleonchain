@@ -1,0 +1,92 @@
+{
+ "schema_version": "near-dashboard-v2.1.0",
+ "as_of_utc": "2026-12-17T14:51:04Z",
+ "stale": false,
+ "source": "near_baseline_v2.1.json frozen R1–R5 + auto checks",
+ "raw_hash": "sha256:3c238c7fa82b84ac201e9f298477520a0cd43d8da0cd8d30811346235d122fae",
+ "overall_gate_status": "NON_BLOCKING",
+ "rules": [
+  {
+   "id": "R1",
+   "name": "Value Capture & Intents Monetization",
+   "light": "YELLOW",
+   "frozen_light": "YELLOW",
+   "gate_status": "NON_BLOCKING",
+   "yellow_trigger": "Intents 30d volume drawdown >40% from peak; OR claimed buyback lacks verifiable on-chain burn (<80% executed or unknown).",
+   "red_trigger": "Intents rolling 90d annualized net protocol revenue falls for 2 consecutive quarters AND <$15M; OR gas burn + verified permanent burn <10% of new issuance value for 2 consecutive quarters without capture-bps improvement.",
+   "evidence": "Rolling 90d annualized net rev exceeds $15M (Sep-Nov $5.58M x4 = $22.32M; Q4 YTD $5.13M / 78d = ~$24.01M ann.), while buyback multisig vs permanent burn verification remains flagged.",
+   "as_of": "2026-12-17",
+   "auto_checks": [
+    {
+     "name": "滚动 90 日年化收入 vs $15M",
+     "value_usd": 25639952.22,
+     "below_15m": false,
+     "two_quarters_falling": false,
+     "stale": false
+    }
+   ]
+  },
+  {
+   "id": "R2",
+   "name": "Inflation Governance & Institutional/DAT Flows",
+   "light": "YELLOW",
+   "frozen_light": "YELLOW",
+   "gate_status": "NON_BLOCKING",
+   "yellow_trigger": "HSP-029 validator upgrade delayed behind window; OR SVRN mNAV <0.7x / key liability terms unknown; OR ETF/ETP net outflows 4 consecutive weeks.",
+   "red_trigger": "HSP-029 not active on mainnet by 2027 Q2; OR SVRN sells >10% / defaults; OR combined NRR + EU ETP coin count drops >10% in 3 months; OR foundation/vesting CEX net inflow >1.5% circulating in 30d.",
+   "evidence": "Bitwise NRR holdings increased from 14.66M (11-20) to 27.10M NEAR (12-11); SVRN remains on Nasdaq extended stay (12-01) pending 2025 20-F preferred-stock reclassification.",
+   "as_of": "2026-12-17",
+   "auto_checks": []
+  },
+  {
+   "id": "R3",
+   "name": "Dual-Track Competitor Diversion",
+   "light": "GREEN",
+   "frozen_light": "GREEN",
+   "gate_status": "NON_BLOCKING",
+   "yellow_trigger": "Intents share drops >15% in 1 quarter; OR NEAR/TAO underperforms >25% in 1 quarter.",
+   "red_trigger": "Intents share drops >30% over 2 consecutive quarters AND NEAR/TAO + NEAR/SOL simultaneously make 24M lows and remain below 200D MA for 2 consecutive quarters.",
+   "evidence": "Audit showed all 3 FX pairs +29% to +36% above 200D MA as of 11-21; production cron updates daily from Binance OHLCV.",
+   "as_of": "2026-12-17",
+   "auto_checks": [
+    {
+     "name": "NEAR/TAO 与 NEAR/SOL 同时 24 个月新低且在 200 日均线下",
+     "value": false,
+     "stale": false
+    }
+   ]
+  },
+  {
+   "id": "R4",
+   "name": "Sovereign Credit, Cross-Chain & Decentralization",
+   "light": "YELLOW",
+   "frozen_light": "YELLOW",
+   "gate_status": "NON_BLOCKING",
+   "yellow_trigger": "Active validators shrink >20% QoQ or Nakamoto 8-12; OR non-fund-loss AI/TEE security incident pending 3rd-party audit.",
+   "red_trigger": "Mainnet outage >1h; OR MPC/Omnibridge loss >$10M; OR entity Nakamoto <8 or top 5 >50%; OR severe confidential-inference key breach.",
+   "evidence": "Entity Nakamoto = 9 (0.0287pp above <8 red line); Oct 1 BSC Omni Bridge $3.8M (<$10M) recovered in full Oct 3; Nov 8 SGLang/IronClaw incident updated Nov 25, awaiting public 3rd-party audit.",
+   "as_of": "2026-12-17",
+   "auto_checks": [
+    {
+     "name": "账户级中本聪系数（RPC 实时，实体级 ≤ 账户级）",
+     "value": 9,
+     "top5_stake_pct": 22.31,
+     "entity_level_manual": 9,
+     "stale": false
+    }
+   ]
+  },
+  {
+   "id": "R5",
+   "name": "AI Narrative Monetization Check",
+   "light": "YELLOW",
+   "frozen_light": "YELLOW",
+   "gate_status": "NON_BLOCKING",
+   "yellow_trigger": "Shade Agents / IronClaw / private inference lack public independent billing data (unknown); OR AI subsidies >50% of fees.",
+   "red_trigger": "By 2027 Q2, no verifiable 3rd-party paid AI revenue (annualized <$5M and unknown) AND core dev MAU drops >25% for 3 consecutive quarters.",
+   "evidence": "Third-party paid AI inference revenue remains unknown; Electric Capital snapshot (~302 FT / ~958 total MAU) shows no 3-quarter >25% decline.",
+   "as_of": "2026-12-17",
+   "auto_checks": []
+  }
+ ]
+}
