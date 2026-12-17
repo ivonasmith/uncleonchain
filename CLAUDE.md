@@ -23,7 +23,7 @@
 - **冻结**：解读日志、各板块 `*_history.json` / 台账 / 冻结事件只追加不回改；错了改规则、写更正记录。「当前读数」一律读本次构建最新值（`G["RS"]`）。
 - **定时**：总调度 `refresh.yml`（Cloudflare Worker 准点 dispatch：UTC 00:05 / 08:30 / 09:50 补跑）；大叔交易程序新加坡 19:00 读 `/data/status.json`，pm 档别加重活。改钟点要同时改 wrangler.toml、worker.js 的 SLOTS、`config/site.json`。
 - **并发**：所有 workflow 共用 concurrency 组 `daily-pipeline`（refresh、agent-id 各自单独组）。本地出网站会删 `site/data/launchpad/*`，提交前 `git checkout -- site/data/launchpad`。别用 git stash。
-- **协作**：Codex 推 `codex/review` 分支，Claude 审核后并 `main`（AGENTS.md）。全站待办 `pipeline/任务清单.py` → `data/tasks.json`；Claude 每周会话 session_01C74RrhK6YMDJjQGM6VVKh4（定时 trig_01K7j1VLXJoeurE6WEtvNvCX，每周一新加坡 17:23）。
+- **协作**：Codex 推 `codex/review` 分支，Claude 审核后并 `main`（AGENTS.md）。全站待办 `pipeline/任务清单.py` → `data/tasks.json`；Claude 每周会话 session_01C74RrhK6YMDJjQGM6VVKh4（定时 trig_01K7j1VLXJoeurE6WEtvNvCX，每周一新加坡 17:23；含 SOL 决策台 DAT mNAV 补录，待办 `core:mnav-weekly:*`）。
 - **不许用**：CoinMarketCap data-api（安全审查拦过）。
 
 ## 板块索引（细节在 `docs/板块/`）

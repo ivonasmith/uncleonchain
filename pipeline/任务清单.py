@@ -267,6 +267,15 @@ def board_core():
         c = load(f, {}) or {}
         for r in c.get("reminders") or []:
             T.append(task("core", f"leaders:{c.get('symbol')}:{r['id']}", f"{c.get('symbol')} 决策台：{r['text']}", r.get("who") or "大叔", 1 if r["level"] == "high" else 2 if r["level"] == "mid" else 3, ref="/core/#leaders/" + str(c.get("symbol"))))
+    LC = load(os.path.join(ROOT, "core", "leaders", "leaders_config.json"), {}) or {}
+    for a in LC.get("assets") or []:   # DAT mNAV 每周补录（决策台 14 天没新数就提醒，这里 7 天就派给 Claude 每周会话）
+        if "mnav" not in a:
+            continue
+        last = max((e["asof"] for e in a["mnav"].get("entries") or [] if e.get("asof")), default=None)
+        d = days_since(last)
+        if d is None or d >= 7:
+            T.append(task("core", f"mnav-weekly:{a.get('symbol')}", f"{a.get('symbol')} DAT mNAV 每周补录（上次 {last or '没有'}；口径见 mnav._说明，公司名单见 research/sol_dims.json 的 dat）",
+                          "claude", 2, deliver="core/leaders/leaders_config.json 的 mnav.entries 追加新日期条目，跑 test_leaders.py", ref="/core/#leaders/" + str(a.get("symbol"))))
     return T, I
 
 
