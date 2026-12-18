@@ -100,23 +100,33 @@ function ladderSVG(pts,zones,p,lo,hi){
   if(nz(p)&&p>0){const x=Math.max(pl+46,Math.min(W-pr-46,X(Math.max(lo,Math.min(hi,p)))));g+=`<line x1="${x}" x2="${x}" y1="${ax-12}" y2="${ax+12}" stroke="var(--text-primary)" stroke-width="3"/><circle cx="${x}" cy="${ax}" r="5" fill="var(--text-primary)"/><line x1="${x}" x2="${x}" y1="20" y2="${ax-12}" stroke="var(--text-primary)" stroke-width="1" stroke-dasharray="2 3"/><rect x="${x-50}" y="2" width="100" height="18" rx="4" fill="var(--text-primary)"/><text x="${x}" y="15" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--text-inverse)">${L('现价 ','Now ')}${fpx(p)}</text>`}
   return `<svg class="ld-ruler-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L('价格轴','Price ladder')}" style="width:100%;height:auto;display:block;overflow:visible">${g}</svg>`}
 /* 手机版价格轴（≤767px 替代横向 SVG；SOL / NEAR 共用同一画法）：从高到低，分区底色，现价插在中间，带距现价 */
-function ladderV(pts,zones,p){ /* 手机：分档色带 + 买入 / 卖出两列（大叔 12-18：竖排大表占地太大） */
+function ladderV(pts,zones,p){ /* 手机：分档色带（逐档解释在下面的价位表） */
   const bc=zones[0][3], sc=zones[zones.length-1][3], bTop=Math.max(...zones.filter(z=>z[3]===bc).map(z=>z[1])), sBot=Math.min(...zones.filter(z=>z[3]===sc).map(z=>z[0]));
-  const buy=pts.filter(q=>q[0]<=bTop).sort((a,b)=>b[0]-a[0]), sell=pts.filter(q=>q[0]>=sBot).sort((a,b)=>a[0]-b[0]), mid=pts.filter(q=>q[0]>bTop&&q[0]<sBot).sort((a,b)=>a[0]-b[0]);
-  const vs=pts.map(q=>q[0]).concat(nz(p)?[p]:[]), lo=Math.min(...vs)*0.85, hi=Math.max(...vs)*1.12;
-  const pf=v=>'$'+(v>=100?v.toFixed(0):v.toFixed(2)), d=v=>nz(p)?`<em class="num ${v>=p?'up':'dn'}">${(v>=p?'+':'')+((v/p-1)*100).toFixed(0)}%</em>`:'';
-  const col=(t,c,a)=>`<div><div class="lad-mh" style="color:${c}">${t}</div>${a.map(q=>`<div class="lad-mr"><span>${esc(q[1])}</span><b class="num">${pf(q[0])}</b>${d(q[0])}</div>`).join('')}</div>`;
-  return `<div class="lad-v">${cardLad(zones,p,lo,hi,pf(bTop).slice(1),pf(sBot).slice(1),zones[0][2].replace(/区| zone/,''),zones.filter(z=>z[2]).slice(-1)[0][2].replace(/区| zone/,''))}
-   <div class="lad-m">${col(L('买入档 · 往下越深','Buy · darker = deeper'),bc,buy)}${col(zones.filter(z=>z[2]).slice(-1)[0][2].replace(/区| zone/,'')+L('档 · 往上越深',' · darker = higher'),sc,sell)}</div>
-   ${mid.length?`<div class="lad-mid">${L('中间','Between')}：${mid.map(q=>`${esc(q[1])} ${pf(q[0])}`).join(' · ')}</div>`:''}</div>`}
+  const vs=pts.map(q=>q[0]).concat(nz(p)?[p]:[]), lo=Math.min(...vs)*0.85, hi=Math.max(...vs)*1.12, nm=z=>z[2].replace(/区| zone/,'');
+  return `<div class="lad-v">${cardLad(zones,p,lo,hi,bTop.toFixed(2),sBot.toFixed(2),nm(zones[0]),nm(zones.filter(z=>z[2]).slice(-1)[0]))}</div>`}
+/* 价位解释表（大叔 12-18：上面价格轴、下面逐档解释，两币同构） */
+function lvTable(rows,p,nowWhy,note){ // rows: [名称, 价格, 怎么来的, 颜色]
+  const pf=v=>'$'+v.toFixed(2), r=rows.slice().sort((a,b)=>b[1]-a[1]);
+  const now=`<tr class="now"><td><b>▶ ${L('现价','Now')}</b></td><td class="num"><b>${fpx(p)}</b></td><td class="num">—</td><td class="lv-why">${esc(nowWhy)}</td></tr>`;
+  let ins=false,tr='';
+  r.forEach(q=>{if(!ins&&nz(p)&&p>=q[1]){tr+=now;ins=true}const d=nz(p)?(q[1]/p-1)*100:null;
+    tr+=`<tr><td><span style="color:${q[3]}">${esc(q[0])}</span><div class="lv-why-m">${esc(q[2])}</div></td><td class="num">${pf(q[1])}</td><td class="num ${d==null?'':d>=0?'up':'dn'}">${d==null?'—':(d>0?'+':'')+d.toFixed(1)+'%'}</td><td class="lv-why">${esc(q[2])}</td></tr>`});
+  if(!ins&&nz(p))tr+=now;
+  return `<div class="lv-wrap"><table class="lv-t"><thead><tr><th>${L('价位','Level')}</th><th class="num">${L('价格','Price')}</th><th class="num">${L('距现价','vs now')}</th><th class="lv-why">${L('怎么来的','Derived from')}</th></tr></thead><tbody>${tr}</tbody></table>${note?`<p class="lv-note">${note}</p>`:''}</div>`}
 function ruler(c){
   const a=c.valuation.anchors, t=c.valuation.left_tiers, p=c.valuation.current_price;
   const C={x:'var(--status-alert)',l:'var(--chart-1)',w:'var(--text-muted)',t:'var(--chart-4)'};
   const pts=[[a.stress_floor,L('压力底','Stress floor'),C.x],[a.bear_floor,L('熊底','Bear floor'),C.x],...t.map(x=>[x.trigger_price,L('左侧','L')+x.tier,C.l]),[a.weak_bull,L('弱牛','Weak bull'),C.w],...(nz(a.ev_target)?[[a.ev_target,'EV',C.w]]:[]),...a.take_profit_tiers.map((x,i)=>[x,L('兑现','TP')+(i+1),C.t])];
   const lo=Math.min(a.stress_floor*0.8,p||1e9), hi=Math.max(a.take_profit_tiers[a.take_profit_tiers.length-1]*1.1,p||0);
   const zones=grade([...t.map(x=>x.trigger_price),a.bear_floor,a.stress_floor],a.take_profit_tiers,lo,hi,'var(--chart-1)','var(--chart-4)',L('买入区','Buy zone'),L('兑现区','Take-profit zone'));
-  const horiz=ladderSVG(pts,zones,p,lo,hi);
-  return horiz+ladderV(pts,zones,p)}
+  const horiz=ladderSVG(pts,zones,p,lo,hi), tp=a.take_profit_tiers, f0=v=>'$'+(v>=100?(+v).toFixed(0):(+v).toFixed(2));
+  const rows=[[L('压力底','Stress floor'),a.stress_floor,L('人工设定的极端压力标尺；跌破 = 估值锚失效，强制重审','Manual stress marker; below = anchors invalid, re-review'),C.x],
+    [L('熊底','Bear floor'),a.bear_floor,L(`前高 $293 × (1 − 85%)，顶级公链熊市常规回撤`,`Prior high $293 × (1 − 85%), typical L1 bear drawdown`),C.x],
+    ...t.map(x=>[L('左侧 ','Left ')+x.tier+' · '+x.name,x.trigger_price,L(`弱牛 ${f0(a.weak_bull)} 对熊底的修正赔率 ${x.rr_adj} : 1`,`Weak bull vs bear floor odds ${x.rr_adj} : 1`),C.l]),
+    [L('弱牛','Weak bull'),a.weak_bull,L('压力弱牛情景（35%）：加密总市值 $4.5T × SOL 份额 1.85% ÷ 2029 流通 6.39 亿','Stress weak bull (35%): $4.5T × 1.85% share ÷ 639M supply'),C.w],
+    ...(nz(a.ev_target)?[[L('EV','EV'),a.ev_target,L('四情景加权期望值（$25 / $130 / $300 / $525，15 / 35 / 35 / 15%）','Probability-weighted EV of four scenarios'),C.w]]:[]),
+    ...tp.map((x,i)=>[L('兑现 ','TP ')+(i+1),x,[L('基准情景区间下沿（$260–340）','Base-case range low'),L('基准情景（35%）：$6.5T × 份额 2.95% ÷ 6.39 亿','Base case (35%): $6.5T × 2.95% ÷ 639M'),L('基准情景区间上沿','Base-case range high')][i]||'',C.t])];
+  return horiz+ladderV(pts,zones,p)+lvTable(rows,p,c.decision_switch?c.decision_switch.public_label||'':'',L('买入档 = 弱牛对熊底的修正赔率达到 3 / 5 / 8 : 1 时的价格，赔率 = (弱牛 − 价格) ÷ max(价格 − 熊底, 0.2 × 价格)；兑现价来自 V2.2 四情景（加密总市值 × SOL 份额 ÷ 2029 流通量），概率是主观先验，未回测；情景价格是模型假设，不是价格预测。','Buy steps: price where weak-bull vs bear-floor odds reach 3/5/8 : 1; take-profit levels from the V2.2 scenarios. Subjective priors, not backtested.'))}
 
 function bucketHTML(b){const k=BK[b.status]||BK.NA;return `<li><span class="bk ${k[1]}">${k[0]}</span><div><b>${esc(b.name)}</b> <span class="ld-sub">${k[2]}</span><div class="ld-sub">${esc(b.summary)}</div></div></li>`}
 
