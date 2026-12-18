@@ -341,7 +341,8 @@ ALL_POSTS = {p["slug"]: load_posts(p["slug"]) for p in PILLARS}
 
 
 # 报告分类（报告页顶部的筛选按钮；报告 meta 里写「分类: BTC」，可写多个，逗号隔开）
-REPORT_CATS = ["BTC", "MEME", "RWA", "AI Agent"]
+REPORT_CATS = ["BTC", "L1 公链", "MEME", "RWA", "AI Agent"]
+REPORT_CAT_EN = {"L1 公链": "L1 Chains"}  # 英文站筛选按钮显示名
 REPORT_FILTER_JS = """<script>(function(){var bs=document.querySelectorAll('#rcats .pill'),cs=document.querySelectorAll('#rlist .rcard'),em=document.getElementById('rempty');
 function go(c){var n=0;bs.forEach(function(b){b.classList.toggle('on',b.dataset.c===c)});cs.forEach(function(x){var ok=c==='all'||(' '+x.dataset.cat+' ').indexOf(' '+c+' ')>=0;x.style.display=ok?'':'none';if(ok)n++});
 em.style.display=n?'none':'';}
@@ -7768,7 +7769,7 @@ def build_reports():
                 f'<p>{esc(LF(r, "摘要"))}</p>{f"<div class=chips>{tags}</div>" if tags else ""}</a>')
     n = {c: sum(1 for r in ALL_REPORTS if c in r["分类列表"]) for c in REPORT_CATS}
     pills = (f'<button class="pill on" data-c="all">{T("全部", "All")}<small>{len(ALL_REPORTS)}</small></button>'
-             + "".join(f'<button class="pill" data-c="{c.replace(" ", "_")}">{c}<small>{n[c]}</small></button>' for c in REPORT_CATS))
+             + "".join(f'<button class="pill" data-c="{c.replace(" ", "_")}">{T(c, REPORT_CAT_EN.get(c, c))}<small>{n[c]}</small></button>' for c in REPORT_CATS))
     how = T("周度节奏的深度报告：针对一个方向或议题做全方位分析，给出可以拿来做决策依据的结论。报告原样排版、跟随站点深浅色；写作当时的判断发布后不改，后续修正另起一篇。",
             "Weekly deep-dive reports: one theme analysed end to end, with conclusions usable as decision inputs. Original layout, following the site's light/dark theme. Frozen once published; corrections go in a new report.")
     zh_only = [r for r in ALL_REPORTS if not r.get("en_src") and r["kind"] != "md"]
