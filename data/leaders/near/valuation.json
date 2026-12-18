@@ -1,12 +1,12 @@
 {
  "schema_version": "near-dashboard-v2.1.0",
- "as_of_utc": "2026-12-18T06:18:45Z",
+ "as_of_utc": "2026-12-18T07:18:30Z",
  "stale": false,
  "source": "Binance Spot NEARUSDT + V2.1 scenarios",
- "raw_hash": "sha256:d76361777297223d887abf1adac816a9a45f8e8a5b5772f54ad4d05ddada563a",
- "p0_usd": 2.27,
+ "raw_hash": "sha256:5dbbf18dbf018f3a89a8922d30c8c29d3a33c7f22553facd3cfcb4f128215af1",
+ "p0_usd": 2.275,
  "ev_2029_usd": 5.0335,
- "ev_multiple": 2.2174,
+ "ev_multiple": 2.2125,
  "ev_zero_tail_sensitivity_usd": 5.6095,
  "review_line_3to1_usd": 1.47,
  "review_line_formula": "(W + 3 * T) / 4",
@@ -15,26 +15,26 @@
   "min_weak_bull_vs_tail_odds": 3.0
  },
  "odds": {
-  "weak_bull_vs_tail": 0.8947,
-  "base_vs_tail": 3.1118,
-  "ev_vs_tail": 1.8181,
-  "weak_bull_vs_fund_floor": 0.6634
+  "weak_bull_vs_tail": 0.8885,
+  "base_vs_tail": 3.0984,
+  "ev_vs_tail": 1.8089,
+  "weak_bull_vs_fund_floor": 0.6594
  },
  "horizon_annualized_dual_basis": {
   "2028-04-30": {
    "years": 1.3662,
-   "arithmetic_ev_annualized_pct": 79.12,
-   "geometric_log_annualized_pct": 40.04
+   "arithmetic_ev_annualized_pct": 78.83,
+   "geometric_log_annualized_pct": 39.82
   },
   "2029-04-30": {
    "years": 2.3655,
-   "arithmetic_ev_annualized_pct": 40.02,
-   "geometric_log_annualized_pct": 21.47
+   "arithmetic_ev_annualized_pct": 39.89,
+   "geometric_log_annualized_pct": 21.36
   },
   "2030-04-30": {
    "years": 3.3648,
-   "arithmetic_ev_annualized_pct": 26.7,
-   "geometric_log_annualized_pct": 14.65
+   "arithmetic_ev_annualized_pct": 26.62,
+   "geometric_log_annualized_pct": 14.58
   }
  },
  "model_a": {
@@ -42,7 +42,7 @@
   "weak_bull_odds_ge_3x": false,
   "status_label": "VALUATION_CONDITION_NOT_MET"
  },
- "p0_observed_at_utc": "2026-12-18T06:18:45Z",
+ "p0_observed_at_utc": "2026-12-18T07:18:30Z",
  "price_levels": {
   "buy": [
    {
@@ -100,8 +100,8 @@
   "buy_zone_top": 1.47,
   "sell_zone_bottom": 3.63,
   "zone": "WATCH",
-  "pct_to_buy_zone": -35.24,
-  "pct_to_first_sell": 59.91,
+  "pct_to_buy_zone": -35.38,
+  "pct_to_first_sell": 59.56,
   "next_buy": 1.47,
   "next_sell": 3.63
  },
