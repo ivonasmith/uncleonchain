@@ -206,8 +206,8 @@ def price_levels(cfg, p0=None, uc=None):
     ln = uc["lines"]
     buy = [{"id": f"buy_{t['odds']}", "k": t["odds"], "price": r4(t["price"]), "rule": f"弱牛对压力底 {t['odds']} : 1"} for t in uc["tiers"]]
     zl = {"z1_top": r4(ln["z1_top"]), "ev_half": r4(ln["ev_half"]), "ev_125": r4(ln["ev_125"]), "ev": r4(ln["ev"])}
-    tp = [{"tier": t["tier"], "price": r4(t["price"]), "rule": t["rule"]} for t in uc["take_profit"]]
-    out = {"model": "core-unified-1.0", "buy": buy, "zone_lines": zl, "take_profit": tp, "stress_floor": r4(uc["D"]["used"]),
+    tp = [{"tier": t["tier"], "price": r4(t["price"]), "share": t.get("share"), "rule": t["rule"]} for t in uc["take_profit"]]
+    out = {"model": "core-unified-1.1", "buy": buy, "zone_lines": zl, "take_profit": tp, "take_profit_signal": uc.get("take_profit_signal"), "stress_floor": r4(uc["D"]["used"]),
            "stress_floor_deep": r4(uc["D_deep"]["used"]), "fund_floor": cfg["thresholds"]["fundamental_floor_usd"],
            "z1_binding": ln.get("z1_binding"), "zone": uc["zone"], "zone_name": uc["zone_name"]}
     if p0:

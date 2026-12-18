@@ -42,9 +42,15 @@ import core_unified_calc as U   # noqa: E402
 UPAR = json.load(open(os.path.join(HERE, "unified", "core_unified_params.json"), encoding="utf-8"))
 uc0 = U.scenario_card("SOL", UPAR["assets"]["SOL"], UPAR, UPAR["global"])
 check("配置锚点 = 统一价格尺（压力底 / 深压力底 / 弱牛 / EV / 止盈 / 档位）", all(abs(x - y) < 0.011 for x, y in zip((a["bear_floor"], a["stress_floor"], a["weak_bull"], a["ev_target"], *a["take_profit_tiers"], *A["tier_trigger_prices"]),
-      (uc0["D"]["used"], uc0["D_deep"]["used"], uc0["weak"], uc0["ev"], uc0["lines"]["ev_125"], uc0["lines"]["ev"], *[t["price"] for t in uc0["tiers"]]))))
+      (uc0["D"]["used"], uc0["D_deep"]["used"], uc0["weak"], uc0["ev"], *[t["price"] for t in uc0["take_profit"]], *[t["price"] for t in uc0["tiers"]]))))
 check("R4 阈值 = 60 / 33.3（U2）；止盈第 3 档是信号档", (A["r4"]["red_above_pct"], A["r4"]["yellow_above_pct"], a["take_profit_signal"]["price"]) == (60, 33.3, None))
-check("止盈第 3 档不出价：现价超过两档后下一动作 = 信号档", E.next_trigger(210.0, "TAKE_PROFIT_ZONE", a, [])[1] is None and "信号档" in E.next_trigger(210.0, "TAKE_PROFIT_ZONE", a, [])[0])
+check("止盈四档 = 163.10 / 203.88 / 262.50 / 459.38（EV÷1.25、EV、基准锚、乐观锚），之后下一动作 = 信号档", a["take_profit_tiers"] == [163.1, 203.88, 262.5, 459.38] and E.next_trigger(500.0, "TAKE_PROFIT_ZONE", a, [])[1] is None and "提前执行" in E.next_trigger(500.0, "TAKE_PROFIT_ZONE", a, [])[0])
+check("兑现档规则：只有高于 EV 的情景锚能进档；弱牛 / 尾部（≤ EV）进档直接报错", E.validate_take_profit(a, {s["id"]: s["price"] for s in uc0["scenarios"]}) and all(t["price"] >= uc0["ev"] / 1.25 - 1e-9 for t in uc0["take_profit"]) and not any(abs(s["price"] - t["price"]) < 1e-6 for s in uc0["scenarios"] if s["id"] in ("tail", "weak") for t in uc0["take_profit"]))
+try:
+    E.validate_take_profit(dict(a, take_profit_tiers=[163.1, 113.75]), {"weak": 113.75}); check("弱牛价写进兑现档被拒", False)
+except ValueError:
+    check("弱牛价写进兑现档被拒", True)
+check("Z5 内过热 ≥ 4/6 → 提前执行下一档（early_exec）；未过热不提前", E.evaluate(inp(210.0, overheat={"rsi": True, "ma50": True, "r7": True, "ratio30": True, "oi7": False, "stable7": False}), CFG).get("early_exec") is True and E.evaluate(inp(210.0), CFG).get("early_exec") is False)
 check("统一价格尺·SOL：12-17 收盘 56.11 → Z1，距深水上沿 +8.3%，赔率 4.42 : 1", (lambda c: (c["zone"], round(c["pct_to_z1_top"] * 100, 1), round(c["odds_w_d"], 2)))(U.scenario_card("SOL", UPAR["assets"]["SOL"], UPAR, UPAR["global"])) == ("Z1", 8.3, 4.42))
 bad = [{"base_weight_pct": 30}, {"base_weight_pct": 30}, {"base_weight_pct": 30}]
 try:

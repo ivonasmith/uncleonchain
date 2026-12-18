@@ -296,7 +296,7 @@ def one_liner(x, nxt_label, pct, mult):
             return "命中致命候选事件：仓位压到上限 1/3 以内，48 小时内人工确认或解除（" + "、".join(f.get("label", f.get("id", "")) for f in x["fatal"]) + "）"
         return "新变红的动态红灯 ≥ 2：冻结加仓，重审论点"
     if st == "TAKE_PROFIT_ZONE":
-        return "现价进入过热 / 兑现区：按档分批止盈（${:.2f} 卖 1/3 · ${:.2f} 再卖 1/3 · 余下一半看 Z5 + 过热 ≥ 4/6 信号）".format(*a["take_profit_tiers"][:2])
+        return "现价进入过热 / 兑现区：按档分批止盈（${:.2f} / ${:.2f} / ${:.2f} / ${:.2f} 各兑现 25%）".format(*a["take_profit_tiers"]) + ("；Z5 内过热 ≥ 4/6，下一档提前执行" if x["res"].get("early_exec") else "")
     if st == "LEFT_VALUE_ZONE":
         hit = [t for t in x["tiers"] if t["trigger_price"] >= x["res"]["price_for_state"]]
         w = (f"，已触及第 1–{hit[-1]['tier']} 档，累计可加到 {sum(t['base_weight_pct'] for t in hit) * mult:g}%（基准 {sum(t['base_weight_pct'] for t in hit)}% × {mult}）" if hit and hit[-1]["tier"] > 1 else (f"，第 1 档可加 {hit[0]['base_weight_pct'] * mult:g}%" if hit and mult is not None else "")) if mult is not None else ""
@@ -340,7 +340,8 @@ def project(x, snap, gen, valid, event):
                     ("take_profit_tiers", None)):
         got = a[k]
         if k == "take_profit_tiers":
-            assert [round(t, 2) for t in got] == [round(uc0["lines"]["ev_125"], 2), round(uc0["lines"]["ev"], 2)], f"止盈档与区位线不符 {got}"
+            assert [round(t, 2) for t in got] == [round(t["price"], 2) for t in uc0["take_profit"]], f"止盈档与统一价格尺不符 {got}"
+            E.validate_take_profit(a, {s["id"]: round(s["price"], 2) for s in uc0["scenarios"]})
         else:
             assert abs(got - want) < 0.011, f"锚点 {k}={got} 与统一价格尺 {want:.4f} 不符"
     uc = U.scenario_card(asset["symbol"], UP["assets"][asset["symbol"]], UP, UP["global"], live=p) if p else None
@@ -348,7 +349,7 @@ def project(x, snap, gen, valid, event):
     perm = U.permission(x["mref"]["btc_regime"] == "HEADWIND_ALERT", [f"{r['rule_id']} 结构红" for r in reds if r["is_known_structural"]], len(x["fatal"]), len(reds))
     unified = uc and {**U.chips(uc), "permission": perm, "ev": uc["ev"], "ev_multiple": uc["ev_multiple"], "odds_w_d": uc["odds_w_d"], "tail_cover": uc["tail_cover"],
                       "ann_arith": uc["ann_arith"], "ann_geo": uc["ann_geo"], "D": uc["D"], "D_deep": uc["D_deep"], "sensitivity": uc["sensitivity"],
-                      "implied_shares": uc["implied_shares"], "scenarios": uc["scenarios"], "client": uc["client"], "lines": uc["lines"], "model_version": UP["schema_version"]}
+                      "implied_shares": uc["implied_shares"], "scenarios": uc["scenarios"], "take_profit": uc["take_profit"], "client": uc["client"], "lines": uc["lines"], "model_version": UP["schema_version"]}
     return {
         "schema_version": CFG["schema_version"], "snapshot_id": snap, "asset_id": asset["asset_id"], "symbol": asset["symbol"], "name": asset["name"],
         "protocol_id": asset["protocol_id"], "quote_currency": "USD", "sector_label": asset["sector_label"], "generated_at_utc": gen, "valid_until_utc": valid,

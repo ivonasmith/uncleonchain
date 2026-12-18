@@ -62,5 +62,19 @@ from core_unified_calc import permission
 assert permission(True, ["R4 结构红"], 0, 1)["text"] == "受限（宏观逆风 · R4 结构红）" and permission(True, [], 0, 0)["text"] == "受限（宏观逆风）"
 assert permission(False, [], 1, 1)["level"] == "PAUSE" and permission(False, ["R4 结构红"], 0, 2)["level"] == "PAUSE" and permission(False, [], 0, 0)["level"] == "OPEN"
 assert b["current_band"]["band"] == "0.8–0.9"
+# 1.1：兑现四档 + 兑现档不含低于 EV 的情景锚
+from core_unified_calc import validate_take_profit
+for sym, want in (("SOL", [163.1, 203.875, 262.5, 459.375]), ("NEAR", [4.0268, 5.0335, 7.0, 15.0])):
+    got = [t["price"] for t in R[sym]["take_profit"]]
+    assert all(abs(x - y) < 5e-4 for x, y in zip(got, want)) and len(got) == 4, f"{sym} 兑现四档 {got}"
+    assert all(t["share"] == 25 for t in R[sym]["take_profit"]), "各 25%"
+    scen = {x["id"]: x["price"] for x in R[sym]["scenarios"]}
+    assert not any(abs(scen[k] - g) < 1e-9 for k in ("tail", "weak") for g in got), f"{sym} 兑现档出现弱牛 / 尾部"
+    assert all(scen[k] > R[sym]["ev"] for k in ("base", "bull")), "基准 / 乐观必须高于 EV 才能进档"
+    assert abs(sum(x["weight"] * x["price"] for x in R[sym]["scenarios"]) - R[sym]["ev"]) < 1e-9
+try:
+    validate_take_profit([163.1, 113.75], 203.875, {"weak": 113.75}); raise SystemExit("弱牛价进兑现档应当报错")
+except ValueError:
+    pass
 print("\n全部通过" if not fails else f"\n未通过 {len(fails)} 项：{fails}")
 sys.exit(1 if fails else 0)

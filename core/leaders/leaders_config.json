@@ -39,7 +39,7 @@
       "binance_perp": "SOLUSDT",
       "llama_stable_chain": "Solana",
       "anchor_mode": "static_cycle_floor",
-      "model_version": "core-unified-1.0-2026-12-18",
+      "model_version": "core-unified-1.1-2026-12-18",
       "last_reviewed_utc": "2026-12-18T00:00:00Z",
       "post_hoc_revised": true,
       "anchors": {
@@ -50,13 +50,15 @@
         "ev_target": 203.88,
         "take_profit_tiers": [
           163.1,
-          203.88
+          203.88,
+          262.5,
+          459.38
         ],
         "take_profit_signal": {
-          "tier": 3,
+          "tier": 5,
           "price": null,
-          "rule": "Z5（现价 ≥ EV）且过热信号 ≥ 4/6",
-          "_说明": "信号档：不设价格，只在 Z5 + 过热 ≥ need 时亮"
+          "rule": "Z5 内过热信号 ≥ 4/6 → 下一档提前执行",
+          "_说明": "信号档：不设价格；现价 ≥ EV 且过热 ≥ need 时，下一档兑现提前执行。兑现档各 25%，高于 EV 的情景锚（基准 / 乐观）才能进档，弱牛 / 尾部永远不能"
         }
       },
       "left_tiers": [
@@ -227,7 +229,7 @@
         "_说明": "DAT（数字资产金库公司）mNAV：[{\"name\",\"mnav\",\"asof\",\"source\",\"note\"}]。口径优先 DefiLlama DAT 页的 Realistic mNAV；某家持仓在 DefiLlama 落后超过 30 天时改用公司公告 / 权威媒体的新数并在 note 写明；查不到的公司不录。只追加新日期、不改旧条。每周一 Claude 协作会话补录；超过 mnav_stale_days 天没更新会在决策台提醒"
       },
       "review_days": 90,
-      "revision_note": "2026-12-18 core-unified-1.0：三币统一价格尺。压力底 = min(β 路径, 比值路径)（BTC 压力底 38,200），情景价按 SOL 单客户端（Agave 家族 81%）折价 12.5%，止盈改挂区位线 + 过热信号。规则变更，不是价格驱动；12-17 收盘下由「已触及第 1–2 档」变为「已触及第 1 档」。"
+      "revision_note": "2026-12-18 core-unified-1.0：三币统一价格尺。压力底 = min(β 路径, 比值路径)（BTC 压力底 38,200），情景价按 SOL 单客户端（Agave 家族 81%）折价 12.5%，止盈改挂区位线 + 过热信号。规则变更，不是价格驱动；12-17 收盘下由「已触及第 1–2 档」变为「已触及第 1 档」。 2026-12-18 1.1 补丁：止盈改四档（EV÷1.25 / EV / 基准情景锚 / 乐观情景锚，各 25%），价格轴覆盖尾部到乐观并加「2029 情景」轨道；口径补充，不是价格驱动。"
     }
   ],
   "macro_alert_keyword": "警戒",

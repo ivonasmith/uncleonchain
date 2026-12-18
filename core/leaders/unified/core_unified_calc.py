@@ -1,4 +1,4 @@
-"""龙头选币 /core/ 三币统一框架 · 参考计算（core-unified-1.0）
+"""龙头选币 /core/ 三币统一框架 · 参考计算（core-unified-1.1）
 
 纯计算，不取数。输入 = core_unified_params.json（+ 可选覆盖现价 / BTC 价 / 全网成本），输出 = 每个币一张统一卡片 JSON。
 规则编号 U1–U6 见 core_unified_spec.md。网站接入时可直接 import 本文件的函数，或照着改进 leaders_engine / near_model。
@@ -47,6 +47,17 @@ def zone_of(p, lines):
 ZONE_NAME = {"Z1": "深水区", "Z2": "低估区", "Z3": "中性区", "Z4": "偏贵区", "Z5": "过热区"}
 
 
+TP_SIGNAL = "Z5 内过热信号 ≥ 4/6 → 下一档提前执行"
+
+
+def validate_take_profit(prices, ev, scen):
+    """兑现档里的情景锚必须高于 EV：弱牛 / 尾部（低于 EV）永远不能进兑现档。scen = {情景 id: 折价后价格}。"""
+    for sid, px in scen.items():
+        if px in prices and px <= ev:
+            raise ValueError(f"兑现档不许出现低于 EV 的情景锚：{sid}={px} ≤ EV {ev}")
+    return True
+
+
 def scenario_card(sym, a, P, g, live=None):
     """live = 实时现价（可选）：只驱动区位 / 赔率 / 年化；压力底 D 按冻结快照（snapshot）算，不随现价漂移（U1，每月重估冻结）。"""
     snap = P["snapshot"]
@@ -89,18 +100,21 @@ def scenario_card(sym, a, P, g, live=None):
         sh = pre * a["supply_2029_for_share"] / tot
         shares[sid] = {"total_deck": tot, "implied_share_pre_discount": sh, "vs_1120": sh / a["share_1120"] - 1}
     z = zone_of(p0, lines)
+    # 止盈四档（core-unified-1.1）：Z4 线、Z5 线（EV）、基准情景锚、乐观情景锚，各 25%。只有高于 EV 的情景锚能进兑现档，弱牛 / 尾部永远不能
+    above = sorted((s for s in sc if s["price"] > ev and s["id"] in ("base", "bull")), key=lambda s: s["price"])
+    tp = [{"tier": 1, "price": lines["ev_125"], "share": 25, "rule": "进入 Z4（EV÷1.25）"}, {"tier": 2, "price": lines["ev"], "share": 25, "rule": "进入 Z5（现价 ≥ 2029 全情景期望 EV）"}]
+    tp += [{"tier": 3 + i, "price": s["price"], "share": 25, "rule": f"{s['name']}情景锚（高于 EV）", "anchor": s["id"]} for i, s in enumerate(above)]
+    validate_take_profit([t["price"] for t in tp], ev, {s["id"]: s["price"] for s in sc})
     return {
         "symbol": sym, "model": "scenario_ev", "asof": snap["asof_utc_close"], "price": p0, "btc_close": btc0,
         "client": {"color": color, "discount": d, "nakamoto_red": nk_red, **a["client"]},
-        "scenarios": [{"id": s["id"], "name": s["name"], "weight": s["weight"], "price": s["price"], "vs_now": s["price"] / p0} for s in sc],
+        "scenarios": [{"id": s["id"], "name": s["name"], "weight": s["weight"], "price": s["price"], "price_raw": s["price_raw"], "vs_now": s["price"] / p0} for s in sc],
         "ev": ev, "ev_multiple": ev / p0, "years": t, "ann_arith": arith, "ann_geo": geo,
         "D": D, "D_deep": Dd, "tail": T, "weak": W,
         "odds_w_d": (W - p0) / (p0 - D["used"]) if p0 > D["used"] else None,
         "tail_cover": (ev - p0) / (p0 - T) if p0 > T else None,
         "lines": lines, "zone": z, "zone_name": ZONE_NAME[z], "pct_to_z1_top": lines["z1_top"] / p0 - 1,
-        "tiers": tiers, "take_profit": [{"tier": 1, "price": lines["ev_125"], "rule": "进入 Z4（EV/1.25）"},
-                                        {"tier": 2, "price": lines["ev"], "rule": "进入 Z5（现价 ≥ 2029 全情景期望）"},
-                                        {"tier": 3, "price": None, "rule": "Z5 且过热信号 ≥4/6"}],
+        "tiers": tiers, "take_profit": tp, "take_profit_signal": {"rule": TP_SIGNAL},
         "sensitivity": sens, "implied_shares": shares,
     }
 

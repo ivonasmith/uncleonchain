@@ -74,6 +74,16 @@ def overheat_count(sig):
     return sum(1 for v in sig.values() if v is True), sum(1 for v in sig.values() if v is not None)
 
 
+def validate_take_profit(a, scen_prices):
+    """止盈规则（core-unified-1.1）：兑现档里的情景锚只能是高于 EV 的（基准 / 乐观）；弱牛 / 尾部（≤ EV）永远不能进兑现档。
+    a = anchors；scen_prices = {id: 折价后情景价}。"""
+    for sid, px in scen_prices.items():
+        if any(abs(px - t) < 0.006 for t in a["take_profit_tiers"]) and px <= a["ev_target"] + 0.006:
+            if abs(px - a["ev_target"]) > 0.006:
+                raise ValueError(f"兑现档出现低于 EV 的情景锚 {sid}={px}")
+    return True
+
+
 def next_trigger(p, state, a, tiers):
     """下一动作价：左侧第 N 档（现价之下最近的一档），否则 条件未齐，否则上方第一档兑现价。
     止盈只挂在区位线（tier 1–2）和过热信号档（tier 3，price = null）上，不挂在 2029 情景锚上。"""
@@ -140,12 +150,13 @@ def evaluate(inp, cfg, prev_state=None):
 
     n_hot, n_all = overheat_count(inp.get("overheat") or {})
     need = cfg["overheat"]["need"]
+    early = p >= a["ev_target"] and n_hot >= need      # 信号档（1.1）：Z5（现价 ≥ EV）内过热 ≥ 4/6 → 下一档提前执行
     if hz(tp[0], "TAKE_PROFIT_ZONE", True):
         reasons.append("TARGET_TIER")
-    elif p >= a["ev_target"] and n_hot >= need:     # 第 3 档信号档：Z5（现价 ≥ EV）且过热 ≥ 4/6（core-unified-1.0；原先挂在弱牛情景价上）
-        reasons.append("OVERHEAT_GE_4_OF_6")
+        if early:
+            reasons.append("OVERHEAT_EARLY_NEXT_TIER")
     if reasons:
-        return dict(out, state="TAKE_PROFIT_ZONE", reason_codes=reasons, overheat=[n_hot, n_all])
+        return dict(out, state="TAKE_PROFIT_ZONE", reason_codes=reasons, overheat=[n_hot, n_all], early_exec=early)
 
     ratio_ok = inp.get("ratio7_pct") is not None and inp["ratio7_pct"] >= -cfg["ratio_7d_max_drop_pct"]
     t1 = cfg["tier_trigger_prices"][0]

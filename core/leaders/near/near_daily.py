@@ -298,7 +298,7 @@ def main():
               "nrr_as_of": {"holdings": lu["bitwise_nrr_etf"]["holdings_as_of"], "staking": lu["bitwise_nrr_etf"]["staking_as_of"], "nav": lu["bitwise_nrr_etf"]["product_details_as_of"]}}
     valuation = {**(val or {"p0_usd": None}), "p0_observed_at_utc": live.get("observed_at_utc"), "price_levels": M.price_levels(cfg, p0, uc) if uc else None,
                  "unified": uc and {**U.chips(uc), "permission": perm, "ev": uc["ev"], "ev_multiple": uc["ev_multiple"], "odds_w_d": uc["odds_w_d"], "tail_cover": uc["tail_cover"],
-                                    "ann_arith": uc["ann_arith"], "ann_geo": uc["ann_geo"], "D": uc["D"], "D_deep": uc["D_deep"], "sensitivity": uc["sensitivity"], "implied_shares": uc["implied_shares"],
+                                    "ann_arith": uc["ann_arith"], "ann_geo": uc["ann_geo"], "D": uc["D"], "D_deep": uc["D_deep"], "sensitivity": uc["sensitivity"], "implied_shares": uc["implied_shares"], "scenarios": uc["scenarios"], "take_profit": uc["take_profit"],
                                     "client": uc["client"], "model_version": UP["schema_version"], "macro_label": up_.get("label")},
                  "scenarios_2029_04": [{k: s.get(k) for k in ("id", "label", "prob", "target_usd", "target_range_usd", "revenue_bridge_2029", "non_cf_premium_share")} for s in cfg["scenarios_2029_04"]],
                  "audit_2026_11_21": {k: audit[k] for k in ("p0_usd", "ev_multiple", "odds", "model_a")},

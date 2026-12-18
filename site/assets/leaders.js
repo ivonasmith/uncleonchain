@@ -46,15 +46,30 @@ function zchips(u){
 function zline(u){ // 一行敏感性：BTC 压力底下修后深水上沿怎么变
   if(!u||!u.sens_deep||!nz(u.sens_deep.z1_top))return '';
   return `<div class="ld-sub">${L('若 BTC 压力底下修到','If the BTC stress floor drops to')} $${u.sens_deep.btc.toLocaleString('en-US')}${L('：深水上沿 → ',': deep-zone top → ')}<b class="num">$${u.sens_deep.z1_top.toFixed(u.sens_deep.z1_top>=100?0:u.sens_deep.z1_top>=10?2:3)}</b></div>`}
-function zoneLad(b,fl,hot,p,hotLbl,flLbl){ // b = [Z1 上沿, Z2 上沿, Z3 上沿, Z4 上沿(= 过热线)]；对数刻度
+/* ---------- 「2029 情景」轨道（1.1）：四档情景锚用空心菱形标在色带上方；灰色，和买入 / 兑现色区分；它们是模型假设，不是挂单价 ---------- */
+const SCN={tail:L('尾部','Tail'),weak:L('弱牛','Weak'),base:L('基准','Base'),bull:L('乐观','Bull')};
+const scPx=v=>'$'+(v>=100?v.toFixed(2):v.toFixed(2));
+const scLab=s=>`${SCN[s.id]||s.name} ${scPx(s.price)} · ${Math.round(s.weight*100)}%`;
+const scTip=s=>L(`${SCN[s.id]||s.name}：扣折价前原值 $${s.price_raw}，概率 ${Math.round(s.weight*100)}% 为模型假设`,`${SCN[s.id]||s.name}: pre-haircut value $${s.price_raw}; the ${Math.round(s.weight*100)}% probability is a model assumption`);
+const scRange=(scen,lo,hi)=>scen&&scen.length?[Math.min(lo,Math.min(...scen.map(s=>s.price))*0.85),Math.max(hi,Math.max(...scen.map(s=>s.price))*1.1)]:[lo,hi];
+function scTrackM(scen,X){ // 手机 / 卡片：HTML 轨道，标签两行错开
+  if(!scen||!scen.length)return '';
+  return `<div class="sc-m" aria-label="${L('2029 情景','2029 scenarios')}"><span class="sc-cap">${L('2029 情景（模型假设，不是挂单价）','2029 scenarios (model assumptions, not order prices)')}</span><i class="sc-ln"></i>${scen.map((s,i)=>{const x=X(s.price);return `<span class="sl r${i%2}" style="left:${x.toFixed(1)}%;transform:translateX(${x<16?'0':x>84?'-100%':'-50%'})" title="${esc(scTip(s))}">${esc(scLab(s))}</span><i class="sd" style="left:${x.toFixed(1)}%" title="${esc(scTip(s))}"></i>`}).join('')}</div>`}
+function scenFold(u,p){ // 卡片里的可折叠情景表：情景 × 概率 × 情景锚 × 较现价倍数，表尾写 EV 公式
+  if(!u||!u.scenarios||!u.scenarios.length)return '';
+  const sc=u.scenarios, rows=sc.map(s=>`<tr><td>${SCN[s.id]||esc(s.name)}</td><td class="num">${Math.round(s.weight*100)}%</td><td class="num" title="${esc(scTip(s))}">${scPx(s.price)}</td><td class="num">${nz(p)&&p>0?(s.price/p).toFixed(2)+'×':'—'}</td></tr>`).join('');
+  const f=sc.map(s=>`${s.weight.toFixed(2)}×${s.price.toFixed(2)}`).join(' + ');
+  return `<details class="ld-fold ld-sc"><summary>${L('情景表 · 2029-04','Scenarios · 2029-04')}</summary><table class="lv-t"><thead><tr><th>${L('情景','Scenario')}</th><th class="num">${L('概率','Prob.')}</th><th class="num">${L('情景锚','Anchor')}</th><th class="num">${L('较现价','vs now')}</th></tr></thead><tbody>${rows}</tbody></table><p class="lv-note">EV = ${f} = <b class="num">${scPx(u.ev)}</b>；${L('情景锚是 2029-04 某种世界状态下的模型价格（已扣单客户端折价），不是挂单价，概率是模型假设。','anchors are model prices in one 2029-04 world state (after the client haircut), not order prices; probabilities are model assumptions.')}</p></details>`}
+
+function zoneLad(b,fl,hot,p,hotLbl,flLbl,scen){ // b = [Z1 上沿, Z2 上沿, Z3 上沿, Z4 上沿(= 过热线)]；对数刻度
   if(!nz(p)||!b||b.length<4)return '';
-  const lo=Math.min(fl*0.85,p*0.9), hi=Math.max(b[3]*1.25,p*1.1), lg=Math.log, X=v=>Math.max(0,Math.min(100,(lg(v)-lg(lo))/(lg(hi)-lg(lo))*100));
+  const [lo,hi]=scRange(scen,Math.min(fl*0.85,p*0.9),Math.max(b[3]*1.25,p*1.1)), lg=Math.log, X=v=>Math.max(0,Math.min(100,(lg(v)-lg(lo))/(lg(hi)-lg(lo))*100));
   const E=[lo,...b,hi], seg=E.slice(0,-1).map((a,k)=>`<i style="left:${X(a).toFixed(2)}%;width:${(X(E[k+1])-X(a)).toFixed(2)}%;background:${ZCOL[k]};opacity:${ZOP[k]}"></i>`).join('');
   const lab=E.slice(0,-1).map((a,k)=>`<span style="left:${((X(a)+X(E[k+1]))/2).toFixed(1)}%;color:${k===2?'var(--text-secondary)':ZCOL[k]}">Z${k+1}</span>`).join('');
   const fx=X(fl), hx=X(hot), px=X(p), sh=v=>'$'+(v>=1000?Math.round(v).toLocaleString('en-US'):v>=100?v.toFixed(0):v>=10?v.toFixed(2):v.toFixed(3));
-  return `<div class="cl-lad zl"><div class="cl-now" style="left:${px.toFixed(1)}%"><span>${L('现价 ','Now ')}${sh(p)}</span></div><div class="cl-bar">${seg}<b style="left:${px.toFixed(1)}%"></b></div>
+  return `<div class="zl-w">${scTrackM(scen,X)}<div class="cl-lad zl"><div class="cl-now" style="left:${px.toFixed(1)}%"><span>${L('现价 ','Now ')}${sh(p)}</span></div><div class="cl-bar">${seg}<b style="left:${px.toFixed(1)}%"></b></div>
    <div class="zl-z">${lab}</div>
-   <div class="zl-k"><span style="left:${fx.toFixed(1)}%;transform:translateX(${fx<18?'0':'-50%'})"><i class="tk"></i>${flLbl} ${sh(fl)}</span><span style="left:${hx.toFixed(1)}%;transform:translateX(${hx>82?'-100%':'-50%'})"><i class="tk"></i>${hotLbl} ${sh(hot)}</span></div></div>`}
+   <div class="zl-k"><span style="left:${fx.toFixed(1)}%;transform:translateX(${fx<18?'0':'-50%'})"><i class="tk"></i>${flLbl} ${sh(fl)}</span><span style="left:${hx.toFixed(1)}%;transform:translateX(${hx>82?'-100%':'-50%'})"><i class="tk"></i>${hotLbl} ${sh(hot)}</span></div></div></div>`}
 function zux(parts){return `<div class="ld-sub ld-ux">${parts.filter(Boolean).join(' <i>│</i> ')}</div>`}
 const fpp=x=>!nz(x)?'—':(x>0?'+':'')+(x*100).toFixed(1)+'%';
 
@@ -94,8 +109,8 @@ function nearCard(){
    <div class="ld-ch"><div><b class="ld-sym">NEAR</b> <span class="ld-sub">${L('L1 公链 · 研究页','L1 · research page')}</span></div><span class="ld-sub">${esc(NEAR.t?NEAR.t.overall_gate_status:'')}</span></div>
    ${zchips(u)}
    <div class="ld-ck"><div><span class="ld-sub">${L('现价','Price')}</span><b class="num">${nz(v.p0_usd)?'$'+v.p0_usd.toFixed(3):'—'}</b></div><div><span class="ld-sub">${L('距深水上沿','To deep-zone top')}</span><b class="num">${u?fpc(u.pct_to_z1_top*100):'—'}</b></div><div><span class="ld-sub">EV / P₀</span><b class="num">${nz(v.ev_multiple)?v.ev_multiple.toFixed(2)+'x':'—'}</b></div></div>
-   ${zl&&u?zoneLad([zl.z1_top,zl.ev_half,zl.ev_125,zl.ev],lv.stress_floor,zl.ev,v.p0_usd,L('过热线','Overheat'),L('压力底','Stress')):''}${ux}${zline(u)}
-   <div class="ld-sub ld-cf">${v.stale?L('快照已过期 · ','Stale · '):''}${L('V2.1 情景模型 · core-unified-1.0','V2.1 scenarios · core-unified-1.0')}</div></a>`}
+   ${zl&&u?zoneLad([zl.z1_top,zl.ev_half,zl.ev_125,zl.ev],lv.stress_floor,zl.ev,v.p0_usd,L('过热线','Overheat'),L('压力底','Stress'),u.scenarios):''}${ux}${scenFold(u,v.p0_usd)}${zline(u)}
+   <div class="ld-sub ld-cf">${v.stale?L('快照已过期 · ','Stale · '):''}${L('V2.1 情景模型 · core-unified-1.1','V2.1 scenarios · core-unified-1.1')}</div></a>`}
 
 /* 总览卡片（最多 10 张一屏看完）：状态灯 + 现价 + 距下一动作价 + 修正盈亏比 + 迷你价格梯 */
 /* 卡片太小，价格轴看不清（大叔 12-17）：卡片只用一行文字给关键价位 */
@@ -108,13 +123,13 @@ function keyline(i){
 function card(i){
   const e=eff(i),st=ST[e.state]||ST.WAIT, u=i.unified;
   const ux=u?zux([`${L('期望倍数 ','EV mult. ')}<b class="num">${u.ev_multiple.toFixed(2)}×</b>`,`${L('赔率 ','Odds ')}<b class="num">${u.odds_w_d.toFixed(2)} : 1</b>`,`${L('尾部覆盖 ','Tail cover ')}<b class="num">${u.tail_cover.toFixed(2)} : 1</b>`,`${L('年化 ','Ann. ')}<b class="num">${fpp(u.ann_arith)} / ${fpp(u.ann_geo)}</b>`]):'';
-  const zb=u&&u.lines?zoneLad([u.lines.z1_top,u.lines.ev_half,u.lines.ev_125,u.lines.ev],u.D.used,u.lines.ev,i.current_price,L('过热线','Overheat'),L('压力底','Stress')):keyline(i);
+  const zb=u&&u.lines?zoneLad([u.lines.z1_top,u.lines.ev_half,u.lines.ev_125,u.lines.ev],u.D.used,u.lines.ev,i.current_price,L('过热线','Overheat'),L('压力底','Stress'),u.scenarios):keyline(i);
   return `<article class="ld-ci ${st[2]}" data-go="${esc(i.symbol)}" tabindex="0" role="link">
    <div class="ld-ch"><div><b class="ld-sym">${esc(i.symbol)}</b> <span class="ld-sub">${esc(i.sector_label)}</span>${i.reminders?` <span class="ld-flagn" title="${L('有待办提醒','Reminders pending')}">⚑ ${i.reminders}</span>`:''}</div>${dots(i)}</div>
    ${zchips(u)}
    <div class="ld-cs"><span class="ic">${st[0]}</span><b>${esc(st[1])}</b></div>
    <div class="ld-ck"><div><span class="ld-sub">${L('现价','Price')}</span><b class="num">${fpx(i.current_price)}</b></div><div><span class="ld-sub">${L('距深水上沿','To deep-zone top')}</span><b class="num">${u?fpc(u.pct_to_z1_top*100):'—'}</b></div><div><span class="ld-sub">${L('距下一动作价','To next')}</span><b class="num">${nz(i.pct_to_next_trigger)?fpc(i.pct_to_next_trigger):'—'}</b></div></div>
-   ${zb}${ux}${zline(u)}<div class="ld-sub ld-cf">${(e.stale?L('快照已过期 · ','Stale · '):'')+esc(i.next_trigger_label||'')+(nz(i.cap_pct)?` · ${L('仓位上限','cap')} ${i.cap_pct}%`:'')}</div></article>`}
+   ${zb}${ux}${scenFold(u,i.current_price)}${zline(u)}<div class="ld-sub ld-cf">${(e.stale?L('快照已过期 · ','Stale · '):'')+esc(i.next_trigger_label||'')+(nz(i.cap_pct)?` · ${L('仓位上限','cap')} ${i.cap_pct}%`:'')}</div></article>`}
 
 /* BTC 卡：同一卡片组件，MVRV 分档（没有 EV / 赔率，显示「—」）；详情在宏观页和 12-13 研报 */
 function btcCard(){
@@ -145,7 +160,7 @@ function cardLad(z,p,lo,hi,bTop,sBot,bl,sl){
   const X=v=>Math.max(0,Math.min(100,(Math.log(v)-Math.log(lo))/(Math.log(hi)-Math.log(lo))*100)), px=X(p);
   return `<div class="cl-lad"><div class="cl-now" style="left:${px.toFixed(1)}%"><span>${L('现价 ','Now ')}${fpx(p)}</span></div><div class="cl-bar">${z.map(s=>`<i style="left:${X(s[0]).toFixed(2)}%;width:${(X(s[1])-X(s[0])).toFixed(2)}%;background:${s[3]};opacity:${s[4]}"></i>`).join('')}<b style="left:${px.toFixed(1)}%"></b></div>
    <div class="cl-lb"><span style="left:${X(bTop).toFixed(1)}%;transform:translateX(-${(X(bTop)<30?X(bTop)/.3:100).toFixed(0)}%);color:${z[0][3]}">${bl} ≤ $${bTop}</span><span style="left:${X(sBot).toFixed(1)}%;transform:translateX(-${(X(sBot)>70?(X(sBot)-70)/.3:0).toFixed(0)}%);color:${z[z.length-1][3]}">${sl} ≥ $${sBot}</span></div></div>`}
-function ladderSVG(pts,zones,p,lo,hi){
+function ladderSVG(pts,zones,p,lo,hi,scen){
   const W=760,H=196,pl=14,pr=14,ax=100,X=v=>pl+(Math.log(v)-Math.log(lo))/(Math.log(hi)-Math.log(lo))*(W-pl-pr);
   let g=zones.map(z=>`<rect x="${X(Math.max(lo,z[0])).toFixed(1)}" y="${ax-10}" width="${(X(Math.min(hi,z[1]))-X(Math.max(lo,z[0]))).toFixed(1)}" height="20" fill="${z[3]}" opacity="${z[4]||.16}"/>`+(z[2]?`<text x="${X(Math.sqrt(Math.max(lo,z[0])*Math.min(hi,z[1]))).toFixed(1)}" y="${ax+24}" text-anchor="middle" font-size="11" font-weight="700" fill="${z[3]}">${esc(z[2])}</text>`:'')).join('')+`<line x1="${pl}" x2="${W-pr}" y1="${ax}" y2="${ax}" stroke="var(--chart-axis)"/>`;
   const PX=nz(p)&&p>0?Math.max(pl+46,Math.min(W-pr-46,X(Math.max(lo,Math.min(hi,p))))):null, rows=[[ax-30,-1e9],[ax+50,-1e9],[ax-56,-1e9],[ax+76,-1e9]], fmt=v=>'$'+(v>=100?v.toFixed(0):v.toFixed(2));
@@ -154,12 +169,16 @@ function ladderSVG(pts,zones,p,lo,hi){
     const up=r[0]<ax, ty=r[0];
     g+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${up?ty+4:ax+10}" y2="${up?ax-10:ty-22}" stroke="${q[2]}" stroke-width="1" opacity=".45"/><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${ax-10}" y2="${ax+10}" stroke="${q[2]}" stroke-width="2"/><text x="${x.toFixed(1)}" y="${ty-10}" text-anchor="middle" font-size="11" fill="${q[2]}">${esc(q[1])}</text><text x="${x.toFixed(1)}" y="${ty+2}" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--text-secondary)">${fmt(q[0])}</text>`});
   if(nz(p)&&p>0){const x=Math.max(pl+46,Math.min(W-pr-46,X(Math.max(lo,Math.min(hi,p)))));g+=`<line x1="${x}" x2="${x}" y1="${ax-12}" y2="${ax+12}" stroke="var(--text-primary)" stroke-width="3"/><circle cx="${x}" cy="${ax}" r="5" fill="var(--text-primary)"/><line x1="${x}" x2="${x}" y1="20" y2="${ax-12}" stroke="var(--text-primary)" stroke-width="1" stroke-dasharray="2 3"/><rect x="${x-50}" y="2" width="100" height="18" rx="4" fill="var(--text-primary)"/><text x="${x}" y="15" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--text-inverse)">${L('现价 ','Now ')}${fpx(p)}</text>`}
-  return `<svg class="ld-ruler-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L('价格轴','Price ladder')}" style="width:100%;height:auto;display:block;overflow:visible">${g}</svg>`}
+  const DY=scen&&scen.length?74:0, XS=v=>pl+(Math.log(v)-Math.log(lo))/(Math.log(hi)-Math.log(lo))*(W-pl-pr);
+  let tr='';
+  if(DY){tr=`<text x="${pl}" y="10" font-size="10.5" fill="var(--text-muted)">${L('2029 情景（模型假设，不是挂单价）','2029 scenarios (model assumptions, not order prices)')}</text><line x1="${pl}" x2="${W-pr}" y1="60" y2="60" stroke="var(--border-strong)" stroke-dasharray="3 4" opacity=".7"/>`+scen.map((s,i)=>{const x=XS(s.price),tx=Math.max(pl+62,Math.min(W-pr-62,x)),ly=i%2?42:26;return `<g><title>${esc(scTip(s))}</title><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${ly+4}" y2="54" stroke="var(--text-muted)" opacity=".35"/><text x="${tx.toFixed(1)}" y="${ly}" text-anchor="middle" font-size="11" fill="var(--text-secondary)">${esc(scLab(s))}</text><path d="M${x.toFixed(1)} 54 l6 6 l-6 6 l-6 -6z" fill="var(--bg-surface)" stroke="var(--text-muted)" stroke-width="1.7"/></g>`}).join('')}
+  return `<svg class="ld-ruler-svg" viewBox="0 0 ${W} ${H+DY}" role="img" aria-label="${L('价格轴','Price ladder')}" style="width:100%;height:auto;display:block;overflow:visible">${tr}<g transform="translate(0,${DY})">${g}</g></svg>`}
 /* 手机版价格轴（≤767px 替代横向 SVG；SOL / NEAR 共用同一画法）：从高到低，分区底色，现价插在中间，带距现价 */
-function ladderV(pts,zones,p){ /* 手机：分档色带（逐档解释在下面的价位表） */
+function ladderV(pts,zones,p,scen){ /* 手机：分档色带 + 2029 情景轨道（逐档解释在下面的价位表） */
   const bc=zones[0][3], sc=zones[zones.length-1][3], bTop=Math.max(...zones.filter(z=>z[3]===bc).map(z=>z[1])), sBot=Math.min(...zones.filter(z=>z[3]===sc).map(z=>z[0]));
-  const vs=pts.map(q=>q[0]).concat(nz(p)?[p]:[]), lo=Math.min(...vs)*0.85, hi=Math.max(...vs)*1.12, nm=z=>z[2].replace(/区| zone/,'');
-  return `<div class="lad-v">${cardLad(zones,p,lo,hi,bTop.toFixed(2),sBot.toFixed(2),nm(zones[0]),nm(zones.filter(z=>z[2]).slice(-1)[0]))}</div>`}
+  const vs=pts.map(q=>q[0]).concat(nz(p)?[p]:[]), [lo,hi]=scRange(scen,Math.min(...vs)*0.85,Math.max(...vs)*1.12), nm=z=>z[2].replace(/区| zone/,'');
+  const X=v=>Math.max(0,Math.min(100,(Math.log(v)-Math.log(lo))/(Math.log(hi)-Math.log(lo))*100));
+  return `<div class="lad-v">${scTrackM(scen,X)}${cardLad(zones,p,lo,hi,bTop.toFixed(2),sBot.toFixed(2),nm(zones[0]),nm(zones.filter(z=>z[2]).slice(-1)[0]))}</div>`}
 /* 价位解释表（大叔 12-18：上面价格轴、下面逐档解释，两币同构） */
 function lvTable(rows,p,nowWhy,note){ // rows: [名称, 价格, 怎么来的, 颜色]
   const pf=v=>'$'+v.toFixed(2), r=rows.slice().sort((a,b)=>b[1]-a[1]);
@@ -172,20 +191,20 @@ function lvTable(rows,p,nowWhy,note){ // rows: [名称, 价格, 怎么来的, �
 function ruler(c,sym){
   const a=c.valuation.anchors, t=c.valuation.left_tiers, p=c.valuation.current_price, u=c.unified;
   const C={x:'var(--status-alert)',l:'var(--chart-1)',w:'var(--text-muted)',t:'var(--chart-4)'};
-  const tp=a.take_profit_tiers, sig=a.take_profit_signal;
-  /* 尺子只画压力底 / 熊底（= 压力底 D）/ 左侧三档 / 区位止盈线；2029 情景锚（弱牛 / 基准 / EV 目标）不上尺子 */
+  const tp=a.take_profit_tiers, sig=a.take_profit_signal, scen=u&&u.scenarios;
+  /* 尺子：压力底 / 左侧三档 / 区位线 + 兑现四档；2029 情景锚只在上方灰色「2029 情景」轨道里（空心菱形），不当挂单价 */
   const pts=[[a.stress_floor,L('深压力底','Deep stress'),C.x],[a.bear_floor,L('压力底','Stress floor'),C.x],...t.map(x=>[x.trigger_price,L('左侧','L')+x.tier,C.l]),...tp.map((x,i)=>[x,L('止盈','TP')+(i+1),C.t])];
-  const lo=Math.min(a.stress_floor*0.8,p||1e9), hi=Math.max(tp[tp.length-1]*1.1,p||0);
+  const [lo,hi]=scRange(scen,Math.min(a.stress_floor*0.8,p||1e9),Math.max(tp[tp.length-1]*1.1,p||0));
   const zones=grade([...t.map(x=>x.trigger_price),a.bear_floor,a.stress_floor],tp,lo,hi,'var(--chart-1)','var(--chart-4)',L('买入区','Buy zone'),L('兑现区','Take-profit zone'));
-  const horiz=ladderSVG(pts,zones,p,lo,hi), f0=v=>'$'+(v>=100?(+v).toFixed(0):(+v).toFixed(2));
-  const zl=u&&u.lines?u.lines:null, wb=u&&u.D?u.D:null;
+  const horiz=ladderSVG(pts,zones,p,lo,hi,scen);
+  const TPT=[L('进入 Z4 偏贵区（EV ÷ 1.25）','Enters Z4 (EV ÷ 1.25)'),L('进入 Z5 过热区（现价 ≥ 2029 全情景期望 EV）','Enters Z5 (price ≥ the weighted 2029 EV)'),L('基准情景锚（高于 EV）','Base scenario anchor (above EV)'),L('乐观情景锚（高于 EV）','Bull scenario anchor (above EV)')];
   const rows=[[L('深压力底','Deep stress'),a.stress_floor,L('BTC 跌到均衡价格 $35,700 情景下的压力底；跌破 = 熔断，冻结加仓并重审','Stress floor if BTC hits the $35,700 balanced price; below = halt'),C.x],
     [L('压力底','Stress floor'),a.bear_floor,L('= min(β 路径, 比值路径)：BTC 压力底 $38,200（MVRV 0.75）情景下 SOL 的价格，每月冻结；跌破 = 暂停按压力底算赔率','= min(beta route, ratio route) under the $38,200 BTC stress floor; frozen monthly; below = odds paused'),C.x],
     ...t.map(x=>[L('左侧 ','Left ')+x.tier+' · '+x.name+(nz(p)&&p<=x.trigger_price?' ✓':''),x.trigger_price,L(`对压力底的赔率 ${x.rr_adj} : 1（第 1 档 = Z1 深水区上沿）· 权重 ${x.base_weight_pct}%`+(nz(x.effective_weight_pct)?`（按宏观 ×${c.macro_ref.budget_multiplier} 折算 ${x.effective_weight_pct}%）`:''),`Odds ${x.rr_adj} : 1 vs the stress floor (tier 1 = Z1 top) · weight ${x.base_weight_pct}%`+(nz(x.effective_weight_pct)?` (macro-adjusted ${x.effective_weight_pct}%)`:'')),C.l]),
-    ...tp.map((x,i)=>[L('止盈 ','TP ')+(i+1),x,[L('进入 Z4 偏贵区（EV ÷ 1.25）· 减 1/3，剩 2/3','Enters Z4 (EV ÷ 1.25) · cut 1/3, keep 2/3'),L('进入 Z5 过热区（现价 ≥ 2029 全情景期望）· 再减 1/3，剩 1/3','Enters Z5 (price ≥ EV) · cut another 1/3')][i]||'',C.t])];
-  const sigRow=sig?`<p class="lv-note"><b>${L('止盈第 3 档（信号档，不设价格）','Take-profit tier 3 (signal, no price)')}</b>：${esc(sig.rule)}${L('，余下一半按过热信号处理。','; the remaining half follows the overheat signal.')}</p>`:'';
-  const scen=u&&u.scenarios?scenTable(u):'';
-  return horiz+ladderV(pts,zones,p)+lvTable(rows,p,c.decision_switch?c.decision_switch.public_label||'':'',L('买入档 = 弱牛对压力底的赔率达到 3 / 5 / 8 : 1 时的价格，(弱牛 + k × 压力底) ÷ (k + 1)；赔率修正 = (弱牛 − 价格) ÷ max(价格 − 压力底, 0.2 × 价格)；止盈挂在区位线（Z4 / Z5）和过热信号上，不挂在情景价上；按 UTC 日收盘触发、5% 迟滞；先验未回测。','Buy steps: price where weak-bull odds vs the stress floor reach 3/5/8 : 1. Take-profit hangs on zone lines and the overheat signal, never on scenario prices. Priors, not backtested.'))+sigRow+scen}
+    ...tp.map((x,i)=>[L('止盈 ','TP ')+(i+1),x,TPT[i]+L(' · 兑现 25%',' · take 25%'),C.t])];
+  const sigRow=sig?`<p class="lv-note"><b>${L('信号档（不设价格）','Signal tier (no price)')}</b>：${esc(sig.rule)}</p>`:'';
+  const scenT=u&&u.scenarios?scenTable(u):'';
+  return horiz+ladderV(pts,zones,p,scen)+lvTable(rows,p,c.decision_switch?c.decision_switch.public_label||'':'',L('买入档 = 弱牛对压力底的赔率达到 3 / 5 / 8 : 1 时的价格，(弱牛 + k × 压力底) ÷ (k + 1)；赔率修正 = (弱牛 − 价格) ÷ max(价格 − 压力底, 0.2 × 价格)；止盈四档各兑现 25%：EV ÷ 1.25、EV、基准情景锚、乐观情景锚，只有高于 EV 的情景锚能进兑现档，弱牛 / 尾部永远不能；按 UTC 日收盘触发、5% 迟滞；先验未回测。','Buy steps: price where weak-bull odds vs the stress floor reach 3/5/8 : 1. Four take-profit tiers of 25% each: EV ÷ 1.25, EV, base anchor, bull anchor — only scenario anchors above EV can be tiers; weak bull / tail never. Priors, not backtested.'))+sigRow+scenT}
 /* 情景表（U3 隐含份额披露）：情景锚 = 2029-04 某种世界状态下的模型价格，不是挂单价 */
 function scenTable(u){
   const sc=u.scenarios||[], ims=u.implied_shares||{}, nm={tail:L('极端尾部','Tail'),weak:L('压力弱牛','Weak bull'),base:L('基准','Base'),bull:L('乐观','Bull')};
@@ -378,6 +397,7 @@ function render(){
     if(!CO[it.symbol]){root.innerHTML=detail(it.symbol);fetch(CDIR+it.asset_id+'.json?v='+SUM.snapshot_id).then(r=>r.json()).then(j=>{CO[it.symbol]=j;if(location.hash.toLowerCase().includes('leaders/'+it.symbol.toLowerCase()))render()}).catch(()=>{root.innerHTML=`<div class="ld-empty">${L('详情加载失败，稍后刷新','Detail failed to load')}</div>`});return}
     root.innerHTML=detail(it.symbol);return}
   root.innerHTML=list()}
+root.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('.ld-sc');if(d){e.preventDefault();e.stopImmediatePropagation();if(e.target.closest('summary'))d.open=!d.open}},true);
 root.addEventListener('click',e=>{
   const p=e.target.closest('[data-sec]');if(p){SEC=p.dataset.sec;render();return}
   const r=e.target.closest('[data-go]');if(r&&root.contains(r)){location.hash='#leaders/'+r.dataset.go}});
