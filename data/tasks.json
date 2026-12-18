@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T00:37:36+00:00",
+ "generated": "2026-12-18T08:53:37+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -124,6 +124,13 @@
      "kind": "listing"
     },
     {
+     "key": "g:parent#farcaster",
+     "name": "Farcaster",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "tokenless"
+    },
+    {
      "key": "s:parent#aave",
      "name": "Aave",
      "status": "原始线索",
@@ -159,15 +166,15 @@
      "kind": "surge"
     },
     {
-     "key": "s:8481",
-     "name": "Fables",
+     "key": "s:parent#layerzero",
+     "name": "Layerzero",
      "status": "原始线索",
      "fresh": false,
      "kind": "surge"
     },
     {
-     "key": "s:parent#layerzero",
-     "name": "Layerzero",
+     "key": "s:8481",
+     "name": "Fables",
      "status": "原始线索",
      "fresh": false,
      "kind": "surge"
@@ -238,13 +245,6 @@
     {
      "key": "g:9591",
      "name": "Candles",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:parent#blockchain-wallet",
-     "name": "Blockchain Wallet",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -727,12 +727,12 @@
      "name": "LaunchLab"
     },
     {
-     "slug": "stonkfun",
-     "name": "StonkFun"
-    },
-    {
      "slug": "montra",
      "name": "Montra"
+    },
+    {
+     "slug": "stonkfun",
+     "name": "StonkFun"
     },
     {
      "slug": "meteora-dynamic-bonding-curve",
@@ -743,16 +743,16 @@
      "name": "clanker"
     },
     {
+     "slug": "o1-launchpad",
+     "name": "o1 Launchpad"
+    },
+    {
      "slug": "binance-alpha",
      "name": "Binance Alpha"
     },
     {
      "slug": "legion",
      "name": "Legion"
-    },
-    {
-     "slug": "o1-launchpad",
-     "name": "o1 Launchpad"
     },
     {
      "slug": "bags",
@@ -767,12 +767,16 @@
      "name": "four.meme"
     },
     {
+     "slug": "noxa-fun",
+     "name": "NOXA Fun"
+    },
+    {
      "slug": "stockereum",
      "name": "Stockereum"
     },
     {
-     "slug": "noxa-fun",
-     "name": "NOXA Fun"
+     "slug": "bonk.fun-launchpad",
+     "name": "BONK.fun Launchpad"
     },
     {
      "slug": "metaplex",
@@ -787,24 +791,20 @@
      "name": "Rapid Launch"
     },
     {
+     "slug": "otc",
+     "name": "OTC"
+    },
+    {
+     "slug": "graphite-protocol",
+     "name": "Graphite Protocol"
+    },
+    {
      "slug": "comfy-launchpad",
      "name": "Comfy Launchpad"
     },
     {
      "slug": "squeeze",
      "name": "Squeeze"
-    },
-    {
-     "slug": "bonk.fun-launchpad",
-     "name": "BONK.fun Launchpad"
-    },
-    {
-     "slug": "pools",
-     "name": "Pools"
-    },
-    {
-     "slug": "rise.rich",
-     "name": "Rise.rich"
     }
    ],
    "n": 25,
@@ -1267,9 +1267,33 @@
    "deliver": "alpha/review/codex_2026-12-18_checks.json"
   },
   {
-   "key": "alpha:s:parent#aave",
+   "key": "alpha:g:parent#farcaster",
    "board": "alpha",
    "priority": 1,
+   "task_type": "research",
+   "name": "Farcaster",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-18_checks.json"
+  },
+  {
+   "key": "alpha:s:parent#aave",
+   "board": "alpha",
+   "priority": 2,
    "task_type": "research",
    "name": "Aave",
    "missing": [
@@ -1392,11 +1416,11 @@
    "deliver": "alpha/review/codex_2026-12-18_checks.json"
   },
   {
-   "key": "alpha:s:8481",
+   "key": "alpha:s:parent#layerzero",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Fables",
+   "name": "Layerzero",
    "missing": [
     "M",
     "A",
@@ -1417,11 +1441,11 @@
    "deliver": "alpha/review/codex_2026-12-18_checks.json"
   },
   {
-   "key": "alpha:s:parent#layerzero",
+   "key": "alpha:s:8481",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Layerzero",
+   "name": "Fables",
    "missing": [
     "M",
     "A",
@@ -1666,30 +1690,6 @@
    "priority": 2,
    "task_type": "research",
    "name": "Candles",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-18_checks.json"
-  },
-  {
-   "key": "alpha:g:parent#blockchain-wallet",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "research",
-   "name": "Blockchain Wallet",
    "missing": [
     "M",
     "A",
