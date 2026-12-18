@@ -100,14 +100,15 @@ function ladderSVG(pts,zones,p,lo,hi){
   if(nz(p)&&p>0){const x=Math.max(pl+46,Math.min(W-pr-46,X(Math.max(lo,Math.min(hi,p)))));g+=`<line x1="${x}" x2="${x}" y1="${ax-12}" y2="${ax+12}" stroke="var(--text-primary)" stroke-width="3"/><circle cx="${x}" cy="${ax}" r="5" fill="var(--text-primary)"/><line x1="${x}" x2="${x}" y1="20" y2="${ax-12}" stroke="var(--text-primary)" stroke-width="1" stroke-dasharray="2 3"/><rect x="${x-50}" y="2" width="100" height="18" rx="4" fill="var(--text-primary)"/><text x="${x}" y="15" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--text-inverse)">${L('现价 ','Now ')}${fpx(p)}</text>`}
   return `<svg class="ld-ruler-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L('价格轴','Price ladder')}" style="width:100%;height:auto;display:block;overflow:visible">${g}</svg>`}
 /* 手机版价格轴（≤767px 替代横向 SVG；SOL / NEAR 共用同一画法）：从高到低，分区底色，现价插在中间，带距现价 */
-function ladderV(pts,zones,p){
-  const rows=pts.slice().sort((a,b)=>b[0]-a[0]), zc=v=>{const z=zones.filter(z=>v>=z[0]&&v<=z[1]).sort((a,b)=>(b[4]||0)-(a[4]||0))[0];return z?`color-mix(in srgb,${z[3]} ${Math.round((z[4]||.16)*55)}%,transparent)`:null};
-  const pf=v=>'$'+(v>=100?v.toFixed(0):v.toFixed(2)), cur=()=>`<li class="cur"><span>▶ ${L('现价','Now')}</span><b class="num">${fpx(p)}</b><em></em></li>`;
-  let ins=false,h='';
-  rows.forEach(q=>{if(!ins&&nz(p)&&p>=q[0]){h+=cur();ins=true}const z=zc(q[0]),d=nz(p)?(q[0]/p-1)*100:null;
-    h+=`<li${z?` style="background:${z}"`:''}><span style="color:${q[2]}">${esc(q[1])}</span><b class="num">${pf(q[0])}</b><em class="num ${d==null?'':d>=0?'up':'dn'}">${d==null?'':(d>0?'+':'')+d.toFixed(1)+'%'}</em></li>`});
-  if(!ins&&nz(p))h+=cur();
-  return `<div class="lad-leg">${zones.filter(z=>z[2]).map(z=>`<span><i style="background:${z[3]}"></i>${esc(z[2])}</span>`).join('')}<span class="nr-sub">${L('颜色越深越靠两端','darker = further out')}</span></div><ul class="lad-v">${h}</ul>`}
+function ladderV(pts,zones,p){ /* 手机：分档色带 + 买入 / 卖出两列（大叔 12-18：竖排大表占地太大） */
+  const bc=zones[0][3], sc=zones[zones.length-1][3], bTop=Math.max(...zones.filter(z=>z[3]===bc).map(z=>z[1])), sBot=Math.min(...zones.filter(z=>z[3]===sc).map(z=>z[0]));
+  const buy=pts.filter(q=>q[0]<=bTop).sort((a,b)=>b[0]-a[0]), sell=pts.filter(q=>q[0]>=sBot).sort((a,b)=>a[0]-b[0]), mid=pts.filter(q=>q[0]>bTop&&q[0]<sBot).sort((a,b)=>a[0]-b[0]);
+  const vs=pts.map(q=>q[0]).concat(nz(p)?[p]:[]), lo=Math.min(...vs)*0.85, hi=Math.max(...vs)*1.12;
+  const pf=v=>'$'+(v>=100?v.toFixed(0):v.toFixed(2)), d=v=>nz(p)?`<em class="num ${v>=p?'up':'dn'}">${(v>=p?'+':'')+((v/p-1)*100).toFixed(0)}%</em>`:'';
+  const col=(t,c,a)=>`<div><div class="lad-mh" style="color:${c}">${t}</div>${a.map(q=>`<div class="lad-mr"><span>${esc(q[1])}</span><b class="num">${pf(q[0])}</b>${d(q[0])}</div>`).join('')}</div>`;
+  return `<div class="lad-v">${cardLad(zones,p,lo,hi,pf(bTop).slice(1),pf(sBot).slice(1),zones[0][2].replace(/区| zone/,''),zones.filter(z=>z[2]).slice(-1)[0][2].replace(/区| zone/,''))}
+   <div class="lad-m">${col(L('买入档 · 往下越深','Buy · darker = deeper'),bc,buy)}${col(zones.filter(z=>z[2]).slice(-1)[0][2].replace(/区| zone/,'')+L('档 · 往上越深',' · darker = higher'),sc,sell)}</div>
+   ${mid.length?`<div class="lad-mid">${L('中间','Between')}：${mid.map(q=>`${esc(q[1])} ${pf(q[0])}`).join(' · ')}</div>`:''}</div>`}
 function ruler(c){
   const a=c.valuation.anchors, t=c.valuation.left_tiers, p=c.valuation.current_price;
   const C={x:'var(--status-alert)',l:'var(--chart-1)',w:'var(--text-muted)',t:'var(--chart-4)'};

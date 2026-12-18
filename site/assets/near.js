@@ -62,14 +62,15 @@ function ladderSVG(pts,zones,p,lo,hi){
   if(nz(p)&&p>0){const x=Math.max(pl+46,Math.min(W-pr-46,X(Math.max(lo,Math.min(hi,p)))));g+=`<line x1="${x}" x2="${x}" y1="${ax-12}" y2="${ax+12}" stroke="var(--text-primary)" stroke-width="3"/><circle cx="${x}" cy="${ax}" r="5" fill="var(--text-primary)"/><line x1="${x}" x2="${x}" y1="20" y2="${ax-12}" stroke="var(--text-primary)" stroke-width="1" stroke-dasharray="2 3"/><rect x="${x-50}" y="2" width="100" height="18" rx="4" fill="var(--text-primary)"/><text x="${x}" y="15" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--text-inverse)">${L('现价 ','Now ')}${fpx(p)}</text>`}
   return `<svg class="nr-svg nr-ruler" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L('价格轴','Price ladder')}" style="width:100%;height:auto;display:block;overflow:visible">${g}</svg>`}
 /* 手机版价格轴（≤767px 替代横向 SVG；SOL / NEAR 共用同一画法）：从高到低，分区底色，现价插在中间，带距现价 */
-function ladderV(pts,zones,p){
-  const rows=pts.slice().sort((a,b)=>b[0]-a[0]), zc=v=>{const z=zones.filter(z=>v>=z[0]&&v<=z[1]).sort((a,b)=>(b[4]||0)-(a[4]||0))[0];return z?`color-mix(in srgb,${z[3]} ${Math.round((z[4]||.16)*55)}%,transparent)`:null};
-  const pf=v=>'$'+(v>=100?v.toFixed(0):v.toFixed(2)), cur=()=>`<li class="cur"><span>▶ ${L('现价','Now')}</span><b class="num">${fpx(p)}</b><em></em></li>`;
-  let ins=false,h='';
-  rows.forEach(q=>{if(!ins&&nz(p)&&p>=q[0]){h+=cur();ins=true}const z=zc(q[0]),d=nz(p)?(q[0]/p-1)*100:null;
-    h+=`<li${z?` style="background:${z}"`:''}><span style="color:${q[2]}">${esc(q[1])}</span><b class="num">${pf(q[0])}</b><em class="num ${d==null?'':d>=0?'up':'dn'}">${d==null?'':(d>0?'+':'')+d.toFixed(1)+'%'}</em></li>`});
-  if(!ins&&nz(p))h+=cur();
-  return `<div class="lad-leg">${zones.filter(z=>z[2]).map(z=>`<span><i style="background:${z[3]}"></i>${esc(z[2])}</span>`).join('')}<span class="nr-sub">${L('颜色越深越靠两端','darker = further out')}</span></div><ul class="lad-v">${h}</ul>`}
+function ladderV(pts,zones,p){ /* 手机：分档色带 + 买入 / 卖出两列（大叔 12-18：竖排大表占地太大） */
+  const bc=zones[0][3], sc=zones[zones.length-1][3], bTop=Math.max(...zones.filter(z=>z[3]===bc).map(z=>z[1])), sBot=Math.min(...zones.filter(z=>z[3]===sc).map(z=>z[0]));
+  const buy=pts.filter(q=>q[0]<=bTop).sort((a,b)=>b[0]-a[0]), sell=pts.filter(q=>q[0]>=sBot).sort((a,b)=>a[0]-b[0]), mid=pts.filter(q=>q[0]>bTop&&q[0]<sBot).sort((a,b)=>a[0]-b[0]);
+  const vs=pts.map(q=>q[0]).concat(nz(p)?[p]:[]), lo=Math.min(...vs)*0.85, hi=Math.max(...vs)*1.12;
+  const pf=v=>'$'+(v>=100?v.toFixed(0):v.toFixed(2)), d=v=>nz(p)?`<em class="num ${v>=p?'up':'dn'}">${(v>=p?'+':'')+((v/p-1)*100).toFixed(0)}%</em>`:'';
+  const col=(t,c,a)=>`<div><div class="lad-mh" style="color:${c}">${t}</div>${a.map(q=>`<div class="lad-mr"><span>${esc(q[1])}</span><b class="num">${pf(q[0])}</b>${d(q[0])}</div>`).join('')}</div>`;
+  return `<div class="lad-v">${cardLad(zones,p,lo,hi,pf(bTop).slice(1),pf(sBot).slice(1),zones[0][2].replace(/区| zone/,''),zones.filter(z=>z[2]).slice(-1)[0][2].replace(/区| zone/,''))}
+   <div class="lad-m">${col(L('买入档 · 往下越深','Buy · darker = deeper'),bc,buy)}${col(zones.filter(z=>z[2]).slice(-1)[0][2].replace(/区| zone/,'')+L('档 · 往上越深',' · darker = higher'),sc,sell)}</div>
+   ${mid.length?`<div class="lad-mid">${L('中间','Between')}：${mid.map(q=>`${esc(q[1])} ${pf(q[0])}`).join(' · ')}</div>`:''}</div>`}
 /* ---------- 价格轴：买入档 / 卖出价全部由 V2.1 情景参数推出 ---------- */
 function levels(v){
   if(v.price_levels)return v.price_levels;
@@ -94,8 +95,8 @@ function ruler(v){
     tr+=`<tr><td style="color:${col[r[3]]}">${esc(r[0])}</td><td class="num">$${r[1]<10?r[1].toFixed(2):r[1].toFixed(2)}</td><td class="num ${nz(p)?(r[1]>=p?'up':'dn'):''}">${nz(p)?fpc((r[1]/p-1)*100,1):'—'}</td><td class="nr-sub nr-why">${esc(r[2])}</td></tr>`});
   if(!ins&&nz(p))tr+=`<tr class="nr-now"><td><b>▶ ${L('现价','Now')}</b></td><td class="num"><b>${fpx(p)}</b></td><td class="num">—</td><td class="nr-why">${esc((ZONE[lv.zone]||[''])[0])}</td></tr>`;
   return `${svg}
-   <div class="nr-scroll nr-lvtab"><table class="nr-t"><thead><tr><th>${L('价位','Level')}</th><th class="num">${L('价格','Price')}</th><th class="num">${L('距现价','vs now')}</th><th class="nr-why">${L('怎么来的','Derived from')}</th></tr></thead><tbody>${tr}</tbody></table></div>
-   <p class="nr-note">${L('买入档 = 弱牛 $3.63 对尾部 $0.75 的赔率达到 3 / 4 / 5 : 1 时的价格，公式 (弱牛 + k × 尾部) / (k + 1)；卖出价 = 2029-04 四个情景的目标价和加权 EV。全部来自 V2.1 情景参数，未回测；情景价格是模型假设，不是价格预测。','Buy steps solve (W + k·T)/(k + 1) for 3/4/5 : 1 weak-bull/tail odds; sell levels are the 2029-04 scenario targets and the weighted EV. All from V2.1 parameters, not backtested; scenario prices are model assumptions, not forecasts.')}</p>`}
+   <details class="nr-lvd"><summary>${L('价位明细与推导','Level details')}</summary><div class="nr-scroll"><table class="nr-t"><thead><tr><th>${L('价位','Level')}</th><th class="num">${L('价格','Price')}</th><th class="num">${L('距现价','vs now')}</th><th class="nr-why">${L('怎么来的','Derived from')}</th></tr></thead><tbody>${tr}</tbody></table></div>
+   <p class="nr-note">${L('买入档 = 弱牛 $3.63 对尾部 $0.75 的赔率达到 3 / 4 / 5 : 1 时的价格，公式 (弱牛 + k × 尾部) / (k + 1)；卖出价 = 2029-04 四个情景的目标价和加权 EV。全部来自 V2.1 情景参数，未回测；情景价格是模型假设，不是价格预测。','Buy steps solve (W + k·T)/(k + 1) for 3/4/5 : 1 weak-bull/tail odds; sell levels are the 2029-04 scenario targets and the weighted EV. All from V2.1 parameters, not backtested; scenario prices are model assumptions, not forecasts.')}</p></details>`}
 
 /* ---------- 模块 1：首屏状态卡 ---------- */
 function mod1(){
@@ -103,14 +104,10 @@ function mod1(){
   const met=a.status_label==='CONDITIONS_MET';
   const counts=['RED','YELLOW','GREEN'].map(k=>rt.rules.filter(r=>r.light===k).length);
   const lv=levels(v), z=ZONE[lv.zone]||['—',''];
-  const bs=lv.buy.map(b=>'$'+b.price.toFixed(2)).join(' / '), ss=lv.sell.map(x=>'$'+x.price.toFixed(2)).join(' / ');
-  const title={WATCH:L(`观察区：现价 ${fpx(v.p0_usd)} 在买入价 $${lv.buy_zone_top.toFixed(2)} 上方、第一卖出价 $${lv.sell_zone_bottom.toFixed(2)} 下方`,`Watch zone: ${fpx(v.p0_usd)} is above the $${lv.buy_zone_top.toFixed(2)} buy level and below the $${lv.sell_zone_bottom.toFixed(2)} first sell level`),
-    BUY:L(`买入区：现价 ${fpx(v.p0_usd)} ≤ $${lv.buy_zone_top.toFixed(2)}，弱牛对尾部 ≥ 3 : 1`,`Buy zone: ${fpx(v.p0_usd)} ≤ $${lv.buy_zone_top.toFixed(2)}, weak-bull/tail ≥ 3 : 1`),
-    SELL:L(`卖出区：现价 ${fpx(v.p0_usd)} 已到弱牛目标 $${lv.sell_zone_bottom.toFixed(2)} 以上`,`Sell zone: ${fpx(v.p0_usd)} is at or above the $${lv.sell_zone_bottom.toFixed(2)} weak-bull target`),
-    BELOW_TAIL:L(`现价 ${fpx(v.p0_usd)} 跌破尾部假设 $${lv.tail}，最坏情景成真，模型需要重估`,`${fpx(v.p0_usd)} is below the $${lv.tail} tail; the model needs a re-run`)}[lv.zone]||L('现价待刷新','Price pending');
+  const title=`${z[0]} · ${L('现价','Now')} ${fpx(v.p0_usd)}`;
+  const sub=lv.zone==='BELOW_TAIL'?L(`跌破尾部假设 $${lv.tail}，模型需要重估`,`Below the $${lv.tail} tail; model needs a re-run`):L(`距买入 $${lv.buy_zone_top.toFixed(2)} ${fpc(lv.pct_to_buy_zone,1)} · 距卖出 $${lv.sell_zone_bottom.toFixed(2)} ${fpc(lv.pct_to_first_sell,1)}`,`To buy $${lv.buy_zone_top.toFixed(2)} ${fpc(lv.pct_to_buy_zone,1)} · to sell $${lv.sell_zone_bottom.toFixed(2)} ${fpc(lv.pct_to_first_sell,1)}`);
   const hero=`<section class="nr-hero"><div class="nr-sub">${L('价格轴','Price ladder')} · ${tag(z[0],z[1])} · gate_status: <b>${esc(rt.overall_gate_status)}</b> · R1–R5 ${L(`${counts[0]} 红 ${counts[1]} 黄 ${counts[2]} 绿`,`${counts[0]} red, ${counts[1]} yellow, ${counts[2]} green`)}</div>
-   <h2>${title}</h2>
-   <p>${L(`买入价 ${bs}（第一档还差 ${fpc(lv.pct_to_buy_zone,1)}）· 牛市卖出价 ${ss}（第一档还有 ${fpc(lv.pct_to_first_sell,1)}）`,`Buy ${bs} (first step ${fpc(lv.pct_to_buy_zone,1)} away) · bull-market sell ${ss} (first level ${fpc(lv.pct_to_first_sell,1)} away)`)}</p>
+   <h2>${title}</h2><p>${sub}</p>
    ${ruler(v)}</section>`;
   const hz=v.horizon_annualized_dual_basis||{};
   const hrows=Object.keys(hz).map(h=>`<tr><td>${h.slice(0,7)}</td><td class="num">${fpc(hz[h].arithmetic_ev_annualized_pct)}</td><td class="num">${fpc(hz[h].geometric_log_annualized_pct)}</td></tr>`).join('');
