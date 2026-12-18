@@ -474,6 +474,8 @@ ASSET_SRC = {"site.css": ST.SITE_CSS, "ui.js": ST.UI_JS, "share.js": ST.SHARE_JS
              "leaders.js": open(os.path.join(ROOT, "core", "web", "leaders.js"), encoding="utf-8").read(),
              "near.js": open(os.path.join(ROOT, "core", "web", "near.js"), encoding="utf-8").read(),
              "near.css": open(os.path.join(ROOT, "core", "web", "near.css"), encoding="utf-8").read(),
+             "hype.js": open(os.path.join(ROOT, "core", "web", "hype.js"), encoding="utf-8").read(),
+             "hype.css": open(os.path.join(ROOT, "core", "web", "hype.css"), encoding="utf-8").read(),
              "alpha.js": open(os.path.join(ROOT, "alpha", "web", "alpha.js"), encoding="utf-8").read(),
              "alpha.css": open(os.path.join(ROOT, "alpha", "web", "alpha.css"), encoding="utf-8").read()}
 ASSET_URL = {k: f"/assets/{k}?v={hashlib.md5(v.encode('utf-8')).hexdigest()[:10]}" for k, v in ASSET_SRC.items()}
@@ -4946,11 +4948,13 @@ def write_leaders_data():
     G["LEADERS"] = d
     if not d:
         copy_near_data()
+        copy_hype_data()
         return
     out = os.path.join(SITE, "data", "leaders")
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(src, out)
     copy_near_data()
+    copy_hype_data()
 
 
 NEAR_APIS = ("supply", "yields", "valuation", "signals", "red-team", "microstructure")
@@ -4965,6 +4969,22 @@ def copy_near_data():
     out = os.path.join(SITE, "data", "leaders", "near")
     os.makedirs(out, exist_ok=True)
     for k in NEAR_APIS + ("page",):
+        if os.path.exists(os.path.join(src, k + ".json")):
+            shutil.copyfile(os.path.join(src, k + ".json"), os.path.join(out, k + ".json"))
+
+
+HYPE_APIS = ("baseline", "live_price", "af_and_hlp", "history_ohlc")
+
+
+def copy_hype_data():
+    """data/leaders/hype（core/leaders/hype/hype_daily.py 产出）→ site/data/leaders/hype：四份 API + page.json；缓存不上站。"""
+    src = os.path.join(DATA, "leaders", "hype")
+    G["HYPE"] = load(os.path.join(src, "page.json"))
+    if not G["HYPE"]:
+        return
+    out = os.path.join(SITE, "data", "leaders", "hype")
+    os.makedirs(out, exist_ok=True)
+    for k in HYPE_APIS + ("page",):
         if os.path.exists(os.path.join(src, k + ".json")):
             shutil.copyfile(os.path.join(src, k + ".json"), os.path.join(out, k + ".json"))
 
@@ -5108,6 +5128,40 @@ def build_near():
          extra_head=f'<link rel="stylesheet" href="{ASSET_URL["near.css"]}">', scripts=f'<script src="{ASSET_URL["near.js"]}" defer></script>',
          desc=T("NEAR Protocol 单币监控：2029 情景估值与赔率、BTC 宏观与动量、NEAR Intents 收入、R1–R5 风险灯与证据台账，数据每小时更新。",
                 "NEAR Protocol monitor: 2029 scenario valuation and odds, BTC macro and momentum, NEAR Intents revenue, R1–R5 risk lights and an evidence ledger, refreshed hourly."))
+
+
+def build_hype():
+    """/core/hype/：HYPE 单币监控页（V2.2，部署包 2026-12-17）。首屏读数写进 HTML，hype.js 拉 page.json 再整页刷新（数据每小时更新，HTML 每天出）。
+    公开研究页：不出仓位比例、买卖指令；门禁只用 gate_status: PASS | LIMITED | BLOCKING；gate.floor_render == false 时不把条件下沿画成地板线。"""
+    P = G.get("HYPE")
+    cr = crumbs([(T("龙头选币", "Leader Picks"), "/core/"), ("HYPE", None)])
+    if P:
+        lv, g = P["live"], P["gate"]
+        ev = P["eval"]
+        ruler = {r["id"]: r["usd"] for r in P["ruler"]}
+        bull = ruler["cf_bull"]
+        ta = ruler["track_a"]
+        st = {"ABOVE_BULL_SCENARIO": T("高于一年期现金流牛档", "above the 1-year cash-flow bull case"),
+              "BETWEEN_BASE_AND_BULL": T("介于现金流基档与牛档之间", "between the cash-flow base and bull cases"),
+              "BETWEEN_BEAR_AND_BASE": T("介于现金流熊档与基档之间", "between the cash-flow bear and base cases"),
+              "AT_OR_BELOW_BEAR_SCENARIO": T("处在现金流熊档或以下", "at or below the cash-flow bear case")}.get(lv["model_a_state"], "—")
+        lights = {"GREEN": T("绿", "G"), "YELLOW": T("黄", "Y"), "YELLOW_UNVERIFIED": T("黄", "Y"), "RED": T("红", "R")}
+        rl = " ".join(f"{r['id']} {lights.get(r['state'], '·')}" for r in P["base"]["r_lights"])
+        hero = (f'<section class="hy-hero"><div class="hy-sub">{T("价格水位", "Price level")} · gate_status: <b>{esc(g["gate_status"])}</b> ({g["covered"]}/{g["total"]}) · R1–R5 {rl}</div>'
+                f'<h2>{T("现价", "Price")} ${lv["price_usd"]:.2f}：{st}（${bull:.2f}）</h2>'
+                f'<p>{T("轨道 A 打平带", "Track A break-even band")} ${ta[0]:.2f}–${ta[1]:.2f} · {T("30 日年化持有人收益率 H", "30d annualised holder yield H")} <b class="num">{lv["holder_yield_h_30d_ann_pct"]:.2f}%</b> · '
+                f'{T("距 200 日均线", "vs 200D MA")} <b class="num">{lv["ma200_deviation_pct"]:+.2f}%</b></p></section>')
+    else:
+        hero = f'<div class="ld-empty">{T("HYPE 数据还没生成。", "HYPE data not generated yet.")}</div>'
+    ver = (P or {}).get("generated_at_utc", "").replace(":", "")
+    body = f"""{cr}
+<div class="ph"><div><div class="eyebrow">Leader Picks · HYPE</div><h1>{T("Hyperliquid（HYPE）单币监控", "Hyperliquid (HYPE) monitor")} {_info(T("V2.2 模型：一年期现金流估值与价格水位（模型 A）、趋势与动量观测（模型 B）、R1–R5 红队灯和证据台账。现价、200 日均线、持有人收益率每小时自动更新，取数失败沿用上次有效值并标注；人工字段各带日期。公开研究页，只给模型状态和过程记录，不构成投资建议。", "V2.2 model: 1-year cash-flow valuation and price level (Model A), trend and momentum (Model B), R1–R5 red-team lights and an evidence ledger. Price, 200D MA and holder yield refresh hourly; failed fetches keep the last valid value and are flagged; manual fields carry dates. Research only, not investment advice."), T("HYPE 页说明", "About this page"))}</h1></div></div>
+<div id="hype" data-src="/data/leaders/hype/page.json" data-v="{esc(ver)}">{hero}</div>
+<noscript><p class="muted">{T("图表与证据台账需要开启 JavaScript。", "Charts and the evidence ledger need JavaScript.")}</p></noscript>"""
+    emit("core/hype/index.html", T(f"Hyperliquid（HYPE）单币监控 · {BRAND}", f"Hyperliquid (HYPE) Monitor · {BRAND_EN}"), body, active="core",
+         extra_head=f'<link rel="stylesheet" href="{ASSET_URL["hype.css"]}">', scripts=f'<script src="{ASSET_URL["hype.js"]}" defer></script>',
+         desc=T("Hyperliquid（HYPE）单币监控：价格水位标尺、一年期现金流估值、回购与解锁、HIP-3 量价剪刀差、R1–R5 风险灯与证据台账，数据每小时更新。",
+                "Hyperliquid (HYPE) monitor: price-level ruler, 1-year cash-flow valuation, buybacks and unlocks, the HIP-3 volume-vs-fee gap, R1–R5 risk lights and an evidence ledger, refreshed hourly."))
 
 
 # ---------------------------------------------------------------- Alpha 雷达（alpha/：雷达读 data/alpha/alpha_latest.json；方法论 / 案例库 / 进度读 alpha/research/*.md）
@@ -8486,6 +8540,8 @@ def build_misc(logs, weeks, months):
                 shutil.rmtree(os.path.join(SITE, pre, m), ignore_errors=True)
     # NEAR 单币页的 6 个只读 API：静态 JSON，Cloudflare Pages 200 改写（不跳转、地址不变）
     red += [f"/api/near/{k} /data/leaders/near/{k}.json 200" for k in NEAR_APIS]
+    # HYPE 单币页的 4 个只读 API（规格书带 .json 后缀）
+    red += [f"/api/hype/{k}.json /data/leaders/hype/{k}.json 200" for k in HYPE_APIS]
     if red:
         write("_redirects", "\n".join(red) + "\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n")
@@ -8651,6 +8707,7 @@ def main():
         build_coil()
         build_core()
         build_near()
+        build_hype()
         build_alpha()
         build_rwa()
         build_ai_agent()

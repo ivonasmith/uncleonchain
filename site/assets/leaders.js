@@ -39,15 +39,26 @@ function list(){
   let rows=items.filter(i=>SEC==='all'||i.sector_label===SEC);
   const inWin=i=>{const e=eff(i);return !e.stale&&i.in_window&&i.evaluation_status==='VALID'};
   if(WIN)rows=rows.filter(inWin);
-  const pills=names.map((n,k)=>`<button type="button" class="ld-pill${SEC===n?' on':''}" data-sec="${esc(n)}">${all[k]}${n!=='all'?` <span class="ld-sub">${items.filter(i=>i.sector_label===n).length}</span>`:''}</button>`).join('');
+  const pills=names.map((n,k)=>`<button type="button" class="ld-pill${SEC===n?' on':''}" data-sec="${esc(n)}">${all[k]}${n!=='all'?` <span class="ld-sub">${items.filter(i=>i.sector_label===n).length+(n==='平台币'&&HYPE?1:0)}</span>`:''}</button>`).join('');
   return `${macroBar(SUM.macro_ref)}
   <div class="ld-bar"><div class="ld-pills">${pills}</div><label class="ld-tg"><input type="checkbox" id="ld-win"${WIN?' checked':''}><span class="sw"></span>${L('仅看触发窗口','Trigger window only')}</label></div>
-  <div class="ld-cards">${rows.map(card).join('')}${nearCard()}${rows.length||nearCard()?'':`<div class="ld-empty">${WIN?L('当前没有处在触发窗口的标的（数据过期的不计入）','No asset is in a trigger window (stale data excluded)'):L('这个赛道暂无标的','No assets in this sector yet')}</div>`}</div>
+  <div class="ld-cards">${rows.map(card).join('')}${nearCard()}${hypeCard()}${rows.length||nearCard()||hypeCard()?'':`<div class="ld-empty">${WIN?L('当前没有处在触发窗口的标的（数据过期的不计入）','No asset is in a trigger window (stale data excluded)'):L('这个赛道暂无标的','No assets in this sector yet')}</div>`}</div>
   <p class="ld-foot">${L('快照 ','Snapshot ')}${tfmt(SUM.generated_at_utc)} · ${L('有效至 ','valid until ')}${tfmt(SUM.valid_until_utc)} · ${L('点卡片进决策台；信号阈值为初值，未回测。','Tap a card for the desk; thresholds are first-pass, not backtested.')}</p>`}
 
 /* NEAR 是独立的公开研究页（/core/near/，V2.1 情景模型，不走这里的仓位决策台）：总表里只放一张入口卡 */
 let NEAR=null;
 fetch('/data/leaders/near/valuation.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(v=>{if(!v)return;return fetch('/data/leaders/near/red-team.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(t=>{NEAR={v,t};if(SUM&&!(location.hash||'').includes('leaders/'))render()})}).catch(()=>{});
+/* HYPE 同理：公开研究页（/core/hype/，V2.2），总表放一张入口卡，归「平台币」赛道；不出仓位 / 买卖用语 */
+let HYPE=null;
+fetch('/data/leaders/hype/live_price.json?v='+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():null).then(v=>{if(!v)return;HYPE=v;if(SUM&&!(location.hash||'').includes('leaders/'))render()}).catch(()=>{});
+function hypeCard(){
+  if(!HYPE||WIN||!(SEC==='all'||SEC==='平台币'))return '';
+  const lv=HYPE.live, g=HYPE.gate, ev=HYPE.evaluation, sc=ev.sotp_scenarios, ST={ABOVE_BULL_SCENARIO:L('高于牛档情景','Above bull case'),BETWEEN_BASE_AND_BULL:L('基档与牛档之间','Base to bull'),BETWEEN_BEAR_AND_BASE:L('熊档与基档之间','Bear to base'),AT_OR_BELOW_BEAR_SCENARIO:L('熊档或以下','At / below bear')};
+  return `<a class="ld-ci neutral" href="${EN?'/en':''}/core/hype/" style="text-decoration:none;color:inherit">
+   <div class="ld-ch"><div><b class="ld-sym">HYPE</b> <span class="ld-sub">${L('平台币 · 研究页','Exchange token · research page')}</span></div><span class="ld-sub">${esc(g.gate_status)}</span></div>
+   <div class="ld-cs"><span class="ic">⚪</span><b>${ST[lv.model_a_state]||'—'}</b></div>
+   <div class="ld-ck"><div><span class="ld-sub">${L('现价','Price')}</span><b class="num">${nz(lv.price_usd)?'$'+lv.price_usd.toFixed(2):'—'}</b></div><div><span class="ld-sub">H</span><b class="num">${nz(lv.holder_yield_h_30d_ann_pct)?lv.holder_yield_h_30d_ann_pct.toFixed(2)+'%':'—'}</b></div><div><span class="ld-sub">${L('牛档','Bull')}</span><b class="num">$${sc.bull.price_circ.toFixed(2)}</b></div></div>
+   <div class="ld-sub ld-cf">${HYPE.stale?L('快照已过期 · ','Stale · '):''}${L('V2.2 价格水位模型','V2.2 price-level model')}</div></a>`}
 function nearCard(){
   if(!NEAR||WIN||!(SEC==='all'||SEC==='L1 公链'))return '';
   const v=NEAR.v, o=v.odds||{}, lv=v.price_levels||{}, zn={BUY:['🟢',L('买入区','Buy zone')],SELL:['🟠',L('卖出区','Sell zone')],BELOW_TAIL:['🔴',L('跌破尾部假设','Below tail')]}[lv.zone]||['🟡',L('观察区','Watch zone')];
@@ -286,7 +297,7 @@ function detail(sym){
   const mult=m.budget_multiplier, stale=e.stale;
   const one=(stale?L('【快照已超 2 小时未刷新，以下为上次结论】','[Snapshot older than 2h — last conclusion] '):'')+d.one_liner;
   const cap=nz(pg.effective_cap_pct)?`${L('仓位上限','Position cap')} <b class="num">${pg.effective_cap_pct}%</b> <span class="ld-sub">= ${pg.base_cap_pct}% × ${L('结构红灯折减','structural-red discount')} ${pg.r_discount} × ${L('宏观','macro')} ${mult}x</span>`:`<span class="ld-sub">${L('宏观读数不可用，暂不折算','Macro unavailable; no weight cap computed')}</span>`;
-  const chips=SUM.items.map(i=>`<a class="ld-pill${i.symbol===sym?' on':''}" href="#leaders/${esc(i.symbol)}">${esc(i.symbol)}</a>`).join('')+`<a class="ld-pill" href="${EN?'/en':''}/core/near/">NEAR</a>`+['HYPE','ENA','BNB','ETH'].map(x=>`<span class="ld-pill off" title="${L('预留位，尚未上线','Reserved, not live')}">${x}</span>`).join('');
+  const chips=SUM.items.map(i=>`<a class="ld-pill${i.symbol===sym?' on':''}" href="#leaders/${esc(i.symbol)}">${esc(i.symbol)}</a>`).join('')+`<a class="ld-pill" href="${EN?'/en':''}/core/near/">NEAR</a>`+`<a class="ld-pill" href="${EN?'/en':''}/core/hype/">HYPE</a>`;
   const rcls=x=>(BK[x]||BK.NA);
   const rl=c.r_layer_thesis.map(r=>`<span class="rl ${rcls(r.status)[1]}" tabindex="0" title="${esc(r.rule_id+' '+r.name+'：'+(r.reading||''))}"><i>${rcls(r.status)[0]}</i>${esc(r.rule_id)}</span>`).join('');
   const tiers=v.left_tiers.map(t=>{const hit=nz(v.current_price)&&v.current_price<=t.trigger_price&&!stale;return `<tr class="${hit?'hit':''}"><td><b>${L('第 '+t.tier+' 档','Tier '+t.tier)}</b> <span class="ld-sub">${esc(t.name)}</span></td><td class="num">≤ ${fpx(t.trigger_price)}</td><td class="num">${t.rr_adj.toFixed(1)} : 1</td><td class="num">${t.base_weight_pct}%</td><td class="num">${nz(t.effective_weight_pct)?t.effective_weight_pct+'%':'—'}</td></tr>`}).join('');

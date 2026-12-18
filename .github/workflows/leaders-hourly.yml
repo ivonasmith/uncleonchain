@@ -33,10 +33,15 @@ jobs:
       - name: NEAR 采集与计算
         continue-on-error: true
         run: python3 core/leaders/near/near_daily.py && python3 core/leaders/near/test_near.py
+      # HYPE 单币页（/core/hype/，V2.2）：同 NEAR，失败不拦其他；test_hype.py 含合规 grep
+      - name: HYPE 采集与计算
+        continue-on-error: true
+        run: python3 core/leaders/hype/hype_daily.py && python3 core/leaders/hype/test_hype.py
       - name: 复制到站点并提交
         run: |
           rm -rf site/data/leaders && mkdir -p site/data && cp -r data/leaders/current site/data/leaders
           if [ -f data/leaders/near/page.json ]; then mkdir -p site/data/leaders/near && for f in supply yields valuation signals red-team microstructure page; do cp data/leaders/near/$f.json site/data/leaders/near/; done; fi
+          if [ -f data/leaders/hype/page.json ]; then mkdir -p site/data/leaders/hype && for f in baseline live_price af_and_hlp history_ohlc page; do cp data/leaders/hype/$f.json site/data/leaders/hype/; done; fi
           git config user.name "uncleonchain-bot"
           git config user.email "bot@uncleonchain.com"
           git add data/leaders site/data/leaders

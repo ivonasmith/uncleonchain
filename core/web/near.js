@@ -32,8 +32,7 @@ const SRC=u=>u?`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${es
 /* ---------- 顶部：切换胶囊 + 上游宏观 + 提醒 ---------- */
 function head(){
   const u=P.upstream||{};
-  const res=['HYPE','ENA','BNB','ETH'].map(s=>`<span class="nr-chip off" title="${L('预留位，尚未上线','Reserved, not live')}">${s}</span>`).join('');
-  return `<a class="nr-back" href="${U('/core/')}#leaders">← ${L('核心标的','Core assets')}</a><nav class="nr-chips" aria-label="${L('单币切换','Asset switcher')}"><a class="nr-chip" href="${U('/core/')}#leaders/SOL">SOL</a><span class="nr-chip on" aria-current="page">NEAR</span>${res}</nav>
+  return `<a class="nr-back" href="${U('/core/')}#leaders">← ${L('核心标的','Core assets')}</a><nav class="nr-chips" aria-label="${L('单币切换','Asset switcher')}"><a class="nr-chip" href="${U('/core/')}#leaders/SOL">SOL</a><span class="nr-chip on" aria-current="page">NEAR</span><a class="nr-chip" href="${U('/core/hype/')}">HYPE</a></nav>
   <div class="nr-macro"><span class="nr-sub">${L('上游 BTC 宏观（只读）','Upstream BTC macro (read-only)')}</span><b>${esc(u.label||'—')}</b>${u.btc_proxy_state?tag(L('代理状态 ','Proxy ')+STATE[u.btc_proxy_state]):''}${u.data_freshness?`<span class="nr-sub">${tfmt(u.data_freshness)}</span>`:''}${u.stale?tag(L('上游读数过期','Upstream stale'),'stale'):''}<a class="nr-sub" href="${U('/macro/')}">${L('宏观仪表盘 →','Macro →')}</a></div>
   ${(P.reminders||[]).length?`<ul class="nr-rem">${P.reminders.map(r=>`<li><b>${L('复核','Review')}</b>${esc(r)}</li>`).join('')}</ul>`:''}`}
 

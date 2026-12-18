@@ -1,0 +1,254 @@
+{
+ "schema_version": "uncleonchain-core-hype/2.2",
+ "as_of_utc": "2026-12-18T03:31:54Z",
+ "stale": false,
+ "source": "Hyperliquid Info API + hype_v2.2_valuation_calc",
+ "raw_hash": "sha256:ec1d3ff3998ce1a249b782352a6aaf2e7f53ca1332ec583ee5edd669774fe666",
+ "live": {
+  "price_usd": 62.664,
+  "observed_at_utc": "2026-12-18T03:31:54Z",
+  "source": "Hyperliquid metaAndAssetCtxs markPx",
+  "stale": false,
+  "ma200_usd": 71.32,
+  "ma200_deviation_pct": -12.14,
+  "drawdown_from_ath_pct": -36.03,
+  "ath_intraday_usd": 97.96,
+  "holder_yield_h_30d_ann_pct": 5.35,
+  "holder_yield_note": "H = 近 365 日回购额（部署包 12-17 快照，$1,008.44M）÷ 现价 × 经济流通市值；回购额沿用快照，现价实时。",
+  "model_a_state": "ABOVE_BULL_SCENARIO",
+  "funding_hourly_pct": 0.00125,
+  "perp_oi_hype_usd": 1175424833,
+  "hl": {
+   "price": 62.664,
+   "mid": 62.6565,
+   "funding_hourly_pct": 0.00125,
+   "oi_hype": 18757577.43999999,
+   "oi_usd": 1175424833,
+   "native_24h_usd": 6293259614.038396,
+   "hip3_24h_by_dex_usd": {
+    "xyz": 3658889256,
+    "flx": 0,
+    "vntl": 0,
+    "hyna": 0,
+    "km": 0,
+    "abcd": 0,
+    "cash": 0,
+    "para": 5907645,
+    "mkts": 47305,
+    "io": 84798322
+   },
+   "hip3_24h_usd": 3749642527
+  },
+  "hip3_volume_share_live_pct": 37.34
+ },
+ "evaluation": {
+  "evaluated_at_utc": "2026-12-18T03:31:59Z",
+  "input_price_usd": 62.664,
+  "drawdown_from_ath_pct": -36.03,
+  "holder_yield_h_30d_ann_pct": 5.35,
+  "model_a_state": "ABOVE_BULL_SCENARIO",
+  "supply_summary": {
+   "economic_float_m": 300.53,
+   "weighted_year_end_static_m": 325.83,
+   "adjusted_fdv_m": 949.64,
+   "dilution_multiple_g": 3.16,
+   "weighted_annual_add_m": 40.451,
+   "annual_buyback_hype_at_snapshot_m": 15.15
+  },
+  "sotp_scenarios": {
+   "bear": {
+    "weight": 0.25,
+    "gross_usd_m": 6227.5,
+    "net_usd_m": 4225.37,
+    "c_share_of_gross_pct": 1.68,
+    "price_circ": 14.06,
+    "price_weighted_end": 12.97,
+    "price_fdv": 4.45
+   },
+   "base": {
+    "weight": 0.5,
+    "gross_usd_m": 11124.52,
+    "net_usd_m": 8500.93,
+    "c_share_of_gross_pct": 1.64,
+    "price_circ": 28.29,
+    "price_weighted_end": 26.09,
+    "price_fdv": 8.95
+   },
+   "bull": {
+    "weight": 0.25,
+    "gross_usd_m": 17425.72,
+    "net_usd_m": 14889.66,
+    "c_share_of_gross_pct": 1.5,
+    "price_circ": 49.54,
+    "price_weighted_end": 45.7,
+    "price_fdv": 15.68
+   }
+  },
+  "expected_deviations_static_supply": {
+   "circ": {
+    "ev_usd": 30.04,
+    "arithmetic_deviation_pct": -52.05,
+    "geometric_deviation_pct": -56.4
+   },
+   "weighted_end": {
+    "ev_usd": 27.71,
+    "arithmetic_deviation_pct": -55.78,
+    "geometric_deviation_pct": -59.78
+   },
+   "fdv": {
+    "ev_usd": 9.51,
+    "arithmetic_deviation_pct": -84.83,
+    "geometric_deviation_pct": -86.2
+   }
+  },
+  "standalone_track_base_prices": {
+   "A": {
+    "year_end_supply_m": 297.42,
+    "base_price_usd": 28.58
+   },
+   "B": {
+    "year_end_supply_m": 301.17,
+    "base_price_usd": 28.23
+   },
+   "C": {
+    "year_end_supply_m": 354.79,
+    "base_price_usd": 23.96
+   },
+   "D": {
+    "year_end_supply_m": 455.54,
+    "base_price_usd": 18.66
+   }
+  },
+  "supply_tracks": {
+   "track_a_low": {
+    "label": "A 低速 6万/月",
+    "monthly_add_m": 0.88,
+    "annual_add_m": 10.61,
+    "p_star_monthly_usd": 94.19,
+    "p_star_annual_usd": 93.74,
+    "rsr_monthly": 1.503,
+    "rsr_annual": 1.496,
+    "nby_monthly_pct": 0.15,
+    "nby_annual_pct": 1.75
+   },
+   "track_a_high": {
+    "label": "A 低速 18万/月",
+    "monthly_add_m": 1.0,
+    "annual_add_m": 12.04,
+    "p_star_monthly_usd": 82.89,
+    "p_star_annual_usd": 82.61,
+    "rsr_monthly": 1.323,
+    "rsr_annual": 1.318,
+    "nby_monthly_pct": 0.11,
+    "nby_annual_pct": 1.28
+   },
+   "track_b_3m_low": {
+    "label": "B 非日历转移摊销 3月/6万",
+    "monthly_add_m": 2.13,
+    "annual_add_m": 14.36,
+    "p_star_monthly_usd": 38.91,
+    "p_star_annual_usd": 69.26,
+    "rsr_monthly": 0.621,
+    "rsr_annual": 1.105,
+    "nby_monthly_pct": -0.27,
+    "nby_annual_pct": 0.5
+   },
+   "track_b_3m_high": {
+    "label": "B 非日历转移摊销 3月/18万",
+    "monthly_add_m": 2.25,
+    "annual_add_m": 15.79,
+    "p_star_monthly_usd": 36.84,
+    "p_star_annual_usd": 62.99,
+    "rsr_monthly": 0.588,
+    "rsr_annual": 1.005,
+    "nby_monthly_pct": -0.31,
+    "nby_annual_pct": 0.03
+   },
+   "track_b_6m_low": {
+    "label": "B 非日历转移摊销 6月/6万",
+    "monthly_add_m": 1.51,
+    "annual_add_m": 14.36,
+    "p_star_monthly_usd": 54.89,
+    "p_star_annual_usd": 69.26,
+    "rsr_monthly": 0.876,
+    "rsr_annual": 1.105,
+    "nby_monthly_pct": -0.06,
+    "nby_annual_pct": 0.5
+   },
+   "track_b_6m_high": {
+    "label": "B 非日历转移摊销 6月/18万",
+    "monthly_add_m": 1.63,
+    "annual_add_m": 15.79,
+    "p_star_monthly_usd": 50.85,
+    "p_star_annual_usd": 62.99,
+    "rsr_monthly": 0.811,
+    "rsr_annual": 1.005,
+    "nby_monthly_pct": -0.1,
+    "nby_annual_pct": 0.03
+   },
+   "track_c": {
+    "label": "C 50%名义回归 4.96M/月",
+    "monthly_add_m": 5.78,
+    "annual_add_m": 69.41,
+    "p_star_monthly_usd": 14.34,
+    "p_star_annual_usd": 14.33,
+    "rsr_monthly": 0.229,
+    "rsr_annual": 0.229,
+    "nby_monthly_pct": -1.48,
+    "nby_annual_pct": -17.81
+   },
+   "track_d_core": {
+    "label": "D 满额核心 9.92M/月",
+    "monthly_add_m": 10.74,
+    "annual_add_m": 128.93,
+    "p_star_monthly_usd": 7.72,
+    "p_star_annual_usd": 7.71,
+    "rsr_monthly": 0.123,
+    "rsr_annual": 0.123,
+    "nby_monthly_pct": -3.13,
+    "nby_annual_pct": -37.62
+   },
+   "track_d_total": {
+    "label": "D 满额含社区 14.18M/月（已含质押排放）",
+    "monthly_add_m": 14.18,
+    "annual_add_m": 170.16,
+    "p_star_monthly_usd": 5.85,
+    "p_star_annual_usd": 5.85,
+    "rsr_monthly": 0.093,
+    "rsr_annual": 0.093,
+    "nby_monthly_pct": -4.28,
+    "nby_annual_pct": -51.34
+   }
+  },
+  "implied_option_premium_usd_b": {
+   "circ": 10.47,
+   "fdv": 51.15
+  }
+ },
+ "gate": {
+  "gate_status": "LIMITED",
+  "label_zh": "结论受限 · 生存层证据覆盖 3/7",
+  "covered": 3,
+  "total": 7,
+  "limiting_reasons": [
+   "Hyper Foundation 5 节点占活跃质押权重 47.80%（超过 33.3% 黄线）",
+   "Arbitrum Bridge2 暂停位、同一截点分轨 HyperCore 负债覆盖率、Bridge2 签名集成员映射及完整尾部损失 L_tail 尚待 Archive RPC 补采"
+  ],
+  "blocking_reasons": [],
+  "floor_render": false,
+  "floor_display_zh": "条件情景下沿待生存审计确认（暂不作为硬地板展示）"
+ },
+ "upstream": {
+  "source_path": "local_build_artifact:core_latest.json",
+  "as_of": "2026-12-17",
+  "stale": false,
+  "macro_regime": "HEADWIND_ALERT",
+  "label": "逆风·警戒",
+  "btc_proxy_state": "CONTRACTION",
+  "beta_gate": 0.5,
+  "btc_last": 44843.4,
+  "btc_ma200": 69183.0,
+  "display_zh": "逆风·警戒",
+  "note": "只读本地构建产物；本页不重算、不覆盖上游。过期时不显示任何信号。"
+ }
+}

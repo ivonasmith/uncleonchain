@@ -1,0 +1,116 @@
+{
+ "schema_version": "uncleonchain-core-hype/2.2",
+ "as_of_utc": "2026-12-18T03:31:54Z",
+ "stale": false,
+ "source": "Hyperliquid Info API (validatorSummaries / vaultDetails / metaAndAssetCtxs) + baseline",
+ "raw_hash": "sha256:b328043762aa448a64ad8fd61221ad664ca783158c0e9da0173580356c3d8d9e",
+ "validators": {
+  "validators_active": 27,
+  "validators_total": 35,
+  "foundation_nodes": 5,
+  "foundation_stake_weight_pct": 47.79,
+  "foundation_weights": [
+   {
+    "name": "Hyper Foundation 1",
+    "pct": 12.0
+   },
+   {
+    "name": "Hyper Foundation 2",
+    "pct": 12.434
+   },
+   {
+    "name": "Hyper Foundation 3",
+    "pct": 11.847
+   },
+   {
+    "name": "Hyper Foundation 4",
+    "pct": 7.954
+   },
+   {
+    "name": "Hyper Foundation 5",
+    "pct": 3.557
+   }
+  ],
+  "account_level_one_third_count": 3,
+  "baseline_foundation_stake_weight_pct": 47.8,
+  "stale": false
+ },
+ "hlp": {
+  "hlp_tvl_usd_m": 135.99,
+  "hlp_apr_pct": 3.54,
+  "vault_closed": false,
+  "allow_deposits": true,
+  "baseline_hlp_tvl_usd_m": 135.97,
+  "stale": false
+ },
+ "perps_24h": {
+  "native_usd": 6293259614.038396,
+  "hip3_usd": 3749642527,
+  "hip3_by_dex_usd": {
+   "xyz": 3658889256,
+   "flx": 0,
+   "vntl": 0,
+   "hyna": 0,
+   "km": 0,
+   "abcd": 0,
+   "cash": 0,
+   "para": 5907645,
+   "mkts": 47305,
+   "io": 84798322
+  },
+  "hip3_volume_share_pct_live": 37.34,
+  "hip3_volume_share_pct_baseline": 35.65,
+  "af_net_contribution_proxy_pct_baseline": 5.99,
+  "scissors_gap_pp_baseline": 29.65,
+  "growth_mode_volume_pct_baseline": 98.32,
+  "stale": false
+ },
+ "ledger": {
+  "af": {
+   "af_hype_balance": 50361809.1247,
+   "af_usdc_balance": 9637.1046,
+   "af_30d_daily_hype": 44179.05,
+   "af_30d_daily_usd": 2762858.97,
+   "af_90d_daily_hype_est": 31282.82,
+   "af_90d_daily_usd_est": 2291905.87,
+   "af_archived_ledger_entries": 4971,
+   "af_archived_outflows": 0
+  },
+  "aqav2": {
+   "aqav2_receipts": [
+    {
+     "date_utc": "2026-10-04",
+     "usdc": 14580774.69
+    },
+    {
+     "date_utc": "2026-11-03",
+     "usdc": 15916960.66
+    },
+    {
+     "date_utc": "2026-12-03",
+     "usdc": 14914630.5
+    }
+   ],
+   "aqav2_mean_usdc": 15137455.28,
+   "aqav2_annualized_usd_m": 184.17,
+   "aqav2_next_expected": "2027-01 初",
+   "aqav2_rate_stress": {
+    "minus_100bp_usd_m": -42.96,
+    "minus_100bp_pct": -23.32,
+    "minus_150bp_usd_m": -64.43,
+    "minus_150bp_pct": -34.99
+   }
+  },
+  "as_of_utc": "2026-12-17T15:35:19Z",
+  "source": "hype_baseline_v2.2.json（部署包 12-17 取证，AF 账本为归档快照）"
+ },
+ "conditional_floor": {
+  "render": false,
+  "circ_usd": 13.09,
+  "circ_70pct_usd": 9.17,
+  "fdv_usd": 4.14,
+  "fdv_70pct_usd": 2.9,
+  "warning_zh": "桥负债覆盖率与完整尾部损失尚为 unknown，本值未经生存审计，不作为硬地板展示"
+ },
+ "floor_render": false
+}

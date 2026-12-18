@@ -1,0 +1,254 @@
+{
+  "evaluated_at_utc": "2026-12-18T03:22:46Z",
+  "input_price_usd": 65.653,
+  "drawdown_from_ath_pct": -32.98,
+  "holder_yield_h_30d_ann_pct": 5.11,
+  "model_a_state": "ABOVE_BULL_SCENARIO",
+  "supply_summary": {
+    "economic_float_m": 300.53,
+    "weighted_year_end_static_m": 325.83,
+    "adjusted_fdv_m": 949.64,
+    "dilution_multiple_g": 3.16,
+    "weighted_annual_add_m": 40.451,
+    "annual_buyback_hype_at_snapshot_m": 15.15
+  },
+  "sotp_scenarios": {
+    "bear": {
+      "weight": 0.25,
+      "gross_usd_m": 6227.5,
+      "net_usd_m": 4225.37,
+      "c_share_of_gross_pct": 1.68,
+      "price_circ": 14.06,
+      "price_weighted_end": 12.97,
+      "price_fdv": 4.45
+    },
+    "base": {
+      "weight": 0.5,
+      "gross_usd_m": 11124.52,
+      "net_usd_m": 8500.93,
+      "c_share_of_gross_pct": 1.64,
+      "price_circ": 28.29,
+      "price_weighted_end": 26.09,
+      "price_fdv": 8.95
+    },
+    "bull": {
+      "weight": 0.25,
+      "gross_usd_m": 17425.72,
+      "net_usd_m": 14889.66,
+      "c_share_of_gross_pct": 1.5,
+      "price_circ": 49.54,
+      "price_weighted_end": 45.7,
+      "price_fdv": 15.68
+    }
+  },
+  "expected_deviations_static_supply": {
+    "circ": {
+      "ev_usd": 30.04,
+      "arithmetic_deviation_pct": -54.24,
+      "geometric_deviation_pct": -58.38
+    },
+    "weighted_end": {
+      "ev_usd": 27.71,
+      "arithmetic_deviation_pct": -57.79,
+      "geometric_deviation_pct": -61.61
+    },
+    "fdv": {
+      "ev_usd": 9.51,
+      "arithmetic_deviation_pct": -85.52,
+      "geometric_deviation_pct": -86.83
+    }
+  },
+  "standalone_track_base_prices": {
+    "A": {
+      "year_end_supply_m": 297.42,
+      "base_price_usd": 28.58
+    },
+    "B": {
+      "year_end_supply_m": 301.17,
+      "base_price_usd": 28.23
+    },
+    "C": {
+      "year_end_supply_m": 354.79,
+      "base_price_usd": 23.96
+    },
+    "D": {
+      "year_end_supply_m": 455.54,
+      "base_price_usd": 18.66
+    }
+  },
+  "supply_tracks": {
+    "track_a_low": {
+      "label": "A 低速 6万/月",
+      "monthly_add_m": 0.88,
+      "annual_add_m": 10.61,
+      "p_star_monthly_usd": 94.19,
+      "p_star_annual_usd": 93.74,
+      "rsr_monthly": 1.435,
+      "rsr_annual": 1.428,
+      "nby_monthly_pct": 0.13,
+      "nby_annual_pct": 1.51
+    },
+    "track_a_high": {
+      "label": "A 低速 18万/月",
+      "monthly_add_m": 1.0,
+      "annual_add_m": 12.04,
+      "p_star_monthly_usd": 82.89,
+      "p_star_annual_usd": 82.61,
+      "rsr_monthly": 1.262,
+      "rsr_annual": 1.258,
+      "nby_monthly_pct": 0.09,
+      "nby_annual_pct": 1.03
+    },
+    "track_b_3m_low": {
+      "label": "B 非日历转移摊销 3月/6万",
+      "monthly_add_m": 2.13,
+      "annual_add_m": 14.36,
+      "p_star_monthly_usd": 38.91,
+      "p_star_annual_usd": 69.26,
+      "rsr_monthly": 0.593,
+      "rsr_annual": 1.055,
+      "nby_monthly_pct": -0.29,
+      "nby_annual_pct": 0.26
+    },
+    "track_b_3m_high": {
+      "label": "B 非日历转移摊销 3月/18万",
+      "monthly_add_m": 2.25,
+      "annual_add_m": 15.79,
+      "p_star_monthly_usd": 36.84,
+      "p_star_annual_usd": 62.99,
+      "rsr_monthly": 0.561,
+      "rsr_annual": 0.959,
+      "nby_monthly_pct": -0.33,
+      "nby_annual_pct": -0.21
+    },
+    "track_b_6m_low": {
+      "label": "B 非日历转移摊销 6月/6万",
+      "monthly_add_m": 1.51,
+      "annual_add_m": 14.36,
+      "p_star_monthly_usd": 54.89,
+      "p_star_annual_usd": 69.26,
+      "rsr_monthly": 0.836,
+      "rsr_annual": 1.055,
+      "nby_monthly_pct": -0.08,
+      "nby_annual_pct": 0.26
+    },
+    "track_b_6m_high": {
+      "label": "B 非日历转移摊销 6月/18万",
+      "monthly_add_m": 1.63,
+      "annual_add_m": 15.79,
+      "p_star_monthly_usd": 50.85,
+      "p_star_annual_usd": 62.99,
+      "rsr_monthly": 0.775,
+      "rsr_annual": 0.959,
+      "nby_monthly_pct": -0.12,
+      "nby_annual_pct": -0.21
+    },
+    "track_c": {
+      "label": "C 50%名义回归 4.96M/月",
+      "monthly_add_m": 5.78,
+      "annual_add_m": 69.41,
+      "p_star_monthly_usd": 14.34,
+      "p_star_annual_usd": 14.33,
+      "rsr_monthly": 0.218,
+      "rsr_annual": 0.218,
+      "nby_monthly_pct": -1.5,
+      "nby_annual_pct": -18.05
+    },
+    "track_d_core": {
+      "label": "D 满额核心 9.92M/月",
+      "monthly_add_m": 10.74,
+      "annual_add_m": 128.93,
+      "p_star_monthly_usd": 7.72,
+      "p_star_annual_usd": 7.71,
+      "rsr_monthly": 0.118,
+      "rsr_annual": 0.118,
+      "nby_monthly_pct": -3.15,
+      "nby_annual_pct": -37.86
+    },
+    "track_d_total": {
+      "label": "D 满额含社区 14.18M/月（已含质押排放）",
+      "monthly_add_m": 14.18,
+      "annual_add_m": 170.16,
+      "p_star_monthly_usd": 5.85,
+      "p_star_annual_usd": 5.85,
+      "rsr_monthly": 0.089,
+      "rsr_annual": 0.089,
+      "nby_monthly_pct": -4.3,
+      "nby_annual_pct": -51.58
+    }
+  },
+  "implied_option_premium_usd_b": {
+    "circ": 11.37,
+    "fdv": 53.99
+  },
+  "reference_price_ladder_static_supply": {
+    "65.653": {
+      "circ": {
+        "ev_usd": 30.04,
+        "arithmetic_deviation_pct": -54.24,
+        "geometric_deviation_pct": -58.38
+      },
+      "weighted_end": {
+        "ev_usd": 27.71,
+        "arithmetic_deviation_pct": -57.79,
+        "geometric_deviation_pct": -61.61
+      },
+      "fdv": {
+        "ev_usd": 9.51,
+        "arithmetic_deviation_pct": -85.52,
+        "geometric_deviation_pct": -86.83
+      }
+    },
+    "45.0": {
+      "circ": {
+        "ev_usd": 30.04,
+        "arithmetic_deviation_pct": -33.23,
+        "geometric_deviation_pct": -39.28
+      },
+      "weighted_end": {
+        "ev_usd": 27.71,
+        "arithmetic_deviation_pct": -38.42,
+        "geometric_deviation_pct": -44.0
+      },
+      "fdv": {
+        "ev_usd": 9.51,
+        "arithmetic_deviation_pct": -78.87,
+        "geometric_deviation_pct": -80.78
+      }
+    },
+    "36.0": {
+      "circ": {
+        "ev_usd": 30.04,
+        "arithmetic_deviation_pct": -16.54,
+        "geometric_deviation_pct": -24.1
+      },
+      "weighted_end": {
+        "ev_usd": 27.71,
+        "arithmetic_deviation_pct": -23.02,
+        "geometric_deviation_pct": -30.0
+      },
+      "fdv": {
+        "ev_usd": 9.51,
+        "arithmetic_deviation_pct": -73.59,
+        "geometric_deviation_pct": -75.98
+      }
+    },
+    "28.29": {
+      "circ": {
+        "ev_usd": 30.04,
+        "arithmetic_deviation_pct": 6.2,
+        "geometric_deviation_pct": -3.42
+      },
+      "weighted_end": {
+        "ev_usd": 27.71,
+        "arithmetic_deviation_pct": -2.05,
+        "geometric_deviation_pct": -10.92
+      },
+      "fdv": {
+        "ev_usd": 9.51,
+        "arithmetic_deviation_pct": -66.39,
+        "geometric_deviation_pct": -69.43
+      }
+    }
+  }
+}
