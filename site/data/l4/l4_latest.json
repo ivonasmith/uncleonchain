@@ -1,6 +1,6 @@
 {
  "layer": "L4",
- "updated_utc": "2026-12-18 00:06",
+ "updated_utc": "2026-12-18 08:32",
  "data_date": "2026-12-17",
  "conclusion": {
   "level": "偏冷",
@@ -18,7 +18,7 @@
   "days_on": 0,
   "since": null,
   "l2_state": "熊底区",
-  "funding_source": "Coinalyze·Binance BTCUSDT",
+  "funding_source": null,
   "use_zh": "最近一次为负：2026-05-22",
   "name_zh": "资金费率 30 日均转负（空头拥挤）",
   "name_en": "30-day avg funding below zero (crowded shorts)",
@@ -71,12 +71,12 @@
    "key": "cme_prem",
    "name_zh": "CME 升水",
    "name_en": "CME premium",
-   "value": -0.6,
+   "value": -0.02,
    "unit": "%",
    "data_date": "2026-12-17",
-   "pct_730d": 0.0,
-   "band_zh": "极冷",
-   "band_en": "cold",
+   "pct_730d": 19.0,
+   "band_zh": "偏冷",
+   "band_en": "cool",
    "grade": "描述",
    "stat_zh": "升水高之后无超额（42 次 −0.2）"
   },
@@ -186,17 +186,23 @@
  "summary_zh": "L4 情绪与衍生品（数据截至 2026-12-17）\n信号：资金费率 30 日均 2.9%（年化）→ 不亮。最近一次为负：2026-05-22\n温度：杠杆中性、情绪极冷（恐慌贪婪指数 8.0，过去两年第 4 分位）。这是一支温度计，不是方向标：费率高、恐慌贪婪极值、OI 堆积都没有通过检验，只作描述。\n观察项（假设，不改动作）：大清算日之后偏强、CME 升水低之后偏弱、CME 杠杆基金大幅加空之后偏弱",
  "method_zh": "分位 = 今天的值在过去 730 天里排第几（只用当时以前的数据）。≥90 过热、70~90 偏热、30~70 中性、10~30 偏冷、≤10 极冷。只有“资金费率 30 日均转负”一条通过检验、会改动作；其余是描述。依据《BTC情绪衍生品层L4研究》",
  "data_status": {
-  "stale": false,
+  "stale": true,
   "detail": {
    "price": "ok",
-   "coinalyze": "ok",
+   "coinalyze": "stale",
    "qbasis": "ok",
    "cme": "ok",
    "fng": "ok",
    "dvol": "ok",
    "cftc": "ok",
-   "funding": "ok（Coinalyze·Binance BTCUSDT，校准比例 0.02967，相关 0.979）"
+   "funding": "stale"
   },
-  "notes": []
+  "notes": [
+   "coinalyze 取不到：https://api.coinalyze.net/v1/open-interest-history → HTTP 404",
+   "资金费率源 Coinalyze·Binance BTCUSDT 取不到：https://api.coinalyze.net/v1/funding-rate-history → HTTP 404",
+   "资金费率源 BitMEX XBTUSD 取不到：https://www.bitmex.com/api/v1/funding → HTTP 403",
+   "资金费率源 OKX BTC-USDT-SWAP 和历史重叠不足 30 天，无法校准，不用",
+   "资金费率源 Deribit BTC-PERPETUAL 取不到：数据太少"
+  ]
  }
 }

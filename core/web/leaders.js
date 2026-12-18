@@ -111,22 +111,34 @@ function ladderSVG(pts,zones,p,lo,hi){
   if(nz(p)&&p>0){const x=Math.max(pl+46,Math.min(W-pr-46,X(Math.max(lo,Math.min(hi,p)))));g+=`<line x1="${x}" x2="${x}" y1="${ax-12}" y2="${ax+12}" stroke="var(--text-primary)" stroke-width="3"/><circle cx="${x}" cy="${ax}" r="5" fill="var(--text-primary)"/><line x1="${x}" x2="${x}" y1="20" y2="${ax-12}" stroke="var(--text-primary)" stroke-width="1" stroke-dasharray="2 3"/><rect x="${x-50}" y="2" width="100" height="18" rx="4" fill="var(--text-primary)"/><text x="${x}" y="15" text-anchor="middle" font-size="12" font-weight="700" font-family="var(--mono)" fill="var(--text-inverse)">${L('现价 ','Now ')}${fpx(p)}</text>`}
   return `<svg class="ld-ruler-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L('价格轴','Price ladder')}" style="width:100%;height:auto;display:block;overflow:visible">${g}</svg>`}
 /* 手机版价格轴（≤767px 替代横向 SVG；SOL / NEAR 共用同一画法）：从高到低，分区底色，现价插在中间，带距现价 */
-function ladderV(pts,zones,p){
-  const rows=pts.slice().sort((a,b)=>b[0]-a[0]), zc=v=>{const z=zones.filter(z=>v>=z[0]&&v<=z[1]).sort((a,b)=>(b[4]||0)-(a[4]||0))[0];return z?`color-mix(in srgb,${z[3]} ${Math.round((z[4]||.16)*55)}%,transparent)`:null};
-  const pf=v=>'$'+(v>=100?v.toFixed(0):v.toFixed(2)), cur=()=>`<li class="cur"><span>▶ ${L('现价','Now')}</span><b class="num">${fpx(p)}</b><em></em></li>`;
-  let ins=false,h='';
-  rows.forEach(q=>{if(!ins&&nz(p)&&p>=q[0]){h+=cur();ins=true}const z=zc(q[0]),d=nz(p)?(q[0]/p-1)*100:null;
-    h+=`<li${z?` style="background:${z}"`:''}><span style="color:${q[2]}">${esc(q[1])}</span><b class="num">${pf(q[0])}</b><em class="num ${d==null?'':d>=0?'up':'dn'}">${d==null?'':(d>0?'+':'')+d.toFixed(1)+'%'}</em></li>`});
-  if(!ins&&nz(p))h+=cur();
-  return `<div class="lad-leg">${zones.filter(z=>z[2]).map(z=>`<span><i style="background:${z[3]}"></i>${esc(z[2])}</span>`).join('')}<span class="nr-sub">${L('颜色越深越靠两端','darker = further out')}</span></div><ul class="lad-v">${h}</ul>`}
-function ruler(c){
+function ladderV(pts,zones,p){ /* 手机：分档色带（逐档解释在下面的价位表） */
+  const bc=zones[0][3], sc=zones[zones.length-1][3], bTop=Math.max(...zones.filter(z=>z[3]===bc).map(z=>z[1])), sBot=Math.min(...zones.filter(z=>z[3]===sc).map(z=>z[0]));
+  const vs=pts.map(q=>q[0]).concat(nz(p)?[p]:[]), lo=Math.min(...vs)*0.85, hi=Math.max(...vs)*1.12, nm=z=>z[2].replace(/区| zone/,'');
+  return `<div class="lad-v">${cardLad(zones,p,lo,hi,bTop.toFixed(2),sBot.toFixed(2),nm(zones[0]),nm(zones.filter(z=>z[2]).slice(-1)[0]))}</div>`}
+/* 价位解释表（大叔 12-18：上面价格轴、下面逐档解释，两币同构） */
+function lvTable(rows,p,nowWhy,note){ // rows: [名称, 价格, 怎么来的, 颜色]
+  const pf=v=>'$'+v.toFixed(2), r=rows.slice().sort((a,b)=>b[1]-a[1]);
+  const now=`<tr class="now"><td><b>▶ ${L('现价','Now')}</b></td><td class="num"><b>${fpx(p)}</b></td><td class="num">—</td><td class="lv-why">${esc(nowWhy)}</td></tr>`;
+  let ins=false,tr='';
+  r.forEach(q=>{if(!ins&&nz(p)&&p>=q[1]){tr+=now;ins=true}const d=nz(p)?(q[1]/p-1)*100:null;
+    tr+=`<tr><td><span style="color:${q[3]}">${esc(q[0])}</span><div class="lv-why-m">${esc(q[2])}</div></td><td class="num">${pf(q[1])}</td><td class="num ${d==null?'':d>=0?'up':'dn'}">${d==null?'—':(d>0?'+':'')+d.toFixed(1)+'%'}</td><td class="lv-why">${esc(q[2])}</td></tr>`});
+  if(!ins&&nz(p))tr+=now;
+  return `<div class="lv-wrap"><table class="lv-t"><thead><tr><th>${L('价位','Level')}</th><th class="num">${L('价格','Price')}</th><th class="num">${L('距现价','vs now')}</th><th class="lv-why">${L('怎么来的','Derived from')}</th></tr></thead><tbody>${tr}</tbody></table>${note?`<p class="lv-note">${note}</p>`:''}</div>`}
+function ruler(c,sym){
   const a=c.valuation.anchors, t=c.valuation.left_tiers, p=c.valuation.current_price;
   const C={x:'var(--status-alert)',l:'var(--chart-1)',w:'var(--text-muted)',t:'var(--chart-4)'};
   const pts=[[a.stress_floor,L('压力底','Stress floor'),C.x],[a.bear_floor,L('熊底','Bear floor'),C.x],...t.map(x=>[x.trigger_price,L('左侧','L')+x.tier,C.l]),[a.weak_bull,L('弱牛','Weak bull'),C.w],...(nz(a.ev_target)?[[a.ev_target,'EV',C.w]]:[]),...a.take_profit_tiers.map((x,i)=>[x,L('兑现','TP')+(i+1),C.t])];
   const lo=Math.min(a.stress_floor*0.8,p||1e9), hi=Math.max(a.take_profit_tiers[a.take_profit_tiers.length-1]*1.1,p||0);
   const zones=grade([...t.map(x=>x.trigger_price),a.bear_floor,a.stress_floor],a.take_profit_tiers,lo,hi,'var(--chart-1)','var(--chart-4)',L('买入区','Buy zone'),L('兑现区','Take-profit zone'));
-  const horiz=ladderSVG(pts,zones,p,lo,hi);
-  return horiz+ladderV(pts,zones,p)}
+  const horiz=ladderSVG(pts,zones,p,lo,hi), tp=a.take_profit_tiers, f0=v=>'$'+(v>=100?(+v).toFixed(0):(+v).toFixed(2));
+  const rows=[[L('压力底','Stress floor'),a.stress_floor,L('人工设定的极端压力标尺；跌破 = 熔断，估值锚失效，强制重审','Manual stress marker; below = halt, anchors invalid, re-review'),C.x],
+    [L('熊底','Bear floor'),a.bear_floor,L(`前高 $293 × (1 − 85%)，顶级公链熊市常规回撤；跌破 = 暂停按熊底算赔率`,`Prior high $293 × (1 − 85%), typical L1 bear drawdown; below = odds paused`),C.x],
+    ...t.map(x=>[L('左侧 ','Left ')+x.tier+' · '+x.name+(nz(p)&&p<=x.trigger_price?' ✓':''),x.trigger_price,L(`弱牛 ${f0(a.weak_bull)} 对熊底的修正赔率 ${x.rr_adj} : 1 · 权重 ${x.base_weight_pct}%`+(nz(x.effective_weight_pct)?`（按宏观 ×${c.macro_ref.budget_multiplier} 折算 ${x.effective_weight_pct}%）`:''),`Weak bull vs bear floor odds ${x.rr_adj} : 1 · weight ${x.base_weight_pct}%`+(nz(x.effective_weight_pct)?` (macro-adjusted ${x.effective_weight_pct}%)`:'')),C.l]),
+    [L('弱牛','Weak bull'),a.weak_bull,L('压力弱牛情景（35%）：加密总市值 $4.5T × SOL 份额 1.85% ÷ 2029 流通 6.39 亿','Stress weak bull (35%): $4.5T × 1.85% share ÷ 639M supply'),C.w],
+    ...(nz(a.ev_target)?[[L('EV','EV'),a.ev_target,L('四情景加权期望值（$25 / $130 / $300 / $525，15 / 35 / 35 / 15%）','Probability-weighted EV of four scenarios'),C.w]]:[]),
+    ...tp.map((x,i)=>[L('兑现 ','TP ')+(i+1),x,([L('基准情景区间下沿（$260–340）','Base-case range low'),L('基准情景（35%）：$6.5T × 份额 2.95% ÷ 6.39 亿','Base case (35%): $6.5T × 2.95% ÷ 639M'),L('基准情景区间上沿','Base-case range high')][i]||'')+' · '+[L('减 1/3，剩 2/3','cut 1/3, keep 2/3'),L('减 1/3，剩 1/3','cut 1/3, keep 1/3'),L('减 1/2，剩 1/6','cut 1/2, keep 1/6')][i],C.t]),
+    ...((EVD[sym]&&EVD[sym].doc&&EVD[sym].doc.ev_scenarios)||[]).filter(x=>x.price<a.stress_floor||x.price>tp[tp.length-1]).map(x=>[x.price<a.stress_floor?L('极端尾部情景','Extreme tail'):L('乐观超级周期','Optimistic supercycle'),x.price,L(`${Math.round(x.probability*100)}% 情景代表价（参与 EV 加权，不设操作）`,`${Math.round(x.probability*100)}% scenario price (in EV only)`),'var(--text-muted)'])];
+  return horiz+ladderV(pts,zones,p)+lvTable(rows,p,c.decision_switch?c.decision_switch.public_label||'':'',L('买入档 = 弱牛对熊底的修正赔率达到 3 / 5 / 8 : 1 时的价格，赔率 = (弱牛 − 价格) ÷ max(价格 − 熊底, 0.2 × 价格)；兑现价来自 V2.2 四情景（加密总市值 × SOL 份额 ÷ 2029 流通量）；权重是仓位上限的比例，按 UTC 日收盘触发、5% 迟滞；概率和出货比例是主观先验，未回测；情景价格是模型假设，不是价格预测。','Buy steps: price where weak-bull vs bear-floor odds reach 3/5/8 : 1; take-profit levels from the V2.2 scenarios. Subjective priors, not backtested.'))}
 
 function bucketHTML(b){const k=BK[b.status]||BK.NA;return `<li><span class="bk ${k[1]}">${k[0]}</span><div><b>${esc(b.name)}</b> <span class="ld-sub">${k[2]}</span><div class="ld-sub">${esc(b.summary)}</div></div></li>`}
 
@@ -164,26 +176,6 @@ function evid(sym){
   <h4>${L('数据源','Data sources')}</h4><ul class="ld-sigs">${ds}</ul>
   <h4>${L('已知缺口','Known gaps')}</h4><ul class="ld-sub ld-sigs">${d.gaps.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>
   <h4>${L('Claude 算术复核','Arithmetic re-check')} ${bad?`<span class="no">${bad} ${L('项不符','mismatch')}</span>`:`<span class="ok">${L('全部吻合','all match')}</span>`}</h4><table><tr><th>${L('项目','Item')}</th><th>${L('算得','Got')}</th><th>${L('稿件','Doc')}</th><th></th></tr>${ck}</table></details>`}
-function plan(c,sym){
-  const v=c.valuation, a=v.anchors, P=v.current_price; if(!nz(P))return '';
-  const pc=x=>(x>=0?'+':'')+Math.round(x*100)/100+'%', up=x=>pc((x/P-1)*100);
-  const rr=p=>{if(p<=a.bear_floor||p>=a.weak_bull)return null;return (a.weak_bull-p)/Math.max(p-a.bear_floor,0.2*p)};
-  const tr=v.left_tiers.map(t=>t.trigger_price);
-  const grid=[...new Set([a.stress_floor,35,40,a.bear_floor,50,...tr,70,80,100,a.weak_bull,P].map(x=>Math.round(x*100)/100))].sort((x,y)=>x-y);
-  const mark=p=>p===P?`<b>${L('现价','Now')}</b>`:p===a.stress_floor?L('压力底','Stress floor'):p===a.bear_floor?L('熊底','Bear floor'):p===a.weak_bull?L('弱牛目标','Weak-bull target'):tr.includes(p)?L('第 '+(tr.indexOf(p)+1)+' 档','Tier '+(tr.indexOf(p)+1)):'';
-  const rows=grid.map(p=>{const r=rr(p),dn=p>=a.bear_floor?(p-a.bear_floor)/p*100:null,ds=p>a.stress_floor?(p-a.stress_floor)/p*100:null;
-    const ok=r!==null&&r>=3;return `<tr class="${p===P?'hit':''}"><td class="num">${fpx(p)} <span class="ld-sub">${mark(p)}</span></td><td class="num ${r===null?'':ok?'ok':'no'}">${r===null?(p<=a.stress_floor?L('熔断','halt'):p<=a.bear_floor?L('暂停','paused'):'—'):r>10?'>10 : 1':r.toFixed(1)+' : 1'}</td><td class="num">${dn===null?(p>a.stress_floor?L('已破熊底','below bear'):'—'):(dn<0.05?'0%':'-'+dn.toFixed(1)+'%')}</td><td class="num mh">${ds===null?'—':'-'+ds.toFixed(1)+'%'}</td><td class="num">${p<a.weak_bull?'+'+((a.weak_bull/p-1)*100).toFixed(0)+'%':'—'}</td></tr>`}).join('');
-  const e=EVD[sym], sc=(e&&e.doc&&e.doc.ev_scenarios)||[];
-  const wsum=sc.reduce((s,x)=>s+x.price*x.probability,0);
-  const scr=sc.map(x=>`<tr><td>${esc(x.name)}</td><td class="num">${fpx(x.price)}</td><td class="num ${x.price>=P?'up':'dn'}">${up(x.price)}</td><td class="num">${Math.round(x.probability*100)}%</td></tr>`).join('');
-  const tp=a.take_profit_tiers||[], cut=['1/3','1/3','1/2'], left=['2/3','1/3','1/6'];
-  const tpr=tp.map((p,i)=>`<tr><td><b>${L('止盈第 '+(i+1)+' 档','Take-profit '+(i+1))}</b></td><td class="num">${fpx(p)}</td><td class="num up">${up(p)}</td><td>${L('减 ','Cut ')}${cut[i]||''}${L('，剩 ','; keep ')}${left[i]||''}</td></tr>`).join('');
-  return `<section class="ld-card ld-plan"><h4>${L('每个价位合不合适','Is each price worth it')} <span class="ld-sub">${L('修正盈亏比 = (弱牛目标−价) ÷ 到熊底的下行；下行不足 20% 按 20% 算；跌破熊底暂停，跌破压力底熔断','Adj. R:R = (weak-bull − price) ÷ downside to bear floor, min 20%; paused below the bear floor, halted below stress')}</span></h4>
-  <div class="scroll"><table class="ld-tt"><thead><tr><th>${L('价位','Price')}</th><th>${L('盈亏比','R:R')}</th><th>${L('距熊底（安全边际）','To bear floor')}</th><th class="mh">${L('距压力底','To stress floor')}</th><th>${L('到弱牛涨幅','Gain to weak-bull')}</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <h4>${L('牛市回报预期与出货计划','Bull-case returns & exit plan')}</h4>
-  <div class="scroll"><table class="ld-tt"><thead><tr><th>${L('出货档','Exit tier')}</th><th>${L('价位','Price')}</th><th>${L('较现价涨幅','vs now')}</th><th>${L('动作','Action')}</th></tr></thead><tbody>${tpr}</tbody></table></div>
-  <div class="scroll"><table class="ld-tt"><thead><tr><th>${L('情景','Scenario')}</th><th>${L('价位','Price')}</th><th>${L('较现价涨幅','vs now')}</th><th>${L('概率','Prob.')}</th></tr></thead><tbody>${scr||`<tr><td colspan="4" class="ld-sub">${L('情景表加载中…','Loading scenarios…')}</td></tr>`}</tbody></table></div>
-  <div class="ld-sub">${L('概率加权期望价','Probability-weighted price')} <b class="num">${fpx(sc.length?wsum:a.ev_target)}</b> (${up(sc.length?wsum:a.ev_target)}) · ${L('情景与概率为人工先验，未回测','scenarios and probabilities are judgement, untested')} · ${L('出货比例为稿件初值，同样未回测','exit ratios are drafted values, untested')}</div></section>`}
 /* ---------- 二级研究维度（L1 公链 M1–M7）：实时读数优先，稿件静态读数标「沿用」 ---------- */
 const OPEN=new Set(); let LAB='ev', EVW='base', TGP=true, TGC2=false, SBP=null;
 const ib=(id,lbl)=>`<button type="button" class="ib" data-l2="${id}" aria-expanded="${OPEN.has(id)}" aria-label="${esc(L('展开口径：','Details: ')+lbl)}">ⓘ</button>`;
@@ -300,7 +292,6 @@ function detail(sym){
   const chips=SUM.items.map(i=>`<a class="ld-pill${i.symbol===sym?' on':''}" href="#leaders/${esc(i.symbol)}">${esc(i.symbol)}</a>`).join('')+`<a class="ld-pill" href="${EN?'/en':''}/core/near/">NEAR</a>`+`<a class="ld-pill" href="${EN?'/en':''}/core/hype/">HYPE</a>`;
   const rcls=x=>(BK[x]||BK.NA);
   const rl=c.r_layer_thesis.map(r=>`<span class="rl ${rcls(r.status)[1]}" tabindex="0" title="${esc(r.rule_id+' '+r.name+'：'+(r.reading||''))}"><i>${rcls(r.status)[0]}</i>${esc(r.rule_id)}</span>`).join('');
-  const tiers=v.left_tiers.map(t=>{const hit=nz(v.current_price)&&v.current_price<=t.trigger_price&&!stale;return `<tr class="${hit?'hit':''}"><td><b>${L('第 '+t.tier+' 档','Tier '+t.tier)}</b> <span class="ld-sub">${esc(t.name)}</span></td><td class="num">≤ ${fpx(t.trigger_price)}</td><td class="num">${t.rr_adj.toFixed(1)} : 1</td><td class="num">${t.base_weight_pct}%</td><td class="num">${nz(t.effective_weight_pct)?t.effective_weight_pct+'%':'—'}</td></tr>`}).join('');
   const dr=`<details class="ld-fold"><summary>${L('证据抽屉','Evidence drawer')} <span class="ld-sub">${L('指标明细 · 估值锚复核 · 数据源','indicators · anchor review · sources')}</span></summary>
    <h4>${L('趋势与过热读数','Trend & overheat readings')}</h4><ul class="ld-kv"><li>${L('收盘 / 50 日均线','Close vs 50DMA')}<b class="num">${fpx(v.close_price)} / ${fpx(c.trend_gate.ma50)}</b></li><li>${L('SOL/BTC 高于 30 日均线','Ratio above 30DMA')}<b>${c.trend_gate.ratio_above_ma30===null?L('待接入','pending'):c.trend_gate.ratio_above_ma30?L('是','yes'):L('否','no')}</b></li><li>${L('SOL/BTC 7 日','Ratio 7d')}<b class="num">${fpc(c.trend_gate.ratio_7d_pct)}</b></li><li>RSI14<b class="num">${c.trend_gate.rsi14??'—'}</b></li><li>${L('过热信号','Overheat signals')}<b class="num">${c.overheat.hit} / ${c.overheat.known} ${L('（可判 / 共 ','(known / ')}${c.overheat.total}${L('）',')')}</b></li></ul>
    <ul class="ld-sub ld-sigs">${c.overheat.signals.map(s=>`<li>${s.state===null?'○':s.state?'●':'·'} ${esc(s.name)}${s.state===null?` <i>${L('待接入','pending')}</i>`:''}</li>`).join('')}</ul>
@@ -317,12 +308,11 @@ function detail(sym){
    <div><div class="ld-sub">${L('距下一触发价','To next level')}</div><div class="ld-big num">${fpc(cp.pct_to_next_trigger)}</div><div class="ld-sub">${esc(cp.next_trigger_label||'')}</div></div>
    <div><div class="ld-sub">EV / P</div><div class="ld-big num">${nz(cp.ev_multiple)?cp.ev_multiple.toFixed(2)+'×':'—'}</div><div class="ld-sub">${L('情景加权 EV ','Weighted EV ')}$${v.anchors.ev_target}</div></div>
    <div><div class="ld-sub">${L('实时现价','Price')}</div><div class="ld-big num">${fpx(v.current_price)}</div><div class="ld-sub">${tfmt(v.price_observed_at_utc)}</div></div></div>
-   <div class="ld-rulerwrap">${ruler(c)}</div>
-   <div class="scroll"><table class="ld-tbl"><thead><tr><th>${L('参考台阶','Step')}</th><th>${L('触发价（UTC 日收盘）','Trigger (UTC close)')}</th><th>${L('修正盈亏比','Adj. R:R')}</th><th>${L('基准权重','Base weight')}</th><th>${L('按当前宏观折算','Macro-adjusted')}${nz(mult)?` ×${mult}`:''}</th></tr></thead><tbody>${tiers}</tbody></table></div>
-   <p class="ld-foot">${L('权重是仓位上限的比例；台阶触发价由修正赔率公式反推（UTC 日收盘触发，5% 迟滞）。','Weights are shares of the position cap; trigger prices are solved from the adjusted-odds formula (UTC close, 5% hysteresis).')}</p></section>
+   <div class="ld-rulerwrap">${ruler(c,sym)}</div>
+  </section>
   <section class="ld-two"><div class="ld-card"><h3>${L('高频信号 · 3 个独立桶','Signals · 3 independent buckets')}</h3><ul class="ld-bk">${c.s_layer_buckets.map(bucketHTML).join('')}</ul><div class="ld-sub">${L('相对 BTC 强弱作为右侧趋势门槛，不计入桶票数。','Relative strength vs BTC is a right-side gate, not a bucket vote.')}</div></div>
    <div class="ld-card"><h3>${L('突发事件','Events')}</h3>${eventCard(c.ai_event_card)}</div></section>
-  ${plan(c,sym)}${dims(c,sym)}${dr}${evid(sym)}
+  ${dims(c,sym)}${dr}${evid(sym)}
   <p class="ld-foot">${L('快照 ','Snapshot ')}${tfmt(c.generated_at_utc)} · ${L('有效至 ','valid until ')}${tfmt(c.valid_until_utc)} · ${esc(d.state_basis||'')}</p>`}
 
 function render(){

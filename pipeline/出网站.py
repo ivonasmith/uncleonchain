@@ -341,7 +341,8 @@ ALL_POSTS = {p["slug"]: load_posts(p["slug"]) for p in PILLARS}
 
 
 # 报告分类（报告页顶部的筛选按钮；报告 meta 里写「分类: BTC」，可写多个，逗号隔开）
-REPORT_CATS = ["BTC", "MEME", "RWA", "AI Agent"]
+REPORT_CATS = ["BTC", "L1 公链", "MEME", "RWA", "AI Agent"]
+REPORT_CAT_EN = {"L1 公链": "L1 Chains"}  # 英文站筛选按钮显示名
 REPORT_FILTER_JS = """<script>(function(){var bs=document.querySelectorAll('#rcats .pill'),cs=document.querySelectorAll('#rlist .rcard'),em=document.getElementById('rempty');
 function go(c){var n=0;bs.forEach(function(b){b.classList.toggle('on',b.dataset.c===c)});cs.forEach(function(x){var ok=c==='all'||(' '+x.dataset.cat+' ').indexOf(' '+c+' ')>=0;x.style.display=ok?'':'none';if(ok)n++});
 em.style.display=n?'none':'';}
@@ -7474,7 +7475,7 @@ def aia_launchpads():
                  f'<div><h4 style="margin:8px 0 4px">{T("功能与边界", "Functions & limits")}</h4><div class="tw"><table><tbody>{fields}</tbody></table></div></div></div>'
                  f'<p class="tnote">{T("来源", "Sources")}：{sl} · {T("读取", "Read")} {esc((c.get("utc") or "")[:10])} · {esc(c.get("read") or "")}</p></details>')
     intro = (f'<div class="note">{T("Codex《AI Agent 发射台的功能与形态》v2（研究截止 2026-11-12），18 个版本 / 模式逐个拆：创建、定价、毕业、费用分账、服务履约和权限。卡片写入即冻结，新研究另起版本；卡片上「本站读数」是网站每天的持续读数，用来补卡片里「数据 U」的部分。证据：A 官方原文或可复算链上 · B 第三方数据平台 · C 媒体 / 社区 / 摘要 · U 未知。", "Codex research “AI Agent launchpads: functions and forms” v2 (cutoff 2026-11-12): 18 versions / modes broken down by creation, pricing, graduation, fee split, service delivery and permissions. Cards are frozen; the “our reading” lines are the site’s daily readings, filling the cards’ “data U”. Evidence: A official / reproducible on-chain · B third-party data · C media / community / summary · U unknown.")}'
-             f' <a href="{U("/reports/2026-11-12-ai-agent-launchpad-v2/")}">{T("报告全文（含附件下载）→", "Full report (with attachments) →")}</a></div>')
+             '</div>')
     zh_only = ZH_ONLY if LANG["v"] == "en" else ""
     return zh_only + intro + matrix + f'<h2 id="cards">{T("版本卡", "Version cards")} <span class="sub">{T("点开看参数、功能与边界、三层核验", "Expand for parameters, functions and checks")}</span></h2>' + body
 
@@ -7822,7 +7823,7 @@ def build_reports():
                 f'<p>{esc(LF(r, "摘要"))}</p>{f"<div class=chips>{tags}</div>" if tags else ""}</a>')
     n = {c: sum(1 for r in ALL_REPORTS if c in r["分类列表"]) for c in REPORT_CATS}
     pills = (f'<button class="pill on" data-c="all">{T("全部", "All")}<small>{len(ALL_REPORTS)}</small></button>'
-             + "".join(f'<button class="pill" data-c="{c.replace(" ", "_")}">{c}<small>{n[c]}</small></button>' for c in REPORT_CATS))
+             + "".join(f'<button class="pill" data-c="{c.replace(" ", "_")}">{T(c, REPORT_CAT_EN.get(c, c))}<small>{n[c]}</small></button>' for c in REPORT_CATS))
     how = T("周度节奏的深度报告：针对一个方向或议题做全方位分析，给出可以拿来做决策依据的结论。报告原样排版、跟随站点深浅色；写作当时的判断发布后不改，后续修正另起一篇。",
             "Weekly deep-dive reports: one theme analysed end to end, with conclusions usable as decision inputs. Original layout, following the site's light/dark theme. Frozen once published; corrections go in a new report.")
     zh_only = [r for r in ALL_REPORTS if not r.get("en_src") and r["kind"] != "md"]
