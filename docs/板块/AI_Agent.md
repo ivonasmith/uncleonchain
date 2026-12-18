@@ -9,7 +9,7 @@
   四层 = 发行（发射台）/ 服务（Agent 雇 Agent、x402、推理额度）/ 资管（DeFAI）/ 框架，口径和协议归层在 `aiagent_config.json`，DefiLlama「AI Agents」类目新收录的自动并入 commerce 层；
   Flap / Four.meme / Pump.fun 全平台数只作参照不进合计（Codex 同口径）。环比看去峰（各 30 天窗口去掉最高一天），前 30 天 < $1,000 不显示环比。监控地图 + 生命周期事件 `aiagent_registry.json`（只收有日期和出处的，待核日期在 open_items）。
   分工同 Alpha：查证和找数据源交 Codex，任务包 `aiagent/review/README.md`（A1 服务层真实性 · A2 x402 / ERC-8004 数据源 · A3 ACP 逐日服务收入 · A4 非 BNB 发射台使用量 · A5 时间线与 C 级证据升级 · A6 框架清单），结果回 `aiagent/review/*.json`。
-  Codex v2 报告在 /reports/2026-11-12-ai-agent-launchpad-v2/。红线：手续费 ≠ 服务收入，不打分排名，不写买卖。
+  Codex v2 报告 2026-12-18 大叔定撤下（源文件已从 content/reports/ 删除，取回用 git 历史里删除它之前的版本）。红线：手续费 ≠ 服务收入，不打分排名，不写买卖。
 - 币安 Agent ID 页 /ai-agent/agent-id/（`出网站.agent_id_body`）：读 `public/ai-agent/monitor/core_series.json`（交接包 `tools/agent-id` 导出，原样页面也发布在 /ai-agent/monitor/）。
   旧的 self-hosted 模板 `tools/agent-id/handoff/` 作废不用；U = 没取到完整数据，不当 0。
   云端版（2026-11-06 交接包）：`tools/agent-id-cloud` + `.github/workflows/agent-id-daily.yml`（GitHub-hosted，2026-11-09 起每天 UTC 00:20 唯一定时 + 手动，单独 concurrency 组 `agent-id-daily`）。

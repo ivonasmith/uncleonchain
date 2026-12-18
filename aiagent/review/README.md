@@ -5,7 +5,7 @@
 - 网站现状和缺口：`aiagent/research/研究进度.md`（G1–G10）
 - 自动层：`aiagent/aiagent_daily.py`（DefiLlama 四层手续费 + CoinGecko 分类市值，每天 UTC 05:13），口径 `aiagent/aiagent_config.json`
 - 人工登记：`aiagent/aiagent_registry.json`（监控地图、生命周期事件、待核日期 open_items）
-- 你上一轮的 v2 研究已入库：功能卡 `aiagent/research/launchpad_cards_v2.json`、报告 `/reports/2026-11-12-ai-agent-launchpad-v2/`
+- 你上一轮的 v2 研究已入库：功能卡 `aiagent/research/launchpad_cards_v2.json`、报告已于 2026-12-18 撤下（不再发布）
 
 **v2 复核结论（你这轮要知道的）**
 
