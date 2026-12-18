@@ -1,6 +1,6 @@
 [
  {
-  "version": "2026.12.18.2",
+  "version": "2026.12.18.3",
   "date": "2026-12-18",
   "notify": true,
   "title_zh": "龙头选币：BTC / SOL / NEAR 统一价格尺",
@@ -16,6 +16,20 @@
     "type": "new",
     "zh": "总表三张卡（BTC / SOL / NEAR）各加「区位 Z1–Z5」「许可」芯片、距深水上沿 % 和 BTC 压力底下修的一行敏感性；BTC 卡用 MVRV 分档。价格尺换成区位色带，2029 情景价不再上尺子，只在详情页情景表里出现（带隐含份额）。",
     "en": "The three cards (BTC / SOL / NEAR) gain zone (Z1–Z5) and permission chips, distance to the deep-zone top, and a one-line sensitivity to a lower BTC stress floor; the BTC card uses MVRV bands. Rulers show zone bands; 2029 scenario prices appear only in the detail scenario tables (with implied share)."
+   }
+  ]
+ },
+ {
+  "version": "2026.12.18.2",
+  "date": "2026-12-18",
+  "notify": true,
+  "title_zh": "龙头选币新增 HYPE 单币监控页",
+  "title_en": "New HYPE monitor under Leader Picks",
+  "items": [
+   {
+    "type": "new",
+    "zh": "新页面 /core/hype/：价格水位标尺（历史最高、轨道 A 打平带、一年期现金流牛档 / 基档、历史大回撤观察带）、模型 A / B、R1–R5 风险灯、三视图主图、四张 HYPE 专属统计卡（含假设价格偏离度模拟器）和默认折叠的证据台账。现价、200 日均线、持有人收益率每小时自动更新，取数失败沿用上次有效值并标注。同时提供 4 个只读 JSON 接口 /api/hype/*.json。门禁为 LIMITED（证据 3/7），条件情景下沿尚待审计，不作为硬地板展示。",
+    "en": "New page /core/hype/: price-level ruler (ATH, Track A break-even band, 1-year cash-flow bull / base cases, historical deep-drawdown band), Models A / B, R1–R5 lights, a three-view main chart, four HYPE-specific cards (incl. a hypothetical-price deviation simulator) and a collapsed evidence ledger. Price, 200D MA and holder yield refresh hourly; failed fetches keep the last valid value and are flagged. Four read-only JSON endpoints /api/hype/*.json. Gate is LIMITED (evidence 3/7); the conditional lower bound awaits audit and is not shown as a hard floor."
    }
   ]
  },

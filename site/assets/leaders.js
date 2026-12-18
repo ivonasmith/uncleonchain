@@ -68,11 +68,7 @@ function list(){
   const pills=names.map((n,k)=>`<button type="button" class="ld-pill${SEC===n?' on':''}" data-sec="${esc(n)}">${all[k]}${n!=='all'?` <span class="ld-sub">${items.filter(i=>i.sector_label===n).length+(n==='平台币'&&HYPE?1:0)}</span>`:''}</button>`).join('');
   return `${macroBar(SUM.macro_ref)}
   <div class="ld-bar"><div class="ld-pills">${pills}</div><label class="ld-tg"><input type="checkbox" id="ld-win"${WIN?' checked':''}><span class="sw"></span>${L('仅看触发窗口','Trigger window only')}</label></div>
-<<<<<<< HEAD
-  <div class="ld-cards">${rows.map(card).join('')}${nearCard()}${hypeCard()}${rows.length||nearCard()||hypeCard()?'':`<div class="ld-empty">${WIN?L('当前没有处在触发窗口的标的（数据过期的不计入）','No asset is in a trigger window (stale data excluded)'):L('这个赛道暂无标的','No assets in this sector yet')}</div>`}</div>
-=======
-  <div class="ld-cards">${btcCard()}${rows.map(card).join('')}${nearCard()}${rows.length||nearCard()||btcCard()?'':`<div class="ld-empty">${WIN?L('当前没有处在触发窗口的标的（数据过期的不计入）','No asset is in a trigger window (stale data excluded)'):L('这个赛道暂无标的','No assets in this sector yet')}</div>`}</div>
->>>>>>> claude/friendly-cray-3gzia7
+  <div class="ld-cards">${btcCard()}${rows.map(card).join('')}${nearCard()}${hypeCard()}${rows.length||nearCard()||hypeCard()||btcCard()?'':`<div class="ld-empty">${WIN?L('当前没有处在触发窗口的标的（数据过期的不计入）','No asset is in a trigger window (stale data excluded)'):L('这个赛道暂无标的','No assets in this sector yet')}</div>`}</div>
   <p class="ld-foot">${L('快照 ','Snapshot ')}${tfmt(SUM.generated_at_utc)} · ${L('有效至 ','valid until ')}${tfmt(SUM.valid_until_utc)} · ${L('点卡片进决策台；信号阈值为初值，未回测。','Tap a card for the desk; thresholds are first-pass, not backtested.')}</p>`}
 
 /* NEAR 是独立的公开研究页（/core/near/，V2.1 情景模型，不走这里的仓位决策台）：总表里只放一张入口卡 */
