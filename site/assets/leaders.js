@@ -55,14 +55,17 @@ function nearCard(){
    <div class="ld-ch"><div><b class="ld-sym">NEAR</b> <span class="ld-sub">${L('L1 公链 · 研究页','L1 · research page')}</span></div><span class="ld-sub">${esc(NEAR.t?NEAR.t.overall_gate_status:'')}</span></div>
    <div class="ld-cs"><span class="ic">${zn[0]}</span><b>${zn[1]}</b></div>
    <div class="ld-ck"><div><span class="ld-sub">${L('现价','Price')}</span><b class="num">${nz(v.p0_usd)?'$'+v.p0_usd.toFixed(3):'—'}</b></div><div><span class="ld-sub">EV / P₀</span><b class="num">${nz(v.ev_multiple)?v.ev_multiple.toFixed(2)+'x':'—'}</b></div><div><span class="ld-sub">${L('弱牛/尾部','Weak/tail')}</span><b class="num">${nz(o.weak_bull_vs_tail)?o.weak_bull_vs_tail.toFixed(2)+' : 1':'—'}</b></div></div>
-   <div class="ld-kl">${L('买入区','Buy')} <b class="num">≤ $${lv.buy_zone_top}</b> · ${L('卖出','Sell')} <b class="num">≥ $${lv.sell_zone_bottom}</b></div>
+   ${lv.buy?cardLad(grade([...lv.buy.map(b=>b.price),lv.tail],lv.sell.map(x=>x.price),0.6,18,'var(--chart-1)','var(--chart-4)'),v.p0_usd,0.6,18,lv.buy_zone_top,lv.sell_zone_bottom,L('买入','Buy'),L('卖出','Sell')):''}
    <div class="ld-sub ld-cf">${v.stale?L('快照已过期 · ','Stale · '):''}${L('V2.1 情景模型','V2.1 scenario model')}</div></a>`}
 
 /* 总览卡片（最多 10 张一屏看完）：状态灯 + 现价 + 距下一动作价 + 修正盈亏比 + 迷你价格梯 */
 /* 卡片太小，价格轴看不清（大叔 12-17）：卡片只用一行文字给关键价位 */
 function keyline(i){
-  const L_=i.ladder||[], g=re=>(L_.find(q=>re.test(q[1]))||[])[0], l1=g(/左1/), tp=g(/止盈|兑现/);
-  return (l1||tp)?`<div class="ld-kl">${l1?`${L('买入区','Buy')} <b class="num">≤ $${l1}</b>`:''}${l1&&tp?' · ':''}${tp?`${L('兑现','Take profit')} <b class="num">≥ $${tp}</b>`:''}</div>`:''}
+  const L_=i.ladder||[], g=re=>L_.filter(q=>re.test(q[1])).map(q=>q[0]), p=i.current_price;
+  const buy=g(/左|熊底|压力底/).sort((a,b)=>b-a), tp=g(/止盈|兑现/), c=CO[i.symbol];
+  const sell=i.tp_tiers||(c?c.valuation.anchors.take_profit_tiers:tp); if(!buy.length||!sell.length)return '';
+  const lo=Math.min(buy[buy.length-1]*0.8,p||1e9), hi=Math.max(sell[sell.length-1]*1.15,p||0);
+  return cardLad(grade(buy,sell,lo,hi,'var(--chart-1)','var(--chart-4)'),p,lo,hi,buy[0],sell[0],L('买入','Buy'),L('兑现','TP'))}
 function card(i){
   const e=eff(i),st=ST[e.state]||ST.WAIT;
   return `<article class="ld-ci ${st[2]}" data-go="${esc(i.symbol)}" tabindex="0" role="link">
@@ -73,9 +76,22 @@ function card(i){
 
 /* 价格水位尺：横向（宽屏）+ 竖向梯（窄屏）共用同一份点位 */
 /* 价格轴（12-17 起和 NEAR 页同一套）：买入区 / 兑现区分色，标签按位置分四行错开、不重叠；窄屏改竖向梯 */
+/* 分档着色（大叔 12-17：一眼看出买 / 卖，深水区颜色更深）：买入档往下越深，卖出档往上越深 */
+const DEPTH=[.38,.58,.8,1];
+function grade(buy,sell,lo,hi,bc,sc,bl,sl){ // buy 由高到低，sell 由低到高
+  const z=[];
+  buy.forEach((v,k)=>z.push([buy[k+1]!=null?buy[k+1]:lo,v,k===0?bl:'',bc,DEPTH[Math.min(k,3)]]));
+  sell.forEach((v,k)=>z.push([v,sell[k+1]!=null?sell[k+1]:hi,k===0?sl:'',sc,DEPTH[Math.min(k,3)]]));
+  return z}
+/* 总表卡片价格轴：分档色带 + 现价标记 + 两端门槛价 */
+function cardLad(z,p,lo,hi,bTop,sBot,bl,sl){
+  if(!nz(p))return '';
+  const X=v=>Math.max(0,Math.min(100,(Math.log(v)-Math.log(lo))/(Math.log(hi)-Math.log(lo))*100)), px=X(p);
+  return `<div class="cl-lad"><div class="cl-now" style="left:${px.toFixed(1)}%"><span>${L('现价 ','Now ')}${fpx(p)}</span></div><div class="cl-bar">${z.map(s=>`<i style="left:${X(s[0]).toFixed(2)}%;width:${(X(s[1])-X(s[0])).toFixed(2)}%;background:${s[3]};opacity:${s[4]}"></i>`).join('')}<b style="left:${px.toFixed(1)}%"></b></div>
+   <div class="cl-lb"><span style="left:${X(bTop).toFixed(1)}%;transform:translateX(-${(X(bTop)<30?X(bTop)/.3:100).toFixed(0)}%);color:${z[0][3]}">${bl} ≤ $${bTop}</span><span style="left:${X(sBot).toFixed(1)}%;transform:translateX(-${(X(sBot)>70?(X(sBot)-70)/.3:0).toFixed(0)}%);color:${z[z.length-1][3]}">${sl} ≥ $${sBot}</span></div></div>`}
 function ladderSVG(pts,zones,p,lo,hi){
   const W=760,H=196,pl=14,pr=14,ax=100,X=v=>pl+(Math.log(v)-Math.log(lo))/(Math.log(hi)-Math.log(lo))*(W-pl-pr);
-  let g=zones.map(z=>`<rect x="${X(z[0]).toFixed(1)}" y="${ax-10}" width="${(X(z[1])-X(z[0])).toFixed(1)}" height="20" fill="${z[3]}" opacity=".16"/><text x="${((X(z[0])+X(z[1]))/2).toFixed(1)}" y="${ax+24}" text-anchor="middle" font-size="11" font-weight="600" fill="${z[3]}">${esc(z[2])}</text>`).join('')+`<line x1="${pl}" x2="${W-pr}" y1="${ax}" y2="${ax}" stroke="var(--chart-axis)"/>`;
+  let g=zones.map(z=>`<rect x="${X(Math.max(lo,z[0])).toFixed(1)}" y="${ax-10}" width="${(X(Math.min(hi,z[1]))-X(Math.max(lo,z[0]))).toFixed(1)}" height="20" fill="${z[3]}" opacity="${z[4]||.16}"/>`+(z[2]?`<text x="${X(Math.sqrt(Math.max(lo,z[0])*Math.min(hi,z[1]))).toFixed(1)}" y="${ax+24}" text-anchor="middle" font-size="11" font-weight="700" fill="${z[3]}">${esc(z[2])}</text>`:'')).join('')+`<line x1="${pl}" x2="${W-pr}" y1="${ax}" y2="${ax}" stroke="var(--chart-axis)"/>`;
   const PX=nz(p)&&p>0?Math.max(pl+46,Math.min(W-pr-46,X(Math.max(lo,Math.min(hi,p))))):null, rows=[[ax-30,-1e9],[ax+50,-1e9],[ax-56,-1e9],[ax+76,-1e9]], fmt=v=>'$'+(v>=100?v.toFixed(0):v.toFixed(2));
   pts.slice().sort((a,b)=>a[0]-b[0]).forEach(q=>{const x=X(q[0]),w=Math.max(q[1].length*11,fmt(q[0]).length*7)+10;
     let r=rows.find(r=>x-w/2>r[1]&&!(r[0]<ax&&PX!=null&&Math.abs(x-PX)<w/2+4))||rows.find(r=>r[0]>ax&&x-w/2>r[1])||rows.reduce((a,b)=>a[1]<b[1]?a:b); r[1]=x+w/2;
@@ -85,19 +101,19 @@ function ladderSVG(pts,zones,p,lo,hi){
   return `<svg class="ld-ruler-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${L('价格轴','Price ladder')}" style="width:100%;height:auto;display:block;overflow:visible">${g}</svg>`}
 /* 手机版价格轴（≤767px 替代横向 SVG；SOL / NEAR 共用同一画法）：从高到低，分区底色，现价插在中间，带距现价 */
 function ladderV(pts,zones,p){
-  const rows=pts.slice().sort((a,b)=>b[0]-a[0]), zc=v=>{const z=zones.find(z=>v>=z[0]&&v<=z[1]);return z?z[3]:null};
+  const rows=pts.slice().sort((a,b)=>b[0]-a[0]), zc=v=>{const z=zones.filter(z=>v>=z[0]&&v<=z[1]).sort((a,b)=>(b[4]||0)-(a[4]||0))[0];return z?`color-mix(in srgb,${z[3]} ${Math.round((z[4]||.16)*55)}%,transparent)`:null};
   const pf=v=>'$'+(v>=100?v.toFixed(0):v.toFixed(2)), cur=()=>`<li class="cur"><span>▶ ${L('现价','Now')}</span><b class="num">${fpx(p)}</b><em></em></li>`;
   let ins=false,h='';
   rows.forEach(q=>{if(!ins&&nz(p)&&p>=q[0]){h+=cur();ins=true}const z=zc(q[0]),d=nz(p)?(q[0]/p-1)*100:null;
-    h+=`<li${z?` style="background:color-mix(in srgb,${z} 14%,transparent)"`:''}><span style="color:${q[2]}">${esc(q[1])}</span><b class="num">${pf(q[0])}</b><em class="num ${d==null?'':d>=0?'up':'dn'}">${d==null?'':(d>0?'+':'')+d.toFixed(1)+'%'}</em></li>`});
+    h+=`<li${z?` style="background:${z}"`:''}><span style="color:${q[2]}">${esc(q[1])}</span><b class="num">${pf(q[0])}</b><em class="num ${d==null?'':d>=0?'up':'dn'}">${d==null?'':(d>0?'+':'')+d.toFixed(1)+'%'}</em></li>`});
   if(!ins&&nz(p))h+=cur();
-  return `<div class="lad-leg">${zones.map(z=>`<span><i style="background:${z[3]}"></i>${esc(z[2])}</span>`).join('')}</div><ul class="lad-v">${h}</ul>`}
+  return `<div class="lad-leg">${zones.filter(z=>z[2]).map(z=>`<span><i style="background:${z[3]}"></i>${esc(z[2])}</span>`).join('')}<span class="nr-sub">${L('颜色越深越靠两端','darker = further out')}</span></div><ul class="lad-v">${h}</ul>`}
 function ruler(c){
   const a=c.valuation.anchors, t=c.valuation.left_tiers, p=c.valuation.current_price;
   const C={x:'var(--status-alert)',l:'var(--chart-1)',w:'var(--text-muted)',t:'var(--chart-4)'};
   const pts=[[a.stress_floor,L('压力底','Stress floor'),C.x],[a.bear_floor,L('熊底','Bear floor'),C.x],...t.map(x=>[x.trigger_price,L('左侧','L')+x.tier,C.l]),[a.weak_bull,L('弱牛','Weak bull'),C.w],...(nz(a.ev_target)?[[a.ev_target,'EV',C.w]]:[]),...a.take_profit_tiers.map((x,i)=>[x,L('兑现','TP')+(i+1),C.t])];
   const lo=Math.min(a.stress_floor*0.8,p||1e9), hi=Math.max(a.take_profit_tiers[a.take_profit_tiers.length-1]*1.1,p||0);
-  const zones=[[a.bear_floor,t[0].trigger_price,L('买入区','Buy zone'),'var(--chart-1)'],[a.take_profit_tiers[0],hi,L('兑现区','Take-profit zone'),'var(--chart-4)']];
+  const zones=grade([...t.map(x=>x.trigger_price),a.bear_floor,a.stress_floor],a.take_profit_tiers,lo,hi,'var(--chart-1)','var(--chart-4)',L('买入区','Buy zone'),L('兑现区','Take-profit zone'));
   const horiz=ladderSVG(pts,zones,p,lo,hi);
   return horiz+ladderV(pts,zones,p)}
 
