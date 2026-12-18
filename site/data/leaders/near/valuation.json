@@ -1,12 +1,12 @@
 {
  "schema_version": "near-dashboard-v2.1.0",
- "as_of_utc": "2026-12-18T22:18:27Z",
+ "as_of_utc": "2026-12-18T23:18:34Z",
  "stale": false,
  "source": "Binance Spot NEARUSDT + V2.1 scenarios",
- "raw_hash": "sha256:2af88783270f3ca858e80a575922d954813a291944b36c7476444b57d238304e",
- "p0_usd": 2.366,
+ "raw_hash": "sha256:a9ac96d441926de23f47cc57715ea4a07c7e41db6be38d0a132e1f0dedfe92f8",
+ "p0_usd": 2.34,
  "ev_2029_usd": 5.0335,
- "ev_multiple": 2.1274,
+ "ev_multiple": 2.1511,
  "ev_zero_tail_sensitivity_usd": 5.6095,
  "review_line_3to1_usd": 1.47,
  "review_line_formula": "(W + 3 * T) / 4",
@@ -15,26 +15,26 @@
   "min_weak_bull_vs_tail_odds": 3.0
  },
  "odds": {
-  "weak_bull_vs_tail": 0.7822,
-  "base_vs_tail": 2.8676,
-  "ev_vs_tail": 1.6507,
-  "weak_bull_vs_fund_floor": 0.589
+  "weak_bull_vs_tail": 0.8113,
+  "base_vs_tail": 2.9308,
+  "ev_vs_tail": 1.694,
+  "weak_bull_vs_fund_floor": 0.6085
  },
  "horizon_annualized_dual_basis": {
   "2028-04-30": {
    "years": 1.3662,
-   "arithmetic_ev_annualized_pct": 73.77,
-   "geometric_log_annualized_pct": 35.86
+   "arithmetic_ev_annualized_pct": 75.18,
+   "geometric_log_annualized_pct": 36.97
   },
   "2029-04-30": {
    "years": 2.3655,
-   "arithmetic_ev_annualized_pct": 37.59,
-   "geometric_log_annualized_pct": 19.36
+   "arithmetic_ev_annualized_pct": 38.24,
+   "geometric_log_annualized_pct": 19.92
   },
   "2030-04-30": {
    "years": 3.3648,
-   "arithmetic_ev_annualized_pct": 25.15,
-   "geometric_log_annualized_pct": 13.25
+   "arithmetic_ev_annualized_pct": 25.56,
+   "geometric_log_annualized_pct": 13.62
   }
  },
  "model_a": {
@@ -42,7 +42,7 @@
   "weak_bull_odds_ge_3x": false,
   "status_label": "VALUATION_CONDITION_NOT_MET"
  },
- "p0_observed_at_utc": "2026-12-18T22:18:27Z",
+ "p0_observed_at_utc": "2026-12-18T23:18:34Z",
  "price_levels": {
   "model": "core-unified-1.1",
   "buy": [
@@ -106,14 +106,14 @@
   "z1_binding": "赔率 3:1 线",
   "zone": "Z2",
   "zone_name": "低估区",
-  "pct_to_z1_top": -31.47,
+  "pct_to_z1_top": -30.71,
   "next_buy": 1.6214
  },
  "unified": {
   "zone": "Z2",
   "zone_name": "低估区",
   "z1_top": 1.62137205,
-  "pct_to_z1_top": -0.31472018174133565,
+  "pct_to_z1_top": -0.3071059615384615,
   "d_used": 0.9518293999999999,
   "sens_deep": {
    "btc": 35700,
@@ -129,11 +129,11 @@
    "text": "受限（宏观逆风 · R4 结构红）"
   },
   "ev": 5.0335,
-  "ev_multiple": 2.1274302620456464,
-  "odds_w_d": 0.8938101244644737,
-  "tail_cover": 1.6506806930693068,
-  "ann_arith": 0.3751294391783184,
-  "ann_geo": 0.19324550246595917,
+  "ev_multiple": 2.1510683760683764,
+  "odds_w_d": 0.9292805941863341,
+  "tail_cover": 1.6940251572327047,
+  "ann_arith": 0.3815561543226944,
+  "ann_geo": 0.19882217672161207,
   "D": {
    "btc_stress": 38200,
    "btc_move": -0.14814609160729897,
@@ -194,7 +194,7 @@
     "weight": 0.2,
     "price": 0.75,
     "price_raw": 0.75,
-    "vs_now": 0.3169907016060862
+    "vs_now": 0.32051282051282054
    },
    {
     "id": "weak",
@@ -202,7 +202,7 @@
     "weight": 0.45,
     "price": 3.63,
     "price_raw": 3.63,
-    "vs_now": 1.5342349957734571
+    "vs_now": 1.5512820512820513
    },
    {
     "id": "base",
@@ -210,7 +210,7 @@
     "weight": 0.25,
     "price": 7.0,
     "price_raw": 7.0,
-    "vs_now": 2.9585798816568047
+    "vs_now": 2.9914529914529915
    },
    {
     "id": "bull",
@@ -218,7 +218,7 @@
     "weight": 0.1,
     "price": 15.0,
     "price_raw": 15.0,
-    "vs_now": 6.3398140321217245
+    "vs_now": 6.410256410256411
    }
   ],
   "take_profit": [
