@@ -192,27 +192,25 @@ def pulse(p0, peak_date, peak_usd, today):
 
 
 def gate(red_team):
-    return "BLOCKING" if any(r.get("light") == "RED" for r in red_team) else "NON_BLOCKING"
+    """结构型红灯（R4 客户端集中度，U2）只折价和限制许可，不单点否决：不计入 BLOCKING。"""
+    return "BLOCKING" if any(r.get("light") == "RED" and not r.get("structural") for r in red_team) else "NON_BLOCKING"
 
 
-def price_levels(cfg, p0=None):
-    """价格轴：全部由 V2.1 情景参数推出（不另加假设）。
-    买入档 = 弱牛对尾部赔率 3 / 4 / 5 : 1 对应的价格 (W + k·T) / (k + 1)；EV 2 倍线 = EV / 2；
-    卖出价 = 弱牛 / EV / 基准 / 乐观四个情景目标（2029-04）；尾部 $0.75 以下 = 跌破模型最坏情景。"""
-    W, B, T = _sc(cfg, "weak_bull")["target_usd"], _sc(cfg, "base")["target_usd"], _sc(cfg, "tail")["target_usd"]
-    bull = _sc(cfg, "bull")["target_usd"]
-    ev = sum(s["prob"] * s["target_usd"] for s in cfg["scenarios_2029_04"])
-    buy = [{"id": f"buy_{k}", "k": k, "price": round((W + k * T) / (k + 1), 4), "rule": f"弱牛对尾部 {k} : 1"} for k in (3, 4, 5)]
-    sell = [{"id": "sell_weak_bull", "price": W, "rule": "弱牛情景目标"},
-            {"id": "sell_ev", "price": round(ev, 4), "rule": "情景加权 EV（EV/P = 1）"},
-            {"id": "sell_base", "price": B, "rule": "基准情景目标", "range": _sc(cfg, "base")["target_range_usd"]},
-            {"id": "sell_bull", "price": bull, "rule": "乐观情景目标", "range": _sc(cfg, "bull")["target_range_usd"]}]
-    out = {"buy": buy, "ev_2x_line": round(ev / 2, 4), "sell": sell, "tail": T, "fund_floor": cfg["thresholds"]["fundamental_floor_usd"],
-           "buy_zone_top": buy[0]["price"], "sell_zone_bottom": W}
+def price_levels(cfg, p0=None, uc=None):
+    """价格轴（core-unified-1.0）：只放区位线 + 3 / 5 / 8 : 1 挂单档 + 止盈档，全部由统一价格尺 core/leaders/unified 算出（uc = NEAR 的统一卡）。
+    不再把弱牛 / EV / 基准 / 乐观四个 2029 情景价当卖出价（它们是情景锚，只在情景表里出现，不是挂单价）。
+    buy = 对压力底 D 的 3 / 5 / 8 : 1 赔率线；zone_lines = Z1 上沿 / EV÷2 / EV÷1.25 / EV；take_profit = Z4 / Z5 线 + 过热信号档（price = null）。"""
+    if uc is None:
+        raise ValueError("price_levels 需要统一价格尺的 NEAR 卡（uc）")
+    r4 = lambda x: None if x is None else round(x, 4)
+    ln = uc["lines"]
+    buy = [{"id": f"buy_{t['odds']}", "k": t["odds"], "price": r4(t["price"]), "rule": f"弱牛对压力底 {t['odds']} : 1"} for t in uc["tiers"]]
+    zl = {"z1_top": r4(ln["z1_top"]), "ev_half": r4(ln["ev_half"]), "ev_125": r4(ln["ev_125"]), "ev": r4(ln["ev"])}
+    tp = [{"tier": t["tier"], "price": r4(t["price"]), "rule": t["rule"]} for t in uc["take_profit"]]
+    out = {"model": "core-unified-1.0", "buy": buy, "zone_lines": zl, "take_profit": tp, "stress_floor": r4(uc["D"]["used"]),
+           "stress_floor_deep": r4(uc["D_deep"]["used"]), "fund_floor": cfg["thresholds"]["fundamental_floor_usd"],
+           "z1_binding": ln.get("z1_binding"), "zone": uc["zone"], "zone_name": uc["zone_name"]}
     if p0:
-        zone = "BELOW_TAIL" if p0 < T else "BUY" if p0 <= buy[0]["price"] else "SELL" if p0 >= W else "WATCH"
         nb = next((b for b in buy if p0 > b["price"]), None)
-        ns = next((s for s in sell if p0 < s["price"]), None)
-        out.update(zone=zone, pct_to_buy_zone=round((buy[0]["price"] / p0 - 1) * 100, 2), pct_to_first_sell=round((W / p0 - 1) * 100, 2),
-                   next_buy=nb and nb["price"], next_sell=ns and ns["price"])
+        out.update(pct_to_z1_top=round((zl["z1_top"] / p0 - 1) * 100, 2), next_buy=nb and nb["price"])
     return out

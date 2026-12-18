@@ -10,6 +10,9 @@ import leaders_engine as E          # noqa: E402
 import leaders_events as EV         # noqa: E402
 import leaders_sources as S         # noqa: E402
 import leaders_research as RS       # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "unified"))
+import core_unified_calc as U       # noqa: E402
+UP = json.load(open(os.path.join(HERE, "unified", "core_unified_params.json"), encoding="utf-8"))
 
 DATA = os.environ.get("LP_DATA") or os.path.join(ROOT, "data")
 OUT = os.environ.get("LEADERS_OUT") or os.path.join(DATA, "leaders")
@@ -143,7 +146,7 @@ def build_r_layer(asset, now, rev, cl, block_age):
             c4 = asset["r4"]
             if cl:
                 a = cl["agave_pct"]
-                r["status"] = "RED" if a > c4["red_above_pct"] else "YELLOW" if a > c4["yellow_above_pct"] else "GREEN"
+                r["status"] = "RED" if a >= c4["red_above_pct"] else "YELLOW" if a >= c4["yellow_above_pct"] else "GREEN"
                 r["reading"] = f"Agave 系 {a:.2f}%（质押加权，按版本号推断；Firedancer 系 {cl['firedancer_pct']:.2f}%）；基线 {c4['baseline_pct']}%（{c4['baseline_date']}）"
                 if r["is_known_structural"] and r["status"] != "RED":
                     rem.append({"id": "R4_CLEARED", "level": "high", "text": f"R4 客户端多样性已降到 {a:.2f}%（红线 {c4['red_above_pct']}%）：结构红灯自动解除、仓位上限折减随之取消，请复核是否改成动态灯"})
@@ -293,7 +296,7 @@ def one_liner(x, nxt_label, pct, mult):
             return "命中致命候选事件：仓位压到上限 1/3 以内，48 小时内人工确认或解除（" + "、".join(f.get("label", f.get("id", "")) for f in x["fatal"]) + "）"
         return "新变红的动态红灯 ≥ 2：冻结加仓，重审论点"
     if st == "TAKE_PROFIT_ZONE":
-        return "现价进入过热 / 目标区：按档分批止盈（${:.0f} 卖 1/3 · ${:.0f} 再卖 1/3 · ${:.0f} 起余下一半）".format(*a["take_profit_tiers"])
+        return "现价进入过热 / 兑现区：按档分批止盈（${:.2f} 卖 1/3 · ${:.2f} 再卖 1/3 · 余下一半看 Z5 + 过热 ≥ 4/6 信号）".format(*a["take_profit_tiers"][:2])
     if st == "LEFT_VALUE_ZONE":
         hit = [t for t in x["tiers"] if t["trigger_price"] >= x["res"]["price_for_state"]]
         w = (f"，已触及第 1–{hit[-1]['tier']} 档，累计可加到 {sum(t['base_weight_pct'] for t in hit) * mult:g}%（基准 {sum(t['base_weight_pct'] for t in hit)}% × {mult}）" if hit and hit[-1]["tier"] > 1 else (f"，第 1 档可加 {hit[0]['base_weight_pct'] * mult:g}%" if hit and mult is not None else "")) if mult is not None else ""
@@ -315,8 +318,9 @@ def project(x, snap, gen, valid, event):
     rr = E.rr_adj(p, a)
     x["rr"], x["fs"] = rr, fs
     tiers = [{"tier": t["tier"], "name": t["name"], "trigger_price": asset["tier_trigger_prices"][i], "rr_adj": t["rr_adj"], "base_weight_pct": t["base_weight_pct"]} for i, t in enumerate(asset["left_tiers"])]
-    for t, calc in zip(tiers, [E.tier_price(t["rr_adj"], a) for t in tiers]):
-        assert abs(t["trigger_price"] - calc) < 0.011, f"台阶触发价与公式不符 {t} {calc}"
+    uc_t = U.scenario_card(asset["symbol"], UP["assets"][asset["symbol"]], UP, UP["global"])["tiers"]       # 档位价 = 统一价格尺 (W + k·D)/(k + 1)；第 3 档不套 0.2P 保护（engine.tier_price 在这里会给 43.75）
+    for t, calc in zip(tiers, uc_t):
+        assert abs(t["trigger_price"] - calc["price"]) < 0.011 and t["rr_adj"] == calc["odds"], f"台阶触发价与统一价格尺不符 {t} {calc}"
     E.validate_weights(tiers)
     mult = x["mref"]["multiplier"]
     for t in tiers:
@@ -331,6 +335,20 @@ def project(x, snap, gen, valid, event):
     pg["effective_cap_pct"] = None if mult is None else pg["effective_cap_pct"]
     pg["macro_multiplier"] = mult
     hot = E.overheat_count(x["sig"])
+    uc0 = U.scenario_card(asset["symbol"], UP["assets"][asset["symbol"]], UP, UP["global"])             # 冻结快照读数：配置锚点必须与统一价格尺一致
+    for k, want in (("bear_floor", uc0["D"]["used"]), ("stress_floor", uc0["D_deep"]["used"]), ("weak_bull", uc0["weak"]), ("ev_target", uc0["ev"]),
+                    ("take_profit_tiers", None)):
+        got = a[k]
+        if k == "take_profit_tiers":
+            assert [round(t, 2) for t in got] == [round(uc0["lines"]["ev_125"], 2), round(uc0["lines"]["ev"], 2)], f"止盈档与区位线不符 {got}"
+        else:
+            assert abs(got - want) < 0.011, f"锚点 {k}={got} 与统一价格尺 {want:.4f} 不符"
+    uc = U.scenario_card(asset["symbol"], UP["assets"][asset["symbol"]], UP, UP["global"], live=p) if p else None
+    reds = [r for r in x["rl"] if r["status"] == "RED"]
+    perm = U.permission(x["mref"]["btc_regime"] == "HEADWIND_ALERT", [f"{r['rule_id']} 结构红" for r in reds if r["is_known_structural"]], len(x["fatal"]), len(reds))
+    unified = uc and {**U.chips(uc), "permission": perm, "ev": uc["ev"], "ev_multiple": uc["ev_multiple"], "odds_w_d": uc["odds_w_d"], "tail_cover": uc["tail_cover"],
+                      "ann_arith": uc["ann_arith"], "ann_geo": uc["ann_geo"], "D": uc["D"], "D_deep": uc["D_deep"], "sensitivity": uc["sensitivity"],
+                      "implied_shares": uc["implied_shares"], "scenarios": uc["scenarios"], "client": uc["client"], "lines": uc["lines"], "model_version": UP["schema_version"]}
     return {
         "schema_version": CFG["schema_version"], "snapshot_id": snap, "asset_id": asset["asset_id"], "symbol": asset["symbol"], "name": asset["name"],
         "protocol_id": asset["protocol_id"], "quote_currency": "USD", "sector_label": asset["sector_label"], "generated_at_utc": gen, "valid_until_utc": valid,
@@ -344,6 +362,7 @@ def project(x, snap, gen, valid, event):
                       "computed": {"rr_adj": E.r2(rr), "rr_display": E.rr_display(rr), "rr_stress_ref": E.r2(E.rr_stress_ref(p, a)) if p else None,
                                    "ev_multiple": E.r2(ev_mult), "floor_status": fs, "pct_to_next_trigger": E.r2(pct), "next_trigger_label": nl, "next_trigger_price": nt},
                       "left_tiers": tiers},
+        "unified": unified,
         "r_layer_thesis": x["rl"],
         "s_layer_buckets": x["buckets"],
         "overheat": {"hit": hot[0], "known": hot[1], "total": x["cfg"]["overheat"]["total"], "need": x["cfg"]["overheat"]["need"],
@@ -368,8 +387,8 @@ def summary_item(c):
             "one_liner": d["one_liner"], "macro_label": c["macro_ref"]["label"],
             "cap_pct": d["position_guidance"]["effective_cap_pct"],
             "tp_tiers": v["anchors"]["take_profit_tiers"],
-            "ladder": [[v["anchors"]["stress_floor"], "压力底"], [v["anchors"]["bear_floor"], "熊底"]] + [[t["trigger_price"], "左%d" % t["tier"]] for t in reversed(v["left_tiers"])] + [[v["anchors"]["weak_bull"], "弱牛"], [v["anchors"]["take_profit_tiers"][0], "止盈"]],
-            "has_active_event": bool(c["ai_event_card"].get("active")), "reminders": len(c["reminders"]), "valid_until_utc": c["valid_until_utc"],
+            "ladder": [[v["anchors"]["stress_floor"], "压力底"], [v["anchors"]["bear_floor"], "熊底"]] + [[t["trigger_price"], "左%d" % t["tier"]] for t in reversed(v["left_tiers"])] + [[v["anchors"]["take_profit_tiers"][0], "止盈"]],
+            "unified": c.get("unified"), "has_active_event": bool(c["ai_event_card"].get("active")), "reminders": len(c["reminders"]), "valid_until_utc": c["valid_until_utc"],
             "in_window": d["state"] in ("LEFT_VALUE_ZONE", "RIGHT_TREND_ZONE", "TAKE_PROFIT_ZONE") and c["evaluation_status"] == "VALID"}
 
 
@@ -402,7 +421,7 @@ def evidence_pack(asset):
     add("概率合计 = 1", sum(s["probability"] for s in ev.get("ev_scenarios", [])), 1.0, 0.001)
     add("网格 B 弱牛 $4.5T×1.85%÷639.43M", 4.5e12 * 0.0185 / 639.43e6, 130.19)
     add("网格 B 基准 $6.5T×2.95%÷639.43M", 6.5e12 * 0.0295 / 639.43e6, 299.88)
-    for t, rr in zip(asset["tier_trigger_prices"], (3, 5, 8)):
+    for t, rr in zip((65.46, 58.29, 50.0), (3, 5, 8)):         # 稿件（Gemini 11-20）原始档位；现行档位已按 core-unified-1.0 重算，不在这里复核
         fl = bf or 43.95
         add(f"第 {rr}:1 档触发价反推 RR", (130 - t) / max(t - fl, 0.2 * t), rr, 0.02)
     add("下行 Beta：稿件 1.68 对照稿件自身均值 −12.37 ÷ −8.42", 12.37 / 8.42, 1.68)
@@ -440,6 +459,22 @@ def publish(summary, coins, evid=None):
     shutil.rmtree(old, ignore_errors=True)
 
 
+def btc_unified(mref):
+    """BTC 卡（统一价格尺的 mvrv_bands 型）：全网成本每天读 data/l2，现价读币安现货（取不到用 l2 收盘）；许可只看宏观（PoW 无客户端灯）。"""
+    try:
+        l2 = json.load(open(os.path.join(DATA, "l2", "l2_latest.json"), encoding="utf-8"))
+        rp = next(x["value"] for k in ("levels_above", "levels_below", "levels") for x in l2.get(k, []) if x.get("key") == "rp")
+    except Exception as e:  # noqa
+        ERR.append("BTC 全网成本：" + str(e)[:80])
+        return None
+    t = safe("BTC 现价", spot, "/api/v3/ticker/price?symbol=BTCUSDT")
+    px = float(t["price"]) if t else l2["price"]
+    card = dict(U.btc_card(UP["assets"]["BTC"], UP, UP["global"], px, rp), asof=l2.get("data_date"))
+    perm = U.permission(mref["btc_regime"] == "HEADWIND_ALERT", [], 0, 0)
+    return dict(card, **U.chips(card), permission=perm, l2_date=l2.get("data_date"), l2_state=(l2.get("state") or {}).get("name_zh"),
+                price_src="币安现货" if t else "data/l2 收盘", model_version=UP["schema_version"])
+
+
 def main():
     now = utcnow()
     snap, gen = now.strftime("%Y%m%dT%H%M%SZ"), iso(now)
@@ -464,7 +499,7 @@ def main():
             evid[asset["asset_id"]] = e
     summary = {"schema_version": CFG["schema_version"], "snapshot_id": snap, "generated_at_utc": gen, "valid_until_utc": valid,
                "macro_ref": {k: mref[k] for k in ("btc_regime", "label", "multiplier", "observed_at_utc", "stale")} | {"budget_multiplier": mref["multiplier"]},
-               "items": [summary_item(c) for c in coins.values()], "errors": ERR}
+               "items": [summary_item(c) for c in coins.values()], "btc_card": btc_unified(mref), "errors": ERR}
     verify(summary, coins)
     publish(summary, coins, evid)
     print(json.dumps({"snapshot": snap, "items": [(i["symbol"], i["decision_state"], i["current_price"]) for i in summary["items"]], "errors": ERR}, ensure_ascii=False))

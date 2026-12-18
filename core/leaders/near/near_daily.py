@@ -15,6 +15,9 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, LEADERS)
 import near_model as M            # noqa: E402
 import leaders_sources as S       # noqa: E402
+sys.path.insert(0, os.path.join(LEADERS, "unified"))
+import core_unified_calc as U     # noqa: E402
+UP = json.load(open(os.path.join(LEADERS, "unified", "core_unified_params.json"), encoding="utf-8"))
 
 DATA = os.environ.get("LP_DATA") or os.path.join(ROOT, "data")
 OUT = os.environ.get("NEAR_OUT") or os.path.join(DATA, "leaders", "near")
@@ -258,17 +261,30 @@ def main():
                     rem.append("R3：NEAR/TAO、NEAR/SOL 同时创 24 个月新低且在 200 日均线下（红灯还要求持续两个季度 + Intents 份额下滑），请复核")
         if r["id"] == "R4":
             v = C.get("validators")
+            ua = UP["assets"]["NEAR"]
+            color, _disc, nk_red = U.client_grade(ua["client"], UP["global"]["client_rule"])       # U2：nearcore 唯一实现，c = 100% ≥ 2/3 → 结构红
+            x["structural"] = True
+            x["auto_checks"].append({"name": "单客户端集中度（U2）：最大单一实现质押权重 vs 本链终局门槛", "value": ua["client"]["c"], "threshold": ua["client"]["finality_threshold"],
+                                     "impl": ua["client"]["impl"], "light": color.upper(), "discount": UP["global"]["client_rule"]["discount"][color]})
+            if color == "red":
+                x["light"] = "RED"
+            if nk_red:
+                x["auto_checks"].append({"name": "实体级中本聪 < 15（红灯子触发）", "value": ua["client"]["nakamoto"], "triggered": True})
             if v:
                 x["auto_checks"].append({"name": "账户级中本聪系数（RPC 实时，实体级 ≤ 账户级）", "value": v["account_level_nakamoto"],
                                          "top5_stake_pct": v["top5_stake_pct"], "entity_level_manual": BASE["governance_and_security_metrics"]["entity_clustered_nakamoto"],
                                          "stale": bool(C["stale"].get("validators"))})
-                if (v["account_level_nakamoto"] < 8 or v["top5_stake_pct"] > 50) and not C["stale"].get("validators"):
-                    x["light"] = "RED"
-                elif v["account_level_nakamoto"] < BASE["governance_and_security_metrics"]["account_level_nakamoto"]:
+                if v["account_level_nakamoto"] < BASE["governance_and_security_metrics"]["account_level_nakamoto"]:
                     rem.append(f"R4：账户级中本聪系数从 10 降到 {v['account_level_nakamoto']}，实体级（人工 9）需要重新合并核对")
         x["gate_status"] = "BLOCKING" if x["light"] == "RED" else "NON_BLOCKING"
         rt.append(x)
     gate = M.gate(rt)
+
+    # ---- 统一价格尺（core-unified-1.0）：压力底 D 按冻结快照，现价驱动区位；许可 = U6
+    uc = U.scenario_card("NEAR", UP["assets"]["NEAR"], UP, UP["global"], live=p0) if p0 else None
+    up_ = upstream()
+    reds = [r for r in rt if r["light"] == "RED"]
+    perm = U.permission(up_.get("macro_regime") == "HEADWIND_ALERT", [f"{r['id']} 结构红" for r in reds if r.get("structural")], 0, len(reds))
 
     # ---- 六份 API
     supply = {"s0": ms["supply_s0_2026_11_21"], "s0_as_of": "2026-11-21", "s2029_path_a": ms["supply_s2029_path_a"],
@@ -280,7 +296,10 @@ def main():
     yields = {"holder_classes": ["unstaked", "native_5pct", "lst_overlay_5pct", "etf_nrr_9952"], "path": "HSP-029 Path A",
               "by_year": M.holder_yields(cfg), "basis_note": "相对全网供给份额的年变化；NRR 每份额 NEAR 数增长单列（未扣全网稀释），两者不是一回事。",
               "nrr_as_of": {"holdings": lu["bitwise_nrr_etf"]["holdings_as_of"], "staking": lu["bitwise_nrr_etf"]["staking_as_of"], "nav": lu["bitwise_nrr_etf"]["product_details_as_of"]}}
-    valuation = {**(val or {"p0_usd": None}), "p0_observed_at_utc": live.get("observed_at_utc"), "price_levels": M.price_levels(cfg, p0),
+    valuation = {**(val or {"p0_usd": None}), "p0_observed_at_utc": live.get("observed_at_utc"), "price_levels": M.price_levels(cfg, p0, uc) if uc else None,
+                 "unified": uc and {**U.chips(uc), "permission": perm, "ev": uc["ev"], "ev_multiple": uc["ev_multiple"], "odds_w_d": uc["odds_w_d"], "tail_cover": uc["tail_cover"],
+                                    "ann_arith": uc["ann_arith"], "ann_geo": uc["ann_geo"], "D": uc["D"], "D_deep": uc["D_deep"], "sensitivity": uc["sensitivity"], "implied_shares": uc["implied_shares"],
+                                    "client": uc["client"], "model_version": UP["schema_version"], "macro_label": up_.get("label")},
                  "scenarios_2029_04": [{k: s.get(k) for k in ("id", "label", "prob", "target_usd", "target_range_usd", "revenue_bridge_2029", "non_cf_premium_share")} for s in cfg["scenarios_2029_04"]],
                  "audit_2026_11_21": {k: audit[k] for k in ("p0_usd", "ev_multiple", "odds", "model_a")},
                  "disclaimer": BASE["compliance"]["disclaimer"]}
@@ -337,7 +356,7 @@ def main():
     json.dump(page, open(os.path.join(OUT, "page.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     v = val or {}
     print(f"[NEAR V2.1] {iso(now)}  P0={p0}  EV/P0={v.get('ev_multiple')}  弱牛/尾部={v.get('odds', {}).get('weak_bull_vs_tail')}:1  "
-          f"3:1 线=${v.get('review_line_3to1_usd')}  滚动 90d 年化={roll and roll['annualized_usd']}  gate={gate}")
+          f"Z1 上沿=${(uc or {}).get('lines', {}).get('z1_top')}  滚动 90d 年化={roll and roll['annualized_usd']}  gate={gate}")
     print("  R1–R5:", ", ".join(f"{r['id']}={r['light']}" for r in rt), "| 模型 A:", v.get("model_a", {}).get("status_label"))
     if val:
         print("  双口径年化:", json.dumps(val["horizon_annualized_dual_basis"], ensure_ascii=False))
