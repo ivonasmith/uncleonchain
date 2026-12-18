@@ -1,5 +1,20 @@
 [
  {
+  "version": "2026.12.18.4",
+  "date": "2026-12-18",
+  "notify": true,
+  "title_zh": "龙头选币：价格轴改对数刻度，补上 2029 情景轨道与四档止盈",
+  "title_en": "Leader Picks: log price ladder, 2029 scenario track, four take-profit tiers",
+  "items": [
+   {
+    "type": "data",
+    "corrections_anchor": "#rc-2026-12-18-core-unified-11",
+    "zh": "口径补充（core-unified-1.1），不是价格驱动：价格轴改对数刻度，范围覆盖尾部到乐观情景（SOL 约 $20–$500，NEAR 约 $0.7–$16）；色带上方新增灰色「2029 情景」轨道，四档情景锚用空心菱形标出，悬停显示扣折价前原值和「概率为模型假设」。止盈改四档各兑现 25%：EV÷1.25、EV、基准情景锚、乐观情景锚（SOL 163.10 / 203.88 / 262.50 / 459.38；NEAR 4.03 / 5.03 / 7.00 / 15.00），信号档改为「Z5 内过热 ≥4/6 → 下一档提前执行」；规则写进引擎：只有高于 EV 的情景锚能进兑现档，弱牛 / 尾部永远不能。卡片「EV / P」下新增可折叠情景表。压力底、挂单档、现价和标注不变。",
+    "en": "Rule clarification (core-unified-1.1), not a price move: the price ladder is now log-scaled and spans tail to bull (SOL ~$20–$500, NEAR ~$0.7–$16); a grey '2029 scenarios' track above the bands marks the four anchors with hollow diamonds (hover: pre-haircut value; probabilities are model assumptions). Take-profit is four tiers of 25%: EV÷1.25, EV, base anchor, bull anchor (SOL 163.10 / 203.88 / 262.50 / 459.38; NEAR 4.03 / 5.03 / 7.00 / 15.00); the signal tier becomes 'overheat ≥4/6 inside Z5 → run the next tier early'. The engine enforces it: only scenario anchors above EV can be tiers; weak bull / tail never. Cards get a collapsible scenario table under EV / P. Stress floor, bids, spot and labels unchanged."
+   }
+  ]
+ },
+ {
   "version": "2026.12.18.3",
   "date": "2026-12-18",
   "notify": true,
