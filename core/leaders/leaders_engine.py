@@ -75,20 +75,24 @@ def overheat_count(sig):
 
 
 def next_trigger(p, state, a, tiers):
-    """下一动作价：左侧第 N 档（现价之下最近的一档），否则 条件未齐，否则上方第一档兑现价。"""
+    """下一动作价：左侧第 N 档（现价之下最近的一档），否则 条件未齐，否则上方第一档兑现价。
+    止盈只挂在区位线（tier 1–2）和过热信号档（tier 3，price = null）上，不挂在 2029 情景锚上。"""
     if state in ("INSUFFICIENT_DATA", "VETO_OR_BREACH"):
         return None, None
+    sig = a.get("take_profit_signal")
+    n_priced = len(a["take_profit_tiers"])
+    up = [x for x in a["take_profit_tiers"] if x > p]
     if state == "TAKE_PROFIT_ZONE":
-        up = [x for x in a["take_profit_tiers"] if x > p]
-        return (f"止盈第{len(a['take_profit_tiers']) - len(up) + 1}档 (${up[0]:.0f})", up[0]) if up else (None, None)
+        if up:
+            return f"止盈第{n_priced - len(up) + 1}档 (${up[0]:.2f})", up[0]
+        return (f"止盈第{sig['tier']}档（{sig['rule']}，信号档）", None) if sig else (None, None)
     below = [t for t in tiers if t["trigger_price"] < p]
     if below:
         t = max(below, key=lambda x: x["trigger_price"])
         return f"左侧第{t['tier']}档 (${t['trigger_price']:.2f})", t["trigger_price"]
     if state == "LEFT_VALUE_ZONE":
         return None, None
-    up = [x for x in a["take_profit_tiers"] if x > p]
-    return (f"止盈 (${up[0]:.0f})", up[0]) if up else (None, None)
+    return (f"止盈 (${up[0]:.2f})", up[0]) if up else (None, None)
 
 
 def evaluate(inp, cfg, prev_state=None):
@@ -138,7 +142,7 @@ def evaluate(inp, cfg, prev_state=None):
     need = cfg["overheat"]["need"]
     if hz(tp[0], "TAKE_PROFIT_ZONE", True):
         reasons.append("TARGET_TIER")
-    elif p >= a["weak_bull"] and n_hot >= need:
+    elif p >= a["ev_target"] and n_hot >= need:     # 第 3 档信号档：Z5（现价 ≥ EV）且过热 ≥ 4/6（core-unified-1.0；原先挂在弱牛情景价上）
         reasons.append("OVERHEAT_GE_4_OF_6")
     if reasons:
         return dict(out, state="TAKE_PROFIT_ZONE", reason_codes=reasons, overheat=[n_hot, n_all])

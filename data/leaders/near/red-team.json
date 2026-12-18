@@ -1,9 +1,9 @@
 {
  "schema_version": "near-dashboard-v2.1.0",
- "as_of_utc": "2026-12-18T12:18:29Z",
+ "as_of_utc": "2026-12-18T12:55:29Z",
  "stale": false,
  "source": "near_baseline_v2.1.json frozen R1–R5 + auto checks",
- "raw_hash": "sha256:9befd4ffe254b61c878f8174bc268a197125dda96a805a20e44af1a808369fda",
+ "raw_hash": "sha256:6e92a63fc8e4d45177aa16a6de9f06873e63f7253bceb20d1f33d5acb6a8cdba",
  "overall_gate_status": "NON_BLOCKING",
  "rules": [
   {
@@ -59,14 +59,27 @@
   {
    "id": "R4",
    "name": "Sovereign Credit, Cross-Chain & Decentralization",
-   "light": "YELLOW",
+   "light": "RED",
    "frozen_light": "YELLOW",
-   "gate_status": "NON_BLOCKING",
+   "gate_status": "BLOCKING",
    "yellow_trigger": "Active validators shrink >20% QoQ or Nakamoto 8-12; OR non-fund-loss AI/TEE security incident pending 3rd-party audit.",
    "red_trigger": "Mainnet outage >1h; OR MPC/Omnibridge loss >$10M; OR entity Nakamoto <8 or top 5 >50%; OR severe confidential-inference key breach.",
    "evidence": "Entity Nakamoto = 9 (0.0287pp above <8 red line); Oct 1 BSC Omni Bridge $3.8M (<$10M) recovered in full Oct 3; Nov 8 SGLang/IronClaw incident updated Nov 25, awaiting public 3rd-party audit.",
    "as_of": "2026-12-17",
    "auto_checks": [
+    {
+     "name": "单客户端集中度（U2）：最大单一实现质押权重 vs 本链终局门槛",
+     "value": 1.0,
+     "threshold": 0.6667,
+     "impl": "nearcore（唯一实现）",
+     "light": "RED",
+     "discount": 0.125
+    },
+    {
+     "name": "实体级中本聪 < 15（红灯子触发）",
+     "value": 9,
+     "triggered": true
+    },
     {
      "name": "账户级中本聪系数（RPC 实时，实体级 ≤ 账户级）",
      "value": 9,
@@ -74,7 +87,8 @@
      "entity_level_manual": 9,
      "stale": false
     }
-   ]
+   ],
+   "structural": true
   },
   {
    "id": "R5",

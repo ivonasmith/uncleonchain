@@ -1,0 +1,441 @@
+{
+ "SOL": {
+  "symbol": "SOL",
+  "model": "scenario_ev",
+  "asof": "2026-12-17",
+  "price": 56.11,
+  "btc_close": 44843.37,
+  "client": {
+   "color": "red",
+   "discount": 0.125,
+   "nakamoto_red": false,
+   "impl": "Agave 家族",
+   "c": 0.8128,
+   "c_site_1205": 0.8141,
+   "finality_threshold": 0.6,
+   "threshold_note": "Alpenglow 两轮慢速终局 ≥60%",
+   "nakamoto": null
+  },
+  "scenarios": [
+   {
+    "id": "tail",
+    "name": "极端尾部",
+    "weight": 0.15,
+    "price": 21.875,
+    "vs_now": 0.3898592051327749
+   },
+   {
+    "id": "weak",
+    "name": "压力弱牛",
+    "weight": 0.35,
+    "price": 113.75,
+    "vs_now": 2.0272678666904294
+   },
+   {
+    "id": "base",
+    "name": "基准",
+    "weight": 0.35,
+    "price": 262.5,
+    "vs_now": 4.678310461593299
+   },
+   {
+    "id": "bull",
+    "name": "乐观",
+    "weight": 0.15,
+    "price": 459.375,
+    "vs_now": 8.187043307788272
+   }
+  ],
+  "ev": 203.875,
+  "ev_multiple": 3.633487791837462,
+  "years": 2.3698630136986303,
+  "ann_arith": 0.7236027187730594,
+  "ann_geo": 0.5003543860527933,
+  "D": {
+   "btc_stress": 38200,
+   "btc_move": -0.14814609160729897,
+   "beta_route": 44.746843667483056,
+   "ratio_route": 43.0705,
+   "used": 43.0705,
+   "binding": "比值路径"
+  },
+  "D_deep": {
+   "btc_stress": 35700,
+   "btc_move": -0.2038956929418998,
+   "beta_route": 40.47071711856402,
+   "ratio_route": 40.25175,
+   "used": 40.25175,
+   "binding": "比值路径"
+  },
+  "tail": 21.875,
+  "weak": 113.75,
+  "odds_w_d": 4.420414893209097,
+  "tail_cover": 4.3161968745435955,
+  "lines": {
+   "p3": 60.740375,
+   "pT": 82.54166666666667,
+   "ev_half": 101.9375,
+   "ev_125": 163.1,
+   "ev": 203.875,
+   "z1_top": 60.740375,
+   "z1_binding": "赔率 3:1 线"
+  },
+  "zone": "Z1",
+  "zone_name": "深水区",
+  "pct_to_z1_top": 0.08252316877561938,
+  "tiers": [
+   {
+    "tier": 1,
+    "odds": 3,
+    "price": 60.740375
+   },
+   {
+    "tier": 2,
+    "odds": 5,
+    "price": 54.85041666666667
+   },
+   {
+    "tier": 3,
+    "odds": 8,
+    "price": 50.92377777777778
+   }
+  ],
+  "take_profit": [
+   {
+    "tier": 1,
+    "price": 163.1,
+    "rule": "进入 Z4（EV/1.25）"
+   },
+   {
+    "tier": 2,
+    "price": 203.875,
+    "rule": "进入 Z5（现价 ≥ 2029 全情景期望）"
+   },
+   {
+    "tier": 3,
+    "price": null,
+    "rule": "Z5 且过热信号 ≥4/6"
+   }
+  ],
+  "sensitivity": [
+   {
+    "btc": 35700,
+    "D": 40.25175,
+    "z1_top": 58.6263125,
+    "zone_now": "Z1"
+   },
+   {
+    "btc": 38200,
+    "D": 43.0705,
+    "z1_top": 60.740375,
+    "zone_now": "Z1"
+   },
+   {
+    "btc": 40833,
+    "D": 46.0392075,
+    "z1_top": 62.966905625,
+    "zone_now": "Z1"
+   }
+  ],
+  "implied_shares": {
+   "weak": {
+    "total_deck": 4500000000000.0,
+    "implied_share_pre_discount": 0.018472422222222222,
+    "vs_1120": -0.068460805737659
+   },
+   "base": {
+    "total_deck": 6500000000000.0,
+    "implied_share_pre_discount": 0.029512153846153848,
+    "vs_1120": 0.4882578843244503
+   },
+   "bull": {
+    "total_deck": 8000000000000.0,
+    "implied_share_pre_discount": 0.04196259375,
+    "vs_1120": 1.1161166792738273
+   }
+  }
+ },
+ "NEAR": {
+  "symbol": "NEAR",
+  "model": "scenario_ev",
+  "asof": "2026-12-17",
+  "price": 2.234,
+  "btc_close": 44843.37,
+  "client": {
+   "color": "red",
+   "discount": 0.125,
+   "nakamoto_red": true,
+   "impl": "nearcore（唯一实现）",
+   "c": 1.0,
+   "finality_threshold": 0.6667,
+   "threshold_note": "BFT 2/3",
+   "nakamoto": 9
+  },
+  "scenarios": [
+   {
+    "id": "tail",
+    "name": "极端尾部",
+    "weight": 0.2,
+    "price": 0.75,
+    "vs_now": 0.3357206803939123
+   },
+   {
+    "id": "weak",
+    "name": "压力弱牛（AI 落空）",
+    "weight": 0.45,
+    "price": 3.63,
+    "vs_now": 1.6248880931065353
+   },
+   {
+    "id": "base",
+    "name": "基准",
+    "weight": 0.25,
+    "price": 7.0,
+    "vs_now": 3.1333930170098476
+   },
+   {
+    "id": "bull",
+    "name": "乐观",
+    "weight": 0.1,
+    "price": 15.0,
+    "vs_now": 6.714413607878245
+   }
+  ],
+  "ev": 5.0335,
+  "ev_multiple": 2.25313339301701,
+  "years": 2.3698630136986303,
+  "ann_arith": 0.40884702155204367,
+  "ann_geo": 0.22250336894397837,
+  "D": {
+   "btc_stress": 38200,
+   "btc_move": -0.14814609160729897,
+   "beta_route": 1.8103732881270964,
+   "ratio_route": 0.9518293999999999,
+   "used": 0.9518293999999999,
+   "binding": "比值路径"
+  },
+  "D_deep": {
+   "btc_stress": 35700,
+   "btc_move": -0.2038956929418998,
+   "beta_route": 1.6509561881187786,
+   "ratio_route": 0.8895369,
+   "used": 0.8895369,
+   "binding": "比值路径"
+  },
+  "tail": 0.75,
+  "weak": 3.63,
+  "odds_w_d": 1.0887786695467825,
+  "tail_cover": 1.886455525606469,
+  "lines": {
+   "p3": 1.62137205,
+   "pT": 2.1778333333333335,
+   "ev_half": 2.51675,
+   "ev_125": 4.0268,
+   "ev": 5.0335,
+   "z1_top": 1.62137205,
+   "z1_binding": "赔率 3:1 线"
+  },
+  "zone": "Z2",
+  "zone_name": "低估区",
+  "pct_to_z1_top": -0.27422916293643695,
+  "tiers": [
+   {
+    "tier": 1,
+    "odds": 3,
+    "price": 1.62137205
+   },
+   {
+    "tier": 2,
+    "odds": 5,
+    "price": 1.3981911666666667
+   },
+   {
+    "tier": 3,
+    "odds": 8,
+    "price": 1.249403911111111
+   }
+  ],
+  "take_profit": [
+   {
+    "tier": 1,
+    "price": 4.0268,
+    "rule": "进入 Z4（EV/1.25）"
+   },
+   {
+    "tier": 2,
+    "price": 5.0335,
+    "rule": "进入 Z5（现价 ≥ 2029 全情景期望）"
+   },
+   {
+    "tier": 3,
+    "price": null,
+    "rule": "Z5 且过热信号 ≥4/6"
+   }
+  ],
+  "sensitivity": [
+   {
+    "btc": 35700,
+    "D": 0.8895369,
+    "z1_top": 1.5746526749999998,
+    "zone_now": "Z2"
+   },
+   {
+    "btc": 38200,
+    "D": 0.9518293999999999,
+    "z1_top": 1.62137205,
+    "zone_now": "Z2"
+   },
+   {
+    "btc": 40833,
+    "D": 1.017435861,
+    "z1_top": 1.67057689575,
+    "zone_now": "Z2"
+   }
+  ],
+  "implied_shares": {
+   "weak": {
+    "total_deck": 4500000000000.0,
+    "implied_share_pre_discount": 0.001269831619047619,
+    "vs_1120": -0.31248964859360095
+   },
+   "base": {
+    "total_deck": 6500000000000.0,
+    "implied_share_pre_discount": 0.0016952615384615384,
+    "vs_1120": -0.0821540127441589
+   },
+   "bull": {
+    "total_deck": 8000000000000.0,
+    "implied_share_pre_discount": 0.0029515714285714284,
+    "vs_1120": 0.5980354242400805
+   }
+  }
+ },
+ "BTC": {
+  "symbol": "BTC",
+  "model": "mvrv_bands",
+  "asof": "2026-12-17",
+  "price": 44843.37,
+  "realized_price": 50311.0,
+  "mvrv": 0.8913233686470157,
+  "zone": "Z1",
+  "zone_name": "深水区",
+  "lines": {
+   "mvrv_1.0": 50311.0,
+   "mvrv_1.5": 75466.5,
+   "mvrv_2.0": 100622.0,
+   "mvrv_2.5": 125777.5
+  },
+  "tiers": [
+   {
+    "name": "第一批",
+    "mvrv": [
+     0.86,
+     1.0
+    ],
+    "price": [
+     43267.46,
+     50311.0
+    ]
+   },
+   {
+    "name": "第二批",
+    "mvrv": [
+     0.79,
+     0.86
+    ],
+    "price": [
+     39745.69,
+     43267.46
+    ]
+   },
+   {
+    "name": "第三批",
+    "mvrv": [
+     0.69,
+     0.79
+    ],
+    "price": [
+     34714.59,
+     39745.69
+    ]
+   }
+  ],
+  "D": {
+   "used": 38200,
+   "deep": 35700
+  },
+  "take_profit": [
+   {
+    "tier": 1,
+    "price": 100622.0,
+    "rule": "进入 Z4（MVRV 2.0）"
+   },
+   {
+    "tier": 2,
+    "price": 125777.5,
+    "rule": "进入 Z5（MVRV 2.5）"
+   },
+   {
+    "tier": 3,
+    "price": null,
+    "rule": "L2 顶部风险区（MVRV≥2 且 价格/200 周均≥2）"
+   }
+  ],
+  "band_outcomes_2y": [
+   {
+    "band": "<0.8",
+    "median_x": 5.42,
+    "worst_x": 3.6,
+    "win": 1.0
+   },
+   {
+    "band": "0.8–0.9",
+    "median_x": 7.07,
+    "worst_x": 2.79,
+    "win": 1.0
+   },
+   {
+    "band": "0.9–1.0",
+    "median_x": 3.44,
+    "worst_x": 1.83,
+    "win": 1.0
+   },
+   {
+    "band": "1.0–1.25",
+    "median_x": 3.11,
+    "worst_x": 1.14,
+    "win": 1.0
+   },
+   {
+    "band": "1.25–1.5",
+    "median_x": 4.02,
+    "worst_x": 0.64,
+    "win": 0.96
+   },
+   {
+    "band": "1.5–2",
+    "median_x": 2.05,
+    "worst_x": 0.54,
+    "win": 0.81
+   },
+   {
+    "band": "2–2.5",
+    "median_x": 1.19,
+    "worst_x": 0.49,
+    "win": 0.61
+   },
+   {
+    "band": "2.5–3",
+    "median_x": 0.78,
+    "worst_x": 0.44,
+    "win": 0.41
+   },
+   {
+    "band": ">3",
+    "median_x": 0.52,
+    "worst_x": 0.34,
+    "win": 0.3
+   }
+  ]
+ }
+}

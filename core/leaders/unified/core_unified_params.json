@@ -1,0 +1,90 @@
+{
+  "_说明": "龙头选币 /core/ 三币统一框架参数（core-unified-1.0）。规则 U1–U6 见 core_unified_spec.md。数字口径：后端一律 UTC 完整日收盘价。改参数必须写变更日志；情景价、权重只在季度复核时改，不跟着价格改。",
+  "schema_version": "core-unified-1.0",
+  "snapshot": {
+    "asof_utc_close": "2026-12-17",
+    "btc_close": 44843.37,
+    "btc_realized_price": 50311.0,
+    "btc_mvrv_l2": 0.892,
+    "closes": {"SOL": 56.11, "NEAR": 2.234},
+    "source": "Binance 现货日线（data/leaders/near/daily_cache.json）；全网成本 = data/l2/l2_latest.json 12-17 价格 44,877.31 ÷ MVRV 0.892"
+  },
+  "global": {
+    "horizon": "2029-04-30",
+    "btc_stress": {
+      "level": 38200,
+      "label": "MVRV 0.75（本站 12-13《4 万底部带》：历史规律内的最坏情况）",
+      "rebaseline": "每月 1 日按最新全网成本 × 0.75 重算并冻结；当月不随价格漂移",
+      "deep_level": 35700,
+      "deep_label": "均衡价格（收盘跌破 3.5 万 = 熊底估值逐轮抬高的规律被打破）",
+      "sensitivity_levels": [35700, 38200, 40833]
+    },
+    "thresholds": {"odds_w_d": 3.0, "tail_cover": 2.0, "ev_multiple_z2": 2.0, "ev_multiple_z3": 1.25, "tier_odds": [3, 5, 8]},
+    "client_rule": {
+      "_说明": "U2：c = 最大单一实现的质押权重；红 = c ≥ 本链最低终局门槛；黄 = c ≥ 1/3；绿 = c < 1/3。连续 2 个月低于分档线才降档。",
+      "discount": {"red": 0.125, "yellow": 0.05, "green": 0.0},
+      "yellow_from": 0.3333,
+      "nakamoto_red_below": 15
+    },
+    "permission_rule": {
+      "PAUSE": "任一事件型红灯，或红灯 ≥2（逻辑失效线）",
+      "LIMITED": "宏观「逆风·警戒」，或任一结构型红灯",
+      "OPEN": "以上都没有"
+    }
+  },
+  "assets": {
+    "SOL": {
+      "model": "scenario_ev",
+      "name": "Solana",
+      "scenarios": [
+        {"id": "tail", "name": "极端尾部", "weight": 0.15, "price_raw": 25.0},
+        {"id": "weak", "name": "压力弱牛", "weight": 0.35, "price_raw": 130.0},
+        {"id": "base", "name": "基准", "weight": 0.35, "price_raw": 300.0},
+        {"id": "bull", "name": "乐观", "weight": 0.15, "price_raw": 525.0}
+      ],
+      "discount_already_applied": 0.0,
+      "client": {"impl": "Agave 家族", "c": 0.8128, "c_site_1205": 0.8141, "finality_threshold": 0.60, "threshold_note": "Alpenglow 两轮慢速终局 ≥60%", "nakamoto": null},
+      "beta_down": 1.367,
+      "ratio_p25": 0.0011275,
+      "ratio_p10": 0.000787,
+      "supply_2029_for_share": 639.43e6,
+      "share_1120": 0.01983,
+      "total_deck_usd": {"weak": 4.5e12, "base": 6.5e12, "bull": 8.0e12}
+    },
+    "NEAR": {
+      "model": "scenario_ev",
+      "name": "NEAR Protocol",
+      "scenarios": [
+        {"id": "tail", "name": "极端尾部", "weight": 0.20, "price_raw": 0.75},
+        {"id": "weak", "name": "压力弱牛（AI 落空）", "weight": 0.45, "price_raw": 3.63},
+        {"id": "base", "name": "基准", "weight": 0.25, "price_raw": 7.00},
+        {"id": "bull", "name": "乐观", "weight": 0.10, "price_raw": 15.00}
+      ],
+      "discount_already_applied": 0.125,
+      "client": {"impl": "nearcore（唯一实现）", "c": 1.0, "finality_threshold": 0.6667, "threshold_note": "BFT 2/3", "nakamoto": 9},
+      "beta_down": 1.280,
+      "ratio_p25": 2.4917e-05,
+      "ratio_p10": 1.9044e-05,
+      "supply_2029_for_share": 1377.4e6,
+      "share_1120": 0.001847,
+      "total_deck_usd": {"weak": 4.5e12, "base": 6.5e12, "bull": 8.0e12}
+    },
+    "BTC": {
+      "model": "mvrv_bands",
+      "name": "Bitcoin",
+      "bands": [1.0, 1.5, 2.0, 2.5],
+      "z1_tiers": [{"name": "第一批", "mvrv": [0.86, 1.0]}, {"name": "第二批", "mvrv": [0.79, 0.86]}, {"name": "第三批", "mvrv": [0.69, 0.79]}],
+      "band_outcomes_2y": [
+        {"band": "<0.8", "median_x": 5.42, "worst_x": 3.60, "win": 1.00},
+        {"band": "0.8–0.9", "median_x": 7.07, "worst_x": 2.79, "win": 1.00},
+        {"band": "0.9–1.0", "median_x": 3.44, "worst_x": 1.83, "win": 1.00},
+        {"band": "1.0–1.25", "median_x": 3.11, "worst_x": 1.14, "win": 1.00},
+        {"band": "1.25–1.5", "median_x": 4.02, "worst_x": 0.64, "win": 0.96},
+        {"band": "1.5–2", "median_x": 2.05, "worst_x": 0.54, "win": 0.81},
+        {"band": "2–2.5", "median_x": 1.19, "worst_x": 0.49, "win": 0.61},
+        {"band": "2.5–3", "median_x": 0.78, "worst_x": 0.44, "win": 0.41},
+        {"band": ">3", "median_x": 0.52, "worst_x": 0.34, "win": 0.30}
+      ]
+    }
+  }
+}

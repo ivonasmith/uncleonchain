@@ -2,6 +2,7 @@
 import datetime as dt, json, os, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "unified"))
 import leaders_engine as E, leaders_events as EV   # noqa: E402
 
 CFGALL = json.load(open(os.path.join(HERE, "leaders_config.json"), encoding="utf-8"))
@@ -25,18 +26,26 @@ def inp(price, mult=0.8, regime="NEUTRAL", **kw):
 
 
 print("— 1 数学边界")
-for p in (68.80, 65.46, 44.00, 43.95, 40.00, 30.00, 0):
+for p in (68.80, 60.74, 44.00, 43.07, 40.25, 30.00, 0):
     s, r = E.floor_status(p, a), E.rr_adj(p, a)
     print(f"  P={p}: {s} rr={r}")
-check("44.00 不发散，受 0.20P 保护（≈9.77）", abs(E.rr_adj(44.0, a) - 86 / 8.8) < 1e-9 and E.rr_adj(44.0, a) < 10)
-check("UI 封顶显示 >10:1", E.rr_display(E.rr_adj(44.0, a)) == "9.77 : 1" and E.rr_display(11.0) == ">10 : 1")
-check("43.95 / 40.00 → FLOOR_BREACHED 且 rr=null", all(E.floor_status(p, a) == "FLOOR_BREACHED" and E.rr_adj(p, a) is None for p in (43.95, 40.0)))
-check("FLOOR_BREACHED 另列压力底参考赔率", E.rr_stress_ref(40.0, a) is not None and E.rr_stress_ref(68.8, a) is None)
+check("44.00 不发散，受 0.20P 保护（≈7.88）", abs(E.rr_adj(44.0, a) - (113.75 - 44.0) / 8.8) < 1e-9 and E.rr_adj(44.0, a) < 10)
+check("UI 封顶显示 >10:1", E.rr_display(E.rr_adj(44.0, a)) == "7.93 : 1" and E.rr_display(11.0) == ">10 : 1")
+check("43.07 / 41.00 → FLOOR_BREACHED 且 rr=null", all(E.floor_status(p, a) == "FLOOR_BREACHED" and E.rr_adj(p, a) is None for p in (43.07, 41.0)))
+check("FLOOR_BREACHED 另列压力底参考赔率", E.rr_stress_ref(41.0, a) is not None and E.rr_stress_ref(68.8, a) is None)
 check("30.00 → STRESS_BREACHED 且 rr=null 且 P1", E.floor_status(30.0, a) == "STRESS_BREACHED" and E.rr_adj(30.0, a) is None and E.evaluate(inp(30.0), CFG)["state"] == "VETO_OR_BREACH")
 check("P=0 不崩溃", E.rr_adj(0, a) is None and E.floor_status(0, a) == "INVALID_PRICE" and E.pct_to(0, 65.46) is None)
-check("P>=130 目标达成，停用正向赔率", E.floor_status(130, a) == "TARGET_REACHED" and E.rr_adj(131, a) is None)
-check("68.80 → rr 2.46；距第 1 档 -4.85%", round(E.rr_adj(68.8, a), 2) == 2.46 and round(E.pct_to(68.8, 65.46), 2) == -4.85)
-check("三档触发价由公式反推 = 65.46 / 58.29 / 50.00", [E.tier_price(r, a) for r in (3, 5, 8)] == [65.46, 58.29, 50.0] == A["tier_trigger_prices"])
+check("P>=113.75 目标达成，停用正向赔率", E.floor_status(113.75, a) == "TARGET_REACHED" and E.rr_adj(131, a) is None)
+check("68.80 → rr 1.75；距第 1 档 -11.7%", round(E.rr_adj(68.8, a), 2) == 1.75 and round(E.pct_to(68.8, 60.74), 1) == -11.7)
+check("三档触发价 = 60.74 / 54.85 / 50.92（对压力底的 3 / 5 / 8 : 1，与统一价格尺同源）", A["tier_trigger_prices"] == [60.74, 54.85, 50.92] and [E.tier_price(r, a) for r in (3, 5)] == [60.74, 54.85])
+import core_unified_calc as U   # noqa: E402
+UPAR = json.load(open(os.path.join(HERE, "unified", "core_unified_params.json"), encoding="utf-8"))
+uc0 = U.scenario_card("SOL", UPAR["assets"]["SOL"], UPAR, UPAR["global"])
+check("配置锚点 = 统一价格尺（压力底 / 深压力底 / 弱牛 / EV / 止盈 / 档位）", all(abs(x - y) < 0.011 for x, y in zip((a["bear_floor"], a["stress_floor"], a["weak_bull"], a["ev_target"], *a["take_profit_tiers"], *A["tier_trigger_prices"]),
+      (uc0["D"]["used"], uc0["D_deep"]["used"], uc0["weak"], uc0["ev"], uc0["lines"]["ev_125"], uc0["lines"]["ev"], *[t["price"] for t in uc0["tiers"]]))))
+check("R4 阈值 = 60 / 33.3（U2）；止盈第 3 档是信号档", (A["r4"]["red_above_pct"], A["r4"]["yellow_above_pct"], a["take_profit_signal"]["price"]) == (60, 33.3, None))
+check("止盈第 3 档不出价：现价超过两档后下一动作 = 信号档", E.next_trigger(210.0, "TAKE_PROFIT_ZONE", a, [])[1] is None and "信号档" in E.next_trigger(210.0, "TAKE_PROFIT_ZONE", a, [])[0])
+check("统一价格尺·SOL：12-17 收盘 56.11 → Z1，距深水上沿 +8.3%，赔率 4.42 : 1", (lambda c: (c["zone"], round(c["pct_to_z1_top"] * 100, 1), round(c["odds_w_d"], 2)))(U.scenario_card("SOL", UPAR["assets"]["SOL"], UPAR, UPAR["global"])) == ("Z1", 8.3, 4.42))
 bad = [{"base_weight_pct": 30}, {"base_weight_pct": 30}, {"base_weight_pct": 30}]
 try:
     E.validate_weights(bad); check("非法权重（合计 ≠100%）被拒", False)
@@ -50,21 +59,21 @@ print("— 2 状态机与合规")
 r = E.evaluate(inp(60.0, 0.5, "HEADWIND_ALERT"), CFG)
 check("宏观逆风 + $60 → P3 左侧参考（不禁止）", r["state"] == "LEFT_VALUE_ZONE", r)
 check("$380 保持 P2 🟠", E.evaluate(inp(380.0), CFG)["state"] == "TAKE_PROFIT_ZONE")
-check("$260 / $300 / $340 均 P2", all(E.evaluate(inp(p), CFG)["state"] == "TAKE_PROFIT_ZONE" for p in (260, 300, 340)))
-r = E.evaluate(inp(200.0, buckets={"FLOW": "GREEN", "LEVERAGE": "GREEN", "FUNDAMENTAL": "GREEN"}), CFG)
-check("$200 + 3 桶全绿：超估值帽不亮 P4（WAIT）", r["state"] == "WAIT" and "EV_CAP_EXCEEDED" in r["reason_codes"], r)
+check("$163.10 / $203.88 / $260 均 P2（止盈挂区位线）", all(E.evaluate(inp(p), CFG)["state"] == "TAKE_PROFIT_ZONE" for p in (163.1, 203.88, 260)))
+r = E.evaluate(inp(150.0, buckets={"FLOW": "GREEN", "LEVERAGE": "GREEN", "FUNDAMENTAL": "GREEN"}), CFG)
+check("$150 + 3 桶全绿：超估值帽（203.88÷1.5=135.9）不亮 P4（WAIT）", r["state"] == "WAIT" and "EV_CAP_EXCEEDED" in r["reason_codes"], r)
 r = E.evaluate(inp(120.0, buckets={"FLOW": "GREEN", "LEVERAGE": "GREEN", "FUNDAMENTAL": "YELLOW"}), CFG)
 check("$120 宏观中性 + 2 桶绿 + 均线 → P4", r["state"] == "RIGHT_TREND_ZONE", r)
 check("宏观逆风 $120 不亮 P4", E.evaluate(inp(120.0, 0.5, buckets={"FLOW": "GREEN", "LEVERAGE": "GREEN", "FUNDAMENTAL": "GREEN"}), CFG)["state"] == "WAIT")
 W1 = {"FLOW": "NA", "LEVERAGE": "GREEN", "FUNDAMENTAL": "YELLOW"}   # 仅 1 桶为绿，不触发 P4
-check("$68.80 → WAIT，下一动作左侧第 1 档", E.evaluate(inp(68.8, buckets=W1), CFG)["state"] == "WAIT" and E.next_trigger(68.8, "WAIT", a, [{"tier": i + 1, "trigger_price": p} for i, p in enumerate(A["tier_trigger_prices"])])[1] == 65.46)
-check("P≥130 且过热 4/6 → P2", E.evaluate(inp(140.0, overheat={"rsi": True, "ma50": True, "r7": True, "ratio30": True, "oi7": False, "stable7": False}), CFG)["state"] == "TAKE_PROFIT_ZONE")
-check("过热 3/6 → 不进 P2", E.evaluate(inp(140.0, overheat={"rsi": True, "ma50": True, "r7": True, "ratio30": False, "oi7": None, "stable7": None}), CFG)["state"] != "TAKE_PROFIT_ZONE")
+check("$68.80 → WAIT，下一动作左侧第 1 档", E.evaluate(inp(68.8, buckets=W1), CFG)["state"] == "WAIT" and E.next_trigger(68.8, "WAIT", a, [{"tier": i + 1, "trigger_price": p} for i, p in enumerate(A["tier_trigger_prices"])])[1] == 60.74)
+check("Z5（P≥203.88）且过热 4/6 → P2（第 3 档信号档）；弱牛 113.75 以上不再单凭过热亮 P2", E.evaluate(inp(113.8, overheat={"rsi": True, "ma50": True, "r7": True, "ratio30": True, "oi7": False, "stable7": False}), CFG)["state"] != "TAKE_PROFIT_ZONE" and E.evaluate(inp(210.0, overheat={"rsi": True, "ma50": True, "r7": True, "ratio30": True, "oi7": False, "stable7": False}), CFG)["state"] == "TAKE_PROFIT_ZONE")
+check("过热 3/6 → 不进 P2", E.evaluate(inp(150.0, overheat={"rsi": True, "ma50": True, "r7": True, "ratio30": False, "oi7": None, "stable7": None}), CFG)["state"] != "TAKE_PROFIT_ZONE")
 check("新变红动态红灯 ≥2 → P1；已知结构红灯不占一票", E.evaluate(inp(60.0, new_dynamic_reds=2), CFG)["state"] == "VETO_OR_BREACH" and E.evaluate(inp(60.0, known_structural_reds=3), CFG)["state"] == "LEFT_VALUE_ZONE")
 check("致命候选 → P1", E.evaluate(inp(60.0, fatal=[{"id": "x"}]), CFG)["state"] == "VETO_OR_BREACH")
 check("7 日 SOL/BTC 跌 >15% 不亮 P3", E.evaluate(inp(60.0, ratio7_pct=-16, buckets=W1), CFG)["state"] == "WAIT")
-check("5% 迟滞：已在 P3 时 $67（>65.46、<68.73）仍 P3；无历史则 WAIT", E.evaluate(inp(67.0, buckets=W1), CFG, "LEFT_VALUE_ZONE")["state"] == "LEFT_VALUE_ZONE" and E.evaluate(inp(67.0, buckets=W1), CFG)["state"] == "WAIT")
-check("P2 迟滞：已在 P2 时 $250 仍 P2", E.evaluate(inp(250.0), CFG, "TAKE_PROFIT_ZONE")["state"] == "TAKE_PROFIT_ZONE" and E.evaluate(inp(250.0, buckets=W1), CFG)["state"] == "WAIT")
+check("5% 迟滞：已在 P3 时 $62（>60.74、<63.78）仍 P3；无历史则 WAIT", E.evaluate(inp(62.0, buckets=W1), CFG, "LEFT_VALUE_ZONE")["state"] == "LEFT_VALUE_ZONE" and E.evaluate(inp(62.0, buckets=W1), CFG)["state"] == "WAIT")
+check("P2 迟滞：已在 P2 时 $157（≥163.10×0.95）仍 P2；无历史则不是 P2", E.evaluate(inp(157.0), CFG, "TAKE_PROFIT_ZONE")["state"] == "TAKE_PROFIT_ZONE" and E.evaluate(inp(157.0, buckets=W1), CFG)["state"] == "WAIT")
 # 12-05 站长定：自用实盘看盘，直接用操作词；这里改验「文案和方案映射表一致 + 动作词到位」
 check("状态文案与方案映射表一致", [E.PUBLIC[k][1] for k in ("INSUFFICIENT_DATA", "VETO_OR_BREACH", "TAKE_PROFIT_ZONE", "LEFT_VALUE_ZONE", "RIGHT_TREND_ZONE", "WAIT")] == ["数据过期 / 资料不足", "风险熔断 / 逻辑重审", "过热 / 兑现观察区", "深值赔率区（左侧参考）", "趋势共振区（右侧参考）", "观察等待"])
 check("操作指导带动作（冻结加仓 / 分批止盈 / 补足仓位上限）", "冻结加仓" in E.PUBLIC["VETO_OR_BREACH"][2] and "分批止盈" in E.PUBLIC["TAKE_PROFIT_ZONE"][2] and "仓位上限" in E.PUBLIC["RIGHT_TREND_ZONE"][2])
@@ -86,6 +95,12 @@ va = {"current": [{"nodePubkey": k, "activatedStake": v} for k, v in (("a", 80),
 cl = S.parse_clients(cn, va)
 check("客户端占比：4.x = Agave 系，26.x / 0.x = Firedancer 系，无版本单列", (round(cl["agave_pct"]), round(cl["firedancer_pct"]), round(cl["unknown_pct"])) == (80, 18, 2), cl)
 check("桶合并：有红即红 / 全绿才绿 / 全缺 NA", D.combine(["GREEN", "RED"]) == "RED" and D.combine(["GREEN", None]) == "GREEN" and D.combine(["GREEN", "YELLOW"]) == "YELLOW" and D.combine([None, "NA"]) == "NA")
+
+print("— 统一价格尺：许可与 BTC 卡")
+check("许可：宏观逆风 + R4 结构红 → 受限（宏观逆风 · R4 结构红）", U.permission(True, ["R4 结构红"], 0, 1)["text"] == "受限（宏观逆风 · R4 结构红）")
+check("许可：事件红或红灯 ≥2 → 暂停；全无 → 放行", U.permission(False, [], 1, 1)["level"] == "PAUSE" and U.permission(False, ["R4 结构红"], 0, 2)["level"] == "PAUSE" and U.permission(False, [], 0, 0)["level"] == "OPEN")
+bc = U.run(UPAR)["BTC"]
+check("BTC 卡：Z1 深水区，MVRV < 1，两年读数取 0.8–0.9 档", bc["zone"] == "Z1" and bc["current_band"]["band"] == "0.8–0.9" and bc["current_band"]["median_x"] == 7.07)
 
 print("— 3 隔离与降级")
 now = dt.datetime(2026, 12, 4, 12, 0, tzinfo=dt.timezone.utc)

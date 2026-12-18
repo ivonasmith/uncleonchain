@@ -39,20 +39,25 @@
       "binance_perp": "SOLUSDT",
       "llama_stable_chain": "Solana",
       "anchor_mode": "static_cycle_floor",
-      "model_version": "sol-v2.2-2026-11-20",
-      "last_reviewed_utc": "2026-11-20T00:00:00Z",
-      "post_hoc_revised": false,
+      "model_version": "core-unified-1.0-2026-12-18",
+      "last_reviewed_utc": "2026-12-18T00:00:00Z",
+      "post_hoc_revised": true,
       "anchors": {
-        "stress_floor": 30.0,
-        "bear_floor": 43.95,
-        "weak_bull": 130.0,
-        "base_bull": 300.0,
-        "ev_target": 233.0,
+        "stress_floor": 40.2518,
+        "bear_floor": 43.0705,
+        "weak_bull": 113.75,
+        "base_bull": 262.5,
+        "ev_target": 203.88,
         "take_profit_tiers": [
-          260.0,
-          300.0,
-          340.0
-        ]
+          163.1,
+          203.88
+        ],
+        "take_profit_signal": {
+          "tier": 3,
+          "price": null,
+          "rule": "Z5（现价 ≥ EV）且过热信号 ≥ 4/6",
+          "_说明": "信号档：不设价格，只在 Z5 + 过热 ≥ need 时亮"
+        }
       },
       "left_tiers": [
         {
@@ -75,9 +80,9 @@
         }
       ],
       "tier_trigger_prices": [
-        65.46,
-        58.29,
-        50.0
+        60.74,
+        54.85,
+        50.92
       ],
       "base_cap_pct": 100,
       "r_discount_per_red": 0.75,
@@ -188,11 +193,12 @@
         "_说明": "【初值】Meme 相关 = 这些类别 + 名称含 pump 的协议；非 Meme 占比 ≥50% 绿 / <25% 红（R1 灯）"
       },
       "r4": {
-        "red_above_pct": 70,
-        "yellow_above_pct": 55,
+        "red_above_pct": 60,
+        "yellow_above_pct": 33.3,
         "baseline_pct": 81.28,
         "baseline_date": "2026-11-20",
-        "baseline_source": "validators.app 季度复核（站长方案 V1.2 示例）"
+        "baseline_source": "validators.app 季度复核（站长方案 V1.2 示例）",
+        "_说明": "U2（core-unified-1.0）：红 = 最大单一实现占比 ≥ 本链最低终局门槛（SOL 60%，Alpenglow 两轮终局）；黄 ≥ 1/3；连续 2 个月低于分档线才降档（人工复核）"
       },
       "mnav": {
         "entries": [
@@ -220,7 +226,8 @@
         ],
         "_说明": "DAT（数字资产金库公司）mNAV：[{\"name\",\"mnav\",\"asof\",\"source\",\"note\"}]。口径优先 DefiLlama DAT 页的 Realistic mNAV；某家持仓在 DefiLlama 落后超过 30 天时改用公司公告 / 权威媒体的新数并在 note 写明；查不到的公司不录。只追加新日期、不改旧条。每周一 Claude 协作会话补录；超过 mnav_stale_days 天没更新会在决策台提醒"
       },
-      "review_days": 90
+      "review_days": 90,
+      "revision_note": "2026-12-18 core-unified-1.0：三币统一价格尺。压力底 = min(β 路径, 比值路径)（BTC 压力底 38,200），情景价按 SOL 单客户端（Agave 家族 81%）折价 12.5%，止盈改挂区位线 + 过热信号。规则变更，不是价格驱动；12-17 收盘下由「已触及第 1–2 档」变为「已触及第 1 档」。"
     }
   ],
   "macro_alert_keyword": "警戒",

@@ -5110,14 +5110,20 @@ def build_near():
         p0 = v.get("p0_usd")
         nr_zh = f"{n['RED']} 红 {n['YELLOW']} 黄 {n['GREEN']} 绿"
         nr_en = f"{n['RED']} red, {n['YELLOW']} yellow, {n['GREEN']} green"
-        lv = v.get("price_levels") or {}
-        bs = " / ".join(f"${b['price']:.2f}" for b in lv.get("buy", []))
-        ss = " / ".join(f"${x['price']:.2f}" for x in lv.get("sell", []))
-        zone = {"BUY": T("买入区", "Buy zone"), "SELL": T("卖出区", "Sell zone"), "BELOW_TAIL": T("跌破尾部假设", "Below tail"), "WATCH": T("观察区", "Watch zone")}.get(lv.get("zone"), "—")
+        lv, uu = v.get("price_levels") or {}, v.get("unified") or {}
+        zn = {"Z1": T("深水区", "Deep value"), "Z2": T("低估区", "Undervalued"), "Z3": T("中性区", "Neutral"), "Z4": T("偏贵区", "Pricey"), "Z5": T("过热区", "Overheated")}
+        if lv.get("zone_lines"):
+            zl = lv["zone_lines"]
+            zone = f'{lv["zone"]} {zn.get(lv["zone"], "")}'
+            bs = " / ".join(f"${b['price']:.2f}" for b in lv.get("buy", []))
+            perm = (uu.get("permission") or {}).get("text") or ""
+            line = (f'{T("挂单", "Bids")} {bs} · {T("止盈", "Take profit")} ${zl["ev_125"]:.2f} / ${zl["ev"]:.2f} · EV/P₀ <b class="num">{fx(v.get("ev_multiple"))}x</b> · '
+                    f'{T("赔率（对压力底）", "Odds vs stress floor")} <b class="num">{fx(uu.get("odds_w_d"))} : 1</b>' + (f' · {T("许可", "Permit")} {esc(perm)}' if perm else ""))
+        else:
+            zone, line = "—", T("价格轴按新口径重算中，下一次小时刷新后出现。", "Price ladder is being rebuilt; it appears after the next hourly refresh.")
         hero = (f'<section class="nr-hero"><div class="nr-sub">{T("价格轴", "Price ladder")} · {zone} · gate_status: <b>{esc(rt["overall_gate_status"])}</b> · R1–R5 {T(nr_zh, nr_en)}</div>'
                 f'<h2>{zone}：{T("现价", "price")} ${fx(p0, 4)}</h2>'
-                f'<p>{T("买入价", "Buy")} {bs} · {T("牛市卖出价", "Bull-market sell")} {ss} · EV/P₀ <b class="num">{fx(v.get("ev_multiple"))}x</b> · '
-                f'{T("弱牛对尾部", "Weak bull vs tail")} <b class="num">{fx(o.get("weak_bull_vs_tail"))} : 1</b></p></section>')
+                f'<p>{line}</p></section>')
     else:
         hero = f'<div class="ld-empty">{T("NEAR 数据还没生成。", "NEAR data not generated yet.")}</div>'
     ver = (P or {}).get("generated_at_utc", "").replace(":", "")

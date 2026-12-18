@@ -98,3 +98,15 @@
 .lv-t .lv-why{color:var(--text-secondary)}.lv-why-m{display:none}
 .lv-note{font-size:12.5px;line-height:1.6;color:var(--text-secondary);margin:8px 0 0}
 @media(max-width:767px){.lv-t .lv-why{display:none}.lv-why-m{display:block;font-size:11.5px;color:var(--text-muted);margin-top:2px;line-height:1.4}.lv-t td,.lv-t th{padding:7px 6px}.lv-t td:first-child{min-width:0}}
+
+/* 三币统一价格尺（core-unified-1.0）：区位 / 许可芯片 + 区位刻度尺。不整卡着色、不用左侧色条；芯片只描边 + 字色 */
+.zcs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.zc,.pc{display:inline-flex;align-items:baseline;gap:2px;border:1px solid var(--border-default);border-radius:999px;padding:1px 9px;font-size:12.5px;line-height:1.6;white-space:normal}
+.zc{font-weight:700;color:var(--zc,var(--text-primary))}.zc.z1,.zc.z2{--zc:var(--chart-1)}.zc.z3{--zc:var(--text-secondary)}.zc.z4{--zc:var(--status-warn)}.zc.z5{--zc:var(--status-alert)}
+.zc.z1,.zc.z4,.zc.z5{border-color:currentColor}
+.pc{color:var(--text-secondary)}.pc b{color:var(--pcc,var(--text-primary))}.pc.limited{--pcc:var(--status-warn)}.pc.pause{--pcc:var(--status-alert)}.pc.open{--pcc:var(--status-info)}.pc small{font-size:11.5px;color:var(--text-muted)}
+.cl-lad.zl{margin-bottom:24px}
+.zl-z{position:relative;height:14px;margin-top:3px;font-size:11px;font-weight:700}.zl-z span{position:absolute;transform:translateX(-50%)}
+.zl-k{position:relative;height:16px;margin-top:3px;font-size:11.5px;color:var(--text-secondary)}.zl-k span{position:absolute;white-space:nowrap}
+.zl-k .tk{display:inline-block;width:2px;height:9px;background:var(--text-muted);margin-right:4px;vertical-align:-1px}
+.ld-ux i{font-style:normal;color:var(--border-strong);margin:0 3px}.ld-ux b{color:var(--text-primary)}

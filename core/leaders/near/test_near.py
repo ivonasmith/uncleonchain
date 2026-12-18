@@ -57,6 +57,23 @@ check("滚动 90 日窗口 = 90 天", r["days"], 90)
 check("不足 90 天返回 None", M.rolling_90d(days[-30:]), None)
 check("Sep–Nov ×4 = $22.32M", round(sum(v for _, v in days) * 4), 22320000)
 
+# ①b 价格轴 = 统一价格尺（core-unified-1.0）：没有「卖出 1–4」，只有区位线 + 3/5/8:1 挂单档 + 止盈档
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "unified"))
+import core_unified_calc as U   # noqa: E402
+UPAR = json.load(open(os.path.join(os.path.dirname(HERE), "unified", "core_unified_params.json"), encoding="utf-8"))
+na = UPAR["assets"]["NEAR"]
+check("统一参数里的 NEAR 情景价 / 概率 = V2.1 锁定值", [(x["price_raw"], x["weight"]) for x in na["scenarios"]], [(t, q["prob"]) for t, q in zip(M.TARGETS, CFG["scenarios_2029_04"])])
+uc = U.scenario_card("NEAR", na, UPAR, UPAR["global"], live=2.234)
+lv = M.price_levels(CFG, 2.234, uc)
+check("买入档 = 对压力底 3 / 5 / 8 : 1 = 1.6214 / 1.3982 / 1.2494", [b["price"] for b in lv["buy"]], [1.6214, 1.3982, 1.2494])
+check("区位线 z1_top / ev_half / ev_125 / ev", lv["zone_lines"], {"z1_top": 1.6214, "ev_half": 2.5168, "ev_125": 4.0268, "ev": 5.0335})
+check("止盈 = 4.0268 / 5.0335 / 信号档（price = null）", [t["price"] for t in lv["take_profit"]], [4.0268, 5.0335, None])
+check("12-17 收盘 2.234 → Z2 低估区，距深水上沿 −27.4%", (lv["zone"], lv["zone_name"], lv["pct_to_z1_top"]), ("Z2", "低估区", -27.42))
+check("价格轴不含任何卖出价字段 / 情景价", not ({"sell", "tail", "sell_zone_bottom", "ev_2x_line"} & set(lv)) and not any(x in json.dumps(lv, ensure_ascii=False) for x in ("3.63", "7.0,", "15.0")), True)
+check("压力底 D = 0.9518；BTC 35,700 情景深水上沿 = 1.5747", (round(lv["stress_floor"], 4), round(uc["sensitivity"][0]["z1_top"], 4)), (0.9518, 1.5747))
+check("R4 结构红不计入 BLOCKING；事件 / 其他红才算", (M.gate([{"light": "RED", "structural": True}]), M.gate([{"light": "RED"}])), ("NON_BLOCKING", "BLOCKING"))
+check("NEAR R4：nearcore 100% ≥ 2/3 → 红，折价 12.5%", (U.client_grade(na["client"], UPAR["global"]["client_rule"])[0], na["discount_already_applied"]), ("red", 0.125))
+
 # ② 离线管线：假数据 + 第二次运行模拟全部取数失败
 import near_daily as N   # noqa: E402
 tmp = tempfile.mkdtemp()
@@ -76,6 +93,8 @@ pg = json.load(open(os.path.join(tmp, "page.json"), encoding="utf-8"))
 check("离线：6 份 API 都写出", sorted(f[:-5] for f in os.listdir(tmp) if f.endswith(".json") and f not in ("page.json", "daily_cache.json")),
       sorted(["supply", "yields", "valuation", "signals", "red-team", "microstructure"]))
 check("离线：EV/P0", pg["api"]["valuation"]["ev_multiple"], 2.1647)
+check("离线：R4 结构红 + 许可受限（宏观档位未读到时只剩 R4）", (next(r["light"] for r in pg["api"]["red-team"]["rules"] if r["id"] == "R4"), pg["api"]["valuation"]["unified"]["permission"]["level"]), ("RED", "LIMITED"))
+check("离线：价格轴无卖出价", "sell" not in pg["api"]["valuation"]["price_levels"], True)
 check("离线：gate 枚举", pg["gate_status"] in ("BLOCKING", "NON_BLOCKING"), True)
 check("离线：envelope", all(k in pg["api"]["signals"] for k in ("schema_version", "as_of_utc", "stale", "source", "raw_hash")), True)
 check("离线：stale = false", pg["api"]["valuation"]["stale"], False)
