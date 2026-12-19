@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T00:38:57+00:00",
+ "generated": "2026-12-19T08:53:09+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -250,15 +250,15 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:9591",
-     "name": "Candles",
+     "key": "g:6875",
+     "name": "Tydro",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
     },
     {
-     "key": "g:6875",
-     "name": "Tydro",
+     "key": "g:9591",
+     "name": "Candles",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -271,8 +271,8 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:2977",
-     "name": "Merkl",
+     "key": "g:9605",
+     "name": "Deadstock",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -292,8 +292,8 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:9605",
-     "name": "Deadstock",
+     "key": "g:2977",
+     "name": "Merkl",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -334,8 +334,8 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:7016",
-     "name": "Antarctic",
+     "key": "g:5864",
+     "name": "TRONSAVE",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
@@ -727,12 +727,12 @@
      "name": "LaunchLab"
     },
     {
-     "slug": "stonkfun",
-     "name": "StonkFun"
-    },
-    {
      "slug": "montra",
      "name": "Montra"
+    },
+    {
+     "slug": "stonkfun",
+     "name": "StonkFun"
     },
     {
      "slug": "meteora-dynamic-bonding-curve",
@@ -747,12 +747,12 @@
      "name": "o1 Launchpad"
     },
     {
-     "slug": "binance-alpha",
-     "name": "Binance Alpha"
-    },
-    {
      "slug": "legion",
      "name": "Legion"
+    },
+    {
+     "slug": "binance-alpha",
+     "name": "Binance Alpha"
     },
     {
      "slug": "bags",
@@ -795,16 +795,16 @@
      "name": "OTC"
     },
     {
-     "slug": "graphite-protocol",
-     "name": "Graphite Protocol"
-    },
-    {
      "slug": "comfy-launchpad",
      "name": "Comfy Launchpad"
     },
     {
-     "slug": "squeeze",
-     "name": "Squeeze"
+     "slug": "graphite-protocol",
+     "name": "Graphite Protocol"
+    },
+    {
+     "slug": "basestonk",
+     "name": "BaseStonk"
     }
    ],
    "n": 25,
@@ -904,8 +904,8 @@
    "deliver": "alpha/research/<同名>.en.md（Claude 接进网站）",
    "ref": null,
    "items": [
-    "研究进度.md",
     "Alpha标的筛选研究体系.md",
+    "研究进度.md",
     "案例库.md",
     "交易所上币回报研究.md"
    ],
@@ -958,7 +958,7 @@
   {
    "board": "launchpad",
    "id": "launchpad:intro",
-   "title": "平台介绍（前 25 里 4 家没有）",
+   "title": "平台介绍（前 25 里 5 家没有）",
    "who": "codex",
    "pri": 3,
    "deliver": "按 pipeline/导入平台介绍.py 的格式",
@@ -979,9 +979,13 @@
     {
      "slug": "comfy-launchpad",
      "name": "Comfy Launchpad"
+    },
+    {
+     "slug": "basestonk",
+     "name": "BaseStonk"
     }
    ],
-   "n": 4,
+   "n": 5,
    "note": null
   },
   {
@@ -1709,11 +1713,11 @@
    "deliver": "alpha/review/codex_2026-12-19_checks.json"
   },
   {
-   "key": "alpha:g:9591",
+   "key": "alpha:g:6875",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Candles",
+   "name": "Tydro",
    "missing": [
     "M",
     "A",
@@ -1733,11 +1737,11 @@
    "deliver": "alpha/review/codex_2026-12-19_checks.json"
   },
   {
-   "key": "alpha:g:6875",
+   "key": "alpha:g:9591",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Tydro",
+   "name": "Candles",
    "missing": [
     "M",
     "A",
@@ -1781,11 +1785,11 @@
    "deliver": "alpha/review/codex_2026-12-19_checks.json"
   },
   {
-   "key": "alpha:g:2977",
+   "key": "alpha:g:9605",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Merkl",
+   "name": "Deadstock",
    "missing": [
     "M",
     "A",
@@ -1853,11 +1857,11 @@
    "deliver": "alpha/review/codex_2026-12-19_checks.json"
   },
   {
-   "key": "alpha:g:9605",
+   "key": "alpha:g:2977",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Deadstock",
+   "name": "Merkl",
    "missing": [
     "M",
     "A",
@@ -2012,33 +2016,6 @@
    "deliver": "alpha/review/codex_2026-12-19_checks.json"
   },
   {
-   "key": "alpha:g:7016",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "evidence",
-   "name": "Antarctic",
-   "missing": [
-    "M",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "独立关联地址/自成交及去补贴留存审计未完成。",
-    "未独立重放全部费用与支付，适配器方法可能更新。",
-    "官方计划不等于代币已发行或用户已获得权益；当前链上代币状态/分配需另核。",
-    "官方原始表态日期 U，不用页面读取日期代替。"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "partial",
-   "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-19_checks.json"
-  },
-  {
    "key": "alpha:g:5864",
    "board": "alpha",
    "priority": 2,
@@ -2056,6 +2033,33 @@
     "独立关联地址/自成交及去补贴留存审计未完成。",
     "未独立重放全部费用与支付，适配器方法可能更新。",
     "当前官方自身 token/积分/空投立场及适用日期 U。",
+    "官方原始表态日期 U，不用页面读取日期代替。"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "partial",
+   "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
+   "deliver": "alpha/review/codex_2026-12-19_checks.json"
+  },
+  {
+   "key": "alpha:g:7016",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "evidence",
+   "name": "Antarctic",
+   "missing": [
+    "M",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "独立关联地址/自成交及去补贴留存审计未完成。",
+    "未独立重放全部费用与支付，适配器方法可能更新。",
+    "官方计划不等于代币已发行或用户已获得权益；当前链上代币状态/分配需另核。",
     "官方原始表态日期 U，不用页面读取日期代替。"
    ],
    "source_refs": [
