@@ -1,15 +1,15 @@
 {
  "schema_version": "near-dashboard-v2.1.0",
- "as_of_utc": "2026-12-18T23:18:34Z",
+ "as_of_utc": "2026-12-19T00:18:42Z",
  "stale": false,
  "source": "DefiLlama / Binance / OKX / NEAR RPC + manual as_of fields",
- "raw_hash": "sha256:cdcf3fc67e00851899372fbadee801d026b57346ea803a5cd784451758dd082e",
+ "raw_hash": "sha256:7ce2805a337a6595fbbe8fd47a00103d6794585f85cdb9d7bcf9a30511b2b044",
  "N1": {
   "name": "Intents 收入与捕获率",
-  "revenue_7d_usd": 424286.0,
-  "revenue_30d_usd": 2158348.0,
-  "fees_30d_usd": 11222519.0,
-  "capture_rate_30d": 0.1923,
+  "revenue_7d_usd": 465965.0,
+  "revenue_30d_usd": 2231471.0,
+  "fees_30d_usd": 11620692.0,
+  "capture_rate_30d": 0.192,
   "bridge_volume_30d_usd_manual": 4835000000,
   "bridge_volume_as_of": "2026-12-17",
   "stale": false,
@@ -19,7 +19,7 @@
   "name": "Gas 销毁与回购托管",
   "gas_burn_rate_annual": 0.00024,
   "buyback_custody_note": "Audit flagged buybacks.multisignature.near holds bought tokens in treasury multisig rather than verified permanent burn; verify on-chain burn address before classifying as permanent burn.",
-  "holders_revenue_30d_usd": 2158348.0,
+  "holders_revenue_30d_usd": 2231471.0,
   "permanent_burn_verified": "unknown"
  },
  "N3": {
@@ -34,37 +34,37 @@
   "name": "三组汇率与脉冲周数",
   "fx": {
    "near_btc": {
-    "asof": "2026-12-17",
-    "ratio": 4.982e-05,
-    "ma200": 4.105e-05,
-    "dev_ma200_pct": 21.37,
-    "pctile_24m": 86.2,
+    "asof": "2026-12-18",
+    "ratio": 5.151e-05,
+    "ma200": 4.112e-05,
+    "dev_ma200_pct": 25.26,
+    "pctile_24m": 88.1,
     "low_24m": 1.434e-05,
     "at_24m_low": false,
     "window_days": 730
    },
    "near_sol": {
-    "asof": "2026-12-17",
-    "ratio": 0.03981465,
-    "ma200": 0.03333358,
-    "dev_ma200_pct": 19.44,
-    "pctile_24m": 88.8,
+    "asof": "2026-12-18",
+    "ratio": 0.04081067,
+    "ma200": 0.03337535,
+    "dev_ma200_pct": 22.28,
+    "pctile_24m": 89.6,
     "low_24m": 0.01120737,
     "at_24m_low": false,
     "window_days": 730
    },
    "near_tao": {
-    "asof": "2026-12-17",
-    "ratio": 0.01402385,
-    "ma200": 0.01276045,
-    "dev_ma200_pct": 9.9,
-    "pctile_24m": 87.9,
+    "asof": "2026-12-18",
+    "ratio": 0.01434836,
+    "ma200": 0.01278004,
+    "dev_ma200_pct": 12.27,
+    "pctile_24m": 88.1,
     "low_24m": 0.00362559,
     "at_24m_low": false,
     "window_days": 730
    }
   },
-  "weeks_since_pulse_peak": 9.6,
+  "weeks_since_pulse_peak": 9.7,
   "stale": false
  },
  "N5": {
@@ -72,18 +72,18 @@
   "okx": {
    "funding_8h_pct": 0.01,
    "funding_ann_pct": 10.950000000000001,
-   "oi_usd": 29639920.184
+   "oi_usd": 29961807.61699999
   },
-  "oi_to_mcap_pct": 0.965,
+  "oi_to_mcap_pct": 0.967,
   "depth_2pct": {
-   "bid_usd": 912798,
-   "ask_usd": 954889
+   "bid_usd": 876877,
+   "ask_usd": 952119
   },
   "stale": false
  },
  "N6": {
   "name": "验证者与去中心化",
-  "active_validators": 316,
+  "active_validators": 315,
   "account_level_nakamoto": 9,
   "entity_nakamoto_manual": 9,
   "entity_as_of_block": 225626526,
