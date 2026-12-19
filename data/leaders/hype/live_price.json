@@ -1,50 +1,50 @@
 {
  "schema_version": "uncleonchain-core-hype/2.2",
- "as_of_utc": "2026-12-19T17:18:32Z",
+ "as_of_utc": "2026-12-19T18:18:32Z",
  "stale": false,
  "source": "Hyperliquid Info API + hype_v2.2_valuation_calc",
- "raw_hash": "sha256:ca1a8c066175e4625026abd013336cc13dba88eaa7ec974b9a047360ceeafd78",
+ "raw_hash": "sha256:0db3b5b74d8537293515430c2e2b253535c5dec4b72e97ac621982699aae7a84",
  "live": {
-  "price_usd": 65.687,
-  "observed_at_utc": "2026-12-19T17:18:32Z",
+  "price_usd": 65.708,
+  "observed_at_utc": "2026-12-19T18:18:32Z",
   "source": "Hyperliquid metaAndAssetCtxs markPx",
   "stale": false,
   "ma200_usd": 71.284,
-  "ma200_deviation_pct": -7.85,
-  "drawdown_from_ath_pct": -32.95,
+  "ma200_deviation_pct": -7.82,
+  "drawdown_from_ath_pct": -32.92,
   "ath_intraday_usd": 97.96,
   "holder_yield_h_30d_ann_pct": 5.11,
   "holder_yield_note": "H = 近 365 日回购额（部署包 12-17 快照，$1,008.44M）÷ 现价 × 经济流通市值；回购额沿用快照，现价实时。",
   "model_a_state": "ABOVE_BULL_SCENARIO",
   "funding_hourly_pct": 0.00125,
-  "perp_oi_hype_usd": 1219141750,
+  "perp_oi_hype_usd": 1217121908,
   "hl": {
-   "price": 65.687,
-   "mid": 65.7015,
+   "price": 65.708,
+   "mid": 65.7075,
    "funding_hourly_pct": 0.00125,
-   "oi_hype": 18559863.44000002,
-   "oi_usd": 1219141750,
-   "native_24h_usd": 4640580554.259335,
+   "oi_hype": 18523192.119999994,
+   "oi_usd": 1217121908,
+   "native_24h_usd": 4686405706.427125,
    "hip3_24h_by_dex_usd": {
-    "xyz": 1481472363,
+    "xyz": 1346124029,
     "flx": 0,
     "vntl": 0,
     "hyna": 0,
     "km": 0,
     "abcd": 0,
     "cash": 0,
-    "para": 4574611,
-    "mkts": 92211,
-    "io": 48188876
+    "para": 4547376,
+    "mkts": 97564,
+    "io": 45431372
    },
-   "hip3_24h_usd": 1534328061
+   "hip3_24h_usd": 1396200341
   },
-  "hip3_volume_share_live_pct": 24.85
+  "hip3_volume_share_live_pct": 22.95
  },
  "evaluation": {
-  "evaluated_at_utc": "2026-12-19T17:18:36Z",
-  "input_price_usd": 65.687,
-  "drawdown_from_ath_pct": -32.95,
+  "evaluated_at_utc": "2026-12-19T18:18:35Z",
+  "input_price_usd": 65.708,
+  "drawdown_from_ath_pct": -32.92,
   "holder_yield_h_30d_ann_pct": 5.11,
   "model_a_state": "ABOVE_BULL_SCENARIO",
   "supply_summary": {
@@ -87,13 +87,13 @@
   "expected_deviations_static_supply": {
    "circ": {
     "ev_usd": 30.04,
-    "arithmetic_deviation_pct": -54.26,
-    "geometric_deviation_pct": -58.4
+    "arithmetic_deviation_pct": -54.28,
+    "geometric_deviation_pct": -58.42
    },
    "weighted_end": {
     "ev_usd": 27.71,
-    "arithmetic_deviation_pct": -57.81,
-    "geometric_deviation_pct": -61.63
+    "arithmetic_deviation_pct": -57.83,
+    "geometric_deviation_pct": -61.65
    },
    "fdv": {
     "ev_usd": 9.51,
@@ -126,7 +126,7 @@
     "annual_add_m": 10.61,
     "p_star_monthly_usd": 94.19,
     "p_star_annual_usd": 93.74,
-    "rsr_monthly": 1.434,
+    "rsr_monthly": 1.433,
     "rsr_annual": 1.427,
     "nby_monthly_pct": 0.13,
     "nby_annual_pct": 1.51
@@ -137,8 +137,8 @@
     "annual_add_m": 12.04,
     "p_star_monthly_usd": 82.89,
     "p_star_annual_usd": 82.61,
-    "rsr_monthly": 1.262,
-    "rsr_annual": 1.258,
+    "rsr_monthly": 1.261,
+    "rsr_annual": 1.257,
     "nby_monthly_pct": 0.09,
     "nby_annual_pct": 1.03
    },
@@ -170,7 +170,7 @@
     "annual_add_m": 14.36,
     "p_star_monthly_usd": 54.89,
     "p_star_annual_usd": 69.26,
-    "rsr_monthly": 0.836,
+    "rsr_monthly": 0.835,
     "rsr_annual": 1.054,
     "nby_monthly_pct": -0.08,
     "nby_annual_pct": 0.26
@@ -221,8 +221,8 @@
    }
   },
   "implied_option_premium_usd_b": {
-   "circ": 11.38,
-   "fdv": 54.02
+   "circ": 11.39,
+   "fdv": 54.04
   }
  },
  "gate": {
