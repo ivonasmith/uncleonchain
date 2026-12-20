@@ -1,4 +1,4 @@
-# 全站待办与检查（2026-12-20 00:39 UTC 自动生成，别手改）
+# 全站待办与检查（2026-12-20 08:53 UTC 自动生成，别手改）
 
 | 板块 | 待办 | 问题 |
 |---|---|---|
@@ -9,7 +9,7 @@
 | 龙头选币 | 2 | 0 |
 | 事件日历 | 0 | 0 |
 | 聪明钱 | 1 | 0 |
-| 全站数据状态 | 0 | 0 |
+| 全站数据状态 | 0 | 1 |
 
 ## 待办
 
@@ -34,12 +34,12 @@
 - **P2 · Codex · alpha** M8 历史对照组候选 → `alpha/review/m8_control_candidates.json`（参考 `alpha/review/README.md`）
 - **P2 · Codex · launchpad** 关键事件登记（近 7 天手续费前 25 的平台里 25 家还没有） → `config/launchpad_events.json（每条 日期 / 事 / 出处，必须官方出处）`（参考 `docs/接口_发射台给Alpha.md`）
 - **P3 · Codex · aiagent** 监控地图待核事项（6 条） → `aiagent/aiagent_registry.json`
-- **P3 · Codex · alpha** CMC 页面地址核对登记（7 个币） → `alpha/cmc_slugs.json`（参考 `AGENTS.md 第 4 节 3b`）
+- **P3 · Codex · alpha** CMC 页面地址核对登记（8 个币） → `alpha/cmc_slugs.json`（参考 `AGENTS.md 第 4 节 3b`）
 - **P3 · Codex · alpha** 历史案例峰值日流通量登记（21 个，估值改流通口径用） → `alpha/cases.json 每个 tokens[] 加 circ_peak {数量, 日期, 出处}`（参考 `alpha/review/fable_findings_20261115.md 第 12 条`）
 - **P3 · Codex · alpha** 补失败样本 / 同期对照组（现在 3 个，目标 ≥ 10） → `alpha/review/cases_control_<日期>.json（格式同 alpha/cases.json 的 cases[]，带 why_control 和出处）`（参考 `alpha/cases.json`）
 - **P3 · Codex · alpha** 英文稿（4 篇研究文档；英文站现在只有导航是英文） → `alpha/research/<同名>.en.md（Claude 接进网站）`
 - **P3 · Codex · core** 六问卡草稿（30 个币没有核对过的卡；Codex 出草稿，大叔核对后才进 cards） → `core/review/cards_draft_<日期>.json（键同 core_config.json 的 _cards_说明，每栏带出处）`（参考 `core/core_config.json _cards_说明`）
-- **P3 · Codex · launchpad** 平台介绍（前 25 里 5 家没有） → `按 pipeline/导入平台介绍.py 的格式`
+- **P3 · Codex · launchpad** 平台介绍（前 25 里 4 家没有） → `按 pipeline/导入平台介绍.py 的格式`
 - **P3 · 大叔 · core** 核对六问卡草稿（只有大叔核对过的才算，R1 要七栏齐）（参考 `core/review/cards_draft_*.json`）
 - **P3 · Claude · launchpad** 平台质量待接入字段：交易者、发币人（参考 `docs/接口_发射台给Alpha.md 字段优先级 4（进度见文末）`）
 - **P3 · 大叔 · smartmoney** 聪明钱：等立项书定稿（主体 / 证据等级 / 入选规则写死后才开 S1）（参考 `smartmoney/research/立项书.md`）
@@ -54,3 +54,4 @@
 
 - [warn] Codex · `alpha/review/codex_2026-11-15_checks.json` · x:launchpad:chain-elysium：没有任何证据链接
 - [warn] Codex · `alpha/review/codex_*_checks.json`：35 条是空模板（分数全 U、最多 1 条证据、一句话是模板句）：没有并入、不算补证完成，这些 key 仍在待补证队列里。查不到就不要交，交就要有一手证据
+- [warn] Claude · `data/refresh_status.json`：发射台平台币估值 落后：STONK 2026-12-18（上游没出就等，pm 档会再补）

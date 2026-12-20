@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T00:39:46+00:00",
+ "generated": "2026-12-20T08:53:57+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -47,7 +47,7 @@
    "board": "site",
    "name": "全站数据状态",
    "tasks": 0,
-   "issues": 0
+   "issues": 1
   }
  ],
  "tasks": [
@@ -96,6 +96,13 @@
      "kind": "surge"
     },
     {
+     "key": "s:6753",
+     "name": "Migrate.Fun",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "surge"
+    },
+    {
      "key": "s:parent#izumi-finance",
      "name": "iZiSwap",
      "status": "原始线索",
@@ -122,13 +129,6 @@
      "status": "原始线索",
      "fresh": true,
      "kind": "tokenless"
-    },
-    {
-     "key": "s:parent#aave",
-     "name": "Aave",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "surge"
     },
     {
      "key": "s:parent#venus-finance",
@@ -257,13 +257,6 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:9591",
-     "name": "Candles",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
      "key": "g:2",
      "name": "WBTC",
      "status": "原始线索",
@@ -278,6 +271,13 @@
      "kind": "tokenless"
     },
     {
+     "key": "g:9591",
+     "name": "Candles",
+     "status": "原始线索",
+     "fresh": false,
+     "kind": "tokenless"
+    },
+    {
      "key": "g:7614",
      "name": "Katana Perps",
      "status": "原始线索",
@@ -285,15 +285,15 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:8498",
-     "name": "entropy.io",
+     "key": "g:2977",
+     "name": "Merkl",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
     },
     {
-     "key": "g:2977",
-     "name": "Merkl",
+     "key": "g:8498",
+     "name": "entropy.io",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -743,8 +743,8 @@
      "name": "clanker"
     },
     {
-     "slug": "o1-launchpad",
-     "name": "o1 Launchpad"
+     "slug": "bags",
+     "name": "Bags"
     },
     {
      "slug": "legion",
@@ -755,8 +755,8 @@
      "name": "Binance Alpha"
     },
     {
-     "slug": "bags",
-     "name": "Bags"
+     "slug": "o1-launchpad",
+     "name": "o1 Launchpad"
     },
     {
      "slug": "ascend-launchpad",
@@ -787,24 +787,24 @@
      "name": "GlazeCorp Launchpad"
     },
     {
-     "slug": "rapid-launch",
-     "name": "Rapid Launch"
-    },
-    {
      "slug": "otc",
      "name": "OTC"
     },
     {
-     "slug": "comfy-launchpad",
-     "name": "Comfy Launchpad"
+     "slug": "rapid-launch",
+     "name": "Rapid Launch"
     },
     {
      "slug": "graphite-protocol",
      "name": "Graphite Protocol"
     },
     {
-     "slug": "basestonk",
-     "name": "BaseStonk"
+     "slug": "comfy-launchpad",
+     "name": "Comfy Launchpad"
+    },
+    {
+     "slug": "squeeze",
+     "name": "Squeeze"
     }
    ],
    "n": 25,
@@ -832,12 +832,13 @@
   {
    "board": "alpha",
    "id": "alpha:cmc",
-   "title": "CMC 页面地址核对登记（7 个币）",
+   "title": "CMC 页面地址核对登记（8 个币）",
    "who": "codex",
    "pri": 3,
    "deliver": "alpha/cmc_slugs.json",
    "ref": "AGENTS.md 第 4 节 3b",
    "items": [
+    "agent-hustle-2",
     "bankercoin-2",
     "bem-2",
     "fables",
@@ -846,7 +847,7 @@
     "metronome",
     "pons"
    ],
-   "n": 7,
+   "n": 8,
    "note": null
   },
   {
@@ -958,7 +959,7 @@
   {
    "board": "launchpad",
    "id": "launchpad:intro",
-   "title": "平台介绍（前 25 里 5 家没有）",
+   "title": "平台介绍（前 25 里 4 家没有）",
    "who": "codex",
    "pri": 3,
    "deliver": "按 pipeline/导入平台介绍.py 的格式",
@@ -979,13 +980,9 @@
     {
      "slug": "comfy-launchpad",
      "name": "Comfy Launchpad"
-    },
-    {
-     "slug": "basestonk",
-     "name": "BaseStonk"
     }
    ],
-   "n": 5,
+   "n": 4,
    "note": null
   },
   {
@@ -1174,6 +1171,31 @@
    "deliver": "alpha/review/codex_2026-12-20_checks.json"
   },
   {
+   "key": "alpha:s:6753",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "Migrate.Fun",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "TE"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-20_checks.json"
+  },
+  {
    "key": "alpha:s:parent#izumi-finance",
    "board": "alpha",
    "priority": 1,
@@ -1262,31 +1284,6 @@
     "D",
     "T",
     "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-20_checks.json"
-  },
-  {
-   "key": "alpha:s:parent#aave",
-   "board": "alpha",
-   "priority": 1,
-   "task_type": "research",
-   "name": "Aave",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "TE"
    ],
    "source_refs": [
     "data/alpha/research_queue.json"
@@ -1737,30 +1734,6 @@
    "deliver": "alpha/review/codex_2026-12-20_checks.json"
   },
   {
-   "key": "alpha:g:9591",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "research",
-   "name": "Candles",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-20_checks.json"
-  },
-  {
    "key": "alpha:g:2",
    "board": "alpha",
    "priority": 2,
@@ -1809,6 +1782,30 @@
    "deliver": "alpha/review/codex_2026-12-20_checks.json"
   },
   {
+   "key": "alpha:g:9591",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "research",
+   "name": "Candles",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-20_checks.json"
+  },
+  {
    "key": "alpha:g:7614",
    "board": "alpha",
    "priority": 2,
@@ -1833,11 +1830,11 @@
    "deliver": "alpha/review/codex_2026-12-20_checks.json"
   },
   {
-   "key": "alpha:g:8498",
+   "key": "alpha:g:2977",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "entropy.io",
+   "name": "Merkl",
    "missing": [
     "M",
     "A",
@@ -1857,11 +1854,11 @@
    "deliver": "alpha/review/codex_2026-12-20_checks.json"
   },
   {
-   "key": "alpha:g:2977",
+   "key": "alpha:g:8498",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Merkl",
+   "name": "entropy.io",
    "missing": [
     "M",
     "A",
