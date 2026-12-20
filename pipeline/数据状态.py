@@ -67,9 +67,9 @@ def modules(today):
         ds = sorted(d for d in (x.get("日线") or {}) if d < today.isoformat())   # 当天的 K 线没收盘，不算
         if ds:
             bd[x.get("符号") or k] = ds[-1]
-    m["lp_val"] = {"name": "发射台平台币估值", "data_date": min(vd.values()) if vd else None, "updated_utc": val.get("生成时间UTC"), "backfill": True,
+    m["lp_val"] = {"name": "发射台平台币估值", "data_date": min(vd.values()) if vd else None, "updated_utc": val.get("生成时间UTC"), "backfill": True, "notify": True,
                    "by_token": vd}
-    m["lp_bb"] = {"name": "发射台平台币日线", "data_date": min(bd.values()) if bd else None, "updated_utc": bbh.get("生成时间UTC"), "backfill": True,
+    m["lp_bb"] = {"name": "发射台平台币日线", "data_date": min(bd.values()) if bd else None, "updated_utc": bbh.get("生成时间UTC"), "backfill": True, "notify": True,
                   "by_token": bd}
     want = (today - dt.timedelta(days=1)).isoformat()
     for k, x in m.items():
@@ -90,14 +90,14 @@ def guard(slot, now):
     done = (st.get("done") or {}).get(today, [])
     m, _w = modules(now.date())
     ready = all(x["fresh"] for x in m.values() if x.get("trading"))
-    filled = all(x["fresh"] for x in m.values() if x.get("backfill"))   # 发射台几份没到昨天 = 缺口，补跑要补
+    filled = all(x["fresh"] for x in m.values() if x.get("backfill") and not x.get("notify"))   # 发射台几份没到昨天 = 缺口，补跑要补
     if slot == "am":
         run = "am" not in done
     elif slot == "pm":
         run = not ("pm" in done and ready and filled)
     elif slot == "heal":   # 自愈：pm / retry 跑完还缺，就只补缺的那几块，一天最多 3 次（超了不再补，留在 stale 里）
         tries = len([x for x in done if str(x).startswith("heal")])
-        stale = [k for k, x in m.items() if (x.get("trading") or x.get("backfill")) and not x["fresh"]]
+        stale = [k for k, x in m.items() if (x.get("trading") or x.get("backfill")) and not x["fresh"] and not x.get("notify")]
         run = bool(stale) and tries < 3
         lp_only = bool(stale) and all(k.startswith("lp_") for k in stale)
     else:  # retry：交易数据没齐，或发射台有缺口，都再跑一遍
@@ -127,7 +127,7 @@ def write(slot, outcomes, run_url, started, now):
         "expected_data_date": want,
         "ready_for_trading": ready,
         "not_ready": [k for k, x in m.items() if x.get("trading") and not x["fresh"]],
-        "stale": [k for k, x in m.items() if (x.get("trading") or x.get("backfill")) and not x["fresh"]],
+        "stale": [k for k, x in m.items() if (x.get("trading") or x.get("backfill")) and not x["fresh"] and not x.get("notify")],   # notify 模块（平台币估值 / 日线）只提醒，不触发自愈
         "modules": m,
         "steps": outcomes,
         "done": done,
