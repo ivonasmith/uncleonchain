@@ -297,6 +297,13 @@ def board_smartmoney():
 def board_status():
     S = load(os.path.join(DATA, "refresh_status.json"), {}) or {}
     I = [issue("site", "data/refresh_status.json", f"交易数据未到：{x}", who="claude") for x in S.get("not_ready") or []]
+    # 发射台平台币估值 / 日线落后（12-20：页面的平台币对比停在 12-18 没人发现）
+    mods = S.get("modules") or {}
+    for k in ("lp_val", "lp_bb"):
+        x = mods.get(k) or {}
+        if x and not x.get("fresh"):
+            lag = "、".join(f"{t} {d}" for t, d in (x.get("by_token") or {}).items() if d and d < (S.get("expected_data_date") or ""))
+            I.append(issue("launchpad", "data/refresh_status.json", f"{x.get('name')} 落后：{lag or '数据日 ' + str(x.get('data_date'))}（上游没出就等，pm 档会再补）", who="claude"))
     return [], I
 
 

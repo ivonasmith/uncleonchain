@@ -58,6 +58,19 @@ def modules(today):
     m["lp_matrix"] = {"name": "发射台矩阵", "data_date": _d(lm.get("日期")), "updated_utc": lm.get("生成时间UTC"), "backfill": True}
     m["lp_deep"] = {"name": "发射台平台深度", "data_date": _d(ld.get("数据日")), "updated_utc": ld.get("生成时间UTC"), "backfill": True}
     m["lp_alert"] = {"name": "发射台预警", "data_date": _d(lw.get("数据日")), "updated_utc": lw.get("生成时间UTC"), "backfill": True}
+    # 平台币对比用的两份（12-20 加）：估值序列（拉估值.py）和回购日线（拉回购.py）。按「最晚的那个币」算，
+    # 任何一个币落后，模块就算缺口，进 stale 和任务清单，不再像以前那样只在图上悄悄截断。
+    val, bbh = _j("估值序列.json"), _j("onchain/回购日度.json")
+    vd = {k: _d((x.get("序列") or [{}])[-1].get("日期")) for k, x in (val.get("代币") or {}).items() if x.get("序列")}
+    bd = {}
+    for k, x in (bbh.get("平台") or {}).items():
+        ds = sorted(d for d in (x.get("日线") or {}) if d < today.isoformat())   # 当天的 K 线没收盘，不算
+        if ds:
+            bd[x.get("符号") or k] = ds[-1]
+    m["lp_val"] = {"name": "发射台平台币估值", "data_date": min(vd.values()) if vd else None, "updated_utc": val.get("生成时间UTC"), "backfill": True,
+                   "by_token": vd}
+    m["lp_bb"] = {"name": "发射台平台币日线", "data_date": min(bd.values()) if bd else None, "updated_utc": bbh.get("生成时间UTC"), "backfill": True,
+                  "by_token": bd}
     want = (today - dt.timedelta(days=1)).isoformat()
     for k, x in m.items():
         if k == "cal":   # 日历不是收盘数据：今天跑过就算新

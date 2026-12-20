@@ -4610,8 +4610,10 @@ def bb_compare_section(matrix):
             if t == "q":
                 inner = bb_quadrant_svg(rows, mi) + f'<p class="tnote">{T("象限以 0 为界（初值，未回测）。", "Quadrants split at 0 (initial thresholds, not backtested).")}</p>'
             elif mi is None:
-                lastd = [max(m["S"][t]) for m in rows if m["S"][t]]
-                cut = min(lastd) if (t in ("p", "d") and lastd) else None      # 有的平台数据晚一天，按最晚齐全的一天截，免得右端一半空
+                # 按最新的一天截（12-20 起）：以前按「最晚的那个币」截（min），一个上游晚出数的币（DefiLlama 给持币人 / 估值）
+                # 就会把整张图卡在它那天，看着像全站停更。现在图画到最新一天，落后的币在那天断线，下面标出它截至哪天。
+                lastd = {m["tk"]["符号"]: max(m["S"][t]) for m in rows if m["S"][t]}
+                cut = max(lastd.values()) if (t in ("p", "d") and lastd) else None
                 dts = [d for d in ds_all if (cut is None or d <= cut)]
                 src = write_data(f"launchpad/bbc-{t}.json", dts, {f"p{j}": m["S"][t] for j, m in enumerate(rows)})
                 cfg = {"src": src, "fmt": fmt, "ranges": ["1M", "3M"], "range": "1M", "series": ser, "sort": True, "zoom": True}
@@ -4621,8 +4623,9 @@ def bb_compare_section(matrix):
                 if lines:
                     cfg["lines"] = lines
                 inner = chart_div(cfg)
-                if cut and cut < max(lastd):
-                    inner += f'<p class="tnote">{T(f"截至 {cut}（有的平台当天数据还没出）", f"Up to {cut} (some platforms have not reported the latest day)")}</p>'
+                late = [f"{n} {d}" for n, d in lastd.items() if cut and d < cut] if cut else []
+                if late:
+                    inner += f'<p class="tnote">{T("这些币的数据晚出：" + "、".join(late) + "（上游还没给出当天，断线处不是 0）", "Late data: " + ", ".join(late) + " (upstream has not published the newer day; gaps are not zero)")}</p>'
                 if t == "l":
                     miss = "、".join(m["tk"]["符号"] for m in rows if not m["S"]["l"])
                     if miss:
