@@ -1,127 +1,129 @@
 {
  "schema": 1,
  "note": "UTC。expected_data_date = 昨天（UTC 0 点收盘的完整日）。ready_for_trading = 交易用模块（trading=true）全部到 expected_data_date。",
- "generated_utc": "2026-12-20T08:53:57Z",
- "slot": "pm",
- "started_utc": "2026-12-20T08:31:18Z",
- "run_url": "https://github.com/ivonasmith/uncleonchain/actions/runs/50602182810",
- "expected_data_date": "2026-12-19",
+ "generated_utc": "2026-12-21T00:37:07Z",
+ "slot": "am",
+ "started_utc": "2026-12-21T00:05:51Z",
+ "run_url": "https://github.com/ivonasmith/uncleonchain/actions/runs/50698526881",
+ "expected_data_date": "2026-12-20",
  "ready_for_trading": true,
  "not_ready": [],
- "stale": [],
+ "stale": [
+  "aiagent"
+ ],
  "modules": {
   "l2": {
    "name": "L2 周期",
-   "data_date": "2026-12-19",
-   "updated_utc": "2026-12-20 08:32",
+   "data_date": "2026-12-20",
+   "updated_utc": "2026-12-21 00:07",
    "trading": true,
    "fresh": true
   },
   "l3": {
    "name": "L3 筹码",
-   "data_date": "2026-12-19",
-   "updated_utc": "2026-12-20 08:32",
+   "data_date": "2026-12-20",
+   "updated_utc": "2026-12-21 00:07",
    "trading": true,
    "fresh": true
   },
   "l4": {
    "name": "L4 情绪",
-   "data_date": "2026-12-19",
-   "updated_utc": "2026-12-20 08:32",
+   "data_date": "2026-12-20",
+   "updated_utc": "2026-12-21 00:07",
    "trading": true,
    "stale_source": false,
    "fresh": true
   },
   "leg": {
    "name": "涨跌腿",
-   "data_date": "2026-12-19",
+   "data_date": "2026-12-20",
    "trading": true,
    "fresh": true
   },
   "macro": {
    "name": "宏观 L1 + 解读日志",
-   "data_date": "2026-12-19",
+   "data_date": "2026-12-20",
    "trading": true,
    "fresh": true
   },
   "cal": {
    "name": "事件日历",
    "data_date": null,
-   "updated_utc": "2026-12-20 08:35",
+   "updated_utc": "2026-12-21 00:09",
    "trading": true,
    "fresh": true
   },
   "core": {
    "name": "核心选币",
-   "data_date": "2026-12-19",
-   "updated_utc": "2026-12-20 08:36 UTC",
+   "data_date": "2026-12-20",
+   "updated_utc": "2026-12-21 00:13 UTC",
    "backfill": true,
    "fresh": true
   },
   "alpha": {
    "name": "Alpha 雷达",
-   "data_date": "2026-12-19",
-   "updated_utc": "2026-12-20T08:31:36+00:00",
+   "data_date": "2026-12-20",
+   "updated_utc": "2026-12-21T00:06:12+00:00",
    "backfill": true,
    "fresh": true
   },
   "aiagent": {
    "name": "AI Agent",
    "data_date": "2026-12-19",
-   "updated_utc": "2026-12-20T08:35:33Z",
+   "updated_utc": "2026-12-21T00:09:50Z",
    "backfill": true,
-   "fresh": true
+   "fresh": false
   },
   "rwa": {
    "name": "RWA",
-   "data_date": "2026-12-19",
-   "updated_utc": "2026-12-20T08:36:17+00:00",
+   "data_date": "2026-12-20",
+   "updated_utc": "2026-12-21T00:10:42+00:00",
    "backfill": true,
    "fresh": true
   },
   "lp_matrix": {
    "name": "发射台矩阵",
-   "data_date": "2026-12-19",
-   "updated_utc": "2026-12-20T08:31:50+00:00",
+   "data_date": "2026-12-20",
+   "updated_utc": "2026-12-21T00:06:36+00:00",
    "backfill": true,
    "fresh": true
   },
   "lp_deep": {
    "name": "发射台平台深度",
-   "data_date": "2026-12-19",
-   "updated_utc": "2026-12-20T08:35:58+00:00",
+   "data_date": "2026-12-20",
+   "updated_utc": "2026-12-21T00:10:41+00:00",
    "backfill": true,
    "fresh": true
   },
   "lp_alert": {
    "name": "发射台预警",
-   "data_date": "2026-12-19",
-   "updated_utc": "2026-12-20T08:51:53+00:00",
+   "data_date": "2026-12-20",
+   "updated_utc": "2026-12-21T00:35:53+00:00",
    "backfill": true,
    "fresh": true
   },
   "lp_val": {
    "name": "发射台平台币估值",
-   "data_date": "2026-12-18",
-   "updated_utc": "2026-12-20T08:32:00+00:00",
+   "data_date": "2026-12-19",
+   "updated_utc": "2026-12-21T00:06:51+00:00",
    "backfill": true,
    "notify": true,
    "by_token": {
     "PUMP": "2026-12-19",
-    "PONS": "2026-12-19",
-    "STONK": "2026-12-18"
+    "PONS": "2026-12-20",
+    "STONK": "2026-12-19"
    },
    "fresh": false
   },
   "lp_bb": {
    "name": "发射台平台币日线",
-   "data_date": "2026-12-19",
-   "updated_utc": "2026-12-20 08:35",
+   "data_date": "2026-12-20",
+   "updated_utc": "2026-12-21 00:10",
    "backfill": true,
    "notify": true,
    "by_token": {
-    "MONTRA": "2026-12-19",
-    "PONS": "2026-12-19"
+    "MONTRA": "2026-12-20",
+    "PONS": "2026-12-20"
    },
    "fresh": true
   }
@@ -134,10 +136,6 @@
   "launchpad": "success"
  },
  "done": {
-  "2026-12-13": [
-   "am",
-   "pm"
-  ],
   "2026-12-14": [
    "am",
    "pm"
@@ -165,6 +163,9 @@
   "2026-12-20": [
    "am",
    "pm"
+  ],
+  "2026-12-21": [
+   "am"
   ]
  }
 }

@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20T08:31:40+00:00",
- "asof": "2026-12-19",
+ "generated": "2026-12-21T00:10:10+00:00",
+ "asof": "2026-12-20",
  "framework": "v1",
  "rules": "v2（2026-11-15）",
  "counts": {
@@ -314,7 +314,7 @@
     "rev_hist": [],
     "age": {
      "since": "2026-11-05",
-     "days": 45,
+     "days": 46,
      "basis": "协议收入数据首日"
     },
     "tok": {
@@ -345,15 +345,15 @@
       "url": "https://dexscreener.com/elysium/0x3e373dfe40db272433dca58527abac38dbd7acb0b6c92090c202a1eac7272a1d"
      },
      "snap": {
-      "mcap": 13931369,
-      "fdv": 13931369,
-      "vol24": 161694.14,
-      "liq": 942624.56,
-      "chg24": -5.39,
-      "pairs": 21,
+      "mcap": 12326171,
+      "fdv": 12326171,
+      "vol24": 209099.94,
+      "liq": 867406.73,
+      "chg24": -17.93,
+      "pairs": 22,
       "dex": "uniswap",
       "chain": "elysium",
-      "at": "2026-12-20T08:32+00:00",
+      "at": "2026-12-21T00:10+00:00",
       "src": "DexScreener"
      }
     },
@@ -375,15 +375,15 @@
       "口径": "这家的币都铸给同一个合约，扫描每组只抽 3 笔交易认工厂，查到的发币人不到当天币数的一成，数不出来；要逐个币查创建交易才行"
      },
      "存活": {
-      "批次": "2026-12-11",
-      "发出": 1543,
+      "批次": "2026-12-12",
+      "发出": 568,
       "样本": 20,
       "7天后仍有交易": 0,
       "市值过10万美元": 0,
       "口径": "批次那天发的币里抽 20 个，发出后 7～8 天逐个用 GeckoTerminal 查它的全部池子（含发射台曲线池）：近 24 小时有买卖的个数、市值（没有就用 FDV）≥ 10 万美元的个数；GeckoTerminal 没收录的池子看不到，算没交易，下限",
       "来源": "GeckoTerminal（链上样本 + 第三方行情）",
-      "收录": 1,
-      "查询日": "2026-12-19"
+      "收录": 3,
+      "查询日": "2026-12-20"
      },
      "交易者": {
       "1d": null,
@@ -736,7 +736,7 @@
     "rev_hist": [],
     "age": {
      "since": "2026-07-13",
-     "days": 160,
+     "days": 161,
      "basis": "协议收入数据首日"
     },
     "tok": {
@@ -746,7 +746,7 @@
      "chain": "robinhood",
      "first": "2026-07-15",
      "first_src": "DefiLlama 价格",
-     "days": 158,
+     "days": 159,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -772,15 +772,15 @@
       "url": "https://dexscreener.com/robinhood/0x10cc6bd38112cac182db90b6a71d8bb5939526ba"
      },
      "snap": {
-      "mcap": 105249745,
-      "fdv": 105246652,
-      "vol24": 9115023.02,
-      "liq": 1641171.83,
-      "chg24": -0.18,
+      "mcap": 102830860,
+      "fdv": 102828767,
+      "vol24": 11440436.58,
+      "liq": 1574058.87,
+      "chg24": -0.57,
       "pairs": 30,
       "dex": "uniswap",
       "chain": "robinhood",
-      "at": "2026-12-20T08:32+00:00",
+      "at": "2026-12-21T00:10+00:00",
       "src": "DexScreener"
      }
     },
@@ -804,15 +804,15 @@
       "口径": "查过交易的不同发币地址；每天单独数，取 7 天里最多的一天（没记 7 天去重），下限"
      },
      "存活": {
-      "批次": "2026-12-11",
-      "发出": 664,
+      "批次": "2026-12-12",
+      "发出": 458,
       "样本": 20,
       "7天后仍有交易": 0,
       "市值过10万美元": 0,
       "口径": "批次那天发的币里抽 20 个，发出后 7～8 天逐个用 GeckoTerminal 查它的全部池子（含发射台曲线池）：近 24 小时有买卖的个数、市值（没有就用 FDV）≥ 10 万美元的个数；GeckoTerminal 没收录的池子看不到，算没交易，下限",
       "来源": "GeckoTerminal（链上样本 + 第三方行情）",
       "收录": 20,
-      "查询日": "2026-12-19"
+      "查询日": "2026-12-20"
      },
      "交易者": {
       "1d": null,
@@ -825,7 +825,7 @@
     },
     "money": {
      "vol": {
-      "total24h": 436132,
+      "total24h": 294872,
       "total7d": 4760373,
       "total30d": 36097425
      },
@@ -851,7 +851,6 @@
     }
    },
    "spark": [
-    18718,
     11642,
     9337,
     15359,
@@ -880,7 +879,8 @@
     16577,
     20286,
     15536,
-    14854
+    14854,
+    10193
    ]
   },
   {
@@ -1096,7 +1096,7 @@
      "chain": "base",
      "first": "2024-12-10",
      "first_src": "DefiLlama 价格",
-     "days": 740,
+     "days": 741,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -1122,29 +1122,29 @@
       "url": "https://dexscreener.com/base/0xaec085e5a5ce8d96a7bdd3eb3a62445d4f6ce703"
      },
      "snap": {
-      "mcap": 16615969,
-      "fdv": 16615969,
-      "vol24": 84309.24,
-      "liq": 1098275.4,
-      "chg24": -3.02,
-      "pairs": 19,
+      "mcap": 16245886,
+      "fdv": 16245886,
+      "vol24": 85443.85,
+      "liq": 1015609.45,
+      "chg24": -3.55,
+      "pairs": 21,
       "dex": "uniswap",
       "chain": "base",
-      "at": "2026-12-20T08:32+00:00",
+      "at": "2026-12-21T00:10+00:00",
       "src": "DexScreener"
      }
     },
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 1235,
-      "total7d": 18247,
-      "total30d": 123738
+      "total24h": 3420,
+      "total7d": 20400,
+      "total30d": 125891
      },
      "rev": {
-      "total24h": 1217,
-      "total7d": 8629,
-      "total30d": 63666
+      "total24h": 1221,
+      "total7d": 8603,
+      "total30d": 63640
      },
      "hold": {
       "total24h": 0,
@@ -1152,7 +1152,7 @@
       "total30d": 66072
      },
      "take": null,
-     "share7": 0.147,
+     "share7": 0.162,
      "src": "DefiLlama",
      "short_history": null
     }
@@ -1499,11 +1499,15 @@
      [
       "2026-12-20",
       0
+     ],
+     [
+      "2026-12-21",
+      0
      ]
     ],
     "age": {
      "since": "2026-10-15",
-     "days": 66,
+     "days": 67,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -1770,7 +1774,7 @@
     "rev_hist": [],
     "age": {
      "since": "2026-11-03",
-     "days": 47,
+     "days": 48,
      "basis": "协议收入数据首日"
     },
     "tok": {
@@ -1801,32 +1805,32 @@
       "url": "https://dexscreener.com/elysium/0x7b182abb748bae25e2c73abd8b4cf3157d8d35a47e4b36d1ee5565ade94c3c27"
      },
      "snap": {
-      "mcap": 167479,
-      "fdv": 167479,
-      "vol24": 4647.81,
-      "liq": 43167.47,
-      "chg24": -4.26,
-      "pairs": 5,
+      "mcap": 154501,
+      "fdv": 154501,
+      "vol24": 4704.55,
+      "liq": 41497.73,
+      "chg24": -7.46,
+      "pairs": 6,
       "dex": "uniswap",
       "chain": "elysium",
-      "at": "2026-12-20T08:32+00:00",
+      "at": "2026-12-21T00:10+00:00",
       "src": "DexScreener"
      }
     },
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 146,
+      "total24h": 89.74,
       "total7d": 1101,
       "total30d": 49103
      },
      "rev": {
-      "total24h": 106,
+      "total24h": 66.58,
       "total7d": 824.11,
       "total30d": 28590.11
      },
      "hold": {
-      "total24h": 98.06,
+      "total24h": 61.45,
       "total7d": 760.97,
       "total30d": 25656.969999999998
      },
@@ -1837,7 +1841,6 @@
     }
    },
    "spark": [
-    359,
     259,
     1961,
     1062,
@@ -1866,7 +1869,8 @@
     76,
     161,
     91,
-    116
+    116,
+    67
    ]
   },
   {
@@ -2073,23 +2077,23 @@
     "rev_hist": [],
     "age": {
      "since": "2026-11-12",
-     "days": 38,
+     "days": 39,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 74.43,
+      "total24h": 76.78,
       "total7d": 1918.45,
       "total30d": 654483.3899999999
      },
      "fees": {
-      "total24h": 1.4,
+      "total24h": 1.47,
       "total7d": 37.379999999999995,
       "total30d": 8618.200000000006
      },
      "rev": {
-      "total24h": 0.42,
+      "total24h": 0.44,
       "total7d": 11.23,
       "total30d": 2584.91
      },
@@ -2693,32 +2697,36 @@
      [
       "2026-12-20",
       175940
+     ],
+     [
+      "2026-12-21",
+      175940
      ]
     ],
     "age": {
      "since": "2026-11-05",
-     "days": 45,
+     "days": 46,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 86207,
+      "total24h": 57654,
       "total7d": 1182585,
       "total30d": 36279554
      },
      "fees": {
-      "total24h": 2162,
+      "total24h": 1497,
       "total7d": 33773,
       "total30d": 613661
      },
      "rev": {
-      "total24h": 429,
+      "total24h": 323,
       "total7d": 7572,
       "total30d": 175940
      },
      "hold": {
-      "total24h": 112,
+      "total24h": 84.24,
       "total7d": 1981,
       "total30d": 47438.479999999996
      },
@@ -2729,7 +2737,6 @@
     }
    },
    "spark": [
-    2156,
     222,
     715,
     1192,
@@ -2758,7 +2765,8 @@
     672,
     798,
     602,
-    817
+    817,
+    323
    ]
   },
   {
@@ -3128,11 +3136,15 @@
      [
       "2026-12-20",
       4065611
+     ],
+     [
+      "2026-12-21",
+      4065611
      ]
     ],
     "age": {
      "since": "2024-07-01",
-     "days": 902,
+     "days": 903,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -3158,15 +3170,15 @@
       "口径": "BSC Portal 0xe2cE…9De0 的内盘买卖和 TokenCreated；Flap 另一个 BSC 工厂和 Robinhood 链没扫。创建事件里不同的发币钱包（合约发起的换成交易发起钱包）；7d = 最近 7 天去重，攒满 7 天才出（现在 7 天）"
      },
      "存活": {
-      "批次": "2026-12-11",
-      "发出": 9083,
+      "批次": "2026-12-06～2026-12-12",
+      "发出": 40505,
       "样本": 20,
       "7天后仍有交易": null,
       "市值过10万美元": null,
       "口径": "批次那天发的币里抽 20 个，发出后 7～8 天逐个用 GeckoTerminal 查它的全部池子（含发射台曲线池）：近 24 小时有买卖的个数、市值（没有就用 FDV）≥ 10 万美元的个数；GeckoTerminal 没收录的池子看不到，算没交易，下限",
       "来源": "待接入（GeckoTerminal 不收这家的池子）",
       "收录": 0,
-      "查询日": "2026-12-19",
+      "查询日": "2026-12-20",
       "说明": "GeckoTerminal 没收录这家任何一个样本币的池子（曲线池不收），存活查不了；要换数据源或自己扫链上交易"
      },
      "交易者": {
@@ -3183,17 +3195,17 @@
     },
     "money": {
      "vol": {
-      "total24h": 6604568,
+      "total24h": 6695505,
       "total7d": 68697340,
       "total30d": 269258883
      },
      "fees": {
-      "total24h": 482867,
+      "total24h": 499345,
       "total7d": 4125902,
       "total30d": 15240716
      },
      "rev": {
-      "total24h": 107471,
+      "total24h": 113376,
       "total7d": 1034840,
       "total30d": 4065611
      },
@@ -3205,7 +3217,6 @@
     }
    },
    "spark": [
-    75078,
     70367,
     106529,
     185051,
@@ -3234,7 +3245,8 @@
     137910,
     134716,
     129021,
-    115817
+    115817,
+    113376
    ]
   },
   {
@@ -3609,27 +3621,31 @@
      [
       "2026-12-20",
       2656777
+     ],
+     [
+      "2026-12-21",
+      2656777
      ]
     ],
     "age": {
      "since": "2024-09-10",
-     "days": 831,
+     "days": 832,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 21397375,
+      "total24h": 22595885,
       "total7d": 135230783,
       "total30d": 550333948
      },
      "fees": {
-      "total24h": 216040,
+      "total24h": 235345,
       "total7d": 1378680,
       "total30d": 5586770
      },
      "rev": {
-      "total24h": 96600,
+      "total24h": 106117,
       "total7d": 625861,
       "total30d": 2656777
      },
@@ -3641,7 +3657,6 @@
     }
    },
    "spark": [
-    64424,
     81120,
     70178,
     58901,
@@ -3670,7 +3685,8 @@
     87488,
     96655,
     84747,
-    102813
+    102813,
+    106117
    ]
   },
   {
@@ -4036,11 +4052,15 @@
      [
       "2026-12-20",
       1729345
+     ],
+     [
+      "2026-12-21",
+      1729345
      ]
     ],
     "age": {
      "since": "2023-07-24",
-     "days": 1245,
+     "days": 1246,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -4364,11 +4384,15 @@
      [
       "2026-12-20",
       702361
+     ],
+     [
+      "2026-12-21",
+      702361
      ]
     ],
     "age": {
      "since": "2025-11-05",
-     "days": 410,
+     "days": 411,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
@@ -4722,11 +4746,15 @@
      [
       "2026-12-20",
       269536
+     ],
+     [
+      "2026-12-21",
+      269536
      ]
     ],
     "age": {
      "since": "2026-04-07",
-     "days": 257,
+     "days": 258,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -4992,23 +5020,27 @@
      [
       "2026-12-20",
       144515
+     ],
+     [
+      "2026-12-21",
+      144515
      ]
     ],
     "age": {
      "since": "2025-10-16",
-     "days": 430,
+     "days": 431,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 58450,
+      "total24h": 56856,
       "total7d": 408221,
       "total30d": 1438435
      },
      "rev": {
-      "total24h": 5844,
+      "total24h": 5684,
       "total7d": 40827,
       "total30d": 144515
      },
@@ -5020,7 +5052,6 @@
     }
    },
    "spark": [
-    4591,
     2975,
     3463,
     3153,
@@ -5049,7 +5080,8 @@
     5784,
     5858,
     5810,
-    6064
+    6064,
+    5684
    ]
   },
   {
@@ -5298,11 +5330,15 @@
      [
       "2026-12-20",
       124853
+     ],
+     [
+      "2026-12-21",
+      124853
      ]
     ],
     "age": {
      "since": "2019-03-05",
-     "days": 2847,
+     "days": 2848,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -5326,7 +5362,6 @@
     }
    },
    "spark": [
-    0,
     10,
     0,
     24704,
@@ -5355,6 +5390,7 @@
     0,
     0,
     258,
+    0,
     0
    ]
   },
@@ -5530,7 +5566,7 @@
     "rev_hist": [],
     "age": {
      "since": "2023-07-18",
-     "days": 1251,
+     "days": 1252,
      "basis": "DefiLlama 收录"
     },
     "tok": {
@@ -5540,7 +5576,7 @@
      "chain": "bsc",
      "first": "2020-10-06",
      "first_src": "DefiLlama 价格",
-     "days": 2266,
+     "days": 2267,
      "parent": true,
      "parent_name": "Venus",
      "links": [
@@ -5567,15 +5603,15 @@
       "url_en": "https://www.binance.com/en/trade/XVS_USDT?type=spot"
      },
      "snap": {
-      "mcap": 68718879,
-      "fdv": 68718879,
-      "vol24": 73209.19,
-      "liq": 161725.06,
-      "chg24": 0.99,
-      "pairs": 29,
+      "mcap": 67756455,
+      "fdv": 67756455,
+      "vol24": 107161.64,
+      "liq": 158979.83,
+      "chg24": 0.15,
+      "pairs": 30,
       "dex": "pancakeswap",
       "chain": "bsc",
-      "at": "2026-12-20T08:32+00:00",
+      "at": "2026-12-21T00:10+00:00",
       "src": "DexScreener"
      }
     }
@@ -5751,7 +5787,7 @@
     "rev_hist": [],
     "age": {
      "since": "2023-11-14",
-     "days": 1132,
+     "days": 1133,
      "basis": "DefiLlama 收录"
     },
     "tok": {
@@ -5761,7 +5797,7 @@
      "chain": "ethereum",
      "first": "2026-09-30",
      "first_src": "DefiLlama 价格",
-     "days": 81,
+     "days": 82,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -5791,12 +5827,12 @@
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 2695,
+      "total24h": 3299,
       "total7d": 8131,
       "total30d": 313396
      },
      "rev": {
-      "total24h": 1301,
+      "total24h": 2303,
       "total7d": 4986,
       "total30d": 280649
      },
@@ -5812,7 +5848,6 @@
     }
    },
    "spark": [
-    78,
     144,
     2927,
     1780,
@@ -5841,7 +5876,8 @@
     1381,
     1145,
     0,
-    1301
+    1301,
+    2303
    ]
   },
   {
@@ -6015,7 +6051,7 @@
     "rev_hist": [],
     "age": {
      "since": "2022-12-28",
-     "days": 1453,
+     "days": 1454,
      "basis": "协议收入数据首日"
     },
     "tok": {
@@ -6025,7 +6061,7 @@
      "chain": "ethereum",
      "first": "2018-06-27",
      "first_src": "DefiLlama 价格",
-     "days": 3098,
+     "days": 3099,
      "parent": true,
      "parent_name": "Metronome",
      "links": [
@@ -6051,15 +6087,15 @@
       "url": "https://dexscreener.com/ethereum/0xd221b4c109841a97f241d8bfd45ad8f2b99cf22d"
      },
      "snap": {
-      "mcap": 4637002,
-      "fdv": 4637002,
-      "vol24": 647.05,
-      "liq": 164423.31,
-      "chg24": -1.45,
+      "mcap": 4563879,
+      "fdv": 4563879,
+      "vol24": 167.46,
+      "liq": 169651.79,
+      "chg24": null,
       "pairs": 2,
       "dex": "curve",
       "chain": "ethereum",
-      "at": "2026-12-20T08:32+00:00",
+      "at": "2026-12-21T00:10+00:00",
       "src": "DexScreener"
      }
     },
@@ -6087,7 +6123,6 @@
     }
    },
    "spark": [
-    5149,
     1644,
     262,
     0,
@@ -6116,11 +6151,12 @@
     12,
     478,
     281,
-    0
+    0,
+    1
    ]
   },
   {
-   "fresh": true,
+   "fresh": false,
    "reviewer": null,
    "id": "optimism-foundation",
    "key": "s:parent#optimism-foundation",
@@ -6290,7 +6326,7 @@
     "rev_hist": [],
     "age": {
      "since": "2022-04-08",
-     "days": 1717,
+     "days": 1718,
      "basis": "协议收入数据首日"
     },
     "tok": {
@@ -6300,7 +6336,7 @@
      "chain": "optimism",
      "first": "2022-05-31",
      "first_src": "DefiLlama 价格",
-     "days": 1664,
+     "days": 1665,
      "parent": true,
      "parent_name": "Optimism Foundation",
      "links": [
@@ -6327,15 +6363,15 @@
       "url_en": "https://www.binance.com/en/trade/OP_USDT?type=spot"
      },
      "snap": {
-      "mcap": 144426632,
-      "fdv": 269742712,
-      "vol24": 420911.47,
-      "liq": 361039.13,
-      "chg24": -4.84,
+      "mcap": 137325412,
+      "fdv": 256479907,
+      "vol24": 402923.11,
+      "liq": 368899.21,
+      "chg24": -6.21,
       "pairs": 30,
       "dex": "aero",
       "chain": "optimism",
-      "at": "2026-12-20T08:32+00:00",
+      "at": "2026-12-21T00:10+00:00",
       "src": "DexScreener"
      }
     },
@@ -6360,7 +6396,6 @@
    },
    "spark": [
     0,
-    0,
     1199,
     137943,
     0,
@@ -6379,6 +6414,7 @@
     0,
     0,
     1384,
+    0,
     0,
     0,
     0,
@@ -6560,7 +6596,7 @@
     "rev_hist": [],
     "age": {
      "since": "2026-11-12",
-     "days": 38,
+     "days": 39,
      "basis": "协议收入数据首日"
     },
     "tok": {
@@ -6591,32 +6627,32 @@
       "url": "https://dexscreener.com/elysium/0xb3c79816269106bbbe02c68692a36790ca11f03391f64e4a10e08afd4dfc36b5"
      },
      "snap": {
-      "mcap": 331207,
-      "fdv": 353444,
-      "vol24": 10301.67,
-      "liq": 98849.69,
-      "chg24": -7.49,
+      "mcap": 337549,
+      "fdv": 361652,
+      "vol24": 8547.4,
+      "liq": 100679.64,
+      "chg24": 0.61,
       "pairs": 2,
       "dex": "uniswap",
       "chain": "elysium",
-      "at": "2026-12-20T08:32+00:00",
+      "at": "2026-12-21T00:10+00:00",
       "src": "DexScreener"
      }
     },
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 5546,
+      "total24h": 3720,
       "total7d": 24044,
       "total30d": 166574
      },
      "rev": {
-      "total24h": 5393,
+      "total24h": 3621,
       "total7d": 23393,
       "total30d": 159483
      },
      "hold": {
-      "total24h": 3018,
+      "total24h": 2355,
       "total7d": 11054,
       "total30d": 92112
      },
@@ -6627,7 +6663,6 @@
     }
    },
    "spark": [
-    2345,
     2203,
     2156,
     4357,
@@ -6656,7 +6691,8 @@
     2606,
     3254,
     3436,
-    5807
+    5807,
+    3621
    ]
   },
   {
@@ -6830,7 +6866,7 @@
     "rev_hist": [],
     "age": {
      "since": "2025-10-03",
-     "days": 443,
+     "days": 444,
      "basis": "协议收入数据首日"
     },
     "tok": {
@@ -6840,7 +6876,7 @@
      "chain": "ethereum",
      "first": "2026-06-18",
      "first_src": "DefiLlama 价格",
-     "days": 185,
+     "days": 186,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -6867,15 +6903,15 @@
       "url_en": "https://www.binance.com/en/trade/RE_USDT?type=spot"
      },
      "snap": {
-      "mcap": 154275299,
-      "fdv": 154275299,
-      "vol24": 4884.45,
-      "liq": 15560.1,
-      "chg24": -3.67,
-      "pairs": 2,
+      "mcap": 152821625,
+      "fdv": 152821625,
+      "vol24": 356.98,
+      "liq": 15434.75,
+      "chg24": -0.94,
+      "pairs": 1,
       "dex": "uniswap",
       "chain": "ethereum",
-      "at": "2026-12-20T08:32+00:00",
+      "at": "2026-12-21T00:10+00:00",
       "src": "DexScreener"
      }
     },
@@ -6932,7 +6968,7 @@
    ]
   },
   {
-   "fresh": true,
+   "fresh": false,
    "reviewer": null,
    "id": "izumi-finance",
    "key": "s:parent#izumi-finance",
@@ -7102,7 +7138,7 @@
     "rev_hist": [],
     "age": {
      "since": "2022-03-19",
-     "days": 1737,
+     "days": 1738,
      "basis": "DefiLlama 收录"
     },
     "tok": {
@@ -7112,7 +7148,7 @@
      "chain": "ethereum",
      "first": "2021-12-21",
      "first_src": "DefiLlama 价格",
-     "days": 1825,
+     "days": 1826,
      "parent": true,
      "parent_name": "iZUMi Finance",
      "links": [
@@ -7141,7 +7177,7 @@
     },
     "money": {
      "vol": {
-      "total24h": 21244,
+      "total24h": 1008358,
       "total7d": 108650,
       "total30d": 2141107
      },
@@ -7167,7 +7203,6 @@
     }
    },
    "spark": [
-    196,
     135,
     73,
     243,
@@ -7196,7 +7231,8 @@
     98178,
     31,
     24,
-    24
+    24,
+    72
    ]
   },
   {
@@ -7589,24 +7625,28 @@
      [
       "2026-12-20",
       20878175
+     ],
+     [
+      "2026-12-21",
+      20878175
      ]
     ],
     "age": {
      "since": "2021-10-26",
-     "days": 1881,
+     "days": 1882,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 216427306,
-      "total7d": 1356903747,
-      "total30d": 5926213296
+      "total24h": 219794400,
+      "total7d": 1367861487,
+      "total30d": 5937171036
      },
      "fees": {
       "total24h": 5580275,
-      "total7d": 33164532,
-      "total30d": 143925569
+      "total7d": 33569306,
+      "total30d": 144330343
      },
      "rev": {
       "total24h": 918365,
@@ -7615,13 +7655,12 @@
      },
      "hold": null,
      "take": 0.00352,
-     "share7": 0.229,
+     "share7": 0.23,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    623176,
     965292,
     981752,
     490224,
@@ -7650,7 +7689,476 @@
     567833,
     593132,
     470936,
-    918365
+    918365,
+    804845
+   ]
+  },
+  {
+   "fresh": false,
+   "reviewer": "codex",
+   "id": "fomo",
+   "key": "g:parent#fomo",
+   "name": "Fomo",
+   "kind": "tokenless",
+   "why_here": null,
+   "manual": null,
+   "discovered": "2026-11-14",
+   "baseline": true,
+   "status": "待核验",
+   "status_src": "alpha/review/tokenless_checks.json",
+   "bucket": "watch",
+   "entry": [
+    "none"
+   ],
+   "entry_why": "还没查到资金参与方式",
+   "classes": {
+    "business": {
+     "v": "trading",
+     "src": "auto",
+     "why": "DefiLlama 类目「Interface」→ 映射表"
+    },
+    "right": {
+     "v": "none",
+     "src": "auto",
+     "why": "本协议和母协议都没登记代币"
+    },
+    "opportunity": {
+     "v": "genesis",
+     "src": "auto",
+     "why": "无币 → 初始参与（早期使用 / 积分）"
+    },
+    "attribute": {
+     "v": "product",
+     "src": "auto",
+     "why": "协议级对象，默认产品型"
+    }
+   },
+   "scores": {
+    "M": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "A": {
+     "v": 2,
+     "src": "research",
+     "why": "普通人可以「钱包兑换/跨链用户；或使用其衍生品、现货和 outcome 前端。」参与，全成本未验 → 2"
+    },
+    "F": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "E": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "V": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "G": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "P": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "D": {
+     "v": "U",
+     "src": "auto",
+     "why": "事实：近 30 天协议收入 7,210,158 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+    },
+    "L": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "T": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TM": {
+     "v": "U",
+     "src": null,
+     "why": ""
+    },
+    "TE": {
+     "v": "NA",
+     "src": "auto",
+     "why": "还没有代币，代币经济不适用"
+    }
+   },
+   "gates": {
+    "safety": {
+     "v": "待核验",
+     "src": "auto",
+     "why": "没有完成控制权审计一律待核验"
+    },
+    "data": {
+     "v": "待核验",
+     "src": "research",
+     "why": "身份未经研究核对"
+    },
+    "exec": {
+     "v": "U",
+     "src": null,
+     "why": "个人执行，不公开"
+    }
+   },
+   "comp": {
+    "lo": 4.5,
+    "hi": 84.5,
+    "cov": 0.17,
+    "gated": true,
+    "parts": {
+     "M": null,
+     "R": null,
+     "G": {
+      "v": 2.0,
+      "src": "系统"
+     },
+     "TM": null,
+     "D": null,
+     "AF": {
+      "v": 2.5,
+      "src": "研究（只查清一项）"
+     },
+     "TE": "NA"
+    }
+   },
+   "one_liner": null,
+   "research": {
+    "token_stance": "U",
+    "token_stance_src": "U",
+    "token_stance_date": "U",
+    "revenue_who": "Fomo 财库/各产品 builder；钱包用户不因使用而取得财库权益。",
+    "revenue_method": "Wallet：原生 Solana USDC 收费及 Relay 平台费归 Fomo，排除推荐分成；无法归链的 Relay 费用计在 Solana。Perps/Spot/Outcome 为 Hyperliquid builder-code 费用。",
+    "wash_or_subsidy": "方法已剔除 Relay 推荐分成；自成交、补贴预算及独立付款人 U。",
+    "user_role": "钱包兑换/跨链用户；或使用其衍生品、现货和 outcome 前端。",
+    "counter": "缺官方代币承诺与可验证用户权益，跨链归因规则还可能使单链收入读数失真。",
+    "verdict_reason": "取得各子产品方法，但发行计划、关联交易和奖励政策未取得有效一手证据。",
+    "missing": [
+     "独立关联地址/自成交及去补贴留存审计未完成。",
+     "未独立重放全部费用与支付，适配器方法可能更新。",
+     "当前官方自身 token/积分/空投立场及适用日期 U。",
+     "官方原始表态日期 U，不用页面读取日期代替。"
+    ],
+    "checked_utc": "2026-11-14T13:58:39.525318+00:00",
+    "events": [],
+    "flow": null,
+    "next_review": null,
+    "capture": null,
+    "quality": null
+   },
+   "evidence": [
+    {
+     "url": "https://api.llama.fi/summary/fees/fomo-wallet?dataType=dailyRevenue",
+     "fields": [
+      "revenue_who",
+      "revenue_method",
+      "wash_or_subsidy",
+      "user_role",
+      "counter",
+      "verdict_reason"
+     ]
+    },
+    {
+     "url": "https://api.llama.fi/protocol/fomo-wallet",
+     "fields": [
+      "name",
+      "defillama_reference",
+      "metadata_symbol"
+     ]
+    },
+    {
+     "url": "https://api.llama.fi/summary/fees/fomo-perps?dataType=dailyRevenue",
+     "fields": [
+      "revenue_who",
+      "revenue_method",
+      "wash_or_subsidy",
+      "user_role",
+      "counter",
+      "verdict_reason"
+     ]
+    },
+    {
+     "url": "https://api.llama.fi/summary/fees/fomo-spot?dataType=dailyRevenue",
+     "fields": [
+      "revenue_who",
+      "revenue_method",
+      "wash_or_subsidy",
+      "user_role",
+      "counter",
+      "verdict_reason"
+     ]
+    },
+    {
+     "url": "https://api.llama.fi/summary/fees/fomo-outcome?dataType=dailyRevenue",
+     "fields": [
+      "revenue_who",
+      "revenue_method",
+      "wash_or_subsidy",
+      "user_role",
+      "counter",
+      "verdict_reason"
+     ]
+    },
+    {
+     "url": "https://fomo.family",
+     "fields": [
+      "user_role",
+      "official_identity"
+     ]
+    }
+   ],
+   "data": {
+    "category": "Interface",
+    "chains": [
+     "Hyperliquid L1",
+     "Solana",
+     "Monad"
+    ],
+    "rev30": 7210158,
+    "chg30": -19.3,
+    "rev_all": null,
+    "llama": null,
+    "fees7": null,
+    "fees30": null,
+    "sources": [
+     "llama_tokenless"
+    ],
+    "boards": null,
+    "tvl": null,
+    "listed": null,
+    "slug": "fomo-perps",
+    "url": "https://fomo.family",
+    "logo": "https://icons.llamao.fi/icons/protocols/fomo-perps",
+    "twitter": "fomo",
+    "children": [
+     "fomo Perps",
+     "fomo Wallet",
+     "fomo Spot",
+     "fomo Outcome"
+    ],
+    "token": false,
+    "token_seen": null,
+    "rev_hist": [
+     [
+      "2026-11-14",
+      9358195
+     ],
+     [
+      "2026-11-15",
+      9156404
+     ],
+     [
+      "2026-11-16",
+      8949798
+     ],
+     [
+      "2026-11-17",
+      8923359
+     ],
+     [
+      "2026-11-18",
+      8898586
+     ],
+     [
+      "2026-11-19",
+      8658544
+     ],
+     [
+      "2026-11-20",
+      8668231
+     ],
+     [
+      "2026-11-21",
+      8681464
+     ],
+     [
+      "2026-11-22",
+      8700152
+     ],
+     [
+      "2026-11-23",
+      8606405
+     ],
+     [
+      "2026-11-24",
+      8719977
+     ],
+     [
+      "2026-11-25",
+      8547857
+     ],
+     [
+      "2026-11-26",
+      8495803
+     ],
+     [
+      "2026-11-27",
+      8446571
+     ],
+     [
+      "2026-11-29",
+      8006183
+     ],
+     [
+      "2026-11-30",
+      7747432
+     ],
+     [
+      "2026-12-01",
+      8017620
+     ],
+     [
+      "2026-12-02",
+      8131921
+     ],
+     [
+      "2026-12-03",
+      8010102
+     ],
+     [
+      "2026-12-04",
+      8482235
+     ],
+     [
+      "2026-12-05",
+      8562382
+     ],
+     [
+      "2026-12-06",
+      8674405
+     ],
+     [
+      "2026-12-07",
+      8600175
+     ],
+     [
+      "2026-12-08",
+      8607292
+     ],
+     [
+      "2026-12-09",
+      8629894
+     ],
+     [
+      "2026-12-10",
+      8464353
+     ],
+     [
+      "2026-12-11",
+      8339415
+     ],
+     [
+      "2026-12-12",
+      8183393
+     ],
+     [
+      "2026-12-13",
+      8037064
+     ],
+     [
+      "2026-12-14",
+      7861558
+     ],
+     [
+      "2026-12-15",
+      7756691
+     ],
+     [
+      "2026-12-16",
+      7698464
+     ],
+     [
+      "2026-12-17",
+      7612609
+     ],
+     [
+      "2026-12-18",
+      7523955
+     ],
+     [
+      "2026-12-19",
+      7338333
+     ],
+     [
+      "2026-12-20",
+      7121251
+     ],
+     [
+      "2026-12-21",
+      7210158
+     ]
+    ],
+    "age": {
+     "since": "2025-01-31",
+     "days": 689,
+     "basis": "协议收入数据首日"
+    },
+    "tok": null,
+    "money": {
+     "vol": {
+      "total24h": 18108583,
+      "total7d": 137055821,
+      "total30d": 676865520
+     },
+     "fees": {
+      "total24h": 135392,
+      "total7d": 1139806.04,
+      "total30d": 7264847.289999999
+     },
+     "rev": {
+      "total24h": 134671,
+      "total7d": 1133705.04,
+      "total30d": 7210158.289999999
+     },
+     "hold": null,
+     "take": 0.01065,
+     "share7": 0.202,
+     "src": "DefiLlama",
+     "short_history": null
+    }
+   },
+   "spark": [
+    325538,
+    344760,
+    205211,
+    286238,
+    202630,
+    223040,
+    173599,
+    194242,
+    134566,
+    223303,
+    255422,
+    303979,
+    291128,
+    775742,
+    421287,
+    398791,
+    184194,
+    230814,
+    165610,
+    229061,
+    187778,
+    186929,
+    132591,
+    126264,
+    163666,
+    170514,
+    193098,
+    180812,
+    164680,
+    134671
    ]
   },
   {
@@ -8053,11 +8561,15 @@
      [
       "2026-12-20",
       5185917
+     ],
+     [
+      "2026-12-21",
+      5185917
      ]
     ],
     "age": {
      "since": "2024-03-28",
-     "days": 997,
+     "days": 998,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -8085,7 +8597,6 @@
     }
    },
    "spark": [
-    244533,
     176046,
     134666,
     190219,
@@ -8114,7 +8625,8 @@
     165386,
     148688,
     153427,
-    164123
+    164123,
+    99782
    ]
   },
   {
@@ -8491,19 +9003,23 @@
      [
       "2026-12-20",
       4176646
+     ],
+     [
+      "2026-12-21",
+      4176646
      ]
     ],
     "age": {
      "since": "2023-12-31",
-     "days": 1085,
+     "days": 1086,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 12969299,
-      "total7d": 94960547,
-      "total30d": 474665283
+      "total24h": 11181052,
+      "total7d": 106141599,
+      "total30d": 485846335
      },
      "fees": {
       "total24h": 118518,
@@ -8516,8 +9032,8 @@
       "total30d": 4176646
      },
      "hold": null,
-     "take": 0.0088,
-     "share7": 0.2,
+     "take": 0.0086,
+     "share7": 0.218,
      "src": "DefiLlama",
      "short_history": null
     }
@@ -8920,11 +9436,15 @@
      [
       "2026-12-20",
       2268733
+     ],
+     [
+      "2026-12-21",
+      2268733
      ]
     ],
     "age": {
      "since": "2026-04-19",
-     "days": 245,
+     "days": 246,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -8948,7 +9468,6 @@
     }
    },
    "spark": [
-    41298,
     37055,
     112283,
     41273,
@@ -8977,7 +9496,8 @@
     33498,
     27221,
     20706,
-    17409
+    17409,
+    195542
    ]
   },
   {
@@ -9362,27 +9882,31 @@
      [
       "2026-12-20",
       1663383
+     ],
+     [
+      "2026-12-21",
+      1663383
      ]
     ],
     "age": {
      "since": "2023-11-29",
-     "days": 1117,
+     "days": 1118,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 806904,
+      "total24h": 735299,
       "total7d": 5427113,
       "total30d": 31017602
      },
      "fees": {
-      "total24h": 48770,
+      "total24h": 43857,
       "total7d": 323863,
       "total30d": 1663383
      },
      "rev": {
-      "total24h": 48770,
+      "total24h": 43857,
       "total7d": 323863,
       "total30d": 1663383
      },
@@ -9394,7 +9918,6 @@
     }
    },
    "spark": [
-    78279,
     52740,
     49932,
     46084,
@@ -9423,7 +9946,8 @@
     39556,
     41118,
     56869,
-    55618
+    55618,
+    43857
    ]
   },
   {
@@ -9801,23 +10325,27 @@
      [
       "2026-12-20",
       1015637
+     ],
+     [
+      "2026-12-21",
+      1015637
      ]
     ],
     "age": {
      "since": "2025-01-31",
-     "days": 688,
+     "days": 689,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 183657,
+      "total24h": 139197,
       "total7d": 1063160,
       "total30d": 4385156
      },
      "rev": {
-      "total24h": 34986,
+      "total24h": 35498,
       "total7d": 258706,
       "total30d": 1015637
      },
@@ -9829,7 +10357,6 @@
     }
    },
    "spark": [
-    36079,
     39744,
     32798,
     35799,
@@ -9858,7 +10385,8 @@
     44231,
     40835,
     34389,
-    31827
+    31827,
+    35498
    ]
   },
   {
@@ -10248,11 +10776,15 @@
      [
       "2026-12-20",
       933404
+     ],
+     [
+      "2026-12-21",
+      933404
      ]
     ],
     "age": {
      "since": "2024-10-21",
-     "days": 790,
+     "days": 791,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -10276,7 +10808,6 @@
     }
    },
    "spark": [
-    51867,
     34639,
     18734,
     35839,
@@ -10305,7 +10836,8 @@
     25367,
     22350,
     29311,
-    12002
+    12002,
+    2238
    ]
   },
   {
@@ -10682,23 +11214,27 @@
      [
       "2026-12-20",
       678882
+     ],
+     [
+      "2026-12-21",
+      678882
      ]
     ],
     "age": {
      "since": "2024-08-13",
-     "days": 859,
+     "days": 860,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 26332,
+      "total24h": 26334,
       "total7d": 2397594,
       "total30d": 9046133
      },
      "rev": {
-      "total24h": 26332,
+      "total24h": 26334,
       "total7d": 181193,
       "total30d": 678882
      },
@@ -10710,7 +11246,6 @@
     }
    },
    "spark": [
-    20873,
     20884,
     20914,
     20872,
@@ -10739,7 +11274,8 @@
     26288,
     26516,
     26341,
-    26342
+    26342,
+    26334
    ]
   },
   {
@@ -11106,11 +11642,15 @@
      [
       "2026-12-20",
       602547
+     ],
+     [
+      "2026-12-21",
+      602547
      ]
     ],
     "age": {
      "since": "2025-09-28",
-     "days": 448,
+     "days": 449,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -11134,7 +11674,6 @@
     }
    },
    "spark": [
-    22937,
     21886,
     21169,
     21061,
@@ -11163,7 +11702,8 @@
     19601,
     19681,
     17890,
-    18622
+    18622,
+    16399
    ]
   },
   {
@@ -11541,23 +12081,27 @@
      [
       "2026-12-20",
       579133
+     ],
+     [
+      "2026-12-21",
+      579133
      ]
     ],
     "age": {
      "since": "2026-04-24",
-     "days": 240,
+     "days": 241,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 127438,
+      "total24h": 130338,
       "total7d": 1127596,
       "total30d": 6989061
      },
      "rev": {
-      "total24h": 11129,
+      "total24h": 12017,
       "total7d": 98716,
       "total30d": 579133
      },
@@ -11569,7 +12113,6 @@
     }
    },
    "spark": [
-    28427,
     22444,
     11779,
     19256,
@@ -11598,7 +12141,8 @@
     14139,
     16471,
     15274,
-    13423
+    13423,
+    12017
    ]
   },
   {
@@ -11983,11 +12527,15 @@
      [
       "2026-12-20",
       542422
+     ],
+     [
+      "2026-12-21",
+      542422
      ]
     ],
     "age": {
      "since": "2025-08-29",
-     "days": 478,
+     "days": 479,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -12309,11 +12857,15 @@
      [
       "2026-12-20",
       497881
+     ],
+     [
+      "2026-12-21",
+      497881
      ]
     ],
     "age": {
      "since": "2026-07-31",
-     "days": 142,
+     "days": 143,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -12581,27 +13133,31 @@
      [
       "2026-12-20",
       119645
+     ],
+     [
+      "2026-12-21",
+      119645
      ]
     ],
     "age": {
      "since": "2026-05-08",
-     "days": 226,
+     "days": 227,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 48159,
+      "total24h": 55951,
       "total7d": 175349,
       "total30d": 725460
      },
      "fees": {
-      "total24h": 6808,
+      "total24h": -3742,
       "total7d": 26785,
       "total30d": 119645
      },
      "rev": {
-      "total24h": 6808,
+      "total24h": -3742,
       "total7d": 26785,
       "total30d": 119645
      },
@@ -12613,7 +13169,6 @@
     }
    },
    "spark": [
-    4465,
     1329,
     1575,
     2096,
@@ -12642,471 +13197,8 @@
     4027,
     3254,
     3220,
-    7372
-   ]
-  },
-  {
-   "fresh": false,
-   "reviewer": "codex",
-   "id": "fomo",
-   "key": "g:parent#fomo",
-   "name": "Fomo",
-   "kind": "tokenless",
-   "why_here": null,
-   "manual": null,
-   "discovered": "2026-11-14",
-   "baseline": true,
-   "status": "待核验",
-   "status_src": "alpha/review/tokenless_checks.json",
-   "bucket": "watch",
-   "entry": [
-    "none"
-   ],
-   "entry_why": "还没查到资金参与方式",
-   "classes": {
-    "business": {
-     "v": "trading",
-     "src": "auto",
-     "why": "DefiLlama 类目「Interface」→ 映射表"
-    },
-    "right": {
-     "v": "none",
-     "src": "auto",
-     "why": "本协议和母协议都没登记代币"
-    },
-    "opportunity": {
-     "v": "genesis",
-     "src": "auto",
-     "why": "无币 → 初始参与（早期使用 / 积分）"
-    },
-    "attribute": {
-     "v": "product",
-     "src": "auto",
-     "why": "协议级对象，默认产品型"
-    }
-   },
-   "scores": {
-    "M": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "A": {
-     "v": 2,
-     "src": "research",
-     "why": "普通人可以「钱包兑换/跨链用户；或使用其衍生品、现货和 outcome 前端。」参与，全成本未验 → 2"
-    },
-    "F": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "E": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "V": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "G": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "P": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "D": {
-     "v": "U",
-     "src": "auto",
-     "why": "事实：近 30 天协议收入 7,121,251 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
-    },
-    "L": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "T": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "TM": {
-     "v": "U",
-     "src": null,
-     "why": ""
-    },
-    "TE": {
-     "v": "NA",
-     "src": "auto",
-     "why": "还没有代币，代币经济不适用"
-    }
-   },
-   "gates": {
-    "safety": {
-     "v": "待核验",
-     "src": "auto",
-     "why": "没有完成控制权审计一律待核验"
-    },
-    "data": {
-     "v": "待核验",
-     "src": "research",
-     "why": "身份未经研究核对"
-    },
-    "exec": {
-     "v": "U",
-     "src": null,
-     "why": "个人执行，不公开"
-    }
-   },
-   "comp": {
-    "lo": 2.5,
-    "hi": 82.5,
-    "cov": 0.17,
-    "gated": true,
-    "parts": {
-     "M": null,
-     "R": null,
-     "G": {
-      "v": 0.0,
-      "src": "系统"
-     },
-     "TM": null,
-     "D": null,
-     "AF": {
-      "v": 2.5,
-      "src": "研究（只查清一项）"
-     },
-     "TE": "NA"
-    }
-   },
-   "one_liner": null,
-   "research": {
-    "token_stance": "U",
-    "token_stance_src": "U",
-    "token_stance_date": "U",
-    "revenue_who": "Fomo 财库/各产品 builder；钱包用户不因使用而取得财库权益。",
-    "revenue_method": "Wallet：原生 Solana USDC 收费及 Relay 平台费归 Fomo，排除推荐分成；无法归链的 Relay 费用计在 Solana。Perps/Spot/Outcome 为 Hyperliquid builder-code 费用。",
-    "wash_or_subsidy": "方法已剔除 Relay 推荐分成；自成交、补贴预算及独立付款人 U。",
-    "user_role": "钱包兑换/跨链用户；或使用其衍生品、现货和 outcome 前端。",
-    "counter": "缺官方代币承诺与可验证用户权益，跨链归因规则还可能使单链收入读数失真。",
-    "verdict_reason": "取得各子产品方法，但发行计划、关联交易和奖励政策未取得有效一手证据。",
-    "missing": [
-     "独立关联地址/自成交及去补贴留存审计未完成。",
-     "未独立重放全部费用与支付，适配器方法可能更新。",
-     "当前官方自身 token/积分/空投立场及适用日期 U。",
-     "官方原始表态日期 U，不用页面读取日期代替。"
-    ],
-    "checked_utc": "2026-11-14T13:58:39.525318+00:00",
-    "events": [],
-    "flow": null,
-    "next_review": null,
-    "capture": null,
-    "quality": null
-   },
-   "evidence": [
-    {
-     "url": "https://api.llama.fi/summary/fees/fomo-wallet?dataType=dailyRevenue",
-     "fields": [
-      "revenue_who",
-      "revenue_method",
-      "wash_or_subsidy",
-      "user_role",
-      "counter",
-      "verdict_reason"
-     ]
-    },
-    {
-     "url": "https://api.llama.fi/protocol/fomo-wallet",
-     "fields": [
-      "name",
-      "defillama_reference",
-      "metadata_symbol"
-     ]
-    },
-    {
-     "url": "https://api.llama.fi/summary/fees/fomo-perps?dataType=dailyRevenue",
-     "fields": [
-      "revenue_who",
-      "revenue_method",
-      "wash_or_subsidy",
-      "user_role",
-      "counter",
-      "verdict_reason"
-     ]
-    },
-    {
-     "url": "https://api.llama.fi/summary/fees/fomo-spot?dataType=dailyRevenue",
-     "fields": [
-      "revenue_who",
-      "revenue_method",
-      "wash_or_subsidy",
-      "user_role",
-      "counter",
-      "verdict_reason"
-     ]
-    },
-    {
-     "url": "https://api.llama.fi/summary/fees/fomo-outcome?dataType=dailyRevenue",
-     "fields": [
-      "revenue_who",
-      "revenue_method",
-      "wash_or_subsidy",
-      "user_role",
-      "counter",
-      "verdict_reason"
-     ]
-    },
-    {
-     "url": "https://fomo.family",
-     "fields": [
-      "user_role",
-      "official_identity"
-     ]
-    }
-   ],
-   "data": {
-    "category": "Interface",
-    "chains": [
-     "Hyperliquid L1",
-     "Solana",
-     "Monad"
-    ],
-    "rev30": 7121251,
-    "chg30": -20.3,
-    "rev_all": null,
-    "llama": null,
-    "fees7": null,
-    "fees30": null,
-    "sources": [
-     "llama_tokenless"
-    ],
-    "boards": null,
-    "tvl": null,
-    "listed": null,
-    "slug": "fomo-perps",
-    "url": "https://fomo.family",
-    "logo": "https://icons.llamao.fi/icons/protocols/fomo-perps",
-    "twitter": "fomo",
-    "children": [
-     "fomo Perps",
-     "fomo Wallet",
-     "fomo Spot",
-     "fomo Outcome"
-    ],
-    "token": false,
-    "token_seen": null,
-    "rev_hist": [
-     [
-      "2026-11-14",
-      9358195
-     ],
-     [
-      "2026-11-15",
-      9156404
-     ],
-     [
-      "2026-11-16",
-      8949798
-     ],
-     [
-      "2026-11-17",
-      8923359
-     ],
-     [
-      "2026-11-18",
-      8898586
-     ],
-     [
-      "2026-11-19",
-      8658544
-     ],
-     [
-      "2026-11-20",
-      8668231
-     ],
-     [
-      "2026-11-21",
-      8681464
-     ],
-     [
-      "2026-11-22",
-      8700152
-     ],
-     [
-      "2026-11-23",
-      8606405
-     ],
-     [
-      "2026-11-24",
-      8719977
-     ],
-     [
-      "2026-11-25",
-      8547857
-     ],
-     [
-      "2026-11-26",
-      8495803
-     ],
-     [
-      "2026-11-27",
-      8446571
-     ],
-     [
-      "2026-11-29",
-      8006183
-     ],
-     [
-      "2026-11-30",
-      7747432
-     ],
-     [
-      "2026-12-01",
-      8017620
-     ],
-     [
-      "2026-12-02",
-      8131921
-     ],
-     [
-      "2026-12-03",
-      8010102
-     ],
-     [
-      "2026-12-04",
-      8482235
-     ],
-     [
-      "2026-12-05",
-      8562382
-     ],
-     [
-      "2026-12-06",
-      8674405
-     ],
-     [
-      "2026-12-07",
-      8600175
-     ],
-     [
-      "2026-12-08",
-      8607292
-     ],
-     [
-      "2026-12-09",
-      8629894
-     ],
-     [
-      "2026-12-10",
-      8464353
-     ],
-     [
-      "2026-12-11",
-      8339415
-     ],
-     [
-      "2026-12-12",
-      8183393
-     ],
-     [
-      "2026-12-13",
-      8037064
-     ],
-     [
-      "2026-12-14",
-      7861558
-     ],
-     [
-      "2026-12-15",
-      7756691
-     ],
-     [
-      "2026-12-16",
-      7698464
-     ],
-     [
-      "2026-12-17",
-      7612609
-     ],
-     [
-      "2026-12-18",
-      7523955
-     ],
-     [
-      "2026-12-19",
-      7338333
-     ],
-     [
-      "2026-12-20",
-      7121251
-     ]
-    ],
-    "age": {
-     "since": "2025-01-31",
-     "days": 688,
-     "basis": "协议收入数据首日"
-    },
-    "tok": null,
-    "money": {
-     "vol": {
-      "total24h": 17771671,
-      "total7d": 137055821,
-      "total30d": 676865520
-     },
-     "fees": {
-      "total24h": 45747,
-      "total7d": 1050178.04,
-      "total30d": 7175219.289999999
-     },
-     "rev": {
-      "total24h": 45747,
-      "total7d": 1044798.04,
-      "total30d": 7121251.289999999
-     },
-     "hold": null,
-     "take": 0.01052,
-     "share7": 0.202,
-     "src": "DefiLlama",
-     "short_history": null
-    }
-   },
-   "spark": [
-    325538,
-    344760,
-    205211,
-    286238,
-    202630,
-    223040,
-    173599,
-    194242,
-    134566,
-    223303,
-    255422,
-    303979,
-    291128,
-    775742,
-    421287,
-    398791,
-    184194,
-    230814,
-    165610,
-    229061,
-    187778,
-    186929,
-    132591,
-    126264,
-    163666,
-    170514,
-    193098,
-    180812,
-    164697,
-    45747
+    7372,
+    -3742
    ]
   },
   {
@@ -13516,11 +13608,15 @@
      [
       "2026-12-20",
       5592311
+     ],
+     [
+      "2026-12-21",
+      5592311
      ]
     ],
     "age": {
      "since": "2023-01-01",
-     "days": 1449,
+     "days": 1450,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -13548,7 +13644,6 @@
     }
    },
    "spark": [
-    282166,
     189226,
     143335,
     191727,
@@ -13577,7 +13672,8 @@
     151202,
     181311,
     159390,
-    137326
+    137326,
+    157647
    ]
   },
   {
@@ -13659,7 +13755,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 4,464,123 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 4,550,509 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -13800,8 +13896,8 @@
      "Solana",
      "BSC"
     ],
-    "rev30": 4464123,
-    "chg30": -45.7,
+    "rev30": 4550509,
+    "chg30": -44.7,
     "rev_all": null,
     "llama": null,
     "fees7": null,
@@ -13966,39 +14062,42 @@
      [
       "2026-12-20",
       4464123
+     ],
+     [
+      "2026-12-21",
+      4550509
      ]
     ],
     "age": {
      "since": "2025-01-20",
-     "days": 699,
+     "days": 700,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 23780884,
-      "total7d": 159889915,
-      "total30d": 725926910
+      "total24h": 21109240,
+      "total7d": 180999155,
+      "total30d": 747036150
      },
      "fees": {
-      "total24h": 274468,
-      "total7d": 1769968,
-      "total30d": 9652807
+      "total24h": 221677,
+      "total7d": 1991645,
+      "total30d": 9874484
      },
      "rev": {
-      "total24h": -85025,
-      "total7d": 532236,
-      "total30d": 4239584
+      "total24h": 86386,
+      "total7d": 618622,
+      "total30d": 4325970
      },
      "hold": null,
-     "take": 0.00584,
-     "share7": 0.22,
+     "take": 0.00579,
+     "share7": 0.242,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    273690,
     185526,
     148819,
     151537,
@@ -14027,7 +14126,8 @@
     117533,
     136623,
     151974,
-    -85025
+    -85025,
+    86386
    ]
   },
   {
@@ -14392,11 +14492,15 @@
      [
       "2026-12-20",
       3655066
+     ],
+     [
+      "2026-12-21",
+      3655066
      ]
     ],
     "age": {
      "since": "2025-11-01",
-     "days": 414,
+     "days": 415,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -14831,11 +14935,15 @@
      [
       "2026-12-20",
       2587105
+     ],
+     [
+      "2026-12-21",
+      2587105
      ]
     ],
     "age": {
      "since": "2025-06-09",
-     "days": 559,
+     "days": 560,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -14863,7 +14971,6 @@
     }
    },
    "spark": [
-    158434,
     123024,
     68845,
     135377,
@@ -14892,7 +14999,8 @@
     128042,
     112896,
     109227,
-    56491
+    56491,
+    44233
    ]
   },
   {
@@ -15259,23 +15367,27 @@
      [
       "2026-12-20",
       1823622
+     ],
+     [
+      "2026-12-21",
+      1823622
      ]
     ],
     "age": {
      "since": "2024-04-13",
-     "days": 981,
+     "days": 982,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 49437,
+      "total24h": 63199,
       "total7d": 411809,
       "total30d": 1823622
      },
      "rev": {
-      "total24h": 49437,
+      "total24h": 63199,
       "total7d": 411809,
       "total30d": 1823622
      },
@@ -15287,7 +15399,6 @@
     }
    },
    "spark": [
-    54664,
     46589,
     50841,
     65011,
@@ -15316,7 +15427,8 @@
     63600,
     55179,
     62022,
-    54883
+    54883,
+    63199
    ]
   },
   {
@@ -15701,11 +15813,15 @@
      [
       "2026-12-20",
       1639879
+     ],
+     [
+      "2026-12-21",
+      1639879
      ]
     ],
     "age": {
      "since": "2025-11-20",
-     "days": 395,
+     "days": 396,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
@@ -16129,11 +16245,15 @@
      [
       "2026-12-20",
       1338078
+     ],
+     [
+      "2026-12-21",
+      1338078
      ]
     ],
     "age": {
      "since": "2025-12-31",
-     "days": 354,
+     "days": 355,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -16272,7 +16392,7 @@
     "D": {
      "v": "U",
      "src": "auto",
-     "why": "事实：近 30 天协议收入 1,083,948 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
+     "why": "事实：近 30 天协议收入 1,083,879 美元，已过 100,000 门槛；是谁在付钱、去掉补贴还剩多少，待研究"
     },
     "L": {
      "v": "U",
@@ -16391,7 +16511,7 @@
     "chains": [
      "TxFlow"
     ],
-    "rev30": 1083948,
+    "rev30": 1083879,
     "chg30": -40.7,
     "rev_all": null,
     "llama": null,
@@ -16556,35 +16676,38 @@
      [
       "2026-12-20",
       1083948
+     ],
+     [
+      "2026-12-21",
+      1083879
      ]
     ],
     "age": {
      "since": "2026-03-26",
-     "days": 269,
+     "days": 270,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 24398,
-      "total7d": 135847,
-      "total30d": 1083948
+      "total24h": 16138,
+      "total7d": 151985,
+      "total30d": 1100086
      },
      "rev": {
-      "total24h": 24398,
-      "total7d": 135847,
-      "total30d": 1083948
+      "total24h": 12133,
+      "total7d": 135778,
+      "total30d": 1083879
      },
      "hold": null,
      "take": null,
-     "share7": 0.125,
+     "share7": 0.138,
      "src": "DefiLlama",
      "short_history": null
     }
    },
    "spark": [
-    79308,
     179110,
     117586,
     27106,
@@ -16612,8 +16735,9 @@
     24396,
     26410,
     25748,
-    22577,
-    24398
+    16982,
+    17791,
+    12133
    ]
   },
   {
@@ -16987,17 +17111,21 @@
      [
       "2026-12-20",
       980091
+     ],
+     [
+      "2026-12-21",
+      980091
      ]
     ],
     "age": {
      "since": "2026-07-01",
-     "days": 172,
+     "days": 173,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 913473,
+      "total24h": 1051581,
       "total7d": 10866924,
       "total30d": 50814287
      },
@@ -17433,11 +17561,15 @@
      [
       "2026-12-20",
       598235
+     ],
+     [
+      "2026-12-21",
+      598235
      ]
     ],
     "age": {
      "since": "2025-12-11",
-     "days": 374,
+     "days": 375,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -17877,11 +18009,15 @@
      [
       "2026-12-20",
       497419
+     ],
+     [
+      "2026-12-21",
+      497419
      ]
     ],
     "age": {
      "since": "2025-11-20",
-     "days": 395,
+     "days": 396,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -18319,11 +18455,15 @@
      [
       "2026-12-20",
       426303
+     ],
+     [
+      "2026-12-21",
+      426303
      ]
     ],
     "age": {
      "since": "2026-10-01",
-     "days": 80,
+     "days": 81,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -18765,11 +18905,15 @@
      [
       "2026-12-20",
       376566
+     ],
+     [
+      "2026-12-21",
+      376566
      ]
     ],
     "age": {
      "since": "2025-05-12",
-     "days": 587,
+     "days": 588,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -19192,28 +19336,32 @@
      [
       "2026-12-20",
       270922
+     ],
+     [
+      "2026-12-21",
+      270922
      ]
     ],
     "age": {
      "since": "2026-09-15",
-     "days": 96,
+     "days": 97,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 4648,
+      "total24h": 3205,
       "total7d": 20687,
       "total30d": 277764
      },
      "rev": {
-      "total24h": 4580,
+      "total24h": 3117,
       "total7d": 20394,
       "total30d": 270922
      },
      "hold": {
-      "total24h": 4279,
+      "total24h": 3052,
       "total7d": 17381,
       "total30d": 205426
      },
@@ -19224,7 +19372,6 @@
     }
    },
    "spark": [
-    14660,
     7586,
     5262,
     8247,
@@ -19253,7 +19400,8 @@
     2656,
     2040,
     2829,
-    3004
+    3004,
+    3117
    ]
   },
   {
@@ -19527,11 +19675,15 @@
      [
       "2026-12-20",
       351745
+     ],
+     [
+      "2026-12-21",
+      351745
      ]
     ],
     "age": {
      "since": "2024-04-12",
-     "days": 982,
+     "days": 983,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -19559,7 +19711,6 @@
     }
    },
    "spark": [
-    6320,
     4930,
     1645,
     7108,
@@ -19588,7 +19739,8 @@
     3488,
     4701,
     4279,
-    3412
+    3412,
+    169
    ]
   },
   {
@@ -19839,23 +19991,27 @@
      [
       "2026-12-20",
       103262
+     ],
+     [
+      "2026-12-21",
+      103262
      ]
     ],
     "age": {
      "since": "2023-05-15",
-     "days": 1315,
+     "days": 1316,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 384,
+      "total24h": 4781,
       "total7d": 19541,
       "total30d": 103262
      },
      "rev": {
-      "total24h": 384,
+      "total24h": 4781,
       "total7d": 19541,
       "total30d": 103262
      },
@@ -19871,7 +20027,6 @@
     }
    },
    "spark": [
-    4179,
     371,
     356,
     4051,
@@ -19900,7 +20055,8 @@
     11468,
     1448,
     620,
-    328
+    328,
+    4781
    ]
   },
   {
@@ -20173,11 +20329,15 @@
      [
       "2026-12-20",
       101252
+     ],
+     [
+      "2026-12-21",
+      101252
      ]
     ],
     "age": {
      "since": "2026-08-19",
-     "days": 123,
+     "days": 124,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -20453,23 +20613,27 @@
      [
       "2026-12-20",
       116326
+     ],
+     [
+      "2026-12-21",
+      116326
      ]
     ],
     "age": {
      "since": "2026-10-20",
-     "days": 61,
+     "days": 62,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 1165,
+      "total24h": 883,
       "total7d": 13344,
       "total30d": 123440
      },
      "rev": {
-      "total24h": 1134,
+      "total24h": 867,
       "total7d": 12708,
       "total30d": 116326
      },
@@ -20481,7 +20645,6 @@
     }
    },
    "spark": [
-    6566,
     4305,
     4395,
     5501,
@@ -20510,7 +20673,8 @@
     1600,
     2250,
     1074,
-    1271
+    1271,
+    867
    ]
   },
   {
@@ -20759,23 +20923,27 @@
      [
       "2026-12-20",
       111028
+     ],
+     [
+      "2026-12-21",
+      111028
      ]
     ],
     "age": {
      "since": "2026-01-15",
-     "days": 339,
+     "days": 340,
      "basis": "协议收入数据首日"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 687,
+      "total24h": 1351,
       "total7d": 10686,
       "total30d": 134942
      },
      "rev": {
-      "total24h": 667,
+      "total24h": 1304,
       "total7d": 9896,
       "total30d": 111028
      },
@@ -20787,7 +20955,6 @@
     }
    },
    "spark": [
-    7416,
     6472,
     4406,
     6984,
@@ -20816,7 +20983,8 @@
     2195,
     1362,
     1222,
-    785
+    785,
+    1304
    ]
   },
   {
@@ -21000,11 +21168,15 @@
      [
       "2026-12-20",
       106316
+     ],
+     [
+      "2026-12-21",
+      106316
      ]
     ],
     "age": {
      "since": "2024-01-02",
-     "days": 1083,
+     "days": 1084,
      "basis": "协议收入数据首日"
     },
     "tok": null,
@@ -21027,15 +21199,15 @@
       "口径": "这家的币都铸给同一个合约，扫描每组只抽 3 笔交易认工厂，查到的发币人不到当天币数的一成，数不出来；要逐个币查创建交易才行"
      },
      "存活": {
-      "批次": "2026-12-11",
-      "发出": 62,
+      "批次": "2026-12-12",
+      "发出": 675,
       "样本": 20,
-      "7天后仍有交易": 1,
-      "市值过10万美元": 2,
+      "7天后仍有交易": 0,
+      "市值过10万美元": 0,
       "口径": "批次那天发的币里抽 20 个，发出后 7～8 天逐个用 GeckoTerminal 查它的全部池子（含发射台曲线池）：近 24 小时有买卖的个数、市值（没有就用 FDV）≥ 10 万美元的个数；GeckoTerminal 没收录的池子看不到，算没交易，下限",
       "来源": "GeckoTerminal（链上样本 + 第三方行情）",
-      "收录": 10,
-      "查询日": "2026-12-19"
+      "收录": 1,
+      "查询日": "2026-12-20"
      },
      "交易者": {
       "1d": null,
@@ -21070,7 +21242,6 @@
     }
    },
    "spark": [
-    1624,
     1024,
     825,
     4735,
@@ -21099,7 +21270,8 @@
     4340,
     25396,
     2255,
-    1586
+    1586,
+    4155
    ]
   },
   {
@@ -21271,7 +21443,7 @@
     "rev_hist": [],
     "age": {
      "since": "2026-08-26",
-     "days": 116,
+     "days": 117,
      "basis": "DefiLlama 收录"
     },
     "tok": {
@@ -21281,7 +21453,7 @@
      "chain": "robinhood",
      "first": "2026-10-24",
      "first_src": "DefiLlama 价格",
-     "days": 57,
+     "days": 58,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -21307,36 +21479,36 @@
       "url": "https://dexscreener.com/robinhood/0xcce8dcf7c4dcfee6b6588db724240d9d6a22ee456f9387bb831c8fcea970869e"
      },
      "snap": {
-      "mcap": 715585,
-      "fdv": 2566008,
-      "vol24": 67636.12000000001,
-      "liq": 209706.71,
-      "chg24": 8.85,
-      "pairs": 12,
+      "mcap": 650309,
+      "fdv": 2338393,
+      "vol24": 67447.51,
+      "liq": 197328.64,
+      "chg24": -5.14,
+      "pairs": 11,
       "dex": "uniswap",
       "chain": "robinhood",
-      "at": "2026-12-20T08:32+00:00",
+      "at": "2026-12-21T00:10+00:00",
       "src": "DexScreener"
      }
     },
     "money": {
      "vol": {
-      "total24h": 4373181,
+      "total24h": 4622841,
       "total7d": 27854995,
       "total30d": 155792866
      },
      "fees": {
-      "total24h": 6554,
+      "total24h": 7480,
       "total7d": 53487,
       "total30d": 330847
      },
      "rev": {
-      "total24h": 3638,
+      "total24h": 3786,
       "total7d": 25969,
       "total30d": 127150
      },
      "hold": {
-      "total24h": 3638,
+      "total24h": 3785,
       "total7d": 29037,
       "total30d": 139517
      },
@@ -21347,7 +21519,6 @@
     }
    },
    "spark": [
-    9320,
     6280,
     3505,
     6499,
@@ -21376,11 +21547,12 @@
     3914,
     4389,
     4564,
-    4235
+    4235,
+    3786
    ]
   },
   {
-   "fresh": true,
+   "fresh": false,
    "reviewer": null,
    "id": "9677",
    "key": "p:9677",
@@ -21531,7 +21703,7 @@
      "llama_listing"
     ],
     "boards": null,
-    "tvl": 229215571,
+    "tvl": 229247850,
     "listed": "2026-12-17",
     "slug": "obex",
     "url": null,
@@ -21543,14 +21715,14 @@
     "rev_hist": [],
     "age": {
      "since": "2026-12-17",
-     "days": 3,
+     "days": 4,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 29691,
+      "total24h": 30829,
       "total7d": 208541,
       "total30d": 949621
      },
@@ -21559,7 +21731,7 @@
      "take": null,
      "share7": 0.22,
      "src": "DefiLlama",
-     "short_history": 3
+     "short_history": 4
     }
    },
    "spark": []
@@ -21718,7 +21890,7 @@
      "llama_listing"
     ],
     "boards": null,
-    "tvl": 13029789,
+    "tvl": 13039311,
     "listed": "2026-12-18",
     "slug": "native-core-bridge",
     "url": "https://native.org",
@@ -21730,7 +21902,7 @@
     "rev_hist": [],
     "age": {
      "since": "2023-04-14",
-     "days": 1346,
+     "days": 1347,
      "basis": "DefiLlama 收录"
     },
     "tok": null
@@ -21889,7 +22061,7 @@
      "llama_listing"
     ],
     "boards": null,
-    "tvl": 12947506,
+    "tvl": 12890944,
     "listed": "2026-12-11",
     "slug": "allez-labs",
     "url": null,
@@ -21901,7 +22073,7 @@
     "rev_hist": [],
     "age": {
      "since": "2026-12-11",
-     "days": 9,
+     "days": 10,
      "basis": "DefiLlama 收录"
     },
     "tok": null
@@ -22060,7 +22232,7 @@
      "llama_listing"
     ],
     "boards": null,
-    "tvl": 9062082,
+    "tvl": 8941451,
     "listed": "2026-12-14",
     "slug": "subfrostamm",
     "url": null,
@@ -22072,7 +22244,7 @@
     "rev_hist": [],
     "age": {
      "since": "2026-07-29",
-     "days": 144,
+     "days": 145,
      "basis": "DefiLlama 收录"
     },
     "tok": null
@@ -22231,7 +22403,7 @@
      "llama_listing"
     ],
     "boards": null,
-    "tvl": 8507431,
+    "tvl": 8553652,
     "listed": "2026-12-15",
     "slug": "hyperlink-hlhype",
     "url": "https://www.hyperlink.xyz",
@@ -22243,7 +22415,7 @@
     "rev_hist": [],
     "age": {
      "since": "2026-10-08",
-     "days": 73,
+     "days": 74,
      "basis": "DefiLlama 收录"
     },
     "tok": null
@@ -22493,23 +22665,27 @@
      [
       "2026-12-20",
       604649
+     ],
+     [
+      "2026-12-21",
+      604649
      ]
     ],
     "age": {
      "since": "2026-05-06",
-     "days": 228,
+     "days": 229,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": null,
      "fees": {
-      "total24h": 19913,
+      "total24h": 19754,
       "total7d": 178243,
       "total30d": 691405
      },
      "rev": {
-      "total24h": 19583,
+      "total24h": 19488,
       "total7d": 162195,
       "total30d": 604649
      },
@@ -22543,7 +22719,8 @@
     25902,
     39814,
     26777,
-    23465
+    23465,
+    19488
    ]
   },
   {
@@ -22779,17 +22956,21 @@
      [
       "2026-12-20",
       266457
+     ],
+     [
+      "2026-12-21",
+      266457
      ]
     ],
     "age": {
      "since": "2026-06-11",
-     "days": 192,
+     "days": 193,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
     "money": {
      "vol": {
-      "total24h": 313225204,
+      "total24h": 237774105,
       "total7d": 1994703064,
       "total30d": 9551721813
      },
@@ -22835,7 +23016,8 @@
     8883,
     8299,
     8290,
-    7657
+    7657,
+    7837
    ]
   },
   {
@@ -23007,7 +23189,7 @@
     "rev_hist": [],
     "age": {
      "since": "2025-11-04",
-     "days": 411,
+     "days": 412,
      "basis": "协议收入数据首日"
     },
     "tok": {
@@ -23017,7 +23199,7 @@
      "chain": "ethereum",
      "first": "2024-06-20",
      "first_src": "DefiLlama 价格",
-     "days": 913,
+     "days": 914,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -23044,21 +23226,21 @@
       "url_en": "https://www.binance.com/en/trade/ZRO_USDT?type=spot"
      },
      "snap": {
-      "mcap": 289274958,
-      "fdv": 523662576,
-      "vol24": 967211.33,
-      "liq": 365114.12,
-      "chg24": -2.19,
+      "mcap": 271097209,
+      "fdv": 490756134,
+      "vol24": 663121.38,
+      "liq": 344916.65,
+      "chg24": -6.66,
       "pairs": 30,
       "dex": "metric",
       "chain": "ethereum",
-      "at": "2026-12-20T08:32+00:00",
+      "at": "2026-12-21T00:10+00:00",
       "src": "DexScreener"
      }
     },
     "money": {
      "vol": {
-      "total24h": 164,
+      "total24h": 56.8,
       "total7d": 1116,
       "total30d": 1116
      },
@@ -23096,8 +23278,8 @@
     0,
     0,
     0,
-    0,
     133690,
+    0,
     0,
     0,
     0,
@@ -23283,7 +23465,7 @@
     "rev_hist": [],
     "age": {
      "since": "2025-10-02",
-     "days": 444,
+     "days": 445,
      "basis": "协议收入数据首日"
     },
     "tok": {
@@ -23293,7 +23475,7 @@
      "chain": "solana",
      "first": "2026-04-15",
      "first_src": "DefiLlama 价格",
-     "days": 249,
+     "days": 250,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -23319,15 +23501,15 @@
       "url": "https://dexscreener.com/solana/44eicqqwhgmvuadl6sxqho2pe1rk4jn3wc8fe6h3t8wl"
      },
      "snap": {
-      "mcap": 1611255,
-      "fdv": 1611255,
-      "vol24": 3589.5600000000004,
-      "liq": 127585.86,
-      "chg24": -0.8,
+      "mcap": 1677955,
+      "fdv": 1677955,
+      "vol24": 3727.97,
+      "liq": 129605.3,
+      "chg24": 9.96,
       "pairs": 2,
       "dex": "meteora",
       "chain": "solana",
-      "at": "2026-12-20T08:32+00:00",
+      "at": "2026-12-21T00:10+00:00",
       "src": "DexScreener"
      }
     },
@@ -23595,7 +23777,7 @@
     "rev_hist": [],
     "age": {
      "since": "2026-08-21",
-     "days": 121,
+     "days": 122,
      "basis": "官方上线日（手动登记）"
     },
     "tok": {
@@ -23605,7 +23787,7 @@
      "chain": "bsc",
      "first": "2026-10-02",
      "first_src": "DefiLlama 价格",
-     "days": 79,
+     "days": 80,
      "parent": false,
      "parent_name": null,
      "links": [
@@ -23626,15 +23808,15 @@
       "url": "https://dexscreener.com/bsc/0x3098d7a051045000d68ec0360753a40c8cabea31"
      },
      "snap": {
-      "mcap": 3092576,
-      "fdv": 3092576,
-      "vol24": 89184.58,
-      "liq": 77436.44,
-      "chg24": -0.48,
-      "pairs": 11,
+      "mcap": 3075726,
+      "fdv": 3075726,
+      "vol24": 63230.58,
+      "liq": 77751.07,
+      "chg24": -4.85,
+      "pairs": 10,
       "dex": "pancakeswap",
       "chain": "bsc",
-      "at": "2026-12-20T08:32+00:00",
+      "at": "2026-12-21T00:10+00:00",
       "src": "DexScreener"
      }
     }
@@ -23985,7 +24167,7 @@
     "rev_hist": [],
     "age": {
      "since": "2025-09-29",
-     "days": 447,
+     "days": 448,
      "basis": "DefiLlama 收录"
     },
     "tok": null,
