@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T01:15:20+00:00",
+ "generated": "2026-12-21T08:54:35+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -54,7 +54,7 @@
   {
    "board": "alpha",
    "id": "alpha:research",
-   "title": "机会卡补证（队列 50 个，从上往下补，M 新参与机制优先查）",
+   "title": "机会卡补证（队列 48 个，从上往下补，M 新参与机制优先查）",
    "who": "codex",
    "pri": 1,
    "deliver": "alpha/review/codex_2026-12-21_checks.json（JSON 数组，reviewer = codex）",
@@ -108,13 +108,6 @@
      "status": "原始线索",
      "fresh": true,
      "kind": "tokenless"
-    },
-    {
-     "key": "s:parent#venus-finance",
-     "name": "Venus Finance",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "surge"
     },
     {
      "key": "s:3790",
@@ -292,13 +285,6 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:8498",
-     "name": "entropy.io",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
      "key": "g:parent#fomo",
      "name": "Fomo",
      "status": "待核验",
@@ -336,6 +322,20 @@
     {
      "key": "g:5864",
      "name": "TRONSAVE",
+     "status": "待核验",
+     "fresh": false,
+     "kind": "tokenless"
+    },
+    {
+     "key": "g:7016",
+     "name": "Antarctic",
+     "status": "待核验",
+     "fresh": false,
+     "kind": "tokenless"
+    },
+    {
+     "key": "g:parent#azverse",
+     "name": "Azverse",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
@@ -747,20 +747,16 @@
      "name": "Bags"
     },
     {
+     "slug": "o1-launchpad",
+     "name": "o1 Launchpad"
+    },
+    {
      "slug": "legion",
      "name": "Legion"
     },
     {
      "slug": "binance-alpha",
      "name": "Binance Alpha"
-    },
-    {
-     "slug": "o1-launchpad",
-     "name": "o1 Launchpad"
-    },
-    {
-     "slug": "ascend-launchpad",
-     "name": "Ascend Launchpad"
     },
     {
      "slug": "four.meme",
@@ -771,12 +767,20 @@
      "name": "NOXA Fun"
     },
     {
-     "slug": "stockereum",
-     "name": "Stockereum"
+     "slug": "ascend-launchpad",
+     "name": "Ascend Launchpad"
     },
     {
      "slug": "bonk.fun-launchpad",
      "name": "BONK.fun Launchpad"
+    },
+    {
+     "slug": "hololaunch",
+     "name": "HoloLaunch"
+    },
+    {
+     "slug": "stockereum",
+     "name": "Stockereum"
     },
     {
      "slug": "metaplex",
@@ -795,16 +799,12 @@
      "name": "Rapid Launch"
     },
     {
+     "slug": "pools",
+     "name": "Pools"
+    },
+    {
      "slug": "graphite-protocol",
      "name": "Graphite Protocol"
-    },
-    {
-     "slug": "comfy-launchpad",
-     "name": "Comfy Launchpad"
-    },
-    {
-     "slug": "squeeze",
-     "name": "Squeeze"
     }
    ],
    "n": 25,
@@ -974,12 +974,12 @@
      "name": "Legion"
     },
     {
-     "slug": "glazecorp-launchpad",
-     "name": "GlazeCorp Launchpad"
+     "slug": "hololaunch",
+     "name": "HoloLaunch"
     },
     {
-     "slug": "comfy-launchpad",
-     "name": "Comfy Launchpad"
+     "slug": "glazecorp-launchpad",
+     "name": "GlazeCorp Launchpad"
     }
    ],
    "n": 4,
@@ -1220,31 +1220,6 @@
    "deliver": "alpha/review/codex_2026-12-21_checks.json"
   },
   {
-   "key": "alpha:s:parent#venus-finance",
-   "board": "alpha",
-   "priority": 1,
-   "task_type": "research",
-   "name": "Venus Finance",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "TE"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-21_checks.json"
-  },
-  {
    "key": "alpha:s:3790",
    "board": "alpha",
    "priority": 1,
@@ -1297,7 +1272,7 @@
   {
    "key": "alpha:s:parent#optimism-foundation",
    "board": "alpha",
-   "priority": 2,
+   "priority": 1,
    "task_type": "research",
    "name": "Superchain",
    "missing": [
@@ -1855,30 +1830,6 @@
    "deliver": "alpha/review/codex_2026-12-21_checks.json"
   },
   {
-   "key": "alpha:g:8498",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "research",
-   "name": "entropy.io",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-21_checks.json"
-  },
-  {
    "key": "alpha:g:parent#fomo",
    "board": "alpha",
    "priority": 2,
@@ -2095,11 +2046,11 @@
    "deliver": "alpha/review/codex_2026-12-21_checks.json"
   },
   {
-   "key": "alpha:g:parent#txflow",
+   "key": "alpha:g:5825",
    "board": "alpha",
    "priority": 2,
    "task_type": "evidence",
-   "name": "TxFlow Perps",
+   "name": "Veda",
    "missing": [
     "M",
     "F",
@@ -2122,11 +2073,11 @@
    "deliver": "alpha/review/codex_2026-12-21_checks.json"
   },
   {
-   "key": "alpha:g:5825",
+   "key": "alpha:g:parent#txflow",
    "board": "alpha",
    "priority": 2,
    "task_type": "evidence",
-   "name": "Veda",
+   "name": "TxFlow Perps",
    "missing": [
     "M",
     "F",
