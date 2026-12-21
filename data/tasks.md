@@ -1,4 +1,4 @@
-# 全站待办与检查（2026-12-21 00:37 UTC 自动生成，别手改）
+# 全站待办与检查（2026-12-21 01:15 UTC 自动生成，别手改）
 
 | 板块 | 待办 | 问题 |
 |---|---|---|
@@ -7,7 +7,7 @@
 | AI Agent | 7 | 0 |
 | RWA | 0 | 0 |
 | 龙头选币 | 2 | 0 |
-| 事件日历 | 1 | 0 |
+| 事件日历 | 0 | 0 |
 | 聪明钱 | 1 | 0 |
 | 全站数据状态 | 0 | 1 |
 
@@ -32,7 +32,6 @@
 - **P2 · Codex · alpha** M6 社交渠道与钱包标签边界 → `alpha/review/m6_social_wallet.md`（参考 `alpha/review/README.md`）
 - **P2 · Codex · alpha** M7 价格路径与收益口径样例 → `alpha/review/m7_return_examples.md`（参考 `alpha/review/README.md`）
 - **P2 · Codex · alpha** M8 历史对照组候选 → `alpha/review/m8_control_candidates.json`（参考 `alpha/review/README.md`）
-- **P2 · Codex · cal** 立法 / 外国议会表决核对（上次 2026-12-14，每周一次） → `cal/reg_events.json（改 checked_utc；不收的写进 excluded；每条官方来源）`（参考 `docs/板块/日历.md ③`）
 - **P2 · Codex · launchpad** 关键事件登记（近 7 天手续费前 25 的平台里 25 家还没有） → `config/launchpad_events.json（每条 日期 / 事 / 出处，必须官方出处）`（参考 `docs/接口_发射台给Alpha.md`）
 - **P3 · Codex · aiagent** 监控地图待核事项（6 条） → `aiagent/aiagent_registry.json`
 - **P3 · Codex · alpha** CMC 页面地址核对登记（8 个币） → `alpha/cmc_slugs.json`（参考 `AGENTS.md 第 4 节 3b`）
