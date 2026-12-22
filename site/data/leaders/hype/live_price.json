@@ -1,50 +1,50 @@
 {
  "schema_version": "uncleonchain-core-hype/2.2",
- "as_of_utc": "2026-12-22T19:17:59Z",
+ "as_of_utc": "2026-12-22T19:18:37Z",
  "stale": false,
  "source": "Hyperliquid Info API + hype_v2.2_valuation_calc",
- "raw_hash": "sha256:6ad3539f62a4a31ec05a9099a4d682bc346d8f927523e4ad1c67a14bff88ffc7",
+ "raw_hash": "sha256:b31b6dd3fa728f547cbef30b70398b919cf536281a00f80adbea83e684b7dc97",
  "live": {
-  "price_usd": 64.522,
-  "observed_at_utc": "2026-12-22T19:17:59Z",
+  "price_usd": 64.535,
+  "observed_at_utc": "2026-12-22T19:18:37Z",
   "source": "Hyperliquid metaAndAssetCtxs markPx",
   "stale": false,
   "ma200_usd": 71.235,
-  "ma200_deviation_pct": -9.42,
-  "drawdown_from_ath_pct": -34.13,
+  "ma200_deviation_pct": -9.41,
+  "drawdown_from_ath_pct": -34.12,
   "ath_intraday_usd": 97.96,
   "holder_yield_h_30d_ann_pct": 5.2,
   "holder_yield_note": "H = 近 365 日回购额（部署包 12-17 快照，$1,008.44M）÷ 现价 × 经济流通市值；回购额沿用快照，现价实时。",
   "model_a_state": "ABOVE_BULL_SCENARIO",
   "funding_hourly_pct": 0.00125,
-  "perp_oi_hype_usd": 1237868633,
+  "perp_oi_hype_usd": 1238122196,
   "hl": {
-   "price": 64.522,
-   "mid": 64.5215,
+   "price": 64.535,
+   "mid": 64.5345,
    "funding_hourly_pct": 0.00125,
-   "oi_hype": 19185217.959999997,
-   "oi_usd": 1237868633,
-   "native_24h_usd": 4021952689.8065577,
+   "oi_hype": 19185282.339999996,
+   "oi_usd": 1238122196,
+   "native_24h_usd": 4022073803.382597,
    "hip3_24h_by_dex_usd": {
-    "xyz": 2707546035,
+    "xyz": 2707874986,
     "flx": 0,
     "vntl": 0,
     "hyna": 0,
     "km": 0,
     "abcd": 0,
     "cash": 0,
-    "para": 5211650,
+    "para": 5211911,
     "mkts": 20919,
-    "io": 55561424
+    "io": 55568338
    },
-   "hip3_24h_usd": 2768340028
+   "hip3_24h_usd": 2768676154
   },
   "hip3_volume_share_live_pct": 40.77
  },
  "evaluation": {
-  "evaluated_at_utc": "2026-12-22T19:18:02Z",
-  "input_price_usd": 64.522,
-  "drawdown_from_ath_pct": -34.13,
+  "evaluated_at_utc": "2026-12-22T19:18:40Z",
+  "input_price_usd": 64.535,
+  "drawdown_from_ath_pct": -34.12,
   "holder_yield_h_30d_ann_pct": 5.2,
   "model_a_state": "ABOVE_BULL_SCENARIO",
   "supply_summary": {
@@ -88,16 +88,16 @@
    "circ": {
     "ev_usd": 30.04,
     "arithmetic_deviation_pct": -53.44,
-    "geometric_deviation_pct": -57.65
+    "geometric_deviation_pct": -57.66
    },
    "weighted_end": {
     "ev_usd": 27.71,
-    "arithmetic_deviation_pct": -57.05,
-    "geometric_deviation_pct": -60.94
+    "arithmetic_deviation_pct": -57.06,
+    "geometric_deviation_pct": -60.95
    },
    "fdv": {
     "ev_usd": 9.51,
-    "arithmetic_deviation_pct": -85.26,
+    "arithmetic_deviation_pct": -85.27,
     "geometric_deviation_pct": -86.6
    }
   },
@@ -126,7 +126,7 @@
     "annual_add_m": 10.61,
     "p_star_monthly_usd": 94.19,
     "p_star_annual_usd": 93.74,
-    "rsr_monthly": 1.46,
+    "rsr_monthly": 1.459,
     "rsr_annual": 1.453,
     "nby_monthly_pct": 0.13,
     "nby_annual_pct": 1.6
@@ -137,7 +137,7 @@
     "annual_add_m": 12.04,
     "p_star_monthly_usd": 82.89,
     "p_star_annual_usd": 82.61,
-    "rsr_monthly": 1.285,
+    "rsr_monthly": 1.284,
     "rsr_annual": 1.28,
     "nby_monthly_pct": 0.09,
     "nby_annual_pct": 1.12
@@ -162,7 +162,7 @@
     "rsr_monthly": 0.571,
     "rsr_annual": 0.976,
     "nby_monthly_pct": -0.32,
-    "nby_annual_pct": -0.12
+    "nby_annual_pct": -0.13
    },
    "track_b_6m_low": {
     "label": "B 非日历转移摊销 6月/6万",
@@ -172,7 +172,7 @@
     "p_star_annual_usd": 69.26,
     "rsr_monthly": 0.851,
     "rsr_annual": 1.073,
-    "nby_monthly_pct": -0.07,
+    "nby_monthly_pct": -0.08,
     "nby_annual_pct": 0.35
    },
    "track_b_6m_high": {
@@ -183,8 +183,8 @@
     "p_star_annual_usd": 62.99,
     "rsr_monthly": 0.788,
     "rsr_annual": 0.976,
-    "nby_monthly_pct": -0.11,
-    "nby_annual_pct": -0.12
+    "nby_monthly_pct": -0.12,
+    "nby_annual_pct": -0.13
    },
    "track_c": {
     "label": "C 50%名义回归 4.96M/月",
@@ -222,7 +222,7 @@
   },
   "implied_option_premium_usd_b": {
    "circ": 11.03,
-   "fdv": 52.91
+   "fdv": 52.92
   }
  },
  "gate": {
