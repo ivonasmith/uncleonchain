@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T00:38:42+00:00",
+ "generated": "2026-12-22T08:55:17+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -105,6 +105,13 @@
     {
      "key": "p:9687",
      "name": "Native Core Bridge",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "listing"
+    },
+    {
+     "key": "p:9719",
+     "name": "Avant avkBTC",
      "status": "原始线索",
      "fresh": true,
      "kind": "listing"
@@ -271,13 +278,6 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:9591",
-     "name": "Candles",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
      "key": "g:parent#farcaster",
      "name": "Farcaster",
      "status": "原始线索",
@@ -285,8 +285,8 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:7614",
-     "name": "Katana Perps",
+     "key": "g:9591",
+     "name": "Candles",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -306,15 +306,15 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:5408",
-     "name": "GMGN",
+     "key": "g:4983",
+     "name": "Flap sh",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
     },
     {
-     "key": "g:4983",
-     "name": "Flap sh",
+     "key": "g:5408",
+     "name": "GMGN",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
@@ -715,12 +715,12 @@
      "name": "Flap sh"
     },
     {
-     "slug": "pons-v3",
-     "name": "Pons V3"
-    },
-    {
      "slug": "launchlab",
      "name": "LaunchLab"
+    },
+    {
+     "slug": "pons-v3",
+     "name": "Pons V3"
     },
     {
      "slug": "pons-v2",
@@ -775,10 +775,6 @@
      "name": "BONK.fun Launchpad"
     },
     {
-     "slug": "metaplex",
-     "name": "Metaplex"
-    },
-    {
      "slug": "hololaunch",
      "name": "HoloLaunch"
     },
@@ -787,12 +783,16 @@
      "name": "Stockereum"
     },
     {
-     "slug": "glazecorp-launchpad",
-     "name": "GlazeCorp Launchpad"
+     "slug": "metaplex",
+     "name": "Metaplex"
     },
     {
      "slug": "otc",
      "name": "OTC"
+    },
+    {
+     "slug": "glazecorp-launchpad",
+     "name": "GlazeCorp Launchpad"
     },
     {
      "slug": "rapid-launch",
@@ -1219,6 +1219,31 @@
    "deliver": "alpha/review/codex_2026-12-22_checks.json"
   },
   {
+   "key": "alpha:p:9719",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "Avant avkBTC",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "TE"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-22_checks.json"
+  },
+  {
    "key": "alpha:p:9679",
    "board": "alpha",
    "priority": 1,
@@ -1271,7 +1296,7 @@
   {
    "key": "alpha:s:parent#metronome",
    "board": "alpha",
-   "priority": 1,
+   "priority": 2,
    "task_type": "research",
    "name": "Metronome Synth",
    "missing": [
@@ -1782,30 +1807,6 @@
    "deliver": "alpha/review/codex_2026-12-22_checks.json"
   },
   {
-   "key": "alpha:g:9591",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "research",
-   "name": "Candles",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-22_checks.json"
-  },
-  {
    "key": "alpha:g:parent#farcaster",
    "board": "alpha",
    "priority": 2,
@@ -1830,11 +1831,11 @@
    "deliver": "alpha/review/codex_2026-12-22_checks.json"
   },
   {
-   "key": "alpha:g:7614",
+   "key": "alpha:g:9591",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Katana Perps",
+   "name": "Candles",
    "missing": [
     "M",
     "A",
@@ -1905,11 +1906,11 @@
    "deliver": "alpha/review/codex_2026-12-22_checks.json"
   },
   {
-   "key": "alpha:g:5408",
+   "key": "alpha:g:4983",
    "board": "alpha",
    "priority": 2,
    "task_type": "evidence",
-   "name": "GMGN",
+   "name": "Flap sh",
    "missing": [
     "M",
     "F",
@@ -1932,11 +1933,11 @@
    "deliver": "alpha/review/codex_2026-12-22_checks.json"
   },
   {
-   "key": "alpha:g:4983",
+   "key": "alpha:g:5408",
    "board": "alpha",
    "priority": 2,
    "task_type": "evidence",
-   "name": "Flap sh",
+   "name": "GMGN",
    "missing": [
     "M",
     "F",
@@ -2121,11 +2122,11 @@
    "deliver": "alpha/review/codex_2026-12-22_checks.json"
   },
   {
-   "key": "alpha:g:parent#txflow",
+   "key": "alpha:g:parent#rabby",
    "board": "alpha",
    "priority": 2,
    "task_type": "evidence",
-   "name": "TxFlow Perps",
+   "name": "Rabby",
    "missing": [
     "M",
     "F",
@@ -2148,11 +2149,11 @@
    "deliver": "alpha/review/codex_2026-12-22_checks.json"
   },
   {
-   "key": "alpha:g:parent#rabby",
+   "key": "alpha:g:parent#txflow",
    "board": "alpha",
    "priority": 2,
    "task_type": "evidence",
-   "name": "Rabby",
+   "name": "TxFlow Perps",
    "missing": [
     "M",
     "F",
