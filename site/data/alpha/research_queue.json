@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-21T08:34:54+00:00",
- "n": 48,
+ "generated": "2026-12-22T00:11:24+00:00",
+ "n": 50,
  "prompt": "你在给「链上大叔研究台」Alpha 雷达补证（只研究正规项目，不写买卖建议）。对清单里每个协议，查官方网站 / 文档 / 公告、DefiLlama 方法论和可核对的链上信息，\n按下面格式交一个 JSON 数组（文件名 <日期>_checks.json）。第一项 one_liner 用一句大白话说清它是什么（给没听过的人看）。每条事实带来源链接和核对日期；查不到写 \"U\"，不要估，不要编。\n结论 verdict 只能是：研究观察（对象明确、有可证伪假设、没查到否决项）/ 待核验（关键事实缺失或冲突，写清缺什么）/ 拒绝（身份错误、已确认风险、不是对普通人开放的正规项目，写证据）。\n「已有代币」本身不是拒绝理由：清单里 kind = tokenless 的如果查到其实已经有代币，写进 token_stance 和 missing、verdict 给待核验；kind = surge / site / manual 的本来就可能有代币，照常研究它的新玩法。\n只靠搜索摘要、打不开官网和文档的，verdict 最多给待核验，不给拒绝（拒绝必须有一手证据）。\n分数按 framework.json 附录一锚点给（M A F E G T D 是 0–4；TM 是 -1–3，有已证实不良记录给 -1；TE 是 0–3；不知道写 U，没有代币时 TE 写 NA）。M（新参与机制：这个玩法新在哪）优先查，每个分数写 why 和 src。\n综合分 v3（11-17）另要三项：R 资源导入 0–10（0 查不到 / 3 一般融资或小型生态资助 / 6 头部机构领投或头部交易所、公链官方扶持 / 10 多个头部资源同时导入，必须给出处）；\nteam.public_n = 能查到真实身份的核心成员人数（数字，查不到写 U）；team.caliber = 普通 / 成功交付 / 头部背景（成员有可核对的成功项目 = 成功交付；有头部项目或顶级机构核心经历 = 头部背景）；有已证实的跑路、欺诈等不良记录写 team.bad_record = true 并给证据。\n资金参与方式 entry 从 buy / stake / points / use / presale / mine / none 里选（none = 暂时没有资金入口），写 entry_why。\n每张卡要回答三件事：量从哪来（flow 四个标签各给 高 / 中 / 低 / 待验证 + 证据）、量是不是真的（刷量 / 补贴迹象）、激励结束后还剩多少（capture、next_review）。\n关键事件（积分开放 / 结束、主网上线、发币、费率改动）写进 events，每条要日期和官方出处。",
  "schema": {
   "key": "清单里的 key（原样）",
@@ -96,6 +96,35 @@
   ]
  },
  "items": [
+  {
+   "key": "x:aiagent:hololaunch",
+   "name": "HoloLaunch",
+   "status": "原始线索",
+   "kind": "site",
+   "fresh": true,
+   "bucket": "watch",
+   "discovered": "2026-12-22",
+   "category": "AI Agents · launch",
+   "chains": null,
+   "rev30": null,
+   "tvl": null,
+   "defillama": "https://defillama.com/protocol/hololaunch",
+   "url": "https://app.hololaunch.ai",
+   "twitter": "holoworldai",
+   "manual": null,
+   "pending": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "missing_before": []
+  },
   {
    "key": "g:9146",
    "name": "Central City",
@@ -287,7 +316,7 @@
     "Binance"
    ],
    "rev30": null,
-   "tvl": 13009484,
+   "tvl": 12973099,
    "defillama": "https://defillama.com/protocol/native-core-bridge",
    "url": "https://native.org",
    "twitter": "native_fi",
@@ -306,24 +335,22 @@
    "missing_before": []
   },
   {
-   "key": "g:parent#farcaster",
-   "name": "Farcaster",
+   "key": "p:9679",
+   "name": "Vanta Network",
    "status": "原始线索",
-   "kind": "tokenless",
-   "fresh": true,
-   "bucket": "watch",
+   "kind": "listing",
+   "fresh": false,
+   "bucket": "invest",
    "discovered": "2026-12-18",
-   "category": "Launchpad",
+   "category": "Decentralized AI",
    "chains": [
-    "Base",
-    "Arbitrum",
-    "Unichain"
+    "Bittensor"
    ],
-   "rev30": 108873,
-   "tvl": null,
-   "defillama": "https://defillama.com/protocol/clanker",
-   "url": "https://www.clanker.world",
-   "twitter": "_proxystudio",
+   "rev30": null,
+   "tvl": 15995330,
+   "defillama": "https://defillama.com/protocol/vanta-network",
+   "url": null,
+   "twitter": "VantaNetworkSN8",
    "manual": null,
    "pending": [
     "M",
@@ -334,7 +361,8 @@
     "G",
     "D",
     "T",
-    "TM"
+    "TM",
+    "TE"
    ],
    "missing_before": []
   },
@@ -651,7 +679,7 @@
     "Ethereum"
    ],
    "rev30": null,
-   "tvl": 229252226,
+   "tvl": 229271549,
    "defillama": "https://defillama.com/protocol/obex",
    "url": null,
    "twitter": null,
@@ -682,7 +710,7 @@
     "Solana"
    ],
    "rev30": null,
-   "tvl": 12919095,
+   "tvl": 13336791,
    "defillama": "https://defillama.com/protocol/allez-labs",
    "url": null,
    "twitter": "AllezLabs",
@@ -713,7 +741,7 @@
     "Bitcoin"
    ],
    "rev30": null,
-   "tvl": 8899353,
+   "tvl": 8699825,
    "defillama": "https://defillama.com/protocol/subfrostamm",
    "url": null,
    "twitter": "subfrostp2p",
@@ -744,7 +772,7 @@
     "Hyperliquid L1"
    ],
    "rev30": null,
-   "tvl": 8616653,
+   "tvl": 8443059,
    "defillama": "https://defillama.com/protocol/hyperlink-hlhype",
    "url": "https://www.hyperlink.xyz",
    "twitter": "hyperlink_xyz",
@@ -1082,6 +1110,39 @@
    "missing_before": []
   },
   {
+   "key": "g:parent#farcaster",
+   "name": "Farcaster",
+   "status": "原始线索",
+   "kind": "tokenless",
+   "fresh": false,
+   "bucket": "watch",
+   "discovered": "2026-12-18",
+   "category": "Launchpad",
+   "chains": [
+    "Base",
+    "Arbitrum",
+    "Unichain"
+   ],
+   "rev30": 108873,
+   "tvl": null,
+   "defillama": "https://defillama.com/protocol/clanker",
+   "url": "https://www.clanker.world",
+   "twitter": "_proxystudio",
+   "manual": null,
+   "pending": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "missing_before": []
+  },
+  {
    "key": "g:7614",
    "name": "Katana Perps",
    "status": "原始线索",
@@ -1153,15 +1214,15 @@
    "fresh": false,
    "bucket": "watch",
    "discovered": "2026-11-14",
-   "category": "Interface",
+   "category": "Trading App",
    "chains": [
-    "Hyperliquid L1",
     "Solana",
-    "Monad"
+    "Monad",
+    "BSC"
    ],
-   "rev30": 6922959,
+   "rev30": 7016303,
    "tvl": null,
-   "defillama": "https://defillama.com/protocol/fomo-perps",
+   "defillama": "https://defillama.com/protocol/fomo-wallet",
    "url": "https://fomo.family",
    "twitter": "fomo",
    "manual": null,
@@ -1486,7 +1547,7 @@
    "chains": [
     "TxFlow"
    ],
-   "rev30": 904769,
+   "rev30": 920297,
    "tvl": null,
    "defillama": "https://defillama.com/protocol/txflow-perps",
    "url": "https://app.txflow.com",
