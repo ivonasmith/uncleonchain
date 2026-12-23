@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T00:42:43+00:00",
+ "generated": "2026-12-23T08:54:19+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -54,7 +54,7 @@
   {
    "board": "alpha",
    "id": "alpha:research",
-   "title": "机会卡补证（队列 50 个，从上往下补，M 新参与机制优先查）",
+   "title": "机会卡补证（队列 51 个，从上往下补，M 新参与机制优先查）",
    "who": "codex",
    "pri": 1,
    "deliver": "alpha/review/codex_2026-12-23_checks.json（JSON 数组，reviewer = codex）",
@@ -89,11 +89,11 @@
      "kind": "site"
     },
     {
-     "key": "x:launchpad:legion",
-     "name": "Legion",
+     "key": "s:148",
+     "name": "Tornado Cash",
      "status": "原始线索",
-     "fresh": false,
-     "kind": "site"
+     "fresh": true,
+     "kind": "surge"
     },
     {
      "key": "s:6753",
@@ -108,6 +108,13 @@
      "status": "原始线索",
      "fresh": true,
      "kind": "listing"
+    },
+    {
+     "key": "g:8588",
+     "name": "TRUE DEX",
+     "status": "原始线索",
+     "fresh": true,
+     "kind": "tokenless"
     },
     {
      "key": "p:9679",
@@ -187,15 +194,15 @@
      "kind": "listing"
     },
     {
-     "key": "p:9628",
-     "name": "Allez Labs",
+     "key": "p:9687",
+     "name": "Native Core Bridge",
      "status": "原始线索",
      "fresh": false,
      "kind": "listing"
     },
     {
-     "key": "p:9687",
-     "name": "Native Core Bridge",
+     "key": "p:9628",
+     "name": "Allez Labs",
      "status": "原始线索",
      "fresh": false,
      "kind": "listing"
@@ -271,13 +278,6 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:9605",
-     "name": "Deadstock",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
      "key": "g:parent#farcaster",
      "name": "Farcaster",
      "status": "原始线索",
@@ -285,8 +285,8 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:9591",
-     "name": "Candles",
+     "key": "g:9605",
+     "name": "Deadstock",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -294,6 +294,13 @@
     {
      "key": "g:2977",
      "name": "Merkl",
+     "status": "原始线索",
+     "fresh": false,
+     "kind": "tokenless"
+    },
+    {
+     "key": "g:9591",
+     "name": "Candles",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -329,13 +336,6 @@
     {
      "key": "g:parent#okx-dex",
      "name": "OKX Swap",
-     "status": "待核验",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
-     "key": "g:5864",
-     "name": "TRONSAVE",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
@@ -719,12 +719,12 @@
      "name": "LaunchLab"
     },
     {
-     "slug": "pons-v3",
-     "name": "Pons V3"
-    },
-    {
      "slug": "pons-v2",
      "name": "PONS(V1/V2)"
+    },
+    {
+     "slug": "pons-v3",
+     "name": "Pons V3"
     },
     {
      "slug": "montra",
@@ -739,20 +739,16 @@
      "name": "Meteora Dynamic Bonding Curve"
     },
     {
+     "slug": "o1-launchpad",
+     "name": "o1 Launchpad"
+    },
+    {
      "slug": "clanker",
      "name": "clanker"
     },
     {
      "slug": "bags",
      "name": "Bags"
-    },
-    {
-     "slug": "o1-launchpad",
-     "name": "o1 Launchpad"
-    },
-    {
-     "slug": "legion",
-     "name": "Legion"
     },
     {
      "slug": "binance-alpha",
@@ -767,32 +763,32 @@
      "name": "NOXA Fun"
     },
     {
-     "slug": "ascend-launchpad",
-     "name": "Ascend Launchpad"
+     "slug": "otc",
+     "name": "OTC"
     },
     {
      "slug": "bonk.fun-launchpad",
      "name": "BONK.fun Launchpad"
     },
     {
-     "slug": "metaplex",
-     "name": "Metaplex"
+     "slug": "ascend-launchpad",
+     "name": "Ascend Launchpad"
     },
     {
      "slug": "hololaunch",
      "name": "HoloLaunch"
     },
     {
-     "slug": "stockereum",
-     "name": "Stockereum"
-    },
-    {
-     "slug": "otc",
-     "name": "OTC"
+     "slug": "metaplex",
+     "name": "Metaplex"
     },
     {
      "slug": "glazecorp-launchpad",
      "name": "GlazeCorp Launchpad"
+    },
+    {
+     "slug": "stockereum",
+     "name": "Stockereum"
     },
     {
      "slug": "rapid-launch",
@@ -805,6 +801,10 @@
     {
      "slug": "graphite-protocol",
      "name": "Graphite Protocol"
+    },
+    {
+     "slug": "genius.fun",
+     "name": "Genius.fun"
     }
    ],
    "n": 25,
@@ -844,7 +844,7 @@
   {
    "board": "alpha",
    "id": "alpha:cmc",
-   "title": "CMC 页面地址核对登记（9 个币）",
+   "title": "CMC 页面地址核对登记（10 个币）",
    "who": "codex",
    "pri": 3,
    "deliver": "alpha/cmc_slugs.json",
@@ -858,9 +858,10 @@
     "izumi-finance",
     "metronome",
     "pons",
-    "proprietary-trading-network"
+    "proprietary-trading-network",
+    "tornado-cash"
    ],
-   "n": 9,
+   "n": 10,
    "note": null
   },
   {
@@ -972,7 +973,7 @@
   {
    "board": "launchpad",
    "id": "launchpad:intro",
-   "title": "平台介绍（前 25 里 4 家没有）",
+   "title": "平台介绍（前 25 里 3 家没有）",
    "who": "codex",
    "pri": 3,
    "deliver": "按 pipeline/导入平台介绍.py 的格式",
@@ -983,10 +984,6 @@
      "name": "Pons V3"
     },
     {
-     "slug": "legion",
-     "name": "Legion"
-    },
-    {
      "slug": "hololaunch",
      "name": "HoloLaunch"
     },
@@ -995,7 +992,7 @@
      "name": "GlazeCorp Launchpad"
     }
    ],
-   "n": 4,
+   "n": 3,
    "note": null
   },
   {
@@ -1158,11 +1155,11 @@
    "deliver": "alpha/review/codex_2026-12-23_checks.json"
   },
   {
-   "key": "alpha:x:launchpad:legion",
+   "key": "alpha:s:148",
    "board": "alpha",
    "priority": 1,
    "task_type": "research",
-   "name": "Legion",
+   "name": "Tornado Cash",
    "missing": [
     "M",
     "A",
@@ -1172,7 +1169,8 @@
     "G",
     "D",
     "T",
-    "TM"
+    "TM",
+    "TE"
    ],
    "source_refs": [
     "data/alpha/research_queue.json"
@@ -1223,6 +1221,30 @@
     "T",
     "TM",
     "TE"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-23_checks.json"
+  },
+  {
+   "key": "alpha:g:8588",
+   "board": "alpha",
+   "priority": 1,
+   "task_type": "research",
+   "name": "TRUE DEX",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
    ],
    "source_refs": [
     "data/alpha/research_queue.json"
@@ -1284,7 +1306,7 @@
   {
    "key": "alpha:s:parent#metronome",
    "board": "alpha",
-   "priority": 1,
+   "priority": 2,
    "task_type": "research",
    "name": "Metronome Synth",
    "missing": [
@@ -1507,11 +1529,11 @@
    "deliver": "alpha/review/codex_2026-12-23_checks.json"
   },
   {
-   "key": "alpha:p:9628",
+   "key": "alpha:p:9687",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Allez Labs",
+   "name": "Native Core Bridge",
    "missing": [
     "M",
     "A",
@@ -1531,11 +1553,11 @@
    "deliver": "alpha/review/codex_2026-12-23_checks.json"
   },
   {
-   "key": "alpha:p:9687",
+   "key": "alpha:p:9628",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Native Core Bridge",
+   "name": "Allez Labs",
    "missing": [
     "M",
     "A",
@@ -1795,30 +1817,6 @@
    "deliver": "alpha/review/codex_2026-12-23_checks.json"
   },
   {
-   "key": "alpha:g:9605",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "research",
-   "name": "Deadstock",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-23_checks.json"
-  },
-  {
    "key": "alpha:g:parent#farcaster",
    "board": "alpha",
    "priority": 2,
@@ -1843,11 +1841,11 @@
    "deliver": "alpha/review/codex_2026-12-23_checks.json"
   },
   {
-   "key": "alpha:g:9591",
+   "key": "alpha:g:9605",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Candles",
+   "name": "Deadstock",
    "missing": [
     "M",
     "A",
@@ -1872,6 +1870,30 @@
    "priority": 2,
    "task_type": "research",
    "name": "Merkl",
+   "missing": [
+    "M",
+    "A",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "open",
+   "last_checked_utc": null,
+   "deliver": "alpha/review/codex_2026-12-23_checks.json"
+  },
+  {
+   "key": "alpha:g:9591",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "research",
+   "name": "Candles",
    "missing": [
     "M",
     "A",
@@ -2026,33 +2048,6 @@
    "deliver": "alpha/review/codex_2026-12-23_checks.json"
   },
   {
-   "key": "alpha:g:5864",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "evidence",
-   "name": "TRONSAVE",
-   "missing": [
-    "M",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "独立关联地址/自成交及去补贴留存审计未完成。",
-    "未独立重放全部费用与支付，适配器方法可能更新。",
-    "当前官方自身 token/积分/空投立场及适用日期 U。",
-    "官方原始表态日期 U，不用页面读取日期代替。"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "partial",
-   "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-23_checks.json"
-  },
-  {
    "key": "alpha:g:7016",
    "board": "alpha",
    "priority": 2,
@@ -2085,6 +2080,33 @@
    "priority": 2,
    "task_type": "evidence",
    "name": "Rabby",
+   "missing": [
+    "M",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "独立关联地址/自成交及去补贴留存审计未完成。",
+    "未独立重放全部费用与支付，适配器方法可能更新。",
+    "当前官方自身 token/积分/空投立场及适用日期 U。",
+    "官方原始表态日期 U，不用页面读取日期代替。"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "partial",
+   "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
+   "deliver": "alpha/review/codex_2026-12-23_checks.json"
+  },
+  {
+   "key": "alpha:g:5864",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "evidence",
+   "name": "TRONSAVE",
    "missing": [
     "M",
     "F",
