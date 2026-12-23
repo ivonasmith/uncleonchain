@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>比特币熊市见底了吗？2026–2027 四种走法推演 · Web3 Research · Uncle Onchain</title>
+<script>(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('uc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<meta name="description" content="首破全网平均成本第 18 天：用四轮熊市的数据推演到 2027 年 9 月的四种走法、价格参考区和观察清单。">
+<meta name="theme-color" content="#05070c">
+<link rel="canonical" href="https://uncleonchain.com/en/reports/2026-12-22-btc-bear-scenarios/"><meta name="robots" content="noindex,follow">
+<link rel="alternate" hreflang="zh-CN" href="https://uncleonchain.com/reports/2026-12-22-btc-bear-scenarios/"><link rel="alternate" hreflang="en" href="https://uncleonchain.com/en/reports/2026-12-22-btc-bear-scenarios/"><link rel="alternate" hreflang="x-default" href="https://uncleonchain.com/reports/2026-12-22-btc-bear-scenarios/">
+<meta property="og:url" content="https://uncleonchain.com/en/reports/2026-12-22-btc-bear-scenarios/"><meta property="og:locale" content="en_US">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "比特币熊市见底了吗？2026–2027 四种走法推演 · Web3 Research", "description": "首破全网平均成本第 18 天：用四轮熊市的数据推演到 2027 年 9 月的四种走法、价格参考区和观察清单。", "url": "https://uncleonchain.com/en/reports/2026-12-22-btc-bear-scenarios/", "mainEntityOfPage": "https://uncleonchain.com/en/reports/2026-12-22-btc-bear-scenarios/", "inLanguage": "en", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "Uncle Onchain", "url": "https://uncleonchain.com/", "logo": "https://uncleonchain.com/assets/favicon-192.png", "sameAs": ["https://x.com/Uncle_Onchain"]}, "publisher": {"@type": "Organization", "name": "Uncle Onchain", "url": "https://uncleonchain.com/", "logo": "https://uncleonchain.com/assets/favicon-192.png", "sameAs": ["https://x.com/Uncle_Onchain"]}, "image": "https://uncleonchain.com/assets/og.png", "datePublished": "2026-12-22"}</script>
+<meta property="og:title" content="比特币熊市见底了吗？2026–2027 四种走法推演 · Web3 Research · Uncle Onchain"><meta property="og:description" content="首破全网平均成本第 18 天：用四轮熊市的数据推演到 2027 年 9 月的四种走法、价格参考区和观察清单。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Uncle Onchain">
+<meta property="og:image" content="https://uncleonchain.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Uncle_Onchain">
+<meta name="twitter:image" content="https://uncleonchain.com/assets/og.png">
+<link rel="icon" href="/assets/favicon.ico" sizes="any"><link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css?v=1666ea8879">
+<style>#rbody{all:revert;display:block;position:relative;color-scheme:light;border-radius:14px;overflow:clip;border:1px solid var(--line);margin:0 0 8px;font-size:16px;text-align:left}#rbody :where(:not(svg,svg *)){all:revert}#rbody :where(.shell)>*{min-width:0}html[data-theme=dark] #rbody{color-scheme:dark}html[data-theme=dark] #rbody img{filter:brightness(.9)}
+#rbody{--ink:#1a1a1a;--mut:#8a8478;--line:#e6e1d6;--paper:#f7f5f0;--blue:#1f5f8b;--red:#b8312f;--gold:#8a6d1f}
+#rbody *{box-sizing:border-box}
+#rbody{margin:0;background:#fff;color:var(--ink);font:16px/1.85 -apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+#rbody .wrap{max-width:820px;margin:0 auto;padding:40px 22px 60px}
+#rbody a{color:var(--blue)}
+#rbody .hero{border-left:4px solid;border-image:linear-gradient(var(--blue),var(--gold),var(--red)) 1;background:linear-gradient(120deg,#eef3f7,#f8f3ea);border-radius:0 12px 12px 0;padding:30px 32px;margin-bottom:28px}
+#rbody .tag{display:inline-block;border:1px solid #d8c9a6;color:var(--gold);background:#fffaf0;font-size:12px;font-weight:700;padding:3px 10px;margin-bottom:14px}
+#rbody .hero h1{font-size:38px;line-height:1.25;margin:0 0 10px;letter-spacing:.5px}
+#rbody .sub{font-style:italic;color:#555;font-size:18px;margin:0 0 18px}
+#rbody .meta{display:flex;flex-wrap:wrap;gap:8px}
+#rbody .meta span{font-size:13px;padding:5px 12px;border:1px solid #ddd;background:#fff}
+#rbody .meta .gold{background:#f6efdc;border-color:#e3d3a8;color:var(--gold)}
+#rbody .meta .blue{background:#eaf2f8;border-color:#bcd3e4;color:var(--blue)}
+#rbody .lede{border-left:4px solid var(--blue);background:linear-gradient(120deg,#eef2f5,#f7f2ea);border-radius:0 12px 12px 0;padding:26px 30px;margin-bottom:22px}
+#rbody .lede h2{color:#14405f;font-size:24px;line-height:1.5;margin:0 0 14px}
+#rbody .lede p{color:#444}
+#rbody .key{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-weight:700;margin-top:14px}
+#rbody .kpis{display:grid;gap:0;margin:0 0 14px;border-radius:10px;overflow:hidden}
+#rbody .k3{grid-template-columns:repeat(3,1fr)}
+#rbody .kpi{padding:20px 16px;text-align:center;border-top:3px solid}
+#rbody .kpi b{display:block;font:700 28px/1.2 Georgia,"Times New Roman",serif;margin-bottom:8px}
+#rbody .kpi span{font-size:13px;color:var(--mut);line-height:1.5;display:block}
+#rbody .kpi.r{background:#fbeeee;border-color:var(--red)}
+#rbody .kpi.g{background:#f7f1e4;border-color:var(--gold)}
+#rbody .kpi.b{background:#eaf1f7;border-color:var(--blue)}
+#rbody .summary{border-left:4px solid var(--gold);background:var(--paper);border-radius:0 10px 10px 0;padding:18px 26px;margin:26px 0}
+#rbody .summary h3{margin:0 0 6px;font-size:17px}
+#rbody .summary li{margin:6px 0}
+#rbody .toc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 30px;margin-bottom:34px}
+#rbody .toc ol{columns:2;margin:0;padding-left:20px}
+#rbody .toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted #999}
+#rbody section{margin:46px 0}
+#rbody .num{display:inline-block;background:#1a1a1a;color:#fff;font:700 13px/1 monospace;padding:6px 10px;letter-spacing:1px}
+#rbody section h2.x{font-size:28px;margin:10px 0 18px;padding-bottom:12px;border-bottom:2px solid var(--line)}
+#rbody h3{font-size:20px;margin:30px 0 10px}
+#rbody figure{margin:22px 0}
+#rbody figure svg{width:100%;height:auto;display:block}
+#rbody figcaption{color:var(--mut);font-size:13.5px;margin-top:8px}
+#rbody .mean{border-left:4px solid var(--blue);background:var(--paper);border-radius:0 8px 8px 0;padding:14px 20px;margin:18px 0}
+#rbody .mean b{margin-right:12px}
+#rbody .tw{overflow-x:auto;margin:16px 0}
+#rbody table{border-collapse:collapse;width:100%;font-size:14.5px}
+#rbody th{color:var(--mut);font-weight:600;text-align:left;font-size:13px;padding:10px;border-bottom:1px solid var(--line)}
+#rbody td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+#rbody table.myth td:first-child{width:36%;font-weight:600}
+#rbody .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+#rbody .chips a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;color:var(--ink);text-decoration:none;background:#fff}
+#rbody .q{margin:34px 0}
+#rbody .q h3{display:flex;align-items:center;gap:12px}
+#rbody .qn{background:#1a1a1a;color:#fff;font-size:14px;padding:4px 10px;white-space:nowrap}
+#rbody .common{background:var(--paper);border-left:4px solid #ccc;padding:12px 18px;border-radius:0 8px 8px 0}
+#rbody .common b{font-size:13px;margin-right:12px}
+#rbody .common i{color:#777}
+#rbody .verdict{font-weight:700;margin:16px 0 6px}
+#rbody .verdict.red{color:var(--red)}
+#rbody .verdict.half{color:var(--gold)}
+#rbody .verdict.ok{color:var(--blue)}
+#rbody .use{border-left:4px solid var(--blue);background:var(--paper);padding:14px 20px;border-radius:0 8px 8px 0;margin-top:16px}
+#rbody .use b{margin-right:12px}
+#rbody .close{border-left:4px solid;border-image:linear-gradient(var(--red),var(--gold),var(--blue)) 1;background:linear-gradient(120deg,#fbeeee,#f4f6f8);border-radius:0 12px 12px 0;padding:26px 30px;font-size:17px}
+#rbody .now{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:15px;margin-top:10px}
+#rbody .red{color:var(--red)}
+#rbody .rule{height:3px;background:linear-gradient(90deg,var(--blue),var(--gold),var(--red));margin:40px 0 26px}
+#rbody .brand{border:1px solid #333;padding:22px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-size:14.5px;line-height:1.9}
+#rbody .sig{font:18px Georgia,serif;text-align:right;white-space:nowrap}
+#rbody .sig small{display:block;font:13px monospace;color:var(--mut)}
+#rbody .src{font-size:13.5px;color:#666;margin:14px 0}
+#rbody .mut{color:var(--mut)}
+@media(max-width:640px){#rbody .k3{grid-template-columns:1fr}
+#rbody .hero h1{font-size:28px}
+#rbody .toc ol{columns:1}
+#rbody .brand{flex-direction:column;align-items:flex-start}
+#rbody .sig{text-align:left}}
+@media print{#rbody .wrap{padding:0 10px}
+#rbody section{break-inside:auto}
+#rbody figure,#rbody .kpis,#rbody .mean,#rbody .use{break-inside:avoid}}
+#rbody .sh{break-inside:avoid;page-break-inside:avoid}
+#rbody .sh h2{font-size:28px;margin:10px 0 18px;padding-bottom:12px;border-bottom:2px solid var(--line)}
+#rbody .brand,#rbody .close,#rbody table tr,#rbody .q h3,#rbody .common{break-inside:avoid;page-break-inside:avoid}
+#rbody .apx{font-size:12.5px;line-height:1.7}
+#rbody .apl{border-top:1px solid var(--line);padding:8px 0;break-inside:avoid;page-break-inside:avoid}
+#rbody .aph{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:4px}
+#rbody .aph b{font-size:13.5px}
+#rbody .aph span{color:var(--mut)}
+#rbody .ld{display:inline-block;margin:0 10px 0 0;white-space:nowrap}
+#rbody .ld i{font-style:normal;color:var(--blue);margin-left:3px}
+#rbody table.small{font-size:12.5px}
+#rbody table.small td:last-child{white-space:normal}
+#rbody table.tiers td:nth-child(-n+4),#rbody table.tiers th:nth-child(-n+4){white-space:nowrap}
+#rbody table.tiers td:nth-child(2){white-space:normal;min-width:5em}
+#rbody tr.nowrow td{background:#f6efdc;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);font-weight:700;color:#5a4612}
+#rbody tr.nowrow td:first-child{white-space:nowrap}
+#rbody ol.srcs{font-size:13px;color:#555;padding-left:22px;word-break:break-all}
+#rbody .cite{font-size:11px;vertical-align:super;line-height:0;text-decoration:none}
+#rbody h2.x+p{margin-top:0}
+#rbody .kpi span span{display:inline;font-size:inherit}
+html[data-theme=dark] #rbody{--ink:#d9d9d9;--mut:#888276;--line:#333028;--paper:#1f1c17;--blue:#6cb0de;--red:#d6605e;--gold:#dec06d}
+html[data-theme=dark] #rbody *{box-sizing:border-box}
+html[data-theme=dark] #rbody{margin:0;background:#111111;color:var(--ink);font:16px/1.85 -apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+html[data-theme=dark] #rbody .wrap{max-width:820px;margin:0 auto;padding:40px 22px 60px}
+html[data-theme=dark] #rbody a{color:var(--blue)}
+html[data-theme=dark] #rbody .hero{border-left:4px solid;border-image:linear-gradient(var(--blue),var(--gold),var(--red)) 1;background:linear-gradient(120deg,#171c20,#241f16);border-radius:0 12px 12px 0;padding:30px 32px;margin-bottom:28px}
+html[data-theme=dark] #rbody .tag{display:inline-block;border:1px solid #574e3a;color:var(--gold);background:#231b0c;font-size:12px;font-weight:700;padding:3px 10px;margin-bottom:14px}
+html[data-theme=dark] #rbody .hero h1{font-size:38px;line-height:1.25;margin:0 0 10px;letter-spacing:.5px}
+html[data-theme=dark] #rbody .sub{font-style:italic;color:#a5a5a5;font-size:18px;margin:0 0 18px}
+html[data-theme=dark] #rbody .meta{display:flex;flex-wrap:wrap;gap:8px}
+html[data-theme=dark] #rbody .meta span{font-size:13px;padding:5px 12px;border:1px solid #2e2e2e;background:#111111}
+html[data-theme=dark] #rbody .meta .gold{background:#2e2919;border-color:#544b32;color:var(--gold)}
+html[data-theme=dark] #rbody .meta .blue{background:#161e24;border-color:#2d3c46;color:var(--blue)}
+html[data-theme=dark] #rbody .lede{border-left:4px solid var(--blue);background:linear-gradient(120deg,#191d20,#241f17);border-radius:0 12px 12px 0;padding:26px 30px;margin-bottom:22px}
+html[data-theme=dark] #rbody .lede h2{color:#93c5e8;font-size:24px;line-height:1.5;margin:0 0 14px}
+html[data-theme=dark] #rbody .lede p{color:#b4b4b4}
+html[data-theme=dark] #rbody .key{background:#111111;border:1px solid var(--line);border-radius:10px;padding:16px 20px;font-weight:700;margin-top:14px}
+html[data-theme=dark] #rbody .kpis{display:grid;gap:0;margin:0 0 14px;border-radius:10px;overflow:hidden}
+html[data-theme=dark] #rbody .k3{grid-template-columns:repeat(3,1fr)}
+html[data-theme=dark] #rbody .kpi{padding:20px 16px;text-align:center;border-top:3px solid}
+html[data-theme=dark] #rbody .kpi b{display:block;font:700 28px/1.2 Georgia,"Times New Roman",serif;margin-bottom:8px}
+html[data-theme=dark] #rbody .kpi span{font-size:13px;color:var(--mut);line-height:1.5;display:block}
+html[data-theme=dark] #rbody .kpi.r{background:#221212;border-color:var(--red)}
+html[data-theme=dark] #rbody .kpi.g{background:#292317;border-color:var(--gold)}
+html[data-theme=dark] #rbody .kpi.b{background:#171e24;border-color:var(--blue)}
+html[data-theme=dark] #rbody .summary{border-left:4px solid var(--gold);background:var(--paper);border-radius:0 10px 10px 0;padding:18px 26px;margin:26px 0}
+html[data-theme=dark] #rbody .summary h3{margin:0 0 6px;font-size:17px}
+html[data-theme=dark] #rbody .summary li{margin:6px 0}
+html[data-theme=dark] #rbody .toc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 30px;margin-bottom:34px}
+html[data-theme=dark] #rbody .toc ol{columns:2;margin:0;padding-left:20px}
+html[data-theme=dark] #rbody .toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted #6a6a6a}
+html[data-theme=dark] #rbody section{margin:46px 0}
+html[data-theme=dark] #rbody .num{display:inline-block;background:#d9d9d9;color:#111111;font:700 13px/1 monospace;padding:6px 10px;letter-spacing:1px}
+html[data-theme=dark] #rbody section h2.x{font-size:28px;margin:10px 0 18px;padding-bottom:12px;border-bottom:2px solid var(--line)}
+html[data-theme=dark] #rbody h3{font-size:20px;margin:30px 0 10px}
+html[data-theme=dark] #rbody figure{margin:22px 0}
+html[data-theme=dark] #rbody figure svg{width:100%;height:auto;display:block}
+html[data-theme=dark] #rbody figcaption{color:var(--mut);font-size:13.5px;margin-top:8px}
+html[data-theme=dark] #rbody .mean{border-left:4px solid var(--blue);background:var(--paper);border-radius:0 8px 8px 0;padding:14px 20px;margin:18px 0}
+html[data-theme=dark] #rbody .mean b{margin-right:12px}
+html[data-theme=dark] #rbody .tw{overflow-x:auto;margin:16px 0}
+html[data-theme=dark] #rbody table{border-collapse:collapse;width:100%;font-size:14.5px}
+html[data-theme=dark] #rbody th{color:var(--mut);font-weight:600;text-align:left;font-size:13px;padding:10px;border-bottom:1px solid var(--line)}
+html[data-theme=dark] #rbody td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+html[data-theme=dark] #rbody table.myth td:first-child{width:36%;font-weight:600}
+html[data-theme=dark] #rbody .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+html[data-theme=dark] #rbody .chips a{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:14px;color:var(--ink);text-decoration:none;background:#111111}
+html[data-theme=dark] #rbody .q{margin:34px 0}
+html[data-theme=dark] #rbody .q h3{display:flex;align-items:center;gap:12px}
+html[data-theme=dark] #rbody .qn{background:#d9d9d9;color:#111111;font-size:14px;padding:4px 10px;white-space:nowrap}
+html[data-theme=dark] #rbody .common{background:var(--paper);border-left:4px solid #3d3d3d;padding:12px 18px;border-radius:0 8px 8px 0}
+html[data-theme=dark] #rbody .common b{font-size:13px;margin-right:12px}
+html[data-theme=dark] #rbody .common i{color:#888888}
+html[data-theme=dark] #rbody .verdict{font-weight:700;margin:16px 0 6px}
+html[data-theme=dark] #rbody .verdict.red{color:var(--red)}
+html[data-theme=dark] #rbody .verdict.half{color:var(--gold)}
+html[data-theme=dark] #rbody .verdict.ok{color:var(--blue)}
+html[data-theme=dark] #rbody .use{border-left:4px solid var(--blue);background:var(--paper);padding:14px 20px;border-radius:0 8px 8px 0;margin-top:16px}
+html[data-theme=dark] #rbody .use b{margin-right:12px}
+html[data-theme=dark] #rbody .close{border-left:4px solid;border-image:linear-gradient(var(--red),var(--gold),var(--blue)) 1;background:linear-gradient(120deg,#221212,#16181b);border-radius:0 12px 12px 0;padding:26px 30px;font-size:17px}
+html[data-theme=dark] #rbody .now{background:#111111;border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:15px;margin-top:10px}
+html[data-theme=dark] #rbody .red{color:var(--red)}
+html[data-theme=dark] #rbody .rule{height:3px;background:linear-gradient(90deg,var(--blue),var(--gold),var(--red));margin:40px 0 26px}
+html[data-theme=dark] #rbody .brand{border:1px solid #c3c3c3;padding:22px 28px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-size:14.5px;line-height:1.9}
+html[data-theme=dark] #rbody .sig{font:18px Georgia,serif;text-align:right;white-space:nowrap}
+html[data-theme=dark] #rbody .sig small{display:block;font:13px monospace;color:var(--mut)}
+html[data-theme=dark] #rbody .src{font-size:13.5px;color:#969696;margin:14px 0}
+html[data-theme=dark] #rbody .mut{color:var(--mut)}
+@media(max-width:640px){html[data-theme=dark] #rbody .k3{grid-template-columns:1fr}
+html[data-theme=dark] #rbody .hero h1{font-size:28px}
+html[data-theme=dark] #rbody .toc ol{columns:1}
+html[data-theme=dark] #rbody .brand{flex-direction:column;align-items:flex-start}
+html[data-theme=dark] #rbody .sig{text-align:left}}
+@media print{html[data-theme=dark] #rbody .wrap{padding:0 10px}
+html[data-theme=dark] #rbody section{break-inside:auto}
+html[data-theme=dark] #rbody figure,html[data-theme=dark] #rbody .kpis,html[data-theme=dark] #rbody .mean,html[data-theme=dark] #rbody .use{break-inside:avoid}}
+html[data-theme=dark] #rbody .sh{break-inside:avoid;page-break-inside:avoid}
+html[data-theme=dark] #rbody .sh h2{font-size:28px;margin:10px 0 18px;padding-bottom:12px;border-bottom:2px solid var(--line)}
+html[data-theme=dark] #rbody .brand,html[data-theme=dark] #rbody .close,html[data-theme=dark] #rbody table tr,html[data-theme=dark] #rbody .q h3,html[data-theme=dark] #rbody .common{break-inside:avoid;page-break-inside:avoid}
+html[data-theme=dark] #rbody .apx{font-size:12.5px;line-height:1.7}
+html[data-theme=dark] #rbody .apl{border-top:1px solid var(--line);padding:8px 0;break-inside:avoid;page-break-inside:avoid}
+html[data-theme=dark] #rbody .aph{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:4px}
+html[data-theme=dark] #rbody .aph b{font-size:13.5px}
+html[data-theme=dark] #rbody .aph span{color:var(--mut)}
+html[data-theme=dark] #rbody .ld{display:inline-block;margin:0 10px 0 0;white-space:nowrap}
+html[data-theme=dark] #rbody .ld i{font-style:normal;color:var(--blue);margin-left:3px}
+html[data-theme=dark] #rbody table.small{font-size:12.5px}
+html[data-theme=dark] #rbody table.small td:last-child{white-space:normal}
+html[data-theme=dark] #rbody table.tiers td:nth-child(-n+4),html[data-theme=dark] #rbody table.tiers th:nth-child(-n+4){white-space:nowrap}
+html[data-theme=dark] #rbody table.tiers td:nth-child(2){white-space:normal;min-width:5em}
+html[data-theme=dark] #rbody tr.nowrow td{background:#2e2919;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);font-weight:700;color:#ead397}
+html[data-theme=dark] #rbody tr.nowrow td:first-child{white-space:nowrap}
+html[data-theme=dark] #rbody ol.srcs{font-size:13px;color:#a5a5a5;padding-left:22px;word-break:break-all}
+html[data-theme=dark] #rbody .cite{font-size:11px;vertical-align:super;line-height:0;text-decoration:none}
+html[data-theme=dark] #rbody h2.x+p{margin-top:0}
+html[data-theme=dark] #rbody .kpi span span{display:inline;font-size:inherit}
+@media(max-width:767px){#rbody table{display:block;overflow-x:auto;max-width:100%}#rbody,#rbody code,#rbody .mono{overflow-wrap:anywhere}#rbody :where(div){min-width:0}}</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="a4ab5991-72d0-4aa6-8670-4990dd3643b5" data-domains="uncleonchain.com"></script>
+</head>
+<body>
+<input type="checkbox" id="navtg" class="navtg">
+<header class="topbar"><label for="navtg" aria-label="Menu"><svg viewBox="0 0 16 16" class="ic"><path d="M2 4h12M2 8h12M2 12h12"/></svg></label>
+<a class="home" href="/en/"><img src="/assets/avatar-96.png" alt=""><span>Uncle Onchain</span></a><span class="sp"></span><span class="lang" role="tablist" aria-label="Language"><a href="/reports/2026-12-22-btc-bear-scenarios/" class="" hreflang="zh-CN" role="tab">中文</a><a href="/en/reports/2026-12-22-btc-bear-scenarios/" class="on" hreflang="en" role="tab">EN</a></span><button class="thm" type="button" aria-label="Toggle light / dark" title="Toggle light / dark"><svg class="ic moon" viewBox="0 0 16 16"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><svg class="ic sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg></button></header>
+<aside class="side">
+<a class="brand" href="/en/"><img class="av" src="/assets/avatar-96.png" alt="Uncle Onchain"><span><b>Uncle Onchain</b><i>UNCLE ONCHAIN · TERMINAL</i></span></a>
+<div class="tools"><span class="lang" role="tablist" aria-label="Language"><a href="/reports/2026-12-22-btc-bear-scenarios/" class="" hreflang="zh-CN" role="tab">中文</a><a href="/en/reports/2026-12-22-btc-bear-scenarios/" class="on" hreflang="en" role="tab">EN</a></span><button class="thm" type="button" aria-label="Toggle light / dark" title="Toggle light / dark"><svg class="ic moon" viewBox="0 0 16 16"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg><svg class="ic sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg></button></div>
+<nav class="snav"><div class="sgrp">Terminal</div><a href="/en/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z"/></svg>Overview</a><a href="/en/calendar/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2.5 3.5h11v10h-11z"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3M5 9h1.5M7.75 9h1.5M10.5 9H12M5 11.5h1.5M7.75 11.5h1.5"/></svg>Event Calendar</a><a href="/en/macro/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M1.5 10.5c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0c.9-1.8 1.9-2.6 2.9-2.2M1.5 5.5c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0"/></svg>Macro</a><a href="/en/launchpad/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3 14V8.5M8 14V2.5M13 14V6"/><path d="M1.5 14h13"/></svg>Launchpads</a><a href="/en/core/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/></svg>Leader Picks</a><a href="/en/alpha/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.4"/><path d="M8 8l4.2-4.2"/></svg>Alpha Radar</a><div class="nsubs"><span class="nsubl">Sources</span><a href="/en/smart-money/" class="nsub">Smart Money</a><a href="/en/ai-agent/" class="nsub">AI Agent</a><a href="/en/rwa/" class="nsub">RWA</a></div><a href="/en/reports/" class="on"><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3 1.8h7l3 3v9.4H3z"/><path d="M10 1.8v3h3M5.5 11.5V9.5M8 11.5V7.5M10.5 11.5V8.5"/></svg>Web3 Research</a><a href="/en/journal/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3.5 1.8h9v12.4h-9z"/><path d="M6 5h4M6 8h4M6 11h2.5"/></svg>Journal</a><div class="sgrp">Records</div><a href="/en/methodology/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2 12.5 12.5 2l1.5 1.5L3.5 14H2z"/><path d="M9.5 5l1.5 1.5M7.5 7l1 1M5.5 9l1.5 1.5"/></svg>Methodology</a><a href="/en/status/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M1.5 8h3l1.8-4.5 3 9L11.2 8h3.3"/></svg>Data status</a><a href="/en/corrections/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>Corrections</a><a href="/en/about/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/></svg>About</a><button type="button" class="navbtn" data-guide><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><circle cx="8" cy="5.2" r="2.8"/><path d="M2.5 14c.9-2.9 2.9-4.2 5.5-4.2s4.6 1.3 5.5 4.2"/></svg>Guide</button><a href="/en/changelog/" class=""><svg viewBox="0 0 16 16" class="ic" aria-hidden="true"><path d="M3.5 1.8h9v12.4h-9z"/><path d="M6 5h4M6 8h4M6 11h2.5"/></svg>Changelog<span class="ver">v2026.12.23.1</span><i class="rdot" hidden></i></a></nav>
+<div class="sfoot"><div class="live"><i></i>Updated Dec 22, 10:39 PM ET</div>
+<a href="https://x.com/Uncle_Onchain" target="_blank" rel="noopener">𝕏 @Uncle_Onchain</a> <a class="sfb" href="#" data-feedback>✎ Feedback</a><p>Data and process notes only. Not investment advice.</p></div>
+</aside><label for="navtg" class="scrim"></label>
+<main class="main"><div class="mi">
+<nav class="crumbs" aria-label="breadcrumb"><a href="/en/reports/">Web3 Research</a><span class="sep">/</span><span class="cur" aria-current="page">比特币熊市见底了吗？2026–2027 四种走法推演</span></nav><div class="note">This piece is written in Chinese.</div><p class="tnote rtools"><a class="btn-dl" href="report.pdf" download="uncleonchain-2026-12-22-btc-bear-scenarios.pdf">Download PDF</a><a id="rf-open" href="raw.html" target="_blank" rel="noopener">Open full screen ↗</a></p><article id="rbody" data-theme="light" lang="zh-CN"><main class="wrap">
+<header class="hero"><div class="tag">情景推演 · 周期底部</div>
+<h1>2026–2027<br>比特币熊市底部情景推演</h1>
+<p class="sub">历史统计与情景分析。情景权重是作者的主观判断，不是模型算出来的概率，也不构成对任何资产或证券的买卖建议。</p>
+<div class="meta"><span>链上大叔</span><span class="gold">推演窗口：即日起至 2027-09-30</span><span class="blue">数据截至美东 2026-12-22 傍晚</span></div></header>
+<div class="kpis k3">
+<div class="kpi r"><b>80%</b><span>“还会再创新低”的主观权重</span></div>
+<div class="kpi g"><b>−17%</b><span>本轮收盘价对全网平均成本的最深折价；前三轮熊底是 25%–44%</span></div>
+<div class="kpi b"><b>第 18 天</b><span>12-22 距首次跌破全网平均成本（12-04）的天数</span></div></div>
+<div class="kpis k3">
+<div class="kpi r"><b>45%</b><span>深跌：任意一天收盘低于 $35,000</span></div>
+<div class="kpi g"><b>20% · 15%</b><span>假突破后再破底 · 直接二探</span></div>
+<div class="kpi b"><b>20%</b><span>浅底成立：$40,833 不再跌破</span></div></div>
+<nav class="toc"><ol><li><a href="#s1">先说结论</a></li><li><a href="#s2">现在处在什么位置</a></li><li><a href="#s3">历史上，跌破全网成本之后发生了什么</a></li><li><a href="#s4">恐慌盘出清了吗</a></li><li><a href="#s5">这一轮有什么不同</a></li><li><a href="#s6">401(k) 与 SEC 新规：能带来多少买盘</a></li><li><a href="#s7">关键日历</a></li><li><a href="#s8">四种走法</a></li><li><a href="#s9">观察清单</a></li><li><a href="#s10">这份推演的局限</a></li><li><a href="#s11">数据来源</a></li></ol></nav>
+<section id="s1"><div class="sh"><div class="num">01</div><h2>先说结论</h2></div>
+<ol>
+<li><strong>历史更支持"还会再创新低"，但时间越久，这个依据越弱。</strong> 过去四轮熊市里，价格首次跌破全网平均成本 18 天之后，四轮都又创了新低；满 30 天再看是三轮，满 75 天再看是两轮。12 月 22 日正好是本轮第 18 天。本文给"再创新低"的主观权重是 80%。</li>
+<li><strong>12 月 22 日的反弹还不能算见底。</strong> 价格两小时冲上 $48,000，已逼近约 $49,700 的全网平均成本。2014 年和 2022 年都曾站上这条线，一次连续 42 天，一次连续 23 天，之后都跌出了新低。</li>
+<li><strong>这一轮跌得急，但折价不深。</strong> 收盘价最多比全网平均成本低 17%，前三轮熊底是 25%–44%。</li>
+<li><strong>401(k) 新规是慢变量。</strong> 2027 年上半年带来的实际买盘，本文假设接近于零。</li>
+</ol>
+<p><strong>本文反复用到的几个词</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>词</th>
+<th>白话解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全网平均成本（Realized Price）</td>
+<td>每枚币按最后一次在链上转移时的价格计价，再取平均。约等于全体持币人的平均买入价</td>
+</tr>
+<tr>
+<td>折价</td>
+<td>市价比全网平均成本低多少</td>
+</tr>
+<tr>
+<td>首破</td>
+<td>周期高点之后，日线收盘第一次低于全网平均成本</td>
+</tr>
+<tr>
+<td>全网总成本（已实现市值）</td>
+<td>全网平均成本乘以流通量</td>
+</tr>
+<tr>
+<td>均衡价格</td>
+<td>在全网平均成本的基础上，扣掉历史上已经换手的部分，常被当作熊市里更深一层的参考价</td>
+</tr>
+<tr>
+<td>Delta 价格</td>
+<td>由全网总成本减去历史平均市值得出，比均衡价格更低的极端参考价</td>
+</tr>
+<tr>
+<td>未平仓合约</td>
+<td>还没有平掉的合约总量，可以粗略看作市场里的杠杆</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>数据标签</strong>：【已核实】有一手或可靠来源；【估计】需要假设；【有争议】不同机构结论不一。</p>
+</section>
+<section id="s2"><div class="sh"><div class="num">02</div><h2>现在处在什么位置</h2></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>日期</th>
+<th>标签</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>比特币价格</td>
+<td>约 $48,500，当天最高触及 $49,500</td>
+<td>12-22 傍晚</td>
+<td>【已核实】<a class="cite" href="#r1">[1]</a></td>
+</tr>
+<tr>
+<td>本轮高点 → 迄今低点（盘中）</td>
+<td>约 $126,080 → $40,833，跌 67.6%</td>
+<td>2025-10-06 → 2026-12-05</td>
+<td>【已核实】<a class="cite" href="#r2">[2]</a></td>
+</tr>
+<tr>
+<td>全网平均成本</td>
+<td>约 $49,700（CryptoQuant 12-15 读数为 $50,794）</td>
+<td>12-21 前后</td>
+<td>【估计】<a class="cite" href="#r3">[3]</a><a class="cite" href="#r4">[4]</a></td>
+</tr>
+<tr>
+<td>首破日与当日收盘</td>
+<td>12 月 4 日，$45,460</td>
+<td>—</td>
+<td>【已核实】<a class="cite" href="#r3">[3]</a></td>
+</tr>
+<tr>
+<td>迄今最低收盘 / 当日折价</td>
+<td>$43,079 / 低 17.1%</td>
+<td>12-05</td>
+<td>【已核实】<a class="cite" href="#r3">[3]</a></td>
+</tr>
+<tr>
+<td>200 周均线</td>
+<td>约 $68,700，最低收盘时价格比它低约 37%</td>
+<td>12-22</td>
+<td>【已核实】<a class="cite" href="#r5">[5]</a></td>
+</tr>
+<tr>
+<td>美国现货 ETF 持仓</td>
+<td>约 115 万枚</td>
+<td>12-22</td>
+<td>【已核实】<a class="cite" href="#r6">[6]</a></td>
+</tr>
+<tr>
+<td>美国现货 ETF 净流出</td>
+<td>今年 76.7 亿美元，其中 11 月 62.0 亿、12 月 19.2 亿</td>
+<td>至 12-21</td>
+<td>【已核实】<a class="cite" href="#r7">[7]</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>全网平均成本自己也在下移：到 12 月 15 日，它已比 2025 年 11 月的峰值低 10%。<a class="cite" href="#r3">[3]</a> 所以"跌到成本线的几折"对应的价格，不是固定数字。</p>
+<p><strong>关于 12 月 22 日的反弹</strong>：媒体普遍把它和 AI 公司 Anthropic 当天发布的抗量子密码笔记联系在一起，但没有证据证明因果。空头平仓和假日前的稀薄流动性也放大了涨幅，比特币网络本身没有任何改变。<a class="cite" href="#r8">[8]</a></p>
+</section>
+<section id="s3"><div class="sh"><div class="num">03</div><h2>历史上，跌破全网成本之后发生了什么</h2></div>
+<h3>3.1 四轮对照</h3>
+<p>前四轮由 CoinMetrics 公开日线数据计算，全部用收盘价；本轮用 CryptoQuant 数据。<a class="cite" href="#r3">[3]</a><a class="cite" href="#r9">[9]</a></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>首破日</th>
+<th>距高点</th>
+<th>首破到最低收盘</th>
+<th>首破后再跌</th>
+<th>最深折价</th>
+<th>见底前曾站上成本线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2011</td>
+<td>2011-09-09</td>
+<td>93 天</td>
+<td>70 天</td>
+<td>-57.8%</td>
+<td>-61.3%</td>
+<td>仅 1 天</td>
+</tr>
+<tr>
+<td>2014–15</td>
+<td>2014-10-04</td>
+<td>304 天</td>
+<td>102 天</td>
+<td>-46.6%</td>
+<td>-43.6%</td>
+<td>最长连续 42 天，最高超出 25%</td>
+</tr>
+<tr>
+<td>2018–19</td>
+<td>2018-11-19</td>
+<td>338 天</td>
+<td>26 天</td>
+<td>-33.5%</td>
+<td>-31.0%</td>
+<td>没有</td>
+</tr>
+<tr>
+<td>2022–23</td>
+<td>2022-06-13</td>
+<td>217 天</td>
+<td>149 天</td>
+<td>-29.4%</td>
+<td>-24.6%</td>
+<td>最长连续 23 天，最高超出 12%</td>
+</tr>
+<tr>
+<td><strong>本轮（未结束）</strong></td>
+<td><strong>2026-12-04</strong></td>
+<td><strong>424 天</strong></td>
+<td><strong>迄今 1 天</strong></td>
+<td><strong>-5.2%</strong></td>
+<td><strong>-17.1%</strong></td>
+<td><strong>尚未站上</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>三个观察：</p>
+<ul>
+<li><strong>本轮首破来得最晚，折价最浅。</strong> 可能是买盘更强，也可能是还没跌完。单看这张表分不出来，但四轮里没有一轮停在 17% 的折价。</li>
+<li><strong>两种见底方式各占一半。</strong> 2011 年和 2018 年是一路跌到底；2014 年和 2022 年是先反弹站上成本线，再跌出新低。</li>
+<li><strong>也有例外。</strong> 2020 年 3 月首破当天就是最低收盘，折价约 15%。<a class="cite" href="#r3">[3]</a> 那次是突发流动性危机，不是熊市末段，但它说明"一天到底"并非不可能。</li>
+</ul>
+<div class="mean">
+<p><strong>口径说明</strong>：CryptoQuant 把 2014 年 10 月那次算作一次单独的"假开始"，从 12 月 16 日才开始计算那轮熊市，因为中间价格站上成本线超过 30 天。<a class="cite" href="#r3">[3]</a> 本文从第一次跌破算起，因为身处当时的人无法预知后面还会跌回来。换成 CryptoQuant 的算法，下表第 30 天的结果会从 3 次变成 2 次。</p>
+</div>
+<h3>3.2 "还会再创新低"这个依据能用多久</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>从首破后第几天开始看</th>
+<th>对应本轮日期</th>
+<th>四轮中，之后又创新低的次数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 18 天</td>
+<td>2026-12-22</td>
+<td>4 次</td>
+</tr>
+<tr>
+<td>第 30 天</td>
+<td>2027-01-03</td>
+<td>3 次（2018 年已见底）</td>
+</tr>
+<tr>
+<td>第 60 天</td>
+<td>2027-02-02</td>
+<td>3 次</td>
+</tr>
+<tr>
+<td>第 75 天</td>
+<td>2027-02-17</td>
+<td>2 次（2011 年也已见底）</td>
+</tr>
+<tr>
+<td>第 90 天</td>
+<td>2027-03-04</td>
+<td>2 次</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果第 18 天之后重演历史，套到本轮最低收盘 $43,079：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>参照</th>
+<th>比已有最低收盘再跌</th>
+<th>对应价格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2018–19</td>
+<td>-5.6%</td>
+<td>约 $40,700</td>
+</tr>
+<tr>
+<td>2022–23</td>
+<td>-17.1%</td>
+<td>约 $35,700</td>
+</tr>
+<tr>
+<td>2014–15</td>
+<td>-45.6%</td>
+<td>约 $23,400</td>
+</tr>
+<tr>
+<td>2011</td>
+<td>-55.6%</td>
+<td>约 $19,100（早期市场，参考意义低）</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 价格参考区</h3>
+<p>折价推算以全网平均成本 $49,700 为基准。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>参考依据</th>
+<th>对应价格</th>
+<th>标签</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2021 年至 2024 年初买入的长期持有者密集区，约 27.7 万枚</td>
+<td>$37,900–$40,400</td>
+<td>【已核实】<a class="cite" href="#r10">[10]</a></td>
+</tr>
+<tr>
+<td>2024 年 1 月低点（ETF 上市约两周后）</td>
+<td>约 $38,500</td>
+<td>【已核实】<a class="cite" href="#r11">[11]</a></td>
+</tr>
+<tr>
+<td>按 2022 年最深折价推算</td>
+<td>约 $37,500</td>
+<td>【估计】</td>
+</tr>
+<tr>
+<td>均衡价格（Bitfinex 与 Glassnode 读数）</td>
+<td>$36,500–$36,700</td>
+<td>【已核实】<a class="cite" href="#r10">[10]</a><a class="cite" href="#r12">[12]</a></td>
+</tr>
+<tr>
+<td>假设最大跌幅继续逐轮变浅，即跌 71%–75%</td>
+<td>$31,500–$36,600</td>
+<td>【估计】</td>
+</tr>
+<tr>
+<td>按 2018 年最深折价推算</td>
+<td>约 $34,300</td>
+<td>【估计】</td>
+</tr>
+<tr>
+<td>Delta 价格</td>
+<td>约 $28,300</td>
+<td>【已核实】<a class="cite" href="#r13">[13]</a></td>
+</tr>
+<tr>
+<td>按 2015 年最深折价推算</td>
+<td>约 $28,000</td>
+<td>【估计】</td>
+</tr>
+</tbody>
+</table></div>
+<p>依据相对集中的是 <strong>$36,500–$38,500</strong> 一带。但这些指标大多来自同一套链上成本数据，不能当作几条互相独立的证据。如果全网平均成本降到 $45,000，三个折价推算值会同步降到约 $33,900、$31,100 和 $25,400。</p>
+<h3>3.4 两条流行的"规律"能信多少</h3>
+<ul>
+<li><strong>回撤一轮比一轮浅。</strong> 四轮盘中最大回撤约为 93.8%、86.9%、84.1%、77.6%，每轮收窄 6.9、2.8、6.5 个百分点，并不均匀。</li>
+<li><strong>见底时间差不多。</strong> 成熟市场的三轮从高点到最低收盘是 406、364、366 天，本轮已过 442 天。但只有三个样本，不能据此说"时间到了就该见底"。</li>
+</ul>
+</section>
+<section id="s4"><div class="sh"><div class="num">04</div><h2>恐慌盘出清了吗</h2></div>
+<p>12 月初的亏损抛售，按美元金额是历史最高。但市场规模比 2018 年、2022 年大得多，<strong>金额纪录不能直接比较，要看跌幅和占比。</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>比较口径</th>
+<th>本轮</th>
+<th>历史参照</th>
+<th>说明了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>三天跌幅</td>
+<td>约 -27% <a class="cite" href="#r10">[10]</a></td>
+<td>2022 年 6 月 -23%，2022 年 11 月 -25%，2020 年 3 月 -37% <a class="cite" href="#r9">[9]</a></td>
+<td>价格冲击很重，2020 年 3 月以来最大</td>
+</tr>
+<tr>
+<td>一周割肉金额占全网总成本</td>
+<td>164 亿美元，约占 1.6%</td>
+<td>不到 2018 年 2 月、2020 年 3 月、2022 年 6 月的一半 <a class="cite" href="#r10">[10]</a></td>
+<td>中等规模的投降</td>
+</tr>
+<tr>
+<td>全网总成本 30 天降幅</td>
+<td>-6.0%</td>
+<td>2022 年 6 月 -5.8%，2018 年 12 月 -6.2% <a class="cite" href="#r14">[14]</a></td>
+<td>接近前两轮，但有水分，见下</td>
+</tr>
+<tr>
+<td>Glassnode 九项见底信号</td>
+<td>亮起 5 项，估值类尚未亮起</td>
+<td>2018、2022 年底部亮起 8–9 项 <a class="cite" href="#r10">[10]</a></td>
+<td>还不充分</td>
+</tr>
+<tr>
+<td>大跌四天后的未平仓合约（按币数计）</td>
+<td>+9%</td>
+<td>过去六次大跌的典型值是 -16% <a class="cite" href="#r10">[10]</a></td>
+<td>杠杆没有洗掉</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>30 天降幅为什么有水分</strong>：换个统计窗口，结果在 -3.8% 到 -6.0% 之间。而且币只要转移就会按新价格重新计价，出于安全考虑的转账也会拉低全网总成本，并不都是割肉。<a class="cite" href="#r14">[14]</a> 12 月 3–10 日，就有超过 300 亿美元的比特币从公钥已暴露的地址转出。<a class="cite" href="#r15">[15]</a></p>
+<p><strong>判断</strong>：价格跌得够急。割肉的规模算中等还是接近 2022 年，各家口径不一【有争议】。杠杆没有出清，这一点对"已经见底"不利。</p>
+</section>
+<section id="s5"><div class="sh"><div class="num">05</div><h2>这一轮有什么不同</h2></div>
+<p><strong>1. ETF 现在是卖方。</strong> 今年净流出 76.7 亿美元，持有人平均浮亏约 40%。<a class="cite" href="#r6">[6]</a><a class="cite" href="#r7">[7]</a> "机构会在底部托盘"目前只是假设，要等 ETF 连续数周转为净流入才算有证据。</p>
+<p><strong>2. 全球在加息，但不能简单归因于美股。</strong> 12 月，美联储加息至 4.00%–4.25%，官员预测的中间值是 2027 年底 4.6%，约等于再加两次，2028 年底才回落到 4.1%。<a class="cite" href="#r16">[16]</a> 欧央行加到 2.75%，日本央行加到 1.50%。<a class="cite" href="#r17">[17]</a><a class="cite" href="#r18">[18]</a> 不过，12 月中旬有一周标普 500 上涨 5.9%，比特币却下跌 2.5%。<a class="cite" href="#r19">[19]</a> 近期的弱势更多来自比特币自身，"AI 股杀跌拖累比特币"还没有得到验证。</p>
+<p><strong>3. 抗量子升级成了新变量。</strong> 12 月 2 日，美国 NSA 要求国家安全系统加快迁移到抗量子密码。公告没有点名任何算法被攻破，也没有点名任何区块链。<a class="cite" href="#r20">[20]</a> 九位比特币开发者计划在 2027 年 1 月底前拿出提案草案。<a class="cite" href="#r21">[21]</a></p>
+<ul>
+<li><strong>风险在哪里</strong>：有些地址的公钥已经公开在链上。如果未来量子计算取得突破，这类地址最先面临被反推私钥的风险。</li>
+<li><strong>规模多大</strong>：12 月 3 日约 727 万枚，12 月 16 日降到约 611 万枚，占总量约 30%。<a class="cite" href="#r22">[22]</a> 持币人已经在主动搬家。</li>
+<li><strong>还差多远</strong>：草案不等于共识。SegWit 和 Taproot 从提案到激活都用了大约两年。<a class="cite" href="#r23">[23]</a></li>
+</ul>
+<p><strong>4. Strategy（MSTR）的压力在增发稀释，不在 2027 年 9 月那笔债。</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数值（截至 12-20）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>持仓 / 平均成本</td>
+<td>855,000 枚 / $75,340，按现价浮亏约 36% <a class="cite" href="#r24">[24]</a></td>
+</tr>
+<tr>
+<td>美元储备 + 现金</td>
+<td>36.6 亿 + 10.8 亿 = 47.4 亿美元 <a class="cite" href="#r24">[24]</a></td>
+</tr>
+<tr>
+<td>债权人最早可要求提前偿还的可转债</td>
+<td>10.1 亿美元，2027-09-15 <a class="cite" href="#r25">[25]</a></td>
+</tr>
+<tr>
+<td>优先股股息</td>
+<td>每月约 1.02 亿美元【估计】，按回购后的股数推算</td>
+</tr>
+</tbody>
+</table></div>
+<p>手里的美元约为这笔债的 4.7 倍。还完之后，按现在的股息水平还能支撑约三年。真正要盯的是增发：12 月 14–20 日，公司卖出约 1,093 万股普通股，净筹 6.295 亿美元。其中 3.283 亿用来回购优先股，2.329 亿留作现金，只有 0.683 亿用来买比特币。<a class="cite" href="#r24">[24]</a> 股价越低，同样的筹资额对老股东的摊薄越大。</p>
+</section>
+<section id="s6"><div class="sh"><div class="num">06</div><h2>401(k) 与 SEC 新规：能带来多少买盘</h2></div>
+<h3>6.1 规则状态</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>规则</th>
+<th>状态</th>
+<th>关键点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>劳工部 401(k) 投资选择规则</td>
+<td>最终规则，2027-02-16 生效【已核实】<a class="cite" href="#r26">[26]</a></td>
+<td>对所有资产一视同仁。给雇主提供一条可选的合规路径（"安全港"），不强制，也不偏向加密资产</td>
+</tr>
+<tr>
+<td>SEC 投资顾问与基金托管规则（S7-2026-35）</td>
+<td>提案，意见征集已于 12-07 截止【已核实】<a class="cite" href="#r27">[27]</a></td>
+<td>主要影响直接持币，通过 ETF 配置本来就可以</td>
+</tr>
+<tr>
+<td>SEC 券商托管规则（S7-2026-41）</td>
+<td>提案，意见征集至 2027-02-16【已核实】<a class="cite" href="#r28">[28]</a></td>
+<td>定稿时间未知</td>
+</tr>
+</tbody>
+</table></div>
+<p>安全港不等于免诉。律所 Sullivan &amp; Cromwell 指出，法院会如何解释和适用它，还有待观察。<a class="cite" href="#r29">[29]</a></p>
+<h3>6.2 资金测算</h3>
+<p>劳工部估计，每年约有 2,400 亿美元流入含另类资产的目标日期基金，也就是 401(k) 最常见的默认选项，其中只有一部分会配到另类资产。<a class="cite" href="#r29">[29]</a> <strong>截至目前，没有查到任何一家美国主流目标日期基金公开披露过比特币配置比例。</strong> 下表只能分档假设：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>假设比特币占这类基金的比例</th>
+<th>每年对应买盘【估计】</th>
+<th>相当于全年新挖出比特币价值的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5%</td>
+<td>12 亿美元</td>
+<td>约 15%</td>
+</tr>
+<tr>
+<td>1%</td>
+<td>24 亿美元</td>
+<td>约 30%</td>
+</tr>
+<tr>
+<td>2%</td>
+<td>48 亿美元</td>
+<td>约 60%</td>
+</tr>
+</tbody>
+</table></div>
+<p>1%–2% 借用了贝莱德给多资产组合的建议区间，<a class="cite" href="#r30">[30]</a> 它不是针对 401(k) 或目标日期基金提出的。</p>
+<ul>
+<li><strong>这是偏乐观的上限。</strong> 它假设每只这类基金都配置比特币，也没有扣除从现有投资搬过来的钱。资料没有说明 2,400 亿里有多少是真正的新增储蓄。</li>
+<li><strong>到账很慢。</strong> 雇主审批和产品上线若需 6–18 个月，主要资金要到 2027 年 8 月至 2028 年 8 月才开始进入。这个周期是本文的假设。</li>
+<li><strong>量级对比。</strong> 仅 2026 年 11 月，现货 ETF 就净流出 62 亿美元，超过上表任何一档的全年买盘。</li>
+<li><strong>个人退休账户（IRA）是现成的反例。</strong> 规模 19.7 万亿美元，<a class="cite" href="#r31">[31]</a> 早就可以买现货 ETF，并没有出现"人人配 1%"。</li>
+<li><strong>真正的长期价值</strong> 在于目标日期基金会定期调回目标比例，比特币下跌时会被动买入一些。</li>
+</ul>
+</section>
+<section id="s7"><div class="sh"><div class="num">07</div><h2>关键日历</h2></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>事件</th>
+<th>看什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-25</td>
+<td>Deribit 年度期权到期</td>
+<td>假日流动性薄，波动可能放大</td>
+</tr>
+<tr>
+<td>2026-12-31</td>
+<td>美国税损卖出截止</td>
+<td>卖出亏损仓位可以抵税。股票类资产若在前后 30 天内买回，就不能抵；直接持有的比特币目前不受此限，<a class="cite" href="#r32">[32]</a> 所以卖出后未必离场</td>
+</tr>
+<tr>
+<td>2027-01-03</td>
+<td>首破后第 30 天</td>
+<td>是否仍守住 $40,833</td>
+</tr>
+<tr>
+<td>2027-01-26/27</td>
+<td>美联储会议，不含利率预测</td>
+<td>是否继续加息</td>
+</tr>
+<tr>
+<td>2027 年 1 月底</td>
+<td>抗量子提案草案</td>
+<td>是否按时，社区分歧大小</td>
+</tr>
+<tr>
+<td>2027 年 2 月上旬（预计）</td>
+<td>Strategy 四季报</td>
+<td>增发速度、股息覆盖</td>
+</tr>
+<tr>
+<td>2027-02-16</td>
+<td>401(k) 规则生效；SEC 券商托管提案截止征求意见</td>
+<td>有没有大型托管商真正上线产品</td>
+</tr>
+<tr>
+<td>2027-02-17</td>
+<td>首破后第 75 天</td>
+<td>"再创新低"的历史依据降到一半</td>
+</tr>
+<tr>
+<td>2027-02-24（预计）</td>
+<td>英伟达财报</td>
+<td>美股风险偏好</td>
+</tr>
+<tr>
+<td>2027 年 2–3 月（预计）</td>
+<td>美国触及 41.1 万亿美元债务上限</td>
+<td>资金真正吃紧预计在 8–12 月 <a class="cite" href="#r33">[33]</a></td>
+</tr>
+<tr>
+<td>2027-03-16/17</td>
+<td>美联储会议，含最新利率预测 <a class="cite" href="#r34">[34]</a></td>
+<td>预测继续上调，还是见顶</td>
+</tr>
+<tr>
+<td>2027-09-15</td>
+<td>Strategy 10.1 亿美元可转债可提前兑付</td>
+<td>是否提前处理</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="s8"><div class="sh"><div class="num">08</div><h2>四种走法</h2></div>
+<h3>8.1 怎么划分</h3>
+<p>到 2027 年 9 月 30 日，按下面的顺序从上往下判断，结果只会落进一种：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>走法</th>
+<th>判定条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>深跌</strong></td>
+<td>任意一天收盘低于 $35,000，不论之前有没有反弹</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>假突破后再破底</strong></td>
+<td>先连续 7 天收盘高于全网平均成本，之后盘中跌破 $40,833</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>直接二探</strong></td>
+<td>盘中跌破 $40,833，且此前没有连续 7 天站上全网平均成本</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>浅底成立</strong></td>
+<td>从未跌破 $40,833</td>
+</tr>
+</tbody>
+</table></div>
+<p>$35,000 约等于当前全网平均成本打七折。判定时，盘中低点统一用币安现货，全网平均成本统一用 CryptoQuant 当日读数，避免换数据源改结果。</p>
+<h3>8.2 权重与依据</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>走法</th>
+<th>主观权重</th>
+<th>过去四轮（按折价换算）</th>
+<th>随机基准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>深跌</td>
+<td><strong>45%</strong></td>
+<td>2011、2014–15、2018–19</td>
+<td>46%–67%</td>
+</tr>
+<tr>
+<td>假突破后再破底</td>
+<td><strong>20%</strong></td>
+<td>2022–23</td>
+<td>9%–15%</td>
+</tr>
+<tr>
+<td>直接二探</td>
+<td><strong>15%</strong></td>
+<td>无</td>
+<td>7%–11%</td>
+</tr>
+<tr>
+<td>浅底成立</td>
+<td><strong>20%</strong></td>
+<td>无</td>
+<td>16%–30%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>随机基准是什么</strong>：假设比特币完全不看基本面，从 $48,500 出发，只按 45%–70% 的年化波动率随机走，看各种结果出现的频率。它只用来检查主观权重有没有离谱。</p>
+<p><strong>怎么从依据得出权重</strong>：</p>
+<ul>
+<li><strong>深跌取随机基准的下沿。</strong> 历史上四轮有三轮折价超过三成，支持更高的数字；价格已经低于全网平均成本，也比 200 周均线低约三成，支持更低的数字。</li>
+<li><strong>假突破高于随机基准。</strong> 四轮里有两轮见底前出现过假突破，而价格现在离成本线只差约 2%，很可能先站上去。2014 年那次因为后来跌得更深，归在"深跌"里。</li>
+<li><strong>浅底没有归零。</strong> 历史样本里没有先例，但只有四个样本，不足以排除。</li>
+</ul>
+<p><strong>什么时候重估</strong>：2027 年 1 月 3 日和 2 月 17 日各重估一次。如果届时仍未跌破 $40,833，"浅底成立"的权重应上调，其余三种下调。</p>
+<h3>8.3 逐一说明</h3>
+<p><strong>深跌（45%）</strong></p>
+<ul>
+<li>走势：收盘跌破 $35,000，下方参照位在 $28,000–$34,300。途中可能先有一次像样的反弹。</li>
+<li>为什么可能：全网平均成本还在下移，ETF 持续流出，利率预测继续上调，几项叠加即可，不需要突发事件。</li>
+<li>支持它的信号：ETF 单月流出再次超过 50 亿美元，同时价格守不住 $36,500。</li>
+<li>削弱它的信号：杠杆大幅下降，而价格仍在 $36,500 以上。</li>
+</ul>
+<p><strong>假突破后再破底（20%）</strong></p>
+<ul>
+<li>走势：站上成本线一段时间，再跌破 $40,833，但收盘守住 $35,000。2014 年和 2022 年的假突破最高超出成本线 12%–25%，套到现在约 $55,700–$62,200。这一带也接近短期持有者的平均成本，Glassnode 估计在 $60,000 以上，<a class="cite" href="#r35">[35]</a> 解套卖压会比较重。</li>
+<li>为什么可能：1–2 月有税损卖压消退、401(k) 生效等题材，容易推动反弹。</li>
+<li>支持它的信号：价格上涨但 ETF 没有净流入，涨幅主要靠合约推动。</li>
+<li>削弱它的信号：连续 45 天收盘站稳成本线。</li>
+</ul>
+<p><strong>直接二探（15%）</strong></p>
+<ul>
+<li>走势：反弹过不了成本线，随后跌破 $40,833，在 $35,000–$40,800 之间完成筑底。</li>
+<li>为什么可能：2018 年就是首破后 26 天见底，中间没有站上成本线。当前杠杆未清、ETF 仍在流出，与此相符。</li>
+<li>支持它的信号：在 $50,000 附近受阻回落，未平仓合约继续增加。</li>
+<li>削弱它的信号：连续 7 天收盘站上全网平均成本。</li>
+</ul>
+<p><strong>浅底成立（20%）</strong></p>
+<ul>
+<li>走势：$40,833 就是最低点。之后或逐步走高，或长时间横盘。</li>
+<li>为什么可能：三天跌 27% 已经释放了大量恐慌，2020 年 3 月也有过一次到位的先例。</li>
+<li>支持它的信号：ETF 连续四周净流入，且价格连续 45 天站稳成本线。</li>
+<li>削弱它的信号：盘中跌破 $40,833，此走法直接作废。</li>
+</ul>
+</section>
+<section id="s9"><div class="sh"><div class="num">09</div><h2>观察清单</h2></div>
+<p><strong>向上：站稳多久才算数</strong></p>
+<p>用同一条规则回看过去四轮：首破之后，价格第一次连续 N 天收盘高于全网平均成本，随后有没有再创新低。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>连续天数</th>
+<th>四轮中失灵的次数</th>
+<th>等到有效确认时，价格已比最低收盘高出（后三轮）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 天</td>
+<td>2 次（2014、2022）</td>
+<td>34%–66%</td>
+</tr>
+<tr>
+<td>21 天</td>
+<td>2 次（2014、2022）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>30 天</td>
+<td>1 次（2014）</td>
+<td>39%–86%</td>
+</tr>
+<tr>
+<td>45 天</td>
+<td>0 次</td>
+<td>49%–147%</td>
+</tr>
+</tbody>
+</table></div>
+<p>没有既早又准的确认信号。45 天没有失灵，只是因为 2014 年那次恰好停在第 42 天，不能当成神奇数字。</p>
+<p><strong>向下：三条分界线</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>盘中跌破 $40,833</td>
+<td>"浅底成立"作废</td>
+</tr>
+<tr>
+<td>收盘跌破 $35,000</td>
+<td>进入"深跌"，全部假设需要重估</td>
+</tr>
+<tr>
+<td>全网平均成本降到 $46,000 以下</td>
+<td>第三节的折价推算值需要重算</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>每周更新四项</strong>：全网平均成本、ETF 周度净流入、未平仓合约（按币数计）、Strategy 周度增发金额及用途。</p>
+</section>
+<section id="s10"><div class="sh"><div class="num">10</div><h2>这份推演的局限</h2></div>
+<ol>
+<li><strong>样本太少。</strong> 完整熊市只有四轮，其中 2011 年市场很小，参考价值有限。</li>
+<li><strong>结论对定义敏感。</strong> 2014 年从 10 月还是 12 月算起，会改变第 30 天检验的结果。</li>
+<li><strong>宏观只用来调整权重，不是开关。</strong> 2022 年 11 月见底时，美联储同样在加息，所以"还在加息"不能证明底部没到。真正缺少先例的，是 ETF 和财库公司占了这么大的持仓比例。</li>
+<li><strong>权重是主观的。</strong> 本文给出了依据和参照，但没有办法证明 45% 比 35% 更准确。</li>
+<li><strong>链上数据近期有干扰。</strong> 12 月大量比特币因安全考虑转移地址，会影响全网平均成本和割肉金额的读数。</li>
+<li><strong>数据口径不统一。</strong> 历史部分用 CoinMetrics，本轮用 CryptoQuant 与 Glassnode，几家的全网平均成本相差约 2%–4%。</li>
+</ol>
+</section>
+<section id="s11"><div class="sh"><div class="num">11</div><h2>数据来源</h2></div><ol class="srcs"><li id="r1">12 月 22 日价格：<a href="https://thecompanychronicle.com/story/bitcoin-jumps-48800-anthropic-claude-crypto-notes-quantum-upgrade-december-22-2026" rel="nofollow noopener" target="_blank">https://thecompanychronicle.com/story/bitcoin-jumps-48800-anthropic-claude-crypto-notes-quantum-upgrade-december-22-2026</a></li><li id="r2">高低点：<a href="https://blog.bitfinex.com/bitfinex-alpha/in-search-of-bitcoins-low/" rel="nofollow noopener" target="_blank">https://blog.bitfinex.com/bitfinex-alpha/in-search-of-bitcoins-low/</a> （该报告为 $126,110 与 $41,310；本文低点采用币安现货盘中价）</li><li id="r3">CryptoQuant，历次跌破全网平均成本：<a href="https://cryptoquant.com/blog/6b22ac892c933f7607100f02-Bitcoins-Realized-Price-How-Deep-Past-Bear-Markets-Bottomed" rel="nofollow noopener" target="_blank">https://cryptoquant.com/blog/6b22ac892c933f7607100f02-Bitcoins-Realized-Price-How-Deep-Past-Bear-Markets-Bottomed</a></li><li id="r4">全网平均成本最新读数：<a href="https://newhedge.io/bitcoin/realized-price" rel="nofollow noopener" target="_blank">https://newhedge.io/bitcoin/realized-price</a></li><li id="r5">200 周均线：<a href="https://www.coinfuty.com/bitcoin-200-week-moving-average" rel="nofollow noopener" target="_blank">https://www.coinfuty.com/bitcoin-200-week-moving-average</a></li><li id="r6">ETF 持仓与平均浮亏（转引 Glassnode）：<a href="https://www.lookonchain.com/feeds/87110" rel="nofollow noopener" target="_blank">https://www.lookonchain.com/feeds/87110</a></li><li id="r7">ETF 资金流（按 Farside 数据计算）：<a href="https://crypto.news/bitcoin-price-historic-annual-loss-etf-outflows/" rel="nofollow noopener" target="_blank">https://crypto.news/bitcoin-price-historic-annual-loss-etf-outflows/</a></li><li id="r8">12 月 22 日反弹原因：<a href="https://investinglive.com/cryptocurrency/bitcoin-tops-48-000-after-ai-quantum-notes-but-the-threat-has-not-been-fixed/" rel="nofollow noopener" target="_blank">https://investinglive.com/cryptocurrency/bitcoin-tops-48-000-after-ai-quantum-notes-but-the-threat-has-not-been-fixed/</a></li><li id="r9">CoinMetrics 公开日线数据：<a href="https://github.com/coinmetrics/data/blob/master/csv/btc.csv" rel="nofollow noopener" target="_blank">https://github.com/coinmetrics/data/blob/master/csv/btc.csv</a></li><li id="r10">Glassnode 第 49 周报告：<a href="https://research.glassnode.com/the-week-onchain-week-49-2026/" rel="nofollow noopener" target="_blank">https://research.glassnode.com/the-week-onchain-week-49-2026/</a></li><li id="r11">2024 年 1 月低点：<a href="https://www.kitco.com/news/article/2024-01-24/why-bitcoin-down-20-gbtc-sales-mt-gox-fears-and-ftx" rel="nofollow noopener" target="_blank">https://www.kitco.com/news/article/2024-01-24/why-bitcoin-down-20-gbtc-sales-mt-gox-fears-and-ftx</a></li><li id="r12">均衡价格（Bitfinex）：<a href="https://blog.bitfinex.com/bitfinex-alpha/in-search-of-bitcoins-low/" rel="nofollow noopener" target="_blank">https://blog.bitfinex.com/bitfinex-alpha/in-search-of-bitcoins-low/</a></li><li id="r13">Delta 价格（Bitfinex）：<a href="https://blog.bitfinex.com/bitfinex-alpha/2027-bitcoins-road-to-recovery/" rel="nofollow noopener" target="_blank">https://blog.bitfinex.com/bitfinex-alpha/2027-bitcoins-road-to-recovery/</a></li><li id="r14">全网总成本 30 天降幅：<a href="https://cryptonews.net/news/bitcoin/33924369/" rel="nofollow noopener" target="_blank">https://cryptonews.net/news/bitcoin/33924369/</a></li><li id="r15">公钥暴露地址的转出规模：<a href="https://www.altcoinbuzz.io/bitcoin-quantum-wallets-strategy-buyback" rel="nofollow noopener" target="_blank">https://www.altcoinbuzz.io/bitcoin-quantum-wallets-strategy-buyback</a></li><li id="r16">美联储 12 月利率预测：<a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm" rel="nofollow noopener" target="_blank">https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm</a></li><li id="r17">欧央行：<a href="https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html" rel="nofollow noopener" target="_blank">https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html</a></li><li id="r18">日本央行：<a href="https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf" rel="nofollow noopener" target="_blank">https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf</a></li><li id="r19">标普与比特币周度表现（Wintermute）：<a href="https://blockchain.news/news/wintermute-crypto-macro-trends-holiday-rally" rel="nofollow noopener" target="_blank">https://blockchain.news/news/wintermute-crypto-macro-trends-holiday-rally</a></li><li id="r20">NSA 公告：<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" rel="nofollow noopener" target="_blank">https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/</a> ；解读：<a href="https://crypto.news/cryptos-quantum-crash-didnt-need-a-quantum-computer/" rel="nofollow noopener" target="_blank">https://crypto.news/cryptos-quantum-crash-didnt-need-a-quantum-computer/</a></li><li id="r21">开发者联合声明：<a href="https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166" rel="nofollow noopener" target="_blank">https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166</a></li><li id="r22">公钥暴露量（Glassnode 数据）：<a href="https://unchainedcrypto.com/is-your-bitcoins-public-key-exposed/" rel="nofollow noopener" target="_blank">https://unchainedcrypto.com/is-your-bitcoins-public-key-exposed/</a></li><li id="r23">升级周期：<a href="https://coincentral.com/bitcoin-quantum-scare-developers-promise-a-fix-but-when-will-it-actually-go-live/" rel="nofollow noopener" target="_blank">https://coincentral.com/bitcoin-quantum-scare-developers-promise-a-fix-but-when-will-it-actually-go-live/</a></li><li id="r24">Strategy 12 月 21 日 8-K：<a href="https://www.sec.gov/Archives/edgar/data/0001050446/000119312526504333/mstr-20261221.htm" rel="nofollow noopener" target="_blank">https://www.sec.gov/Archives/edgar/data/0001050446/000119312526504333/mstr-20261221.htm</a></li><li id="r25">Strategy 三季度 10-Q：<a href="https://www.sec.gov/Archives/edgar/data/0001050446/000105044626000060/mstr-20260930.htm" rel="nofollow noopener" target="_blank">https://www.sec.gov/Archives/edgar/data/0001050446/000105044626000060/mstr-20260930.htm</a></li><li id="r26">劳工部最终规则：<a href="https://www.federalregister.gov/documents/2026/12/10/2026-25049/fiduciary-duties-in-selecting-designated-investment-alternatives" rel="nofollow noopener" target="_blank">https://www.federalregister.gov/documents/2026/12/10/2026-25049/fiduciary-duties-in-selecting-designated-investment-alternatives</a></li><li id="r27">SEC S7-2026-35：<a href="https://www.federalregister.gov/documents/2026/10/06/2026-20466/adviser-and-regulated-fund-custody-rules-crypto-custody-rules" rel="nofollow noopener" target="_blank">https://www.federalregister.gov/documents/2026/10/06/2026-20466/adviser-and-regulated-fund-custody-rules-crypto-custody-rules</a></li><li id="r28">SEC S7-2026-41：<a href="https://www.federalregister.gov/documents/2026/12/17/2026-25711/broker-dealer-financial-responsibility-rules-as-applied-to-tokenized-securities-and-non-security" rel="nofollow noopener" target="_blank">https://www.federalregister.gov/documents/2026/12/17/2026-25711/broker-dealer-financial-responsibility-rules-as-applied-to-tokenized-securities-and-non-security</a></li><li id="r29">Sullivan & Cromwell 对劳工部规则的分析：<a href="https://www.sullcrom.com/insights/memo/2026/December/US-Department-Labor-Adopts-Final-Rule-Facilitate-Alternative-Investments-401-k-Plans" rel="nofollow noopener" target="_blank">https://www.sullcrom.com/insights/memo/2026/December/US-Department-Labor-Adopts-Final-Rule-Facilitate-Alternative-Investments-401-k-Plans</a></li><li id="r30">贝莱德比特币配置区间：<a href="https://www.blackrock.com/institutions/en-us/insights/thought-leadership/portfolio-design/sizing-bitcoin-in-portfolios" rel="nofollow noopener" target="_blank">https://www.blackrock.com/institutions/en-us/insights/thought-leadership/portfolio-design/sizing-bitcoin-in-portfolios</a></li><li id="r31">ICI 三季度退休资产：<a href="https://www.ici.org/statistical-report/ret_26_q3" rel="nofollow noopener" target="_blank">https://www.ici.org/statistical-report/ret_26_q3</a></li><li id="r32">洗售规则：<a href="https://www.irs.gov/publications/p550" rel="nofollow noopener" target="_blank">https://www.irs.gov/publications/p550</a> ；加密资产适用情况：<a href="https://tokentax.co/blog/wash-sale-trading-in-crypto" rel="nofollow noopener" target="_blank">https://tokentax.co/blog/wash-sale-trading-in-crypto</a></li><li id="r33">债务上限（BPC 预测）：<a href="https://stockanalysis.com/news/us-debt-limit-february-march-2027/" rel="nofollow noopener" target="_blank">https://stockanalysis.com/news/us-debt-limit-february-march-2027/</a></li><li id="r34">2027 年美联储日程：<a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" rel="nofollow noopener" target="_blank">https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm</a></li><li id="r35">短期持有者成本（Glassnode）：<a href="https://x.com/glassnode/status/2132097563956515212" rel="nofollow noopener" target="_blank">https://x.com/glassnode/status/2132097563956515212</a></li></ol></section>
+</main></article>
+</div>
+<footer class="foot"><span>Uncle Onchain</span><a href="https://x.com/Uncle_Onchain">@Uncle_Onchain</a>
+<span>Data sources: DefiLlama · CoinMetrics · bitview.space · Binance · FRED · Farside · Yahoo · alternative.me · Hyperliquid · Deribit · CoinGecko (<a href="/en/methodology/">methodology</a>)</span>
+<span class="disc">Data and process notes only. Not investment advice.</span></footer>
+<template id="ucg-welcome"><h2 id="ucg-t">Welcome to Uncle Onchain Terminal</h2><p>A top-down, 4-layer BTC framework, updated automatically every day:</p>
+<ul><li><b>L1 Macro Liquidity</b>: should the risk budget be loose or tight?</li><li><b>L2 Cycle Position</b>: where are we in the four-year cycle?</li><li><b>L3 Supply Structure</b>: which levels are really defended, and will moves get bigger?</li><li><b>L4 Sentiment &amp; Derivatives</b>: is the short term overheating?</li></ul>
+<p>Each layer gets a verdict, and the four roll up into one overall read.</p>
+<p><b>How to use it</b>: start with the overall read at the top → switch between L1–L4 for each layer's verdict and evidence → click any metric card for its full history, zone rules and how often each zone occurred historically.</p>
+<p>Data refreshes daily at 7:05 PM ET (Early run) and 3:30 AM ET (Late run); each daily log is frozen once written. Every metric carries an <a href="/en/methodology/#legend">evidence grade</a>; anything we can't source for real is marked "Pending" rather than filled with a proxy.</p>
+<p>This site is a work in progress. Spotted a problem or have an idea? Find us on X at <a href="https://x.com/Uncle_Onchain" target="_blank" rel="noopener">@Uncle_Onchain</a>.</p>
+<p class="muted">Data and process records only. Not investment advice.</p><div class="ucg-ft"><button type="button" class="btn ucg-ok">Start exploring</button><small>Reopen anytime from “Guide” in the sidebar</small></div></template><template id="ucg-update"><div class="ucg-v" data-v="2026.12.18.4"><h3>What’s new · 2026.12.18.4</h3><p class="muted">Leader Picks: log price ladder, 2029 scenario track, four take-profit tiers</p><ul class="cl"><li><span class="cltag cl-data">Data</span>Rule clarification (core-unified-1.1), not a price move: the price ladder is now log-scaled and spans tail to bull (SOL ~$20–$500, NEAR ~$0.7–$16); a grey &#x27;2029 scenarios&#x27; track above the bands marks the four anchors with hollow diamonds (hover: pre-haircut value; probabilities are model assumptions). Take-profit is four tiers of 25%: EV÷1.25, EV, base anchor, bull anchor (SOL 163.10 / 203.88 / 262.50 / 459.38; NEAR 4.03 / 5.03 / 7.00 / 15.00); the signal tier becomes &#x27;overheat ≥4/6 inside Z5 → run the next tier early&#x27;. The engine enforces it: only scenario anchors above EV can be tiers; weak bull / tail never. Cards get a collapsible scenario table under EV / P. Stress floor, bids, spot and labels unchanged.</li></ul></div><div class="ucg-v" data-v="2026.12.18.3"><h3>What’s new · 2026.12.18.3</h3><p class="muted">Leader Picks: one price ruler for BTC / SOL / NEAR</p><ul class="cl"><li><span class="cltag cl-data">Data</span>One valuation framework for BTC / SOL / NEAR: the downside denominator is the stress floor (BTC $38,200 scenario × each coin&#x27;s beta / ratio percentile, lower of the two); the 2029 tail is no longer an odds denominator; single-client concentration is priced the same way (past the chain&#x27;s consensus threshold: scenario prices × 0.875 + R4 structural red); annualized returns are arithmetic / geometric only. NEAR no longer lists the $3.63 weak-bull scenario as a sell price — take-profit hangs on zone lines and the overheat signal. SOL desk anchors updated: tier 1 $60.74, tier 2 $54.85, tier 3 $50.92; take-profit $163.10 / $203.88. A rule change, not a price move: at the 12-17 close SOL went from &#x27;tiers 1–2 touched&#x27; to &#x27;tier 1 touched&#x27;; NEAR from &#x27;watch zone&#x27; to &#x27;Z2 undervalued&#x27;.</li><li><span class="cltag cl-new">New</span>The three cards (BTC / SOL / NEAR) gain zone (Z1–Z5) and permission chips, distance to the deep-zone top, and a one-line sensitivity to a lower BTC stress floor; the BTC card uses MVRV bands. Rulers show zone bands; 2029 scenario prices appear only in the detail scenario tables (with implied share).</li></ul></div><div class="ucg-v" data-v="2026.12.18.2"><h3>What’s new · 2026.12.18.2</h3><p class="muted">New HYPE monitor under Leader Picks</p><ul class="cl"><li><span class="cltag cl-new">New</span>New page /core/hype/: price-level ruler (ATH, Track A break-even band, 1-year cash-flow bull / base cases, historical deep-drawdown band), Models A / B, R1–R5 lights, a three-view main chart, four HYPE-specific cards (incl. a hypothetical-price deviation simulator) and a collapsed evidence ledger. Price, 200D MA and holder yield refresh hourly; failed fetches keep the last valid value and are flagged. Four read-only JSON endpoints /api/hype/*.json. Gate is LIMITED (evidence 3/7); the conditional lower bound awaits audit and is not shown as a hard floor.</li></ul></div><div class="ucg-ft"><a class="btn ghost" href="/en/changelog/">Full changelog →</a><button type="button" class="btn ucg-ok">Got it</button></div></template><script type="application/json" id="ucg-meta">{"cur":"2026.12.23.1","vers":[{"v": "2026.12.23.1", "n": false}, {"v": "2026.12.18.4", "n": true}, {"v": "2026.12.18.3", "n": true}, {"v": "2026.12.18.2", "n": true}, {"v": "2026.12.18.1", "n": false}, {"v": "2026.12.17.2", "n": true}, {"v": "2026.12.17.1", "n": false}, {"v": "2026.12.15.1", "n": false}, {"v": "2026.12.14.2", "n": false}, {"v": "2026.12.14.1", "n": false}, {"v": "2026.12.12.1", "n": false}, {"v": "2026.12.11.1", "n": true}, {"v": "2026.12.08.1", "n": true}, {"v": "2026.12.06.1", "n": false}, {"v": "2026.12.05.2", "n": false}, {"v": "2026.12.05.1", "n": false}, {"v": "2026.12.04.3", "n": true}, {"v": "2026.12.04.2", "n": true}, {"v": "2026.12.04.1", "n": true}, {"v": "2026.12.01.3", "n": true}, {"v": "2026.12.01.2", "n": true}, {"v": "2026.12.01.1", "n": true}, {"v": "2026.11.30.4", "n": true}, {"v": "2026.11.30.3", "n": true}, {"v": "2026.11.30.2", "n": false}, {"v": "2026.11.30.1", "n": true}, {"v": "2026.11.29.4", "n": true}, {"v": "2026.11.29.3", "n": false}, {"v": "2026.11.29.2", "n": false}, {"v": "2026.11.29.1", "n": false}, {"v": "2026.11.26.1", "n": false}, {"v": "2026.11.23.1", "n": false}, {"v": "2026.11.22", "n": false}, {"v": "2026.11.17.1", "n": false}, {"v": "2026.11.16.6", "n": false}, {"v": "2026.11.16.5", "n": false}, {"v": "2026.11.16.4", "n": false}, {"v": "2026.11.16.3", "n": false}, {"v": "2026.11.16.2", "n": false}, {"v": "2026.11.16.1", "n": false}, {"v": "2026.11.15.9", "n": false}, {"v": "2026.11.15.8", "n": true}, {"v": "2026.11.15.7", "n": false}, {"v": "2026.11.15.5", "n": false}, {"v": "2026.11.15.4", "n": true}, {"v": "2026.11.15.3", "n": false}, {"v": "2026.11.15.3", "n": true}, {"v": "2026.11.15.2", "n": false}, {"v": "2026.11.15.1", "n": true}, {"v": "2026.11.14.12", "n": true}, {"v": "2026.11.14.11", "n": false}, {"v": "2026.11.14.10", "n": false}, {"v": "2026.11.14.9", "n": true}, {"v": "2026.11.14.8", "n": false}, {"v": "2026.11.14.7", "n": false}, {"v": "2026.11.14.6", "n": true}, {"v": "2026.11.14.5", "n": true}, {"v": "2026.11.14.4", "n": false}, {"v": "2026.11.14.3", "n": false}, {"v": "2026.11.14.2", "n": true}, {"v": "2026.11.14", "n": true}, {"v": "2026.11.13", "n": false}, {"v": "2026.11.13", "n": false}, {"v": "2026.11.11.1", "n": false}, {"v": "2026.11.11", "n": true}, {"v": "2026.11.10.1", "n": false}, {"v": "2026.11.10", "n": true}, {"v": "2026.11.09.2", "n": true}, {"v": "2026.11.09.1", "n": true}, {"v": "2026.11.09", "n": true}, {"v": "2026.11.08.2", "n": true}, {"v": "2026.11.08", "n": true}, {"v": "2026.11.06", "n": true}, {"v": "2026.11.03", "n": true}, {"v": "2026.11.02", "n": true}, {"v": "2026.10.29", "n": true}, {"v": "2026.10.26", "n": true}, {"v": "2026.10.22", "n": true}, {"v": "2026.10.11", "n": true}, {"v": "2026.10.08", "n": true}, {"v": "2026.10.05", "n": false}, {"v": "2026.10.04", "n": false}, {"v": "2026.10.02", "n": false}]}</script><script type="application/json" id="uc-gloss">{"terms": [{"w": ["MVRV"], "d": "Market cap ÷ realized cap, i.e. price ÷ the network-wide average cost. Below 1 = the average coin is under water."}, {"w": ["TMMP", "True Market Mean"], "d": "True Market Mean: the average cost of actively traded coins, excluding long-dormant supply; often used as a bull/bear reference line."}, {"w": ["CVDD"], "d": "Cumulative value-days destroyed ÷ (age × 6 million). Price has never closed below it, so it is read as a floor."}, {"w": ["STH cost", "STH"], "d": "Short-term holders (STH) hold coins for under 155 days; STH cost is the average buy price of those coins."}, {"w": ["LTH cost", "LTH"], "d": "Long-term holders (LTH) hold coins for over 155 days; LTH cost is their average buy price."}, {"w": ["age-band cost"], "d": "The average buy price of each holding-age group (1–3 months, 3–6 months, 6–12 months…)."}, {"w": ["green / black ratio", "Green / black ratio"], "d": "Average cost of coins held 6 months–10 years ÷ average cost of all coins moved within 10 years. ≥ 1 only appears in deep bear markets."}, {"w": ["Realized price"], "d": "Realized cap ÷ supply = the average price at which every coin last moved."}, {"w": ["trading bullets", "Trading bullets"], "d": "Trading-core stablecoins (USDT, USDC, FDUSD, USD1, TUSD, USDD) excluding Tron — the closest proxy for money ready to buy on exchanges."}, {"w": ["L1-B"], "d": "L1's crypto funding channels: stablecoins, spot ETFs, futures basis and the rotation matrix. They only confirm L1 and never predict direction on their own."}, {"w": ["switching channels"], "d": "ETF inflows while on-chain stablecoins shrink: money moves from on-chain into ETFs — a change of pipe, not new money."}, {"w": ["NFCI"], "d": "Chicago Fed National Financial Conditions Index; below 0 = looser than average; rising over 13 weeks = tightening."}, {"w": ["real-yield states", "real yield"], "d": "The 10-year TIPS yield, split into four states by its 13-week change and level: surging, falling, high plateau, low plateau."}, {"w": ["optimism z", "Optimism composite z"], "d": "The average of standardized Nasdaq 13-week change, −VIX and the 13-week change in breakeven inflation; > 0 = more optimistic than average."}, {"w": ["funding rate", "funding"], "d": "The periodic payment between longs and shorts on perpetual futures. Positive = longs pay shorts; higher = more crowded longs."}, {"w": ["open interest"], "d": "The notional value of contracts still open; its 7-day change shows leverage building or flushing."}, {"w": ["Altseason index", "altseason index"], "d": "Share of the top-50 coins (ex stablecoins etc.) beating BTC over 30 days; this site's own construction."}, {"w": ["launchpad", "Launchpads"], "d": "Token-launch platforms (e.g. pump.fun); this site compares them by daily fees."}, {"w": ["deep-tracked"], "d": "Platforms whose fees and burns this site reconciles from its own on-chain data."}, {"w": ["halving"], "d": "Bitcoin's block-reward cut roughly every four years — the time anchor of the four-year cycle."}, {"w": ["STH-MVRV"], "d": "Price ÷ STH cost. 1 = buyers of roughly the last five months break even."}, {"w": ["+1σ pressure zone", "pressure zone"], "d": "STH cost × (4-year mean of STH-MVRV + 1 standard deviation), as a ±2% zone. Short-term buyers tend to take profit around +15–20%; after a touch it held for 30 days 63% of the time (placebo 42%)."}, {"w": ["URPD", "supply distribution"], "d": "All BTC bucketed by the price at which each coin last moved on-chain — how many coins sit at each price."}, {"w": ["supply concentration"], "d": "Share of all supply within ±5% of the current price. Only meaningful together with low volatility."}, {"w": ["large-move warning"], "d": "On when 30-day volatility is below 40% and supply concentration is at least 12%: the next 30 days tend to see bigger absolute moves. Magnitude only, not direction."}, {"w": ["SOPR"], "d": "For coins spent that day, sell price ÷ buy price; STH-SOPR covers short-term holders only. 'SOPR = 1 is the bull/bear line' failed testing."}, {"w": ["asset token"], "d": "An onchain share of a fund, treasury, gold, stock or other real-world asset. Its size is the underlying asset's size, not the issuing platform's value."}, {"w": ["platform token"], "d": "The issuing platform's or protocol's own token. Its price need not track assets on the platform; whether it earns anything shows in holder revenue."}, {"w": ["holder revenue"], "d": "The part of protocol revenue actually passed to token holders (buybacks, distributions, staking share). DefiLlama definition."}, {"w": ["protocol revenue"], "d": "The part of user-paid fees the protocol keeps after paying LPs, fund managers and others."}], "tags": {"核心": "Feeds the layer verdict.", "辅助": "Shown for context; not part of the verdict.", "观察": "Tested but not good enough; watch only.", "已验证": "Measured on our own data and passed noise / robustness checks.", "已验证·方向": "Direction is stable, but samples are few or magnitudes unstable.", "描述读数": "Describes where things stand; sets no parameters.", "监控": "Size or definition is still changing; recorded for now.", "观察项": "Tested but not usable.", "假设": "Reasoned mechanism, or holds only in some cycles.", "已证伪": "Tested and failed; shown only to explain why it is not used.", "记录中": "Self-recorded for fewer than 90 days; no percentiles yet.", "rwa_tok_reg": "DefiLlama lists a token for this protocol; it is not necessarily a platform token — identity is checked in research.", "rwa_tok_asset": "The listed token is an asset token (product share / gold / staking receipt), not a platform token.", "rwa_tok_none": "No token listed on DefiLlama. Not a confirmation of no platform token, nor of an airdrop.", "rwa_tradfi": "A fund / ETF from a traditional institution: revenue is management fees to the issuer; no platform token."}}</script>
+</main>
+<script src="/assets/ui.js?v=bcab4e5f3c"></script>
+
+
+<script>
+(function(){
+const o=document.getElementById('rf-open');if(!o)return;
+function pick(){o.href=document.documentElement.getAttribute('data-theme')==='light'?'raw.html':'raw-dark.html'}
+window.addEventListener('uc-theme',pick);pick();
+})();
+</script>
+</body>
+</html>
