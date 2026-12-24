@@ -1,51 +1,51 @@
 {
  "schema_version": "uncleonchain-core-hype/2.2",
- "as_of_utc": "2026-12-24T19:18:40Z",
+ "as_of_utc": "2026-12-24T20:18:34Z",
  "stale": false,
  "source": "Hyperliquid Info API + hype_v2.2_valuation_calc",
- "raw_hash": "sha256:63c9d67c2c3fcd2805b30493d48533a1f7605f17b57f3d68819925939d81b944",
+ "raw_hash": "sha256:e0adec6e71e148729c7a88915089c015cf80f19a6e38dbbc8b9e920b22531da0",
  "live": {
-  "price_usd": 68.476,
-  "observed_at_utc": "2026-12-24T19:18:40Z",
+  "price_usd": 68.307,
+  "observed_at_utc": "2026-12-24T20:18:34Z",
   "source": "Hyperliquid metaAndAssetCtxs markPx",
   "stale": false,
   "ma200_usd": 71.337,
-  "ma200_deviation_pct": -4.01,
-  "drawdown_from_ath_pct": -30.1,
+  "ma200_deviation_pct": -4.25,
+  "drawdown_from_ath_pct": -30.27,
   "ath_intraday_usd": 97.96,
-  "holder_yield_h_30d_ann_pct": 4.9,
+  "holder_yield_h_30d_ann_pct": 4.91,
   "holder_yield_note": "H = 近 365 日回购额（部署包 12-17 快照，$1,008.44M）÷ 现价 × 经济流通市值；回购额沿用快照，现价实时。",
   "model_a_state": "ABOVE_BULL_SCENARIO",
   "funding_hourly_pct": 0.00125,
-  "perp_oi_hype_usd": 1302854866,
+  "perp_oi_hype_usd": 1295913187,
   "hl": {
-   "price": 68.476,
-   "mid": 68.4765,
+   "price": 68.307,
+   "mid": 68.3235,
    "funding_hourly_pct": 0.00125,
-   "oi_hype": 19026445.260000005,
-   "oi_usd": 1302854866,
-   "native_24h_usd": 4423850343.304222,
+   "oi_hype": 18971894.340000004,
+   "oi_usd": 1295913187,
+   "native_24h_usd": 4471302547.923998,
    "hip3_24h_by_dex_usd": {
-    "xyz": 2269751724,
+    "xyz": 2235857895,
     "flx": 0,
     "vntl": 0,
     "hyna": 0,
     "km": 0,
     "abcd": 0,
     "cash": 0,
-    "para": 8680669,
-    "mkts": 141694,
-    "io": 52958775
+    "para": 8633125,
+    "mkts": 146914,
+    "io": 51481038
    },
-   "hip3_24h_usd": 2331532863
+   "hip3_24h_usd": 2296118971
   },
-  "hip3_volume_share_live_pct": 34.51
+  "hip3_volume_share_live_pct": 33.93
  },
  "evaluation": {
-  "evaluated_at_utc": "2026-12-24T19:18:43Z",
-  "input_price_usd": 68.476,
-  "drawdown_from_ath_pct": -30.1,
-  "holder_yield_h_30d_ann_pct": 4.9,
+  "evaluated_at_utc": "2026-12-24T20:18:39Z",
+  "input_price_usd": 68.307,
+  "drawdown_from_ath_pct": -30.27,
+  "holder_yield_h_30d_ann_pct": 4.91,
   "model_a_state": "ABOVE_BULL_SCENARIO",
   "supply_summary": {
    "economic_float_m": 300.53,
@@ -87,18 +87,18 @@
   "expected_deviations_static_supply": {
    "circ": {
     "ev_usd": 30.04,
-    "arithmetic_deviation_pct": -56.12,
-    "geometric_deviation_pct": -60.1
+    "arithmetic_deviation_pct": -56.02,
+    "geometric_deviation_pct": -60.0
    },
    "weighted_end": {
     "ev_usd": 27.71,
-    "arithmetic_deviation_pct": -59.53,
-    "geometric_deviation_pct": -63.2
+    "arithmetic_deviation_pct": -59.43,
+    "geometric_deviation_pct": -63.11
    },
    "fdv": {
     "ev_usd": 9.51,
-    "arithmetic_deviation_pct": -86.11,
-    "geometric_deviation_pct": -87.37
+    "arithmetic_deviation_pct": -86.08,
+    "geometric_deviation_pct": -87.34
    }
   },
   "standalone_track_base_prices": {
@@ -126,10 +126,10 @@
     "annual_add_m": 10.61,
     "p_star_monthly_usd": 94.19,
     "p_star_annual_usd": 93.74,
-    "rsr_monthly": 1.375,
-    "rsr_annual": 1.369,
+    "rsr_monthly": 1.379,
+    "rsr_annual": 1.372,
     "nby_monthly_pct": 0.11,
-    "nby_annual_pct": 1.3
+    "nby_annual_pct": 1.31
    },
    "track_a_high": {
     "label": "A 低速 18万/月",
@@ -137,10 +137,10 @@
     "annual_add_m": 12.04,
     "p_star_monthly_usd": 82.89,
     "p_star_annual_usd": 82.61,
-    "rsr_monthly": 1.21,
-    "rsr_annual": 1.206,
+    "rsr_monthly": 1.213,
+    "rsr_annual": 1.209,
     "nby_monthly_pct": 0.07,
-    "nby_annual_pct": 0.83
+    "nby_annual_pct": 0.84
    },
    "track_b_3m_low": {
     "label": "B 非日历转移摊销 3月/6万",
@@ -148,10 +148,10 @@
     "annual_add_m": 14.36,
     "p_star_monthly_usd": 38.91,
     "p_star_annual_usd": 69.26,
-    "rsr_monthly": 0.568,
-    "rsr_annual": 1.012,
-    "nby_monthly_pct": -0.31,
-    "nby_annual_pct": 0.05
+    "rsr_monthly": 0.57,
+    "rsr_annual": 1.014,
+    "nby_monthly_pct": -0.3,
+    "nby_annual_pct": 0.07
    },
    "track_b_3m_high": {
     "label": "B 非日历转移摊销 3月/18万",
@@ -159,10 +159,10 @@
     "annual_add_m": 15.79,
     "p_star_monthly_usd": 36.84,
     "p_star_annual_usd": 62.99,
-    "rsr_monthly": 0.538,
-    "rsr_annual": 0.92,
-    "nby_monthly_pct": -0.35,
-    "nby_annual_pct": -0.42
+    "rsr_monthly": 0.539,
+    "rsr_annual": 0.922,
+    "nby_monthly_pct": -0.34,
+    "nby_annual_pct": -0.41
    },
    "track_b_6m_low": {
     "label": "B 非日历转移摊销 6月/6万",
@@ -170,10 +170,10 @@
     "annual_add_m": 14.36,
     "p_star_monthly_usd": 54.89,
     "p_star_annual_usd": 69.26,
-    "rsr_monthly": 0.802,
-    "rsr_annual": 1.012,
+    "rsr_monthly": 0.804,
+    "rsr_annual": 1.014,
     "nby_monthly_pct": -0.1,
-    "nby_annual_pct": 0.05
+    "nby_annual_pct": 0.07
    },
    "track_b_6m_high": {
     "label": "B 非日历转移摊销 6月/18万",
@@ -181,10 +181,10 @@
     "annual_add_m": 15.79,
     "p_star_monthly_usd": 50.85,
     "p_star_annual_usd": 62.99,
-    "rsr_monthly": 0.743,
-    "rsr_annual": 0.92,
+    "rsr_monthly": 0.744,
+    "rsr_annual": 0.922,
     "nby_monthly_pct": -0.14,
-    "nby_annual_pct": -0.42
+    "nby_annual_pct": -0.41
    },
    "track_c": {
     "label": "C 50%名义回归 4.96M/月",
@@ -192,10 +192,10 @@
     "annual_add_m": 69.41,
     "p_star_monthly_usd": 14.34,
     "p_star_annual_usd": 14.33,
-    "rsr_monthly": 0.209,
-    "rsr_annual": 0.209,
+    "rsr_monthly": 0.21,
+    "rsr_annual": 0.21,
     "nby_monthly_pct": -1.52,
-    "nby_annual_pct": -18.26
+    "nby_annual_pct": -18.25
    },
    "track_d_core": {
     "label": "D 满额核心 9.92M/月",
@@ -206,7 +206,7 @@
     "rsr_monthly": 0.113,
     "rsr_annual": 0.113,
     "nby_monthly_pct": -3.17,
-    "nby_annual_pct": -38.07
+    "nby_annual_pct": -38.06
    },
    "track_d_total": {
     "label": "D 满额含社区 14.18M/月（已含质押排放）",
@@ -214,15 +214,15 @@
     "annual_add_m": 170.16,
     "p_star_monthly_usd": 5.85,
     "p_star_annual_usd": 5.85,
-    "rsr_monthly": 0.085,
-    "rsr_annual": 0.085,
-    "nby_monthly_pct": -4.32,
-    "nby_annual_pct": -51.79
+    "rsr_monthly": 0.086,
+    "rsr_annual": 0.086,
+    "nby_monthly_pct": -4.31,
+    "nby_annual_pct": -51.77
    }
   },
   "implied_option_premium_usd_b": {
-   "circ": 12.22,
-   "fdv": 56.67
+   "circ": 12.17,
+   "fdv": 56.51
   }
  },
  "gate": {
