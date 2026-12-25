@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-24 08:36 UTC",
+ "generated": "2026-12-25 00:14 UTC",
  "data_day": "2026-12-23",
  "rules": "core/research/选币规则_v1.md",
  "liquidity_med_max": 100,
- "count": 43,
+ "count": 47,
  "fact_rules": {
   "_说明": "事实条件分（11-15 大叔定）：5 条，各 1 分；默认观测 = 名单内按分数取前 top_n，同分按 90 日成交额排名中位；满分但在前 top_n 之外的也加入。不是涨跌预测。",
   "liq_med_max": 50,
@@ -15,19 +15,19 @@
   "HYPE",
   "NEAR",
   "LINK",
-  "TRX",
   "UNI",
-  "ETHFI",
-  "CRV",
-  "AERO",
+  "PUMP",
+  "TRX",
   "AVAX",
-  "AAVE"
+  "AAVE",
+  "ETHFI",
+  "CRV"
  ],
  "default_extra": [],
  "by_class": {
   "共识储备型": 11,
   "主流公链型": 3,
-  "现金流有用型": 21,
+  "现金流有用型": 25,
   "博弈控盘型": 5,
   "注意力情绪型": 3
  },
@@ -36,8 +36,8 @@
    "sym": "BTC",
    "med": 1.0,
    "cur": 1,
-   "qv30": 22855900000.0,
-   "fut_share": 88.7894,
+   "qv30": 22857600000.0,
+   "fut_share": 88.7902,
    "vtags": [
     "regular"
    ],
@@ -68,14 +68,14 @@
    "fact": 1,
    "pick": "共识储备型全列",
    "in": true,
-   "fact_rank": 21
+   "fact_rank": 24
   },
   {
    "sym": "ETH",
    "med": 2.0,
    "cur": 2,
-   "qv30": 11377200000.0,
-   "fut_share": 90.9794,
+   "qv30": 11377400000.0,
+   "fut_share": 90.9795,
    "vtags": [
     "regular"
    ],
@@ -104,14 +104,14 @@
    "fact": 1,
    "pick": "共识储备型全列",
    "in": true,
-   "fact_rank": 22
+   "fact_rank": 25
   },
   {
    "sym": "SOL",
    "med": 3.0,
-   "cur": 3,
-   "qv30": 1894040000.0,
-   "fut_share": 82.756,
+   "cur": 4,
+   "qv30": 2092240000.0,
+   "fut_share": 84.3896,
    "vtags": [
     "regular"
    ],
@@ -141,12 +141,80 @@
    "fact": 2,
    "pick": "共识储备型全列",
    "in": true,
-   "fact_rank": 16
+   "fact_rank": 17
+  },
+  {
+   "sym": "ZEC",
+   "med": 4.0,
+   "cur": 3,
+   "qv30": 1870580000.0,
+   "fut_share": 90.351,
+   "vtags": [
+    "regular"
+   ],
+   "rev30": 0,
+   "rev_prev30": 0,
+   "hold30": 0,
+   "hold1y": 0,
+   "llama_cat": null,
+   "llama_names": null,
+   "tags": [
+    "ETF"
+   ],
+   "liquid": true,
+   "class": "共识储备型",
+   "sub": null,
+   "why": "有美国现货 ETF，协议收入相对市值很小",
+   "cond": {
+    "liq": true,
+    "rev": false,
+    "grow": false,
+    "hold": false,
+    "cap": false
+   },
+   "fact": 1,
+   "pick": "共识储备型全列",
+   "in": true,
+   "fact_rank": 26
+  },
+  {
+   "sym": "XRP",
+   "med": 5.0,
+   "cur": 5,
+   "qv30": 864342000.0,
+   "fut_share": 78.669,
+   "vtags": [
+    "regular"
+   ],
+   "rev30": 0,
+   "rev_prev30": 0,
+   "hold30": 0,
+   "hold1y": 0,
+   "llama_cat": null,
+   "llama_names": null,
+   "tags": [
+    "ETF"
+   ],
+   "liquid": true,
+   "class": "共识储备型",
+   "sub": null,
+   "why": "有美国现货 ETF，协议收入相对市值很小",
+   "cond": {
+    "liq": true,
+    "rev": false,
+    "grow": false,
+    "hold": false,
+    "cap": false
+   },
+   "fact": 1,
+   "pick": "共识储备型全列",
+   "in": true,
+   "fact_rank": 27
   },
   {
    "sym": "DOGE",
-   "med": 9.0,
-   "cur": 10,
+   "med": 11.0,
+   "cur": 11,
    "qv30": 358041000.0,
    "fut_share": 88.8984,
    "vtags": [
@@ -177,23 +245,25 @@
    "fact": 1,
    "pick": "共识储备型全列",
    "in": true,
-   "fact_rank": 23
+   "fact_rank": 28
   },
   {
-   "sym": "ZEC",
-   "med": 11.0,
-   "cur": 7,
-   "qv30": 259888000.0,
-   "fut_share": 30.55,
+   "sym": "SUI",
+   "med": 14.0,
+   "cur": 18,
+   "qv30": 157050000.0,
+   "fut_share": 83.5936,
    "vtags": [
     "regular"
    ],
-   "rev30": 0,
-   "rev_prev30": 0,
+   "rev30": 223304,
+   "rev_prev30": 251955,
    "hold30": 0,
    "hold1y": 0,
-   "llama_cat": null,
-   "llama_names": null,
+   "llama_cat": "Canonical Bridge",
+   "llama_names": [
+    "Sui Foundation"
+   ],
    "tags": [
     "ETF"
    ],
@@ -211,46 +281,12 @@
    "fact": 1,
    "pick": "共识储备型全列",
    "in": true,
-   "fact_rank": 25
-  },
-  {
-   "sym": "XRP",
-   "med": 11.0,
-   "cur": 13,
-   "qv30": 277868000.0,
-   "fut_share": 33.6473,
-   "vtags": [
-    "regular"
-   ],
-   "rev30": 0,
-   "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": null,
-   "llama_names": null,
-   "tags": [
-    "ETF"
-   ],
-   "liquid": true,
-   "class": "共识储备型",
-   "sub": null,
-   "why": "有美国现货 ETF，协议收入相对市值很小",
-   "cond": {
-    "liq": true,
-    "rev": false,
-    "grow": false,
-    "hold": false,
-    "cap": false
-   },
-   "fact": 1,
-   "pick": "共识储备型全列",
-   "in": true,
-   "fact_rank": 26
+   "fact_rank": 31
   },
   {
    "sym": "AVAX",
-   "med": 18.0,
-   "cur": 21,
+   "med": 22.5,
+   "cur": 29,
    "qv30": 86352200.0,
    "fut_share": 86.0875,
    "vtags": [
@@ -282,17 +318,15 @@
    "fact": 3,
    "pick": "共识储备型全列",
    "in": true,
-   "fact_rank": 9
+   "fact_rank": 7
   },
   {
    "sym": "LTC",
-   "med": 21.0,
-   "cur": 19,
+   "med": 27.0,
+   "cur": 25,
    "qv30": 108366000.0,
    "fut_share": 79.8805,
-   "vtags": [
-    "regular"
-   ],
+   "vtags": [],
    "rev30": 0,
    "rev_prev30": 0,
    "hold30": 0,
@@ -318,46 +352,12 @@
    "fact": 1,
    "pick": "共识储备型全列",
    "in": true,
-   "fact_rank": 30
-  },
-  {
-   "sym": "SUI",
-   "med": 29.5,
-   "cur": 35,
-   "qv30": 36311100.0,
-   "fut_share": 29.0404,
-   "vtags": [],
-   "rev30": 223304,
-   "rev_prev30": 251955,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": "Canonical Bridge",
-   "llama_names": [
-    "Sui Foundation"
-   ],
-   "tags": [
-    "ETF"
-   ],
-   "liquid": true,
-   "class": "共识储备型",
-   "sub": null,
-   "why": "有美国现货 ETF，协议收入相对市值很小",
-   "cond": {
-    "liq": true,
-    "rev": false,
-    "grow": false,
-    "hold": false,
-    "cap": false
-   },
-   "fact": 1,
-   "pick": "共识储备型全列",
-   "in": true,
-   "fact_rank": 32
+   "fact_rank": 35
   },
   {
    "sym": "DOT",
-   "med": 32.0,
-   "cur": 36,
+   "med": 41.0,
+   "cur": 45,
    "qv30": 41146200.0,
    "fut_share": 87.7522,
    "vtags": [],
@@ -388,14 +388,14 @@
    "fact": 1,
    "pick": "共识储备型全列",
    "in": true,
-   "fact_rank": 34
+   "fact_rank": 40
   },
   {
    "sym": "HBAR",
-   "med": 80.0,
-   "cur": 84,
-   "qv30": 11643900.0,
-   "fut_share": 24.4528,
+   "med": 44.0,
+   "cur": 49,
+   "qv30": 38852300.0,
+   "fut_share": 77.3587,
    "vtags": [],
    "rev30": 0,
    "rev_prev30": 0,
@@ -413,20 +413,20 @@
    "sub": null,
    "why": "有美国现货 ETF，协议收入相对市值很小",
    "cond": {
-    "liq": false,
+    "liq": true,
     "rev": false,
     "grow": false,
     "hold": false,
     "cap": false
    },
-   "fact": 0,
+   "fact": 1,
    "pick": "共识储备型全列",
    "in": true,
-   "fact_rank": 42
+   "fact_rank": 41
   },
   {
    "sym": "ADA",
-   "med": 15.0,
+   "med": 17.5,
    "cur": 17,
    "qv30": 154948000.0,
    "fut_share": 85.0058,
@@ -456,17 +456,15 @@
    "fact": 1,
    "pick": "主流公链型按流动性第 1",
    "in": true,
-   "fact_rank": 29
+   "fact_rank": 32
   },
   {
    "sym": "FIL",
-   "med": 23.0,
-   "cur": 26,
+   "med": 28.0,
+   "cur": 34,
    "qv30": 73849300.0,
    "fut_share": 92.6504,
-   "vtags": [
-    "regular"
-   ],
+   "vtags": [],
    "rev30": 64000,
    "rev_prev30": 92709,
    "hold30": 64000,
@@ -490,26 +488,26 @@
    "fact": 2,
    "pick": "主流公链型按流动性第 2",
    "in": true,
-   "fact_rank": 18
+   "fact_rank": 19
   },
   {
-   "sym": "ARB",
-   "med": 24.0,
-   "cur": 23,
-   "qv30": 60118600.0,
-   "fut_share": 85.2926,
+   "sym": "INJ",
+   "med": 30.0,
+   "cur": 32,
+   "qv30": 60438300.0,
+   "fut_share": 85.0547,
    "vtags": [
-    "regular"
+    "exit"
    ],
-   "rev30": 67397,
-   "rev_prev30": 80776,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": "Foundation",
+   "rev30": 199988,
+   "rev_prev30": 285957,
+   "hold30": 199988,
+   "hold1y": 3354690,
+   "llama_cat": "Chain",
    "llama_names": [
-    "Arbitrum Bridge",
-    "Arbitrum Nova Bridge",
-    "Arbitrum Nitro"
+    "Injective Bridge",
+    "Injective Perps",
+    "Injective"
    ],
    "tags": [],
    "liquid": true,
@@ -520,20 +518,92 @@
     "liq": true,
     "rev": false,
     "grow": false,
+    "hold": true,
+    "cap": false
+   },
+   "fact": 2,
+   "pick": "主流公链型按流动性第 3",
+   "in": true,
+   "fact_rank": 20
+  },
+  {
+   "sym": "RENDER",
+   "med": 72.0,
+   "cur": 86,
+   "qv30": 13683100.0,
+   "fut_share": 74.3037,
+   "vtags": [],
+   "rev30": 661742,
+   "rev_prev30": 537904,
+   "hold30": 628665,
+   "hold1y": 2951195,
+   "llama_cat": "DePIN",
+   "llama_names": [
+    "Render Network BME"
+   ],
+   "tags": [],
+   "liquid": true,
+   "class": "现金流有用型",
+   "sub": "AI新兴需求",
+   "why": "DefiLlama 近 30 天协议收入 $0.7M，类别 DePIN",
+   "capture": "已执行·直接销毁",
+   "capture_note": "BME：用户付费对应销毁 RENDER",
+   "buyback_12m": 2951195,
+   "cond": {
+    "liq": false,
+    "rev": false,
+    "grow": true,
+    "hold": true,
+    "cap": true
+   },
+   "fact": 3,
+   "pick": "AI新兴需求按流动性第 1",
+   "in": true,
+   "fact_rank": 13
+  },
+  {
+   "sym": "VIRTUAL",
+   "med": 81.5,
+   "cur": 73,
+   "qv30": 13383600.0,
+   "fut_share": 85.2672,
+   "vtags": [],
+   "rev30": 15972.2,
+   "rev_prev30": 32270,
+   "hold30": 0,
+   "hold1y": 0,
+   "llama_cat": "AI Agents",
+   "llama_names": [
+    "Virtuals Protocol"
+   ],
+   "tags": [
+    "AI Agent"
+   ],
+   "liquid": true,
+   "class": "现金流有用型",
+   "sub": "AI新兴需求",
+   "why": "人工：Agent 发行与交易收费（收入很小）",
+   "capture": "无 / 未核",
+   "capture_note": "",
+   "buyback_12m": null,
+   "cond": {
+    "liq": false,
+    "rev": false,
+    "grow": false,
     "hold": false,
     "cap": false
    },
-   "fact": 1,
-   "pick": "主流公链型按流动性第 3",
+   "fact": 0,
+   "pick": "AI新兴需求按流动性第 2",
    "in": true,
-   "fact_rank": 31
+   "fact_rank": 46
   },
   {
    "sym": "BNB",
-   "med": 6.0,
-   "cur": 8,
-   "qv30": 513414000.0,
-   "fut_share": 74.6269,
+   "med": 9.0,
+   "cur": 9,
+   "qv30": 513438000.0,
+   "fut_share": 74.628,
    "vtags": [
     "regular"
    ],
@@ -567,15 +637,17 @@
    "fact": 2,
    "pick": "交易所和DEX按流动性第 1",
    "in": true,
-   "fact_rank": 17
+   "fact_rank": 18
   },
   {
    "sym": "UNI",
-   "med": 35.5,
-   "cur": 44,
-   "qv30": 31080500.0,
-   "fut_share": 15.9965,
-   "vtags": [],
+   "med": 14.5,
+   "cur": 22,
+   "qv30": 147821000.0,
+   "fut_share": 82.3377,
+   "vtags": [
+    "regular"
+   ],
    "rev30": 6212028,
    "rev_prev30": 8247045,
    "hold30": 6212028,
@@ -604,12 +676,12 @@
    "fact": 4,
    "pick": "交易所和DEX按流动性第 2",
    "in": true,
-   "fact_rank": 5
+   "fact_rank": 4
   },
   {
    "sym": "CRV",
-   "med": 46.0,
-   "cur": 66,
+   "med": 60.0,
+   "cur": 81,
    "qv30": 20462100.0,
    "fut_share": 89.6316,
    "vtags": [],
@@ -632,21 +704,21 @@
    "capture_note": "约 50% 交易费给 veCRV",
    "buyback_12m": 22503755,
    "cond": {
-    "liq": true,
+    "liq": false,
     "rev": true,
     "grow": false,
     "hold": true,
     "cap": true
    },
-   "fact": 4,
+   "fact": 3,
    "pick": "交易所和DEX按流动性第 3",
    "in": true,
-   "fact_rank": 7
+   "fact_rank": 10
   },
   {
    "sym": "AERO",
-   "med": 49.0,
-   "cur": 53,
+   "med": 64.0,
+   "cur": 67,
    "qv30": 16426800.0,
    "fut_share": 79.3054,
    "vtags": [],
@@ -669,22 +741,22 @@
    "capture_note": "交易费全部给 veAERO 投票者",
    "buyback_12m": 85186200.0,
    "cond": {
-    "liq": true,
+    "liq": false,
     "rev": true,
     "grow": false,
     "hold": true,
     "cap": true
    },
-   "fact": 4,
+   "fact": 3,
    "miss": "交易所和DEX第 4，只取前 3",
    "pick": "原观测池保留",
    "in": true,
-   "fact_rank": 8
+   "fact_rank": 11
   },
   {
    "sym": "CAKE",
-   "med": 87.0,
-   "cur": 137,
+   "med": 106.5,
+   "cur": 157,
    "qv30": 7053310.0,
    "fut_share": 72.0149,
    "vtags": [],
@@ -698,8 +770,10 @@
     "PancakeSwap AMM V3",
     "PancakeSwap Infinity"
    ],
-   "tags": [],
-   "liquid": true,
+   "tags": [
+    "流动性不足"
+   ],
+   "liquid": false,
    "class": "现金流有用型",
    "sub": "交易所和DEX",
    "why": "DefiLlama 近 30 天协议收入 $3.7M，类别 Dexs",
@@ -714,15 +788,14 @@
     "cap": true
    },
    "fact": 3,
-   "miss": "交易所和DEX第 5，只取前 3",
    "pick": "原观测池保留",
    "in": true,
-   "fact_rank": 13
+   "fact_rank": 14
   },
   {
    "sym": "RAY",
-   "med": 179.0,
-   "cur": 277,
+   "med": 207.5,
+   "cur": 304,
    "qv30": 2108800.0,
    "fut_share": 0.0,
    "vtags": [],
@@ -756,12 +829,12 @@
    "fact": 3,
    "pick": "原观测池保留",
    "in": true,
-   "fact_rank": 15
+   "fact_rank": 16
   },
   {
    "sym": "AAVE",
-   "med": 20.0,
-   "cur": 20,
+   "med": 23.5,
+   "cur": 27,
    "qv30": 93190400.0,
    "fut_share": 88.6695,
    "vtags": [
@@ -795,12 +868,12 @@
    "fact": 3,
    "pick": "借贷与抵押按流动性第 1",
    "in": true,
-   "fact_rank": 10
+   "fact_rank": 8
   },
   {
    "sym": "LDO",
-   "med": 62.5,
-   "cur": 62,
+   "med": 81.0,
+   "cur": 78,
    "qv30": 12438200.0,
    "fut_share": 86.6107,
    "vtags": [],
@@ -830,12 +903,12 @@
    "fact": 1,
    "pick": "借贷与抵押按流动性第 2",
    "in": true,
-   "fact_rank": 38
+   "fact_rank": 45
   },
   {
    "sym": "PENDLE",
-   "med": 69.5,
-   "cur": 83,
+   "med": 87.5,
+   "cur": 103,
    "qv30": 9895690.0,
    "fut_share": 76.3208,
    "vtags": [],
@@ -866,52 +939,14 @@
    "fact": 2,
    "pick": "借贷与抵押按流动性第 3",
    "in": true,
-   "fact_rank": 19
-  },
-  {
-   "sym": "SKY",
-   "med": 93.0,
-   "cur": 33,
-   "qv30": 16991500.0,
-   "fut_share": 81.1635,
-   "vtags": [],
-   "rev30": 15488981,
-   "rev_prev30": 17519117,
-   "hold30": 9730205,
-   "hold1y": 57330838,
-   "llama_cat": "CDP",
-   "llama_names": [
-    "Sky Lending",
-    "Sky RWA",
-    "Sky Money"
-   ],
-   "tags": [],
-   "liquid": true,
-   "class": "现金流有用型",
-   "sub": "借贷与抵押",
-   "why": "DefiLlama 近 30 天协议收入 $15.5M，类别 CDP",
-   "capture": "已执行·回购销毁",
-   "capture_note": "Smart Burn Engine，净盈余回购",
-   "buyback_12m": 57330838,
-   "cond": {
-    "liq": false,
-    "rev": true,
-    "grow": false,
-    "hold": true,
-    "cap": true
-   },
-   "fact": 3,
-   "miss": "借贷与抵押第 4，只取前 3",
-   "pick": "原观测池保留",
-   "in": true,
-   "fact_rank": 14
+   "fact_rank": 22
   },
   {
    "sym": "MORPHO",
-   "med": 222.5,
-   "cur": 244,
-   "qv30": 1804710.0,
-   "fut_share": 0.0,
+   "med": 104.5,
+   "cur": 100,
+   "qv30": 10654200.0,
+   "fut_share": 83.0611,
    "vtags": [],
    "rev30": 0,
    "rev_prev30": 0,
@@ -933,9 +968,9 @@
    "capture": "承诺未执行",
    "capture_note": "费用开关最高 25%，未开",
    "buyback_12m": null,
-   "unlock_12m": 169478000.0,
+   "unlock_12m": 168496000.0,
    "unlock_note": "每月约 910 万（第三方），待核",
-   "scissors": -169478000.0,
+   "scissors": -168496000.0,
    "cond": {
     "liq": false,
     "rev": false,
@@ -946,12 +981,51 @@
    "fact": 0,
    "pick": "原观测池保留",
    "in": true,
-   "fact_rank": 43
+   "fact_rank": 47
+  },
+  {
+   "sym": "SKY",
+   "med": 111.5,
+   "cur": 42,
+   "qv30": 16991500.0,
+   "fut_share": 81.1635,
+   "vtags": [],
+   "rev30": 15488981,
+   "rev_prev30": 17519117,
+   "hold30": 9730205,
+   "hold1y": 57330838,
+   "llama_cat": "CDP",
+   "llama_names": [
+    "Sky Lending",
+    "Sky RWA",
+    "Sky Money"
+   ],
+   "tags": [
+    "流动性不足"
+   ],
+   "liquid": false,
+   "class": "现金流有用型",
+   "sub": "借贷与抵押",
+   "why": "DefiLlama 近 30 天协议收入 $15.5M，类别 CDP",
+   "capture": "已执行·回购销毁",
+   "capture_note": "Smart Burn Engine，净盈余回购",
+   "buyback_12m": 57330838,
+   "cond": {
+    "liq": false,
+    "rev": true,
+    "grow": false,
+    "hold": true,
+    "cap": true
+   },
+   "fact": 3,
+   "pick": "原观测池保留",
+   "in": true,
+   "fact_rank": 15
   },
   {
    "sym": "NEAR",
-   "med": 6.0,
-   "cur": 11,
+   "med": 8.0,
+   "cur": 12,
    "qv30": 425629000.0,
    "fut_share": 79.2088,
    "vtags": [
@@ -991,10 +1065,10 @@
   },
   {
    "sym": "LINK",
-   "med": 16.0,
-   "cur": 18,
-   "qv30": 131359000.0,
-   "fut_share": 84.6661,
+   "med": 19.0,
+   "cur": 23,
+   "qv30": 138059000.0,
+   "fut_share": 85.4103,
    "vtags": [
     "regular"
    ],
@@ -1031,12 +1105,51 @@
    "fact_rank": 3
   },
   {
-   "sym": "PUMP",
-   "med": 57.5,
-   "cur": 46,
-   "qv30": 11173400.0,
-   "fut_share": 0.0,
+   "sym": "PYTH",
+   "med": 82.0,
+   "cur": 121,
+   "qv30": 8976340.0,
+   "fut_share": 82.7163,
    "vtags": [],
+   "rev30": 734956.0,
+   "rev_prev30": 621775.0,
+   "hold30": 734765,
+   "hold1y": 2685920.0,
+   "llama_cat": "Oracle",
+   "llama_names": [
+    "Pyth Network",
+    "Pyth Entropy",
+    "Pyth Express Relay"
+   ],
+   "tags": [],
+   "liquid": true,
+   "class": "现金流有用型",
+   "sub": "卖水人过路费",
+   "why": "DefiLlama 近 30 天协议收入 $0.7M，类别 Oracle",
+   "capture": "DefiLlama 有记录·未核",
+   "capture_note": "近 30 天持有人收入 $0.73M",
+   "buyback_12m": 2685920.0,
+   "cond": {
+    "liq": false,
+    "rev": false,
+    "grow": true,
+    "hold": true,
+    "cap": false
+   },
+   "fact": 2,
+   "pick": "卖水人过路费按流动性第 3",
+   "in": true,
+   "fact_rank": 21
+  },
+  {
+   "sym": "PUMP",
+   "med": 22.0,
+   "cur": 20,
+   "qv30": 71234900.0,
+   "fut_share": 84.3147,
+   "vtags": [
+    "regular"
+   ],
    "rev30": 33103700.0,
    "rev_prev30": 41588800.0,
    "hold30": 13674861,
@@ -1055,25 +1168,25 @@
    "capture": "已执行·回购销毁",
    "capture_note": "2026-04-28 起 50% 净收入",
    "buyback_12m": 269661189,
-   "unlock_12m": 230505000.0,
+   "unlock_12m": 262762000.0,
    "unlock_note": "每月约 68.75 亿（Notion 11-13），另有 92 亿 / 月的第三方说法，待核",
-   "scissors": 39156200.0,
+   "scissors": 6898690.0,
    "cond": {
-    "liq": false,
+    "liq": true,
     "rev": true,
     "grow": false,
     "hold": true,
     "cap": true
    },
-   "fact": 3,
+   "fact": 4,
    "pick": "发射台按流动性第 1",
    "in": true,
-   "fact_rank": 12
+   "fact_rank": 5
   },
   {
    "sym": "ENA",
-   "med": 12.0,
-   "cur": 12,
+   "med": 13.5,
+   "cur": 13,
    "qv30": 220438000.0,
    "fut_share": 84.2641,
    "vtags": [
@@ -1098,9 +1211,9 @@
    "capture": "承诺未执行",
    "capture_note": "USDe 达 75 亿美元才触发回购，当前约 49.7 亿",
    "buyback_12m": null,
-   "unlock_12m": 203273000.0,
+   "unlock_12m": 211172000.0,
    "unlock_note": "每月约 1.34 亿（团队 + 基金会，第三方），待核",
-   "scissors": -203273000.0,
+   "scissors": -211172000.0,
    "cond": {
     "liq": true,
     "rev": false,
@@ -1111,14 +1224,14 @@
    "fact": 1,
    "pick": "现实摩擦解决按流动性第 1",
    "in": true,
-   "fact_rank": 27
+   "fact_rank": 30
   },
   {
    "sym": "TRX",
-   "med": 27.0,
-   "cur": 22,
-   "qv30": 71315200.0,
-   "fut_share": 56.2883,
+   "med": 34.0,
+   "cur": 28,
+   "qv30": 72330900.0,
+   "fut_share": 56.9021,
    "vtags": [],
    "rev30": 19494985,
    "rev_prev30": 23591050,
@@ -1149,12 +1262,49 @@
    "fact": 4,
    "pick": "现实摩擦解决按流动性第 2",
    "in": true,
-   "fact_rank": 4
+   "fact_rank": 6
+  },
+  {
+   "sym": "WLFI",
+   "med": 54.0,
+   "cur": 26,
+   "qv30": 97002200.0,
+   "fut_share": 81.7236,
+   "vtags": [],
+   "rev30": 6175777,
+   "rev_prev30": 9742416,
+   "hold30": 931304,
+   "hold1y": 9999978,
+   "llama_cat": "Lending",
+   "llama_names": [
+    "World Liberty Financial"
+   ],
+   "tags": [
+    "稳定币 USD1"
+   ],
+   "liquid": true,
+   "class": "现金流有用型",
+   "sub": "现实摩擦解决",
+   "why": "人工：USD1 稳定币发行方",
+   "capture": "DefiLlama 有记录·未核",
+   "capture_note": "近 30 天持有人收入 $0.93M",
+   "buyback_12m": 9999978,
+   "cond": {
+    "liq": false,
+    "rev": true,
+    "grow": false,
+    "hold": false,
+    "cap": false
+   },
+   "fact": 1,
+   "pick": "现实摩擦解决按流动性第 3",
+   "in": true,
+   "fact_rank": 44
   },
   {
    "sym": "ETHFI",
-   "med": 45.0,
-   "cur": 38,
+   "med": 59.0,
+   "cur": 52,
    "qv30": 21206300.0,
    "fut_share": 82.7002,
    "vtags": [],
@@ -1178,25 +1328,26 @@
    "capture": "已执行·回购持有",
    "capture_note": "回购后多用于返利 / 基金会持有",
    "buyback_12m": 3908886,
-   "unlock_12m": 38597500.0,
+   "unlock_12m": 39516000.0,
    "unlock_note": "每月约 890 万至 2027-03，这里按 12 个月上限，待核",
-   "scissors": -34688600.0,
+   "scissors": -35607100.0,
    "cond": {
-    "liq": true,
+    "liq": false,
     "rev": true,
     "grow": true,
     "hold": false,
     "cap": true
    },
-   "fact": 4,
-   "pick": "现实摩擦解决按流动性第 3",
+   "fact": 3,
+   "miss": "现实摩擦解决第 4，只取前 3",
+   "pick": "原观测池保留",
    "in": true,
-   "fact_rank": 6
+   "fact_rank": 9
   },
   {
    "sym": "HYPE",
-   "med": 5.0,
-   "cur": 4,
+   "med": 7.0,
+   "cur": 6,
    "qv30": 673421000.0,
    "fut_share": 91.4788,
    "vtags": [
@@ -1236,8 +1387,8 @@
   },
   {
    "sym": "ASTER",
-   "med": 35.5,
-   "cur": 30,
+   "med": 46.0,
+   "cur": 38,
    "qv30": 37351400.0,
    "fut_share": 81.6312,
    "vtags": [],
@@ -1269,12 +1420,12 @@
    "fact": 1,
    "pick": "衍生品按流动性第 2",
    "in": true,
-   "fact_rank": 35
+   "fact_rank": 43
   },
   {
    "sym": "JUP",
-   "med": 56.0,
-   "cur": 71,
+   "med": 71.0,
+   "cur": 88,
    "qv30": 15952400.0,
    "fut_share": 85.2806,
    "vtags": [],
@@ -1308,12 +1459,12 @@
    "fact": 3,
    "pick": "衍生品按流动性第 3",
    "in": true,
-   "fact_rank": 11
+   "fact_rank": 12
   },
   {
    "sym": "GMX",
-   "med": 204.0,
-   "cur": 258,
+   "med": 229.0,
+   "cur": 286,
    "qv30": 2155260.0,
    "fut_share": 86.8151,
    "vtags": [],
@@ -1347,14 +1498,14 @@
    "fact": 2,
    "pick": "原观测池保留",
    "in": true,
-   "fact_rank": 20
+   "fact_rank": 23
   },
   {
    "sym": "WLD",
-   "med": 15.0,
-   "cur": 16,
-   "qv30": 118265000.0,
-   "fut_share": 86.3267,
+   "med": 18.0,
+   "cur": 15,
+   "qv30": 125120000.0,
+   "fut_share": 87.0758,
    "vtags": [
     "regular"
    ],
@@ -1384,15 +1535,17 @@
    "fact": 1,
    "pick": "反身性按流动性第 1",
    "in": true,
-   "fact_rank": 28
+   "fact_rank": 33
   },
   {
    "sym": "TAO",
-   "med": 58.5,
-   "cur": 52,
-   "qv30": 16829400.0,
-   "fut_share": 0.0,
-   "vtags": [],
+   "med": 24.0,
+   "cur": 21,
+   "qv30": 95505100.0,
+   "fut_share": 82.3785,
+   "vtags": [
+    "regular"
+   ],
    "rev30": 0,
    "rev_prev30": 0,
    "hold30": 0,
@@ -1410,21 +1563,89 @@
    "sub": "反身性",
    "why": "人工：质押收益来自排放，无外部收入回流 TAO；2026-11-14 大叔确认",
    "cond": {
-    "liq": false,
+    "liq": true,
     "rev": false,
     "grow": false,
     "hold": false,
     "cap": false
    },
-   "fact": 0,
+   "fact": 1,
    "pick": "反身性按流动性第 2",
    "in": true,
-   "fact_rank": 39
+   "fact_rank": 34
+  },
+  {
+   "sym": "ONDO",
+   "med": 34.0,
+   "cur": 24,
+   "qv30": 59308300.0,
+   "fut_share": 85.9596,
+   "vtags": [],
+   "rev30": 70254,
+   "rev_prev30": 0,
+   "hold30": 0,
+   "hold1y": 0,
+   "llama_cat": "RWA",
+   "llama_names": [
+    "Ondo Yield Assets",
+    "Ondo Global Markets",
+    "Ondo Perps"
+   ],
+   "tags": [
+    "RWA"
+   ],
+   "liquid": true,
+   "class": "博弈控盘型",
+   "sub": "叙事",
+   "why": "人工：RWA 叙事，代币无价值捕获",
+   "cond": {
+    "liq": true,
+    "rev": false,
+    "grow": false,
+    "hold": false,
+    "cap": false
+   },
+   "fact": 1,
+   "pick": "叙事按流动性第 1",
+   "in": true,
+   "fact_rank": 37
+  },
+  {
+   "sym": "QNT",
+   "med": 35.0,
+   "cur": 44,
+   "qv30": 33182100.0,
+   "fut_share": 83.9932,
+   "vtags": [],
+   "rev30": 0,
+   "rev_prev30": 0,
+   "hold30": 0,
+   "hold1y": 0,
+   "llama_cat": null,
+   "llama_names": null,
+   "tags": [
+    "企业互操作"
+   ],
+   "liquid": true,
+   "class": "博弈控盘型",
+   "sub": "叙事",
+   "why": "人工：无可核实链上收入",
+   "cond": {
+    "liq": true,
+    "rev": false,
+    "grow": false,
+    "hold": false,
+    "cap": false
+   },
+   "fact": 1,
+   "pick": "叙事按流动性第 2",
+   "in": true,
+   "fact_rank": 38
   },
   {
    "sym": "FET",
-   "med": 31.0,
-   "cur": 32,
+   "med": 40.0,
+   "cur": 40,
    "qv30": 45381600.0,
    "fut_share": 77.1722,
    "vtags": [],
@@ -1449,82 +1670,14 @@
     "cap": false
    },
    "fact": 1,
-   "pick": "叙事按流动性第 1",
-   "in": true,
-   "fact_rank": 33
-  },
-  {
-   "sym": "SAND",
-   "med": 68.0,
-   "cur": 90,
-   "qv30": 7272140.0,
-   "fut_share": 89.2392,
-   "vtags": [],
-   "rev30": 0,
-   "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": "Gaming",
-   "llama_names": [
-    "The Sandbox"
-   ],
-   "tags": [
-    "游戏"
-   ],
-   "liquid": true,
-   "class": "博弈控盘型",
-   "sub": "叙事",
-   "why": "人工：元宇宙叙事",
-   "cond": {
-    "liq": false,
-    "rev": false,
-    "grow": false,
-    "hold": false,
-    "cap": false
-   },
-   "fact": 0,
-   "pick": "叙事按流动性第 2",
-   "in": true,
-   "fact_rank": 40
-  },
-  {
-   "sym": "EIGEN",
-   "med": 70.0,
-   "cur": 69,
-   "qv30": 15616300.0,
-   "fut_share": 80.9109,
-   "vtags": [],
-   "rev30": 0,
-   "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": "Restaking",
-   "llama_names": [
-    "EigenCloud"
-   ],
-   "tags": [
-    "再质押"
-   ],
-   "liquid": true,
-   "class": "博弈控盘型",
-   "sub": "叙事",
-   "why": "人工：无协议收入回流",
-   "cond": {
-    "liq": false,
-    "rev": false,
-    "grow": false,
-    "hold": false,
-    "cap": false
-   },
-   "fact": 0,
    "pick": "叙事按流动性第 3",
    "in": true,
-   "fact_rank": 41
+   "fact_rank": 39
   },
   {
    "sym": "PEPE",
-   "med": 10.0,
-   "cur": 15,
+   "med": 11.0,
+   "cur": 16,
    "qv30": 298931000.0,
    "fut_share": 85.4166,
    "vtags": [
@@ -1551,22 +1704,22 @@
    "fact": 1,
    "pick": "Meme按流动性第 1",
    "in": true,
-   "fact_rank": 24
+   "fact_rank": 29
   },
   {
-   "sym": "SHIB",
-   "med": 40.5,
-   "cur": 40,
-   "qv30": 29037500.0,
-   "fut_share": 86.3601,
+   "sym": "TRUMP",
+   "med": 30.0,
+   "cur": 30,
+   "qv30": 134472000.0,
+   "fut_share": 88.5649,
    "vtags": [],
    "rev30": 0,
    "rev_prev30": 0,
    "hold30": 0,
    "hold1y": 0,
-   "llama_cat": "Dexs",
+   "llama_cat": "Meme",
    "llama_names": [
-    "Shibex"
+    "Official Trump"
    ],
    "tags": [],
    "liquid": true,
@@ -1586,57 +1739,53 @@
    "fact_rank": 36
   },
   {
-   "sym": "BONK",
-   "med": 53.0,
-   "cur": 68,
-   "qv30": 18203900.0,
-   "fut_share": 87.2139,
+   "sym": "PENGU",
+   "med": 44.0,
+   "cur": 57,
+   "qv30": 25828500.0,
+   "fut_share": 87.1714,
    "vtags": [],
-   "rev30": 97866.8,
-   "rev_prev30": 63339.6,
-   "hold30": 66245.3,
-   "hold1y": 5434170.0,
-   "llama_cat": "Launchpad",
+   "rev30": 0,
+   "rev_prev30": 0,
+   "hold30": 0,
+   "hold1y": 0,
+   "llama_cat": "Chain",
    "llama_names": [
-    "Bonk Staked SOL",
-    "Bonkswap",
-    "BONKbot"
+    "Pudgy Penguins"
    ],
-   "tags": [
-    "发射台收入"
-   ],
+   "tags": [],
    "liquid": true,
    "class": "注意力情绪型",
    "sub": "Meme",
-   "why": "人工：价格主要靠 meme 注意力，letsbonk 发射台收入只占小头",
+   "why": "CoinGecko meme 类目",
    "cond": {
-    "liq": false,
+    "liq": true,
     "rev": false,
     "grow": false,
-    "hold": true,
+    "hold": false,
     "cap": false
    },
    "fact": 1,
    "pick": "Meme按流动性第 3",
    "in": true,
-   "fact_rank": 37
+   "fact_rank": 42
   },
   {
-   "sym": "INJ",
-   "med": 24.0,
-   "cur": 24,
-   "qv30": 60438300.0,
-   "fut_share": 85.0547,
+   "sym": "ARB",
+   "med": 31.0,
+   "cur": 31,
+   "qv30": 60118600.0,
+   "fut_share": 85.2926,
    "vtags": [],
-   "rev30": 199988,
-   "rev_prev30": 285957,
-   "hold30": 199988,
-   "hold1y": 3354690,
-   "llama_cat": "Chain",
+   "rev30": 67397,
+   "rev_prev30": 80776,
+   "hold30": 0,
+   "hold1y": 0,
+   "llama_cat": "Foundation",
    "llama_names": [
-    "Injective Bridge",
-    "Injective Perps",
-    "Injective"
+    "Arbitrum Bridge",
+    "Arbitrum Nova Bridge",
+    "Arbitrum Nitro"
    ],
    "tags": [],
    "liquid": true,
@@ -1647,22 +1796,20 @@
     "liq": true,
     "rev": false,
     "grow": false,
-    "hold": true,
+    "hold": false,
     "cap": false
    },
-   "fact": 2,
+   "fact": 1,
    "miss": "主流公链型第 4，只取前 3",
    "in": false
   },
   {
    "sym": "BCH",
-   "med": 25.0,
-   "cur": 27,
+   "med": 31.0,
+   "cur": 35,
    "qv30": 72241300.0,
    "fut_share": 89.536,
-   "vtags": [
-    "regular"
-   ],
+   "vtags": [],
    "rev30": 0,
    "rev_prev30": 0,
    "hold30": 0,
@@ -1689,7 +1836,7 @@
   },
   {
    "sym": "STRK",
-   "med": 29.0,
+   "med": 37.5,
    "cur": 14,
    "qv30": 238577000.0,
    "fut_share": 81.994,
@@ -1720,9 +1867,40 @@
    "in": false
   },
   {
+   "sym": "XLM",
+   "med": 39.5,
+   "cur": 41,
+   "qv30": 51501800.0,
+   "fut_share": 81.8464,
+   "vtags": [],
+   "rev30": 0,
+   "rev_prev30": 0,
+   "hold30": 0,
+   "hold1y": 0,
+   "llama_cat": null,
+   "llama_names": null,
+   "tags": [
+    "ETF 申请中"
+   ],
+   "liquid": true,
+   "class": "主流公链型",
+   "sub": null,
+   "why": "主流公链原生币，没有美国现货 ETF",
+   "cond": {
+    "liq": true,
+    "rev": false,
+    "grow": false,
+    "hold": false,
+    "cap": false
+   },
+   "fact": 1,
+   "miss": "主流公链型第 7，只取前 3",
+   "in": false
+  },
+  {
    "sym": "APT",
-   "med": 37.0,
-   "cur": 45,
+   "med": 48.0,
+   "cur": 61,
    "qv30": 25524500.0,
    "fut_share": 85.855,
    "vtags": [],
@@ -1750,13 +1928,44 @@
     "cap": false
    },
    "fact": 2,
-   "miss": "主流公链型第 7，只取前 3",
+   "miss": "主流公链型第 8，只取前 3",
+   "in": false
+  },
+  {
+   "sym": "XPL",
+   "med": 50.0,
+   "cur": 50,
+   "qv30": 35647500.0,
+   "fut_share": 77.0902,
+   "vtags": [],
+   "rev30": 4486,
+   "rev_prev30": 4803,
+   "hold30": 4486,
+   "hold1y": 84655.6,
+   "llama_cat": "Chain",
+   "llama_names": [
+    "Plasma"
+   ],
+   "tags": [],
+   "liquid": true,
+   "class": "主流公链型",
+   "sub": null,
+   "why": "主流公链原生币，没有美国现货 ETF",
+   "cond": {
+    "liq": true,
+    "rev": false,
+    "grow": false,
+    "hold": true,
+    "cap": false
+   },
+   "fact": 2,
+   "miss": "主流公链型第 9，只取前 3",
    "in": false
   },
   {
    "sym": "INIT",
-   "med": 37.5,
-   "cur": 9,
+   "med": 50.5,
+   "cur": 10,
    "qv30": 210103000.0,
    "fut_share": 89.5051,
    "vtags": [],
@@ -1774,89 +1983,32 @@
    "sub": null,
    "why": "主流公链原生币，没有美国现货 ETF",
    "cond": {
-    "liq": true,
+    "liq": false,
     "rev": false,
     "grow": false,
     "hold": false,
     "cap": false
    },
-   "fact": 1,
-   "miss": "主流公链型第 8，只取前 3",
-   "in": false
-  },
-  {
-   "sym": "ICP",
-   "med": 45.0,
-   "cur": 41,
-   "qv30": 23401400.0,
-   "fut_share": 79.8655,
-   "vtags": [],
-   "rev30": 0,
-   "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": "Chain",
-   "llama_names": [
-    "Internet Computer"
-   ],
-   "tags": [],
-   "liquid": true,
-   "class": "主流公链型",
-   "sub": null,
-   "why": "主流公链原生币，没有美国现货 ETF",
-   "cond": {
-    "liq": true,
-    "rev": false,
-    "grow": false,
-    "hold": false,
-    "cap": false
-   },
-   "fact": 1,
-   "miss": "主流公链型第 9，只取前 3",
-   "in": false
-  },
-  {
-   "sym": "DASH",
-   "med": 46.0,
-   "cur": 48,
-   "qv30": 17256100.0,
-   "fut_share": 82.5102,
-   "vtags": [],
-   "rev30": 0,
-   "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": null,
-   "llama_names": null,
-   "tags": [],
-   "liquid": true,
-   "class": "主流公链型",
-   "sub": null,
-   "why": "主流公链原生币，没有美国现货 ETF",
-   "cond": {
-    "liq": true,
-    "rev": false,
-    "grow": false,
-    "hold": false,
-    "cap": false
-   },
-   "fact": 1,
+   "fact": 0,
    "miss": "主流公链型第 10，只取前 3",
    "in": false
   },
   {
-   "sym": "ATOM",
+   "sym": "OP",
    "med": 56.0,
-   "cur": 56,
-   "qv30": 14597000.0,
-   "fut_share": 87.3301,
+   "cur": 53,
+   "qv30": 27148500.0,
+   "fut_share": 87.0896,
    "vtags": [],
    "rev30": 0,
    "rev_prev30": 0,
    "hold30": 0,
    "hold1y": 0,
-   "llama_cat": null,
-   "llama_names": null,
+   "llama_cat": "Canonical Bridge",
+   "llama_names": [
+    "Optimism Bridge",
+    "Optimism OP Unlocks"
+   ],
    "tags": [],
    "liquid": true,
    "class": "主流公链型",
@@ -1874,19 +2026,19 @@
    "in": false
   },
   {
-   "sym": "GRAM",
-   "med": 57.0,
-   "cur": 59,
-   "qv30": 18378800.0,
-   "fut_share": 61.3894,
+   "sym": "ICP",
+   "med": 59.0,
+   "cur": 58,
+   "qv30": 23401400.0,
+   "fut_share": 79.8655,
    "vtags": [],
-   "rev30": 29121,
-   "rev_prev30": 32912,
-   "hold30": 29121,
-   "hold1y": 756613,
+   "rev30": 0,
+   "rev_prev30": 0,
+   "hold30": 0,
+   "hold1y": 0,
    "llama_cat": "Chain",
    "llama_names": [
-    "TON"
+    "Internet Computer"
    ],
    "tags": [],
    "liquid": true,
@@ -1897,19 +2049,19 @@
     "liq": false,
     "rev": false,
     "grow": false,
-    "hold": true,
+    "hold": false,
     "cap": false
    },
-   "fact": 1,
+   "fact": 0,
    "miss": "主流公链型第 12，只取前 3",
    "in": false
   },
   {
-   "sym": "ALGO",
-   "med": 64.5,
-   "cur": 28,
-   "qv30": 74028000.0,
-   "fut_share": 80.0067,
+   "sym": "DASH",
+   "med": 62.0,
+   "cur": 64,
+   "qv30": 17256100.0,
+   "fut_share": 82.5102,
    "vtags": [],
    "rev30": 0,
    "rev_prev30": 0,
@@ -1934,9 +2086,158 @@
    "in": false
   },
   {
+   "sym": "ETC",
+   "med": 67.0,
+   "cur": 71,
+   "qv30": 21789900.0,
+   "fut_share": 91.1335,
+   "vtags": [],
+   "rev30": 0,
+   "rev_prev30": 0,
+   "hold30": 0,
+   "hold1y": 0,
+   "llama_cat": null,
+   "llama_names": null,
+   "tags": [],
+   "liquid": true,
+   "class": "主流公链型",
+   "sub": null,
+   "why": "主流公链原生币，没有美国现货 ETF",
+   "cond": {
+    "liq": false,
+    "rev": false,
+    "grow": false,
+    "hold": false,
+    "cap": false
+   },
+   "fact": 0,
+   "miss": "主流公链型第 14，只取前 3",
+   "in": false
+  },
+  {
+   "sym": "ATOM",
+   "med": 74.0,
+   "cur": 70,
+   "qv30": 14597000.0,
+   "fut_share": 87.3301,
+   "vtags": [],
+   "rev30": 0,
+   "rev_prev30": 0,
+   "hold30": 0,
+   "hold1y": 0,
+   "llama_cat": null,
+   "llama_names": null,
+   "tags": [],
+   "liquid": true,
+   "class": "主流公链型",
+   "sub": null,
+   "why": "主流公链原生币，没有美国现货 ETF",
+   "cond": {
+    "liq": false,
+    "rev": false,
+    "grow": false,
+    "hold": false,
+    "cap": false
+   },
+   "fact": 0,
+   "miss": "主流公链型第 15，只取前 3",
+   "in": false
+  },
+  {
+   "sym": "GRAM",
+   "med": 74.0,
+   "cur": 75,
+   "qv30": 18378800.0,
+   "fut_share": 61.3894,
+   "vtags": [],
+   "rev30": 29121,
+   "rev_prev30": 32912,
+   "hold30": 29121,
+   "hold1y": 756613,
+   "llama_cat": "Chain",
+   "llama_names": [
+    "TON"
+   ],
+   "tags": [],
+   "liquid": true,
+   "class": "主流公链型",
+   "sub": null,
+   "why": "主流公链原生币，没有美国现货 ETF",
+   "cond": {
+    "liq": false,
+    "rev": false,
+    "grow": false,
+    "hold": true,
+    "cap": false
+   },
+   "fact": 1,
+   "miss": "主流公链型第 16，只取前 3",
+   "in": false
+  },
+  {
+   "sym": "SEI",
+   "med": 79.5,
+   "cur": 96,
+   "qv30": 16799300.0,
+   "fut_share": 83.7997,
+   "vtags": [],
+   "rev30": 0,
+   "rev_prev30": 609,
+   "hold30": 0,
+   "hold1y": 0,
+   "llama_cat": "Chain",
+   "llama_names": [
+    "Sei"
+   ],
+   "tags": [],
+   "liquid": true,
+   "class": "主流公链型",
+   "sub": null,
+   "why": "主流公链原生币，没有美国现货 ETF",
+   "cond": {
+    "liq": false,
+    "rev": false,
+    "grow": false,
+    "hold": false,
+    "cap": false
+   },
+   "fact": 0,
+   "miss": "主流公链型第 17，只取前 3",
+   "in": false
+  },
+  {
+   "sym": "ALGO",
+   "med": 84.0,
+   "cur": 36,
+   "qv30": 74028000.0,
+   "fut_share": 80.0067,
+   "vtags": [],
+   "rev30": 0,
+   "rev_prev30": 0,
+   "hold30": 0,
+   "hold1y": 0,
+   "llama_cat": null,
+   "llama_names": null,
+   "tags": [],
+   "liquid": true,
+   "class": "主流公链型",
+   "sub": null,
+   "why": "主流公链原生币，没有美国现货 ETF",
+   "cond": {
+    "liq": false,
+    "rev": false,
+    "grow": false,
+    "hold": false,
+    "cap": false
+   },
+   "fact": 0,
+   "miss": "主流公链型第 18，只取前 3",
+   "in": false
+  },
+  {
    "sym": "MON",
-   "med": 69.0,
-   "cur": 34,
+   "med": 87.0,
+   "cur": 43,
    "qv30": 31351900.0,
    "fut_share": 75.4768,
    "vtags": [],
@@ -1962,13 +2263,13 @@
     "cap": false
    },
    "fact": 1,
-   "miss": "主流公链型第 14，只取前 3",
+   "miss": "主流公链型第 19，只取前 3",
    "in": false
   },
   {
    "sym": "POL",
-   "med": 69.0,
-   "cur": 74,
+   "med": 88.5,
+   "cur": 92,
    "qv30": 10017100.0,
    "fut_share": 73.0628,
    "vtags": [],
@@ -1993,13 +2294,74 @@
     "cap": false
    },
    "fact": 0,
-   "miss": "主流公链型第 15，只取前 3",
+   "miss": "主流公链型第 20，只取前 3",
+   "in": false
+  },
+  {
+   "sym": "STX",
+   "med": 94.5,
+   "cur": 104,
+   "qv30": 8210610.0,
+   "fut_share": 81.7078,
+   "vtags": [],
+   "rev30": 9411.45,
+   "rev_prev30": 130.09,
+   "hold30": 0,
+   "hold1y": 0,
+   "llama_cat": "Launchpad",
+   "llama_names": [
+    "Stacks Staking",
+    "Stoxes.fun"
+   ],
+   "tags": [],
+   "liquid": true,
+   "class": "主流公链型",
+   "sub": null,
+   "why": "主流公链原生币，没有美国现货 ETF",
+   "cond": {
+    "liq": false,
+    "rev": false,
+    "grow": false,
+    "hold": false,
+    "cap": false
+   },
+   "fact": 0,
+   "miss": "主流公链型第 21，只取前 3",
+   "in": false
+  },
+  {
+   "sym": "PROM",
+   "med": 98.5,
+   "cur": 115,
+   "qv30": 13569400.0,
+   "fut_share": 80.5456,
+   "vtags": [],
+   "rev30": 0,
+   "rev_prev30": 0,
+   "hold30": 0,
+   "hold1y": 0,
+   "llama_cat": null,
+   "llama_names": null,
+   "tags": [],
+   "liquid": true,
+   "class": "主流公链型",
+   "sub": null,
+   "why": "主流公链原生币，没有美国现货 ETF",
+   "cond": {
+    "liq": false,
+    "rev": false,
+    "grow": false,
+    "hold": false,
+    "cap": false
+   },
+   "fact": 0,
+   "miss": "主流公链型第 22，只取前 3",
    "in": false
   },
   {
    "sym": "ONE",
-   "med": 80.5,
-   "cur": 112,
+   "med": 98.5,
+   "cur": 128,
    "qv30": 11489600.0,
    "fut_share": 77.1173,
    "vtags": [],
@@ -2024,149 +2386,98 @@
     "cap": false
    },
    "fact": 0,
-   "miss": "主流公链型第 16，只取前 3",
+   "miss": "主流公链型第 23，只取前 3",
    "in": false
   },
   {
-   "sym": "XLM",
-   "med": 81.0,
-   "cur": 110,
-   "qv30": 10261700.0,
-   "fut_share": 8.88972,
+   "sym": "ZRO",
+   "med": 42.0,
+   "cur": 47,
+   "qv30": 33571200.0,
+   "fut_share": 80.8652,
    "vtags": [],
-   "rev30": 0,
+   "rev30": 133690,
    "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": null,
-   "llama_names": null,
+   "hold30": 133690,
+   "hold1y": 2338771,
+   "llama_cat": "Bridge",
+   "llama_names": [
+    "LayerZero V2",
+    "LayerZero V1"
+   ],
    "tags": [
-    "ETF 申请中"
+    "跨链"
    ],
    "liquid": true,
-   "class": "主流公链型",
-   "sub": null,
-   "why": "主流公链原生币，没有美国现货 ETF",
+   "class": "博弈控盘型",
+   "sub": "叙事",
+   "why": "人工：费用开关未通过，无收入回流",
    "cond": {
-    "liq": false,
+    "liq": true,
     "rev": false,
     "grow": false,
-    "hold": false,
+    "hold": true,
     "cap": false
    },
-   "fact": 0,
-   "miss": "主流公链型第 17，只取前 3",
+   "fact": 2,
+   "miss": "叙事第 4，只取前 3",
    "in": false
   },
   {
-   "sym": "PROM",
-   "med": 81.5,
-   "cur": 96,
-   "qv30": 13569400.0,
-   "fut_share": 80.5456,
+   "sym": "TIA",
+   "med": 47.0,
+   "cur": 56,
+   "qv30": 29271300.0,
+   "fut_share": 84.0826,
    "vtags": [],
    "rev30": 0,
    "rev_prev30": 0,
    "hold30": 0,
    "hold1y": 0,
-   "llama_cat": null,
-   "llama_names": null,
-   "tags": [],
-   "liquid": true,
-   "class": "主流公链型",
-   "sub": null,
-   "why": "主流公链原生币，没有美国现货 ETF",
-   "cond": {
-    "liq": false,
-    "rev": false,
-    "grow": false,
-    "hold": false,
-    "cap": false
-   },
-   "fact": 0,
-   "miss": "主流公链型第 18，只取前 3",
-   "in": false
-  },
-  {
-   "sym": "GALA",
-   "med": 83.0,
-   "cur": 54,
-   "qv30": 11093700.0,
-   "fut_share": 86.6374,
-   "vtags": [],
-   "rev30": 0,
-   "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": null,
-   "llama_names": null,
-   "tags": [],
-   "liquid": true,
-   "class": "主流公链型",
-   "sub": null,
-   "why": "主流公链原生币，没有美国现货 ETF",
-   "cond": {
-    "liq": false,
-    "rev": false,
-    "grow": false,
-    "hold": false,
-    "cap": false
-   },
-   "fact": 0,
-   "miss": "主流公链型第 19，只取前 3",
-   "in": false
-  },
-  {
-   "sym": "APE",
-   "med": 98.0,
-   "cur": 99,
-   "qv30": 19127600.0,
-   "fut_share": 85.7771,
-   "vtags": [],
-   "rev30": 0,
-   "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": "Yield",
+   "llama_cat": "Canonical Bridge",
    "llama_names": [
-    "ApeCoin"
+    "Celestia"
    ],
-   "tags": [],
+   "tags": [
+    "数据可用性"
+   ],
    "liquid": true,
-   "class": "主流公链型",
-   "sub": null,
-   "why": "主流公链原生币，没有美国现货 ETF",
+   "class": "博弈控盘型",
+   "sub": "叙事",
+   "why": "人工：DA 叙事，收入极小",
    "cond": {
-    "liq": false,
+    "liq": true,
     "rev": false,
     "grow": false,
     "hold": false,
     "cap": false
    },
-   "fact": 0,
-   "miss": "主流公链型第 20，只取前 3",
+   "fact": 1,
+   "miss": "叙事第 5，只取前 3",
    "in": false
   },
   {
-   "sym": "MEGA",
-   "med": 99.5,
-   "cur": 144,
-   "qv30": 4954860.0,
-   "fut_share": 72.7407,
+   "sym": "SAND",
+   "med": 86.0,
+   "cur": 109,
+   "qv30": 7272140.0,
+   "fut_share": 89.2392,
    "vtags": [],
    "rev30": 0,
    "rev_prev30": 0,
    "hold30": 0,
    "hold1y": 0,
-   "llama_cat": "Dexs",
+   "llama_cat": "Gaming",
    "llama_names": [
-    "Megaton Finance"
+    "The Sandbox"
    ],
-   "tags": [],
+   "tags": [
+    "游戏"
+   ],
    "liquid": true,
-   "class": "主流公链型",
-   "sub": null,
-   "why": "主流公链原生币，没有美国现货 ETF",
+   "class": "博弈控盘型",
+   "sub": "叙事",
+   "why": "人工：元宇宙叙事",
    "cond": {
     "liq": false,
     "rev": false,
@@ -2175,32 +2486,31 @@
     "cap": false
    },
    "fact": 0,
-   "miss": "主流公链型第 21，只取前 3",
+   "miss": "叙事第 6，只取前 3",
    "in": false
   },
   {
-   "sym": "CHIP",
-   "med": 73.0,
-   "cur": 136,
-   "qv30": 8586650.0,
-   "fut_share": 71.6953,
+   "sym": "EIGEN",
+   "med": 87.0,
+   "cur": 85,
+   "qv30": 15616300.0,
+   "fut_share": 80.9109,
    "vtags": [],
-   "rev30": 411958,
-   "rev_prev30": 563023,
+   "rev30": 0,
+   "rev_prev30": 0,
    "hold30": 0,
    "hold1y": 0,
-   "llama_cat": "RWA",
+   "llama_cat": "Restaking",
    "llama_names": [
-    "USD AI"
+    "EigenCloud"
    ],
-   "tags": [],
+   "tags": [
+    "再质押"
+   ],
    "liquid": true,
-   "class": "现金流有用型",
-   "sub": "现实摩擦解决",
-   "why": "DefiLlama 近 30 天协议收入 $0.4M，类别 RWA",
-   "capture": "无 / 未核",
-   "capture_note": "",
-   "buyback_12m": null,
+   "class": "博弈控盘型",
+   "sub": "叙事",
+   "why": "人工：无协议收入回流",
    "cond": {
     "liq": false,
     "rev": false,
@@ -2209,13 +2519,13 @@
     "cap": false
    },
    "fact": 0,
-   "miss": "现实摩擦解决第 4，只取前 3",
+   "miss": "叙事第 7，只取前 3",
    "in": false
   },
   {
    "sym": "ZAMA",
-   "med": 75.5,
-   "cur": 124,
+   "med": 96.0,
+   "cur": 143,
    "qv30": 7601210.0,
    "fut_share": 70.9056,
    "vtags": [],
@@ -2242,155 +2552,24 @@
     "cap": false
    },
    "fact": 0,
-   "miss": "叙事第 4，只取前 3",
-   "in": false
-  },
-  {
-   "sym": "ONDO",
-   "med": 81.0,
-   "cur": 65,
-   "qv30": 8327140.0,
-   "fut_share": 0.0,
-   "vtags": [],
-   "rev30": 70254,
-   "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": "RWA",
-   "llama_names": [
-    "Ondo Yield Assets",
-    "Ondo Global Markets",
-    "Ondo Perps"
-   ],
-   "tags": [
-    "RWA"
-   ],
-   "liquid": true,
-   "class": "博弈控盘型",
-   "sub": "叙事",
-   "why": "人工：RWA 叙事，代币无价值捕获",
-   "cond": {
-    "liq": false,
-    "rev": false,
-    "grow": false,
-    "hold": false,
-    "cap": false
-   },
-   "fact": 0,
-   "miss": "叙事第 5，只取前 3",
-   "in": false
-  },
-  {
-   "sym": "QNT",
-   "med": 83.5,
-   "cur": 104,
-   "qv30": 5311400.0,
-   "fut_share": 0.0,
-   "vtags": [],
-   "rev30": 0,
-   "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": null,
-   "llama_names": null,
-   "tags": [
-    "企业互操作"
-   ],
-   "liquid": true,
-   "class": "博弈控盘型",
-   "sub": "叙事",
-   "why": "人工：无可核实链上收入",
-   "cond": {
-    "liq": false,
-    "rev": false,
-    "grow": false,
-    "hold": false,
-    "cap": false
-   },
-   "fact": 0,
-   "miss": "叙事第 6，只取前 3",
-   "in": false
-  },
-  {
-   "sym": "ZRO",
-   "med": 85.5,
-   "cur": 103,
-   "qv30": 6423770.0,
-   "fut_share": 0.0,
-   "vtags": [],
-   "rev30": 133690,
-   "rev_prev30": 0,
-   "hold30": 133690,
-   "hold1y": 2338771,
-   "llama_cat": "Bridge",
-   "llama_names": [
-    "LayerZero V2",
-    "LayerZero V1"
-   ],
-   "tags": [
-    "跨链"
-   ],
-   "liquid": true,
-   "class": "博弈控盘型",
-   "sub": "叙事",
-   "why": "人工：费用开关未通过，无收入回流",
-   "cond": {
-    "liq": false,
-    "rev": false,
-    "grow": false,
-    "hold": true,
-    "cap": false
-   },
-   "fact": 1,
-   "miss": "叙事第 7，只取前 3",
-   "in": false
-  },
-  {
-   "sym": "TIA",
-   "med": 87.5,
-   "cur": 108,
-   "qv30": 7896190.0,
-   "fut_share": 40.9941,
-   "vtags": [],
-   "rev30": 0,
-   "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": "Canonical Bridge",
-   "llama_names": [
-    "Celestia"
-   ],
-   "tags": [
-    "数据可用性"
-   ],
-   "liquid": true,
-   "class": "博弈控盘型",
-   "sub": "叙事",
-   "why": "人工：DA 叙事，收入极小",
-   "cond": {
-    "liq": false,
-    "rev": false,
-    "grow": false,
-    "hold": false,
-    "cap": false
-   },
-   "fact": 0,
    "miss": "叙事第 8，只取前 3",
    "in": false
   },
   {
-   "sym": "MUBARAK",
-   "med": 70.5,
-   "cur": 101,
-   "qv30": 11111600.0,
-   "fut_share": 67.2366,
+   "sym": "SHIB",
+   "med": 54.0,
+   "cur": 55,
+   "qv30": 29037500.0,
+   "fut_share": 86.3601,
    "vtags": [],
    "rev30": 0,
    "rev_prev30": 0,
    "hold30": 0,
    "hold1y": 0,
-   "llama_cat": null,
-   "llama_names": null,
+   "llama_cat": "Dexs",
+   "llama_names": [
+    "Shibex"
+   ],
    "tags": [],
    "liquid": true,
    "class": "注意力情绪型",
@@ -2408,11 +2587,11 @@
    "in": false
   },
   {
-   "sym": "BOME",
-   "med": 81.0,
-   "cur": 72,
-   "qv30": 8543920.0,
-   "fut_share": 86.7348,
+   "sym": "MARSCOIN",
+   "med": 68.5,
+   "cur": 93,
+   "qv30": 24909800.0,
+   "fut_share": 71.4855,
    "vtags": [],
    "rev30": 0,
    "rev_prev30": 0,
@@ -2437,73 +2616,46 @@
    "in": false
   },
   {
-   "sym": "TRUMP",
-   "med": 82.5,
-   "cur": 77,
-   "qv30": 15377000.0,
-   "fut_share": 0.0,
+   "sym": "BONK",
+   "med": 69.0,
+   "cur": 83,
+   "qv30": 18203900.0,
+   "fut_share": 87.2139,
    "vtags": [],
-   "rev30": 0,
-   "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": "Meme",
+   "rev30": 97866.8,
+   "rev_prev30": 63339.6,
+   "hold30": 66245.3,
+   "hold1y": 5434170.0,
+   "llama_cat": "Launchpad",
    "llama_names": [
-    "Official Trump"
+    "Bonk Staked SOL",
+    "Bonkswap",
+    "BONKbot"
    ],
-   "tags": [],
+   "tags": [
+    "发射台收入"
+   ],
    "liquid": true,
    "class": "注意力情绪型",
    "sub": "Meme",
-   "why": "CoinGecko meme 类目",
+   "why": "人工：价格主要靠 meme 注意力，letsbonk 发射台收入只占小头",
    "cond": {
     "liq": false,
     "rev": false,
     "grow": false,
-    "hold": false,
+    "hold": true,
     "cap": false
    },
-   "fact": 0,
+   "fact": 1,
    "miss": "Meme第 6，只取前 3",
    "in": false
   },
   {
-   "sym": "PENGU",
-   "med": 91.5,
-   "cur": 133,
-   "qv30": 5110720.0,
-   "fut_share": 35.1669,
-   "vtags": [],
-   "rev30": 0,
-   "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": "Chain",
-   "llama_names": [
-    "Pudgy Penguins"
-   ],
-   "tags": [],
-   "liquid": true,
-   "class": "注意力情绪型",
-   "sub": "Meme",
-   "why": "CoinGecko meme 类目",
-   "cond": {
-    "liq": false,
-    "rev": false,
-    "grow": false,
-    "hold": false,
-    "cap": false
-   },
-   "fact": 0,
-   "miss": "Meme第 7，只取前 3",
-   "in": false
-  },
-  {
-   "sym": "ORDI",
-   "med": 95.0,
-   "cur": 105,
-   "qv30": 8047770.0,
-   "fut_share": 85.8679,
+   "sym": "牛来",
+   "med": 73.0,
+   "cur": 117,
+   "qv30": 13254700.0,
+   "fut_share": 75.5986,
    "vtags": [],
    "rev30": 0,
    "rev_prev30": 0,
@@ -2524,13 +2676,73 @@
     "cap": false
    },
    "fact": 0,
+   "miss": "Meme第 7，只取前 3",
+   "in": false
+  },
+  {
+   "sym": "WIF",
+   "med": 79.5,
+   "cur": 74,
+   "qv30": 17172500.0,
+   "fut_share": 89.742,
+   "vtags": [],
+   "rev30": 2322,
+   "rev_prev30": 17959,
+   "hold30": 0,
+   "hold1y": 0,
+   "llama_cat": "Onchain Voting",
+   "llama_names": [
+    "World is Flat"
+   ],
+   "tags": [],
+   "liquid": true,
+   "class": "注意力情绪型",
+   "sub": "Meme",
+   "why": "CoinGecko meme 类目",
+   "cond": {
+    "liq": false,
+    "rev": false,
+    "grow": false,
+    "hold": false,
+    "cap": false
+   },
+   "fact": 0,
    "miss": "Meme第 8，只取前 3",
    "in": false
   },
   {
+   "sym": "MUBARAK",
+   "med": 89.5,
+   "cur": 120,
+   "qv30": 11111600.0,
+   "fut_share": 67.2366,
+   "vtags": [],
+   "rev30": 0,
+   "rev_prev30": 0,
+   "hold30": 0,
+   "hold1y": 0,
+   "llama_cat": null,
+   "llama_names": null,
+   "tags": [],
+   "liquid": true,
+   "class": "注意力情绪型",
+   "sub": "Meme",
+   "why": "CoinGecko meme 类目",
+   "cond": {
+    "liq": false,
+    "rev": false,
+    "grow": false,
+    "hold": false,
+    "cap": false
+   },
+   "fact": 0,
+   "miss": "Meme第 9，只取前 3",
+   "in": false
+  },
+  {
    "sym": "JTO",
-   "med": 74.0,
-   "cur": 50,
+   "med": 92.5,
+   "cur": 66,
    "qv30": 10200900.0,
    "fut_share": 85.3342,
    "vtags": [],
@@ -2562,8 +2774,8 @@
   },
   {
    "sym": "NIGHT",
-   "med": 75.0,
-   "cur": 82,
+   "med": 92.5,
+   "cur": 102,
    "qv30": 15363200.0,
    "fut_share": 75.2855,
    "vtags": [],
@@ -2573,128 +2785,6 @@
    "hold1y": 0,
    "llama_cat": null,
    "llama_names": null,
-   "tags": [],
-   "liquid": true,
-   "class": null,
-   "sub": null,
-   "why": "中间态：没有 ETF、没有可核实收入、不是公链或 meme，也没有人工归类",
-   "cond": {
-    "liq": false,
-    "rev": false,
-    "grow": false,
-    "hold": false,
-    "cap": false
-   },
-   "fact": 0,
-   "miss": "中间态：没有 ETF、没有可核实收入、不是公链或 meme，也没有人工归类",
-   "in": false
-  },
-  {
-   "sym": "NIL",
-   "med": 80.5,
-   "cur": 149,
-   "qv30": 6193670.0,
-   "fut_share": 67.3002,
-   "vtags": [],
-   "rev30": 0,
-   "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": "Yield",
-   "llama_names": [
-    "Nileriver"
-   ],
-   "tags": [],
-   "liquid": true,
-   "class": null,
-   "sub": null,
-   "why": "中间态：没有 ETF、没有可核实收入、不是公链或 meme，也没有人工归类",
-   "cond": {
-    "liq": false,
-    "rev": false,
-    "grow": false,
-    "hold": false,
-    "cap": false
-   },
-   "fact": 0,
-   "miss": "中间态：没有 ETF、没有可核实收入、不是公链或 meme，也没有人工归类",
-   "in": false
-  },
-  {
-   "sym": "HUMA",
-   "med": 87.0,
-   "cur": 123,
-   "qv30": 7465140.0,
-   "fut_share": 76.9745,
-   "vtags": [],
-   "rev30": 6.64,
-   "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": "RWA",
-   "llama_names": [
-    "Huma"
-   ],
-   "tags": [],
-   "liquid": true,
-   "class": null,
-   "sub": null,
-   "why": "中间态：没有 ETF、没有可核实收入、不是公链或 meme，也没有人工归类",
-   "cond": {
-    "liq": false,
-    "rev": false,
-    "grow": false,
-    "hold": false,
-    "cap": false
-   },
-   "fact": 0,
-   "miss": "中间态：没有 ETF、没有可核实收入、不是公链或 meme，也没有人工归类",
-   "in": false
-  },
-  {
-   "sym": "AR",
-   "med": 91.5,
-   "cur": 132,
-   "qv30": 5643840.0,
-   "fut_share": 76.2111,
-   "vtags": [],
-   "rev30": 0,
-   "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": null,
-   "llama_names": null,
-   "tags": [],
-   "liquid": true,
-   "class": null,
-   "sub": null,
-   "why": "中间态：没有 ETF、没有可核实收入、不是公链或 meme，也没有人工归类",
-   "cond": {
-    "liq": false,
-    "rev": false,
-    "grow": false,
-    "hold": false,
-    "cap": false
-   },
-   "fact": 0,
-   "miss": "中间态：没有 ETF、没有可核实收入、不是公链或 meme，也没有人工归类",
-   "in": false
-  },
-  {
-   "sym": "W",
-   "med": 97.5,
-   "cur": 125,
-   "qv30": 5675340.0,
-   "fut_share": 79.3743,
-   "vtags": [],
-   "rev30": 0,
-   "rev_prev30": 0,
-   "hold30": 0,
-   "hold1y": 0,
-   "llama_cat": "Bridge",
-   "llama_names": [
-    "Portal"
-   ],
    "tags": [],
    "liquid": true,
    "class": null,
