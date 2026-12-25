@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T00:38:47+00:00",
+ "generated": "2026-12-25T08:53:22+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -54,7 +54,7 @@
   {
    "board": "alpha",
    "id": "alpha:research",
-   "title": "机会卡补证（队列 49 个，从上往下补，M 新参与机制优先查）",
+   "title": "机会卡补证（队列 47 个，从上往下补，M 新参与机制优先查）",
    "who": "codex",
    "pri": 1,
    "deliver": "alpha/review/codex_2026-12-25_checks.json（JSON 数组，reviewer = codex）",
@@ -201,13 +201,6 @@
      "kind": "listing"
     },
     {
-     "key": "p:9628",
-     "name": "Allez Labs",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "listing"
-    },
-    {
      "key": "p:9651",
      "name": "SUBFROSTAMM",
      "status": "原始线索",
@@ -271,13 +264,6 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:2977",
-     "name": "Merkl",
-     "status": "原始线索",
-     "fresh": false,
-     "kind": "tokenless"
-    },
-    {
      "key": "g:9605",
      "name": "Deadstock",
      "status": "原始线索",
@@ -285,8 +271,8 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:2",
-     "name": "WBTC",
+     "key": "g:2977",
+     "name": "Merkl",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -334,8 +320,22 @@
      "kind": "tokenless"
     },
     {
+     "key": "g:7016",
+     "name": "Antarctic",
+     "status": "待核验",
+     "fresh": false,
+     "kind": "tokenless"
+    },
+    {
      "key": "g:5864",
      "name": "TRONSAVE",
+     "status": "待核验",
+     "fresh": false,
+     "kind": "tokenless"
+    },
+    {
+     "key": "g:parent#azverse",
+     "name": "Azverse",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
@@ -755,6 +755,10 @@
      "name": "Binance Alpha"
     },
     {
+     "slug": "noxa-fun",
+     "name": "NOXA Fun"
+    },
+    {
      "slug": "four.meme",
      "name": "four.meme"
     },
@@ -763,20 +767,8 @@
      "name": "OTC"
     },
     {
-     "slug": "noxa-fun",
-     "name": "NOXA Fun"
-    },
-    {
      "slug": "stockereum",
      "name": "Stockereum"
-    },
-    {
-     "slug": "bonk.fun-launchpad",
-     "name": "BONK.fun Launchpad"
-    },
-    {
-     "slug": "metaplex",
-     "name": "Metaplex"
     },
     {
      "slug": "hololaunch",
@@ -787,24 +779,32 @@
      "name": "Ascend Launchpad"
     },
     {
-     "slug": "sapling",
-     "name": "Sapling"
+     "slug": "metaplex",
+     "name": "Metaplex"
     },
     {
-     "slug": "rapid-launch",
-     "name": "Rapid Launch"
+     "slug": "sapling",
+     "name": "Sapling"
     },
     {
      "slug": "glazecorp-launchpad",
      "name": "GlazeCorp Launchpad"
     },
     {
-     "slug": "ignix",
-     "name": "Ignix"
+     "slug": "rapid-launch",
+     "name": "Rapid Launch"
     },
     {
      "slug": "pools",
      "name": "Pools"
+    },
+    {
+     "slug": "ignix",
+     "name": "Ignix"
+    },
+    {
+     "slug": "genius.fun",
+     "name": "Genius.fun"
     }
    ],
    "n": 25,
@@ -1557,30 +1557,6 @@
    "deliver": "alpha/review/codex_2026-12-25_checks.json"
   },
   {
-   "key": "alpha:p:9628",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "research",
-   "name": "Allez Labs",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-25_checks.json"
-  },
-  {
    "key": "alpha:p:9651",
    "board": "alpha",
    "priority": 2,
@@ -1797,30 +1773,6 @@
    "deliver": "alpha/review/codex_2026-12-25_checks.json"
   },
   {
-   "key": "alpha:g:2977",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "research",
-   "name": "Merkl",
-   "missing": [
-    "M",
-    "A",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "open",
-   "last_checked_utc": null,
-   "deliver": "alpha/review/codex_2026-12-25_checks.json"
-  },
-  {
    "key": "alpha:g:9605",
    "board": "alpha",
    "priority": 2,
@@ -1845,11 +1797,11 @@
    "deliver": "alpha/review/codex_2026-12-25_checks.json"
   },
   {
-   "key": "alpha:g:2",
+   "key": "alpha:g:2977",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "WBTC",
+   "name": "Merkl",
    "missing": [
     "M",
     "A",
@@ -2031,33 +1983,6 @@
    "deliver": "alpha/review/codex_2026-12-25_checks.json"
   },
   {
-   "key": "alpha:g:5864",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "evidence",
-   "name": "TRONSAVE",
-   "missing": [
-    "M",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "独立关联地址/自成交及去补贴留存审计未完成。",
-    "未独立重放全部费用与支付，适配器方法可能更新。",
-    "当前官方自身 token/积分/空投立场及适用日期 U。",
-    "官方原始表态日期 U，不用页面读取日期代替。"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "partial",
-   "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-25_checks.json"
-  },
-  {
    "key": "alpha:g:7016",
    "board": "alpha",
    "priority": 2,
@@ -2075,6 +2000,33 @@
     "独立关联地址/自成交及去补贴留存审计未完成。",
     "未独立重放全部费用与支付，适配器方法可能更新。",
     "官方计划不等于代币已发行或用户已获得权益；当前链上代币状态/分配需另核。",
+    "官方原始表态日期 U，不用页面读取日期代替。"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "partial",
+   "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
+   "deliver": "alpha/review/codex_2026-12-25_checks.json"
+  },
+  {
+   "key": "alpha:g:5864",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "evidence",
+   "name": "TRONSAVE",
+   "missing": [
+    "M",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "独立关联地址/自成交及去补贴留存审计未完成。",
+    "未独立重放全部费用与支付，适配器方法可能更新。",
+    "当前官方自身 token/积分/空投立场及适用日期 U。",
     "官方原始表态日期 U，不用页面读取日期代替。"
    ],
    "source_refs": [
