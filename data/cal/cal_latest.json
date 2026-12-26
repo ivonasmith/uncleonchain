@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-12-25 08:35",
- "today": "2026-12-25",
+ "generated_utc": "2026-12-26 00:09",
+ "today": "2026-12-26",
  "btc": {
   "title_zh": "比特币大事件（已单独检验）",
   "title_en": "BTC events (individually tested)",
@@ -74,67 +74,12 @@
   "impact_note_zh": "“最高价和最低价差多少”= 那段时间里 BTC 最高成交价比最低成交价高出百分之几，不分涨跌。比如 2.7% 在 BTC 8 万美元时约等于上下晃 2,000 多美元。",
   "stats_asof_zh": "检验数据截至 2026-10-12（Coinbase 小时线），每半年（1 月、7 月）用新数据重测一次，样本每半年约增加 25 次。",
   "intro_en": "Only events we have tested one by one on hourly BTC data since 2015. Fed decisions, CPI and payrolls widen the 2-hour range after release (since 2022), but direction is unpredictable and the days before are not more volatile.",
-  "next_zh": "下一个：美国非农就业，14 天后（新加坡时间 01-08 21:30）",
+  "next_zh": "下一个：美国非农就业，13 天后（新加坡时间 01-08 21:30）",
   "events": [
-   {
-    "type": "期权季度交割",
-    "date": "2026-12-25",
-    "days_until": 0,
-    "title_zh": "BTC 期权季度交割",
-    "title_en": "BTC quarterly options expiry",
-    "time_utc": "2026-12-25 08:00",
-    "time_bj": "2026-12-25 16:00",
-    "time_et": "",
-    "grade": "已证伪",
-    "tested": true,
-    "emphasis": false,
-    "what_zh": "常见说法“交割日大波动”，数据不支持：2022 年以来 19 次，交割那两个小时 BTC 最高到最低一般拉开 0.7%，和平时同一时段（0.8%）一样；当天全天 3.8%，平时 4.0%。",
-    "what_en": "The 'expiry-day volatility' story doesn't hold: since 2022 (19 expiries) the 2-hour high-low range is 0.7%, same as a normal day (0.8%).",
-    "use_zh": "不需要为交割日调整动作。",
-    "use_en": "No action needed for expiry day.",
-    "impact": {
-     "level_zh": "不放大",
-     "level_en": "None",
-     "text_zh": "交割那两个小时，最高到最低一般差 0.7%，和平时一样。",
-     "text_en": "Typical 2-hour high-low range 0.7%, same as normal.",
-     "range_2h_typ_pct": 0.7,
-     "range_2h_big_pct": 1.7,
-     "range_2h_max_pct": 2.5,
-     "range_2h_normal_pct": 0.8,
-     "range_day_typ_pct": 3.8,
-     "range_day_normal_pct": 4.0,
-     "usd_typ": 349,
-     "usd_big": 848,
-     "price_ref": 49887
-    },
-    "stats": {
-     "n": 19,
-     "since": "2022-01",
-     "h2_ratio": 0.88,
-     "h2_share": 0.47,
-     "day_ratio": 0.83,
-     "next_day_ratio": 0.79,
-     "pre3_ratio": 0.7,
-     "up1_share": 0.58,
-     "up1_p": 0.648,
-     "old_era_h2_ratio": 1.05,
-     "h2_pct_med": 0.7,
-     "h2_pct_p75": 1.2,
-     "h2_pct_p90": 1.7,
-     "h2_pct_max": 2.5,
-     "h2_pct_normal": 0.8,
-     "move2h_pct_med": 0.4,
-     "move2h_pct_p90": 1.2,
-     "day_pct_med": 3.8,
-     "day_pct_p90": 5.3,
-     "day_pct_normal": 4.0
-    },
-    "source_url": "https://www.deribit.com/"
-   },
    {
     "type": "NFP",
     "date": "2027-01-08",
-    "days_until": 14,
+    "days_until": 13,
     "title_zh": "美国非农就业",
     "title_en": "US nonfarm payrolls",
     "time_utc": "2027-01-08 13:30",
@@ -150,7 +95,7 @@
     "impact": {
      "level_zh": "中",
      "level_en": "Medium",
-     "text_zh": "公布那两个小时，BTC 最高价和最低价一般差 2.0%（约 $1,000），平时同一时段只有 1.3%；四次里有一次超过 2.5%，十次里有一次超过 3.0%（约 $1,500），2022 年以来最大一次 4.7%。全天最高到最低一般 3.9%（平时 4.0%）。",
+     "text_zh": "公布那两个小时，BTC 最高价和最低价一般差 2.0%（约 $1,000），平时同一时段只有 1.3%；四次里有一次超过 2.5%，十次里有一次超过 3.0%（约 $1,490），2022 年以来最大一次 4.7%。全天最高到最低一般 3.9%（平时 4.0%）。",
      "text_en": "In the 2 hours after the release, BTC's high-low range is typically 2.0% (normal: 1.3%); 1 in 4 times above 2.5%, 1 in 10 above 3.0%, largest since 2022 4.7%.",
      "range_2h_typ_pct": 2.0,
      "range_2h_big_pct": 3.0,
@@ -158,9 +103,9 @@
      "range_2h_normal_pct": 1.3,
      "range_day_typ_pct": 3.9,
      "range_day_normal_pct": 4.0,
-     "usd_typ": 998,
-     "usd_big": 1497,
-     "price_ref": 49887
+     "usd_typ": 996,
+     "usd_big": 1494,
+     "price_ref": 49815
     },
     "stats": {
      "n": 57,
@@ -189,7 +134,7 @@
    {
     "type": "CPI",
     "date": "2027-01-13",
-    "days_until": 19,
+    "days_until": 18,
     "title_zh": "美国 CPI",
     "title_en": "US CPI",
     "time_utc": "2027-01-13 13:30",
@@ -213,9 +158,9 @@
      "range_2h_normal_pct": 1.3,
      "range_day_typ_pct": 4.6,
      "range_day_normal_pct": 3.5,
-     "usd_typ": 1247,
-     "usd_big": 2444,
-     "price_ref": 49887
+     "usd_typ": 1245,
+     "usd_big": 2441,
+     "price_ref": 49815
     },
     "stats": {
      "n": 56,
@@ -244,7 +189,7 @@
    {
     "type": "FOMC",
     "date": "2027-01-27",
-    "days_until": 33,
+    "days_until": 32,
     "title_zh": "美联储议息决议",
     "title_en": "FOMC rate decision",
     "time_utc": "2027-01-27 19:00",
@@ -268,9 +213,9 @@
      "range_2h_normal_pct": 1.1,
      "range_day_typ_pct": 4.2,
      "range_day_normal_pct": 3.4,
-     "usd_typ": 1347,
-     "usd_big": 3143,
-     "price_ref": 49887
+     "usd_typ": 1345,
+     "usd_big": 3138,
+     "price_ref": 49815
     },
     "stats": {
      "n": 37,
@@ -299,7 +244,7 @@
    {
     "type": "NFP",
     "date": "2027-02-05",
-    "days_until": 42,
+    "days_until": 41,
     "title_zh": "美国非农就业",
     "title_en": "US nonfarm payrolls",
     "time_utc": "2027-02-05 13:30",
@@ -315,7 +260,7 @@
     "impact": {
      "level_zh": "中",
      "level_en": "Medium",
-     "text_zh": "公布那两个小时，BTC 最高价和最低价一般差 2.0%（约 $1,000），平时同一时段只有 1.3%；四次里有一次超过 2.5%，十次里有一次超过 3.0%（约 $1,500），2022 年以来最大一次 4.7%。全天最高到最低一般 3.9%（平时 4.0%）。",
+     "text_zh": "公布那两个小时，BTC 最高价和最低价一般差 2.0%（约 $1,000），平时同一时段只有 1.3%；四次里有一次超过 2.5%，十次里有一次超过 3.0%（约 $1,490），2022 年以来最大一次 4.7%。全天最高到最低一般 3.9%（平时 4.0%）。",
      "text_en": "In the 2 hours after the release, BTC's high-low range is typically 2.0% (normal: 1.3%); 1 in 4 times above 2.5%, 1 in 10 above 3.0%, largest since 2022 4.7%.",
      "range_2h_typ_pct": 2.0,
      "range_2h_big_pct": 3.0,
@@ -323,9 +268,9 @@
      "range_2h_normal_pct": 1.3,
      "range_day_typ_pct": 3.9,
      "range_day_normal_pct": 4.0,
-     "usd_typ": 998,
-     "usd_big": 1497,
-     "price_ref": 49887
+     "usd_typ": 996,
+     "usd_big": 1494,
+     "price_ref": 49815
     },
     "stats": {
      "n": 57,
@@ -354,7 +299,7 @@
    {
     "type": "CPI",
     "date": "2027-02-11",
-    "days_until": 48,
+    "days_until": 47,
     "title_zh": "美国 CPI",
     "title_en": "US CPI",
     "time_utc": "2027-02-11 13:30",
@@ -378,9 +323,9 @@
      "range_2h_normal_pct": 1.3,
      "range_day_typ_pct": 4.6,
      "range_day_normal_pct": 3.5,
-     "usd_typ": 1247,
-     "usd_big": 2444,
-     "price_ref": 49887
+     "usd_typ": 1245,
+     "usd_big": 2441,
+     "price_ref": 49815
     },
     "stats": {
      "n": 56,
@@ -410,7 +355,7 @@
   "reg_checked_utc": "2026-12-21",
   "reg_status": {
    "manual_checked_utc": "2026-12-21",
-   "sec_auto_ok_utc": "2026-12-25",
+   "sec_auto_ok_utc": "2026-12-26",
    "congress_auto_ok_utc": "2026-12-25"
   },
   "method_zh": "对照组：同一星期几、前后 9 周内、没有其他事件的日子的同一时段。振幅 = 区间最高 ÷ 最低。年代分 2015-17、2018-21、2022-26 分别看。期权交割：Deribit 每月最后一个周五 08:00 UTC。数据：Coinbase BTC-USD 小时线。"
@@ -518,24 +463,6 @@
     "ongoing": true
    },
    {
-    "date_start": "2026-12-25",
-    "date_end": "2026-12-25",
-    "category": "会议",
-    "category_en": "Conference",
-    "title": "iCrypto Awards 2026",
-    "coins": [],
-    "city": "Dubai",
-    "importance": 1,
-    "source": "IndustryEvents",
-    "url": "https://www.industryevents.com/events/icrypto-awards-2026",
-    "note": "",
-    "sources": [
-     "IndustryEvents"
-    ],
-    "days_until": 0,
-    "ongoing": true
-   },
-   {
     "date_start": "2026-12-26",
     "date_end": "2027-01-27",
     "category": "会议",
@@ -550,8 +477,8 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 1,
-    "ongoing": false
+    "days_until": 0,
+    "ongoing": true
    },
    {
     "date_start": "2026-12-26",
@@ -568,8 +495,8 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 1,
-    "ongoing": false
+    "days_until": 0,
+    "ongoing": true
    },
    {
     "date_start": "2026-12-27",
@@ -586,7 +513,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 2,
+    "days_until": 1,
     "ongoing": false
    },
    {
@@ -604,7 +531,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 5,
+    "days_until": 4,
     "ongoing": false
    },
    {
@@ -622,7 +549,7 @@
     "sources": [
      "IndustryEvents"
     ],
-    "days_until": 14,
+    "days_until": 13,
     "ongoing": false
    },
    {
@@ -640,7 +567,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 14,
+    "days_until": 13,
     "ongoing": false
    },
    {
@@ -658,7 +585,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 14,
+    "days_until": 13,
     "ongoing": false
    },
    {
@@ -676,7 +603,7 @@
     "sources": [
      "IndustryEvents"
     ],
-    "days_until": 15,
+    "days_until": 14,
     "ongoing": false
    },
    {
@@ -694,7 +621,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 15,
+    "days_until": 14,
     "ongoing": false
    },
    {
@@ -712,7 +639,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 15,
+    "days_until": 14,
     "ongoing": false
    },
    {
@@ -730,7 +657,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 17,
+    "days_until": 16,
     "ongoing": false
    },
    {
@@ -748,7 +675,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 17,
+    "days_until": 16,
     "ongoing": false
    },
    {
@@ -766,7 +693,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 19,
+    "days_until": 18,
     "ongoing": false
    },
    {
@@ -784,7 +711,7 @@
     "sources": [
      "CryptoEvents"
     ],
-    "days_until": 19,
+    "days_until": 18,
     "ongoing": false
    },
    {
@@ -802,7 +729,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 21,
+    "days_until": 20,
     "ongoing": false
    },
    {
@@ -820,7 +747,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 22,
+    "days_until": 21,
     "ongoing": false
    },
    {
@@ -838,7 +765,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 22,
+    "days_until": 21,
     "ongoing": false
    },
    {
@@ -856,7 +783,7 @@
     "sources": [
      "CryptoEvents"
     ],
-    "days_until": 22,
+    "days_until": 21,
     "ongoing": false
    },
    {
@@ -874,7 +801,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 24,
+    "days_until": 23,
     "ongoing": false
    },
    {
@@ -892,7 +819,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 24,
+    "days_until": 23,
     "ongoing": false
    },
    {
@@ -910,7 +837,7 @@
     "sources": [
      "CryptoEvents"
     ],
-    "days_until": 24,
+    "days_until": 23,
     "ongoing": false
    },
    {
@@ -928,7 +855,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 24,
+    "days_until": 23,
     "ongoing": false
    },
    {
@@ -946,7 +873,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 24,
+    "days_until": 23,
     "ongoing": false
    },
    {
@@ -964,7 +891,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 24,
+    "days_until": 23,
     "ongoing": false
    },
    {
@@ -982,7 +909,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 24,
+    "days_until": 23,
     "ongoing": false
    },
    {
@@ -1000,7 +927,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 24,
+    "days_until": 23,
     "ongoing": false
    },
    {
@@ -1018,7 +945,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 25,
+    "days_until": 24,
     "ongoing": false
    },
    {
@@ -1036,7 +963,7 @@
     "sources": [
      "CryptoEvents"
     ],
-    "days_until": 25,
+    "days_until": 24,
     "ongoing": false
    },
    {
@@ -1054,7 +981,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 25,
+    "days_until": 24,
     "ongoing": false
    },
    {
@@ -1072,7 +999,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 25,
+    "days_until": 24,
     "ongoing": false
    },
    {
@@ -1090,7 +1017,7 @@
     "sources": [
      "CryptoEvents"
     ],
-    "days_until": 26,
+    "days_until": 25,
     "ongoing": false
    },
    {
@@ -1108,7 +1035,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 26,
+    "days_until": 25,
     "ongoing": false
    },
    {
@@ -1126,7 +1053,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 26,
+    "days_until": 25,
     "ongoing": false
    },
    {
@@ -1144,7 +1071,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 26,
+    "days_until": 25,
     "ongoing": false
    },
    {
@@ -1162,7 +1089,7 @@
     "sources": [
      "IndustryEvents"
     ],
-    "days_until": 27,
+    "days_until": 26,
     "ongoing": false
    },
    {
@@ -1180,7 +1107,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 27,
+    "days_until": 26,
     "ongoing": false
    },
    {
@@ -1198,7 +1125,7 @@
     "sources": [
      "CryptoEvents"
     ],
-    "days_until": 27,
+    "days_until": 26,
     "ongoing": false
    },
    {
@@ -1216,7 +1143,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 31,
+    "days_until": 30,
     "ongoing": false
    },
    {
@@ -1234,7 +1161,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 32,
+    "days_until": 31,
     "ongoing": false
    },
    {
@@ -1252,7 +1179,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 32,
+    "days_until": 31,
     "ongoing": false
    },
    {
@@ -1270,7 +1197,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 33,
+    "days_until": 32,
     "ongoing": false
    },
    {
@@ -1288,7 +1215,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 33,
+    "days_until": 32,
     "ongoing": false
    },
    {
@@ -1306,7 +1233,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 34,
+    "days_until": 33,
     "ongoing": false
    },
    {
@@ -1324,7 +1251,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 34,
+    "days_until": 33,
     "ongoing": false
    },
    {
@@ -1342,7 +1269,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 34,
+    "days_until": 33,
     "ongoing": false
    },
    {
@@ -1360,7 +1287,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 35,
+    "days_until": 34,
     "ongoing": false
    },
    {
@@ -1378,7 +1305,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 35,
+    "days_until": 34,
     "ongoing": false
    },
    {
@@ -1396,7 +1323,7 @@
     "sources": [
      "CryptoEvents"
     ],
-    "days_until": 35,
+    "days_until": 34,
     "ongoing": false
    },
    {
@@ -1414,7 +1341,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 36,
+    "days_until": 35,
     "ongoing": false
    },
    {
@@ -1432,7 +1359,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 37,
+    "days_until": 36,
     "ongoing": false
    },
    {
@@ -1450,7 +1377,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 37,
+    "days_until": 36,
     "ongoing": false
    },
    {
@@ -1468,7 +1395,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 38,
+    "days_until": 37,
     "ongoing": false
    },
    {
@@ -1486,7 +1413,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 38,
+    "days_until": 37,
     "ongoing": false
    },
    {
@@ -1504,7 +1431,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 38,
+    "days_until": 37,
     "ongoing": false
    },
    {
@@ -1522,7 +1449,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 38,
+    "days_until": 37,
     "ongoing": false
    },
    {
@@ -1540,7 +1467,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 38,
+    "days_until": 37,
     "ongoing": false
    },
    {
@@ -1558,7 +1485,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 38,
+    "days_until": 37,
     "ongoing": false
    },
    {
@@ -1577,7 +1504,7 @@
      "IndustryEvents",
      "Web3Voyager"
     ],
-    "days_until": 38,
+    "days_until": 37,
     "ongoing": false
    },
    {
@@ -1595,7 +1522,7 @@
     "sources": [
      "CryptoEvents"
     ],
-    "days_until": 38,
+    "days_until": 37,
     "ongoing": false
    },
    {
@@ -1613,7 +1540,7 @@
     "sources": [
      "CryptoEvents"
     ],
-    "days_until": 38,
+    "days_until": 37,
     "ongoing": false
    },
    {
@@ -1631,7 +1558,7 @@
     "sources": [
      "CryptoEvents"
     ],
-    "days_until": 38,
+    "days_until": 37,
     "ongoing": false
    },
    {
@@ -1650,7 +1577,7 @@
      "CryptoEvents",
      "Web3Voyager"
     ],
-    "days_until": 38,
+    "days_until": 37,
     "ongoing": false
    },
    {
@@ -1668,7 +1595,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 38,
+    "days_until": 37,
     "ongoing": false
    },
    {
@@ -1686,7 +1613,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 38,
+    "days_until": 37,
     "ongoing": false
    },
    {
@@ -1704,7 +1631,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 38,
+    "days_until": 37,
     "ongoing": false
    },
    {
@@ -1722,7 +1649,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 38,
+    "days_until": 37,
     "ongoing": false
    },
    {
@@ -1740,7 +1667,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 38,
+    "days_until": 37,
     "ongoing": false
    },
    {
@@ -1758,7 +1685,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 39,
+    "days_until": 38,
     "ongoing": false
    },
    {
@@ -1776,7 +1703,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 39,
+    "days_until": 38,
     "ongoing": false
    },
    {
@@ -1794,7 +1721,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 39,
+    "days_until": 38,
     "ongoing": false
    },
    {
@@ -1812,7 +1739,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 39,
+    "days_until": 38,
     "ongoing": false
    },
    {
@@ -1830,7 +1757,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 39,
+    "days_until": 38,
     "ongoing": false
    },
    {
@@ -1848,7 +1775,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 39,
+    "days_until": 38,
     "ongoing": false
    },
    {
@@ -1866,7 +1793,7 @@
     "sources": [
      "Web3Voyager"
     ],
-    "days_until": 39,
+    "days_until": 38,
     "ongoing": false
    },
    {
@@ -1884,7 +1811,7 @@
     "sources": [
      "IndustryEvents"
     ],
-    "days_until": 40,
+    "days_until": 39,
     "ongoing": false
    },
    {
@@ -1902,7 +1829,7 @@
     "sources": [
      "IndustryEvents"
     ],
-    "days_until": 54,
+    "days_until": 53,
     "ongoing": false
    },
    {
@@ -1920,17 +1847,17 @@
     "sources": [
      "IndustryEvents"
     ],
-    "days_until": 54,
+    "days_until": 53,
     "ongoing": false
    }
   ]
  },
  "next7": [],
  "data_status": {
-  "stale": false,
+  "stale": true,
   "detail": {
    "reg_sec": "ok（扫了 240 份 Federal Register 文件，窗口内最终期限 0 条）",
-   "reg_congress": "ok（扫了 247 场委员会会议，窗口内加密相关表决会 0 场、签署期限 0 条）",
+   "reg_congress": "失败：RuntimeError congress.gov /bill/119 ReadTimeout；用 2026-12-25 的结果 0 条",
    "reg_votes": "手工清单最后核对 2026-12-21；未来 60 天共 0 条（自动 0 条）",
    "btc_schedule": "ok（宏观日程录入到 2027-12-10）",
    "Luma": "ok（3 条）",
@@ -1940,6 +1867,8 @@
    "CoinMarketCal": "未接入（没有 COINMARKETCAL_KEY）",
    "Coindar": "未接入（没有 COINDAR_KEY）"
   },
-  "notes": []
+  "notes": [
+   "国会表决自动扫描失败，REG 可能不全"
+  ]
  }
 }
