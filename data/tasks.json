@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T00:42:07+00:00",
+ "generated": "2026-12-26T08:54:28+00:00",
  "boards": [
   {
    "board": "alpha",
@@ -215,15 +215,15 @@
      "kind": "listing"
     },
     {
-     "key": "g:parent#turboflow",
-     "name": "Turboflow",
+     "key": "g:7806",
+     "name": "RISEx",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
     },
     {
-     "key": "g:7806",
-     "name": "RISEx",
+     "key": "g:parent#turboflow",
+     "name": "Turboflow",
      "status": "原始线索",
      "fresh": false,
      "kind": "tokenless"
@@ -320,15 +320,15 @@
      "kind": "tokenless"
     },
     {
-     "key": "g:7016",
-     "name": "Antarctic",
+     "key": "g:5864",
+     "name": "TRONSAVE",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
     },
     {
-     "key": "g:5864",
-     "name": "TRONSAVE",
+     "key": "g:7016",
+     "name": "Antarctic",
      "status": "待核验",
      "fresh": false,
      "kind": "tokenless"
@@ -719,32 +719,32 @@
      "name": "LaunchLab"
     },
     {
-     "slug": "stonkfun",
-     "name": "StonkFun"
-    },
-    {
      "slug": "pons-v2",
      "name": "PONS(V1/V2)"
+    },
+    {
+     "slug": "stonkfun",
+     "name": "StonkFun"
     },
     {
      "slug": "pons-v3",
      "name": "Pons V3"
     },
     {
-     "slug": "montra",
-     "name": "Montra"
-    },
-    {
      "slug": "meteora-dynamic-bonding-curve",
      "name": "Meteora Dynamic Bonding Curve"
     },
     {
-     "slug": "o1-launchpad",
-     "name": "o1 Launchpad"
-    },
-    {
      "slug": "clanker",
      "name": "clanker"
+    },
+    {
+     "slug": "montra",
+     "name": "Montra"
+    },
+    {
+     "slug": "o1-launchpad",
+     "name": "o1 Launchpad"
     },
     {
      "slug": "bags",
@@ -771,16 +771,16 @@
      "name": "Stockereum"
     },
     {
-     "slug": "metaplex",
-     "name": "Metaplex"
+     "slug": "ascend-launchpad",
+     "name": "Ascend Launchpad"
     },
     {
      "slug": "hololaunch",
      "name": "HoloLaunch"
     },
     {
-     "slug": "ascend-launchpad",
-     "name": "Ascend Launchpad"
+     "slug": "metaplex",
+     "name": "Metaplex"
     },
     {
      "slug": "sapling",
@@ -795,16 +795,16 @@
      "name": "Rapid Launch"
     },
     {
+     "slug": "argus-world",
+     "name": "Argus World"
+    },
+    {
      "slug": "pools",
      "name": "Pools"
     },
     {
      "slug": "ignix",
      "name": "Ignix"
-    },
-    {
-     "slug": "genius.fun",
-     "name": "Genius.fun"
     }
    ],
    "n": 25,
@@ -1605,11 +1605,11 @@
    "deliver": "alpha/review/codex_2026-12-26_checks.json"
   },
   {
-   "key": "alpha:g:parent#turboflow",
+   "key": "alpha:g:7806",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "Turboflow",
+   "name": "RISEx",
    "missing": [
     "M",
     "A",
@@ -1629,11 +1629,11 @@
    "deliver": "alpha/review/codex_2026-12-26_checks.json"
   },
   {
-   "key": "alpha:g:7806",
+   "key": "alpha:g:parent#turboflow",
    "board": "alpha",
    "priority": 2,
    "task_type": "research",
-   "name": "RISEx",
+   "name": "Turboflow",
    "missing": [
     "M",
     "A",
@@ -1983,33 +1983,6 @@
    "deliver": "alpha/review/codex_2026-12-26_checks.json"
   },
   {
-   "key": "alpha:g:7016",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "evidence",
-   "name": "Antarctic",
-   "missing": [
-    "M",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "独立关联地址/自成交及去补贴留存审计未完成。",
-    "未独立重放全部费用与支付，适配器方法可能更新。",
-    "官方计划不等于代币已发行或用户已获得权益；当前链上代币状态/分配需另核。",
-    "官方原始表态日期 U，不用页面读取日期代替。"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "partial",
-   "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-26_checks.json"
-  },
-  {
    "key": "alpha:g:5864",
    "board": "alpha",
    "priority": 2,
@@ -2027,6 +2000,33 @@
     "独立关联地址/自成交及去补贴留存审计未完成。",
     "未独立重放全部费用与支付，适配器方法可能更新。",
     "当前官方自身 token/积分/空投立场及适用日期 U。",
+    "官方原始表态日期 U，不用页面读取日期代替。"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "partial",
+   "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
+   "deliver": "alpha/review/codex_2026-12-26_checks.json"
+  },
+  {
+   "key": "alpha:g:7016",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "evidence",
+   "name": "Antarctic",
+   "missing": [
+    "M",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "独立关联地址/自成交及去补贴留存审计未完成。",
+    "未独立重放全部费用与支付，适配器方法可能更新。",
+    "官方计划不等于代币已发行或用户已获得权益；当前链上代币状态/分配需另核。",
     "官方原始表态日期 U，不用页面读取日期代替。"
    ],
    "source_refs": [
@@ -2172,33 +2172,6 @@
    "deliver": "alpha/review/codex_2026-12-26_checks.json"
   },
   {
-   "key": "alpha:g:8866",
-   "board": "alpha",
-   "priority": 2,
-   "task_type": "evidence",
-   "name": "Loan Meme",
-   "missing": [
-    "M",
-    "F",
-    "E",
-    "V",
-    "G",
-    "D",
-    "T",
-    "TM",
-    "独立关联地址/自成交及去补贴留存审计未完成。",
-    "未独立重放全部费用与支付，适配器方法可能更新。",
-    "官方计划不等于代币已发行或用户已获得权益；当前链上代币状态/分配需另核。",
-    "官方原始表态日期 U，不用页面读取日期代替。"
-   ],
-   "source_refs": [
-    "data/alpha/research_queue.json"
-   ],
-   "status": "partial",
-   "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
-   "deliver": "alpha/review/codex_2026-12-26_checks.json"
-  },
-  {
    "key": "alpha:g:parent#hyperdash",
    "board": "alpha",
    "priority": 2,
@@ -2216,6 +2189,33 @@
     "独立关联地址/自成交及去补贴留存审计未完成。",
     "未独立重放全部费用与支付，适配器方法可能更新。",
     "当前官方自身 token/积分/空投立场及适用日期 U。",
+    "官方原始表态日期 U，不用页面读取日期代替。"
+   ],
+   "source_refs": [
+    "data/alpha/research_queue.json"
+   ],
+   "status": "partial",
+   "last_checked_utc": "2026-11-14T13:58:39.525318+00:00",
+   "deliver": "alpha/review/codex_2026-12-26_checks.json"
+  },
+  {
+   "key": "alpha:g:8866",
+   "board": "alpha",
+   "priority": 2,
+   "task_type": "evidence",
+   "name": "Loan Meme",
+   "missing": [
+    "M",
+    "F",
+    "E",
+    "V",
+    "G",
+    "D",
+    "T",
+    "TM",
+    "独立关联地址/自成交及去补贴留存审计未完成。",
+    "未独立重放全部费用与支付，适配器方法可能更新。",
+    "官方计划不等于代币已发行或用户已获得权益；当前链上代币状态/分配需另核。",
     "官方原始表态日期 U，不用页面读取日期代替。"
    ],
    "source_refs": [
